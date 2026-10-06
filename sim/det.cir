@@ -1,0 +1,23 @@
+* TX detector: FWD port (V_line/N, N=10) -> 50R term -> 1N5711 peak det -> divider -> comparator (behavioral)
+.include models.lib
+.param f=7e6 tr=1m pmax=100
+* line peak voltage at time t: sqrt(2*50*P) with P ramping as (t/tr)^2*pmax  -> amplitude linear in t
+B1 fwd 0 V = 2*(sqrt(2*50*{pmax})/10) * min(time/{tr},1) * sin(2*3.14159265*{f}*time)
+* source impedance of coupled port ~50 ohm, terminated by 2x100R (50R)
+Rsrc fwd t 50
+Rterm t 0 50
+D1 t d D1N5711
+Cd d 0 1n
+Rd1 d dv 100k
+Rd2 dv 0 22k
+* comparator threshold (trimmer) ; ISO goes high when v(dv) > vth (50 ns delay ignored)
+.param vth=0.07
+Bcmp iso 0 V = v(dv) > {vth} ? 3.3 : 0
+.tran 5n {tr} 0 5n
+.control
+set noaskquit
+run
+meas tran t_iso WHEN v(iso)=1.65 RISE=1
+meas tran vdv_max MAX v(dv)
+.endc
+.end

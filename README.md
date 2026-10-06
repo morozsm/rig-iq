@@ -1,55 +1,54 @@
 # Rig IQ
 
-Automatic RF-sensing TR switch for SDR panadapters — a modern take on the
-MFJ-1708B-SDR concept: no relay, no PTT wire.
+Automatic RF-sensing protection switch for SDR panadapters — a modern take
+on the MFJ-1708B-SDR concept: no relay, no PTT wire, no firmware in the
+protection path.
 
 ## What it does
 
-Sits between the antenna and the transceiver. On receive, an SDR (RTL-SDR,
-SDRplay, …) sees the antenna through a high-impedance tap. On transmit,
-an RF detector senses forward power via a directional coupler and
-disconnects/grounds the SDR tap in nanoseconds — before 100 W can reach it.
+Sits between the antenna and the transceiver. A tandem-match directional
+coupler in the straight-through 50 Ω line feeds the SDR on receive (REV
+port) and senses transmit power (FWD port). When TX power appears, a
+hardware detector → comparator → one-shot chain switches the SDR input to
+a 50 Ω termination in under a microsecond.
 
-Key design points:
+Key design points (details: [docs/architecture.md](docs/architecture.md)):
 
 - The 100 W path (ANT ↔ RADIO) is straight through — **never switched**.
-  Only the milliwatt-level SDR tap is switched.
-- PIN-diode / SOI RF switch (no relay chatter, QSK-safe on CW).
-- PIN-diode limiter as a second line of defence in front of the SDR.
-- Directional coupler senses **forward** power only — immune to strong
-  received signals.
-- Fail-safe default: tap disconnected (SDR protected).
-- MCU (ATTiny / STM32G0): threshold, hysteresis, hang time in software,
-  configurable over USB.
-- One board covers 1.8 MHz – 500 MHz (HF / 50 / 144 / 430 MHz).
+- **1.8–54 MHz** (HF + 6 m), **≤ 200 W**; with an amplifier, install
+  between the radio and the amp.
+- Defence in depth: passive PIN limiter, absorptive SP3T switch, output
+  limiter/pad. Unpowered = isolated.
+- Second input for a separate RX antenna (Loop on Ground, K9AY, Beverage).
+- No MCU in v1: threshold by trimmer, hang time by jumper.
+- USB-C 5 V power only. External SDR via SMA.
 
 ## Product story
 
-Two SKUs from one PCB:
+Positioning: add-on module for **RigStation** (the RigPlane station-side
+appliance) — "panorama for any radio".
 
-1. **TR switch alone** (~$50 retail, ~$25 BOM) — direct MFJ-1708B-SDR
-   replacement. MFJ ceased production in May 2024; the $139.95 original is
-   out of stock everywhere. The mid-range segment is empty.
-2. **USB panadapter** (~$150–200) — the same board with an SDR dongle
-   inside, one USB cable to the computer. No integrated product like this
-   exists on the market.
+1. **Protection switch** — MFJ-1708B-SDR replacement (MFJ ceased
+   production in May 2024; the mid-range segment is empty).
+2. **USB panadapter** (v2) — the same RF board with an SDR and USB hub
+   inside, one cable to the computer.
 
-Positioning: part of / add-on module for **RigStation**
-(the RigPlane station-side project).
+Pricing to be revisited after part selection (v1 prototype BOM ≈ $50).
 
 ## Status
 
-- [x] Block diagram
-- [x] BOM / cost estimate (~$25–37 prototype, ~$15–20 at 100+)
-- [x] Market check (MFJ dead, Chinese no-names $30–60, mid segment empty)
+- [x] Architecture v1 (decisions, level budget, timing)
+- [x] Functional BOM draft
+- [x] Datasheet-driven part selection (`docs/bom.md`)
 - [ ] Schematic (KiCad)
-- [ ] PCB layout
-- [ ] Firmware (threshold / hang / USB config)
-- [ ] Prototype / measurements
+- [x] SPICE: tap modes, limiter, IMD, detector threshold & timing (`sim/`)
+- [ ] PCB layout (manual RF layout, AI-assisted review)
+- [ ] Prototype / measurements (insertion loss, directivity, isolation,
+      response time, RX sensitivity per band)
 - [ ] Open-source decision (CERN-OHL-S candidate; one-way door — decide later)
 
 ## Docs
 
+- `docs/architecture.md` — architecture v1, decisions, level budget
+- `docs/bom.md` — functional BOM and cost estimate
 - `docs/ideas-ru.md` — все идеи обсуждения (на русском)
-- `docs/block-diagram.md` — block diagram
-- `docs/bom.md` — bill of materials and cost estimate

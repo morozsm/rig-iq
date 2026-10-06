@@ -1,0 +1,30 @@
+* Mode B transformer tap (reed closed): line node -> reed -> transformer primary (shunt to gnd) ; secondary -> SDR 50
+* turns ratio n = Np/Ns ; Z seen at line ~ n^2*50 ; magnetizing L sized for 1.8 MHz, k=0.99 leakage
+.param n=2
+.param ls=10u
+V1 src 0 dc 0 ac 2
+Rs src line 50
+Rradio line 0 50
+Lreed line r1 5n
+Rreed r1 p1 0.1
+Lp p1 0 {ls*n*n}
+Lsec s1 0 {ls}
+K1 Lp Lsec 0.997
+Rsdr s1 0 50
+.control
+set noaskquit
+foreach nn 1.5 2 2.5 3 4
+  alterparam n=$nn
+  reset
+  ac lin 31 1.8e6 54e6
+  let lr = -20*log10(mag(v(line)))
+  let lsd = -20*log10(mag(v(s1)))
+  let a0=lr[0]
+  let a3=lr[30]
+  let b0=lsd[0]
+  let b1=lsd[3]
+  let b3=lsd[30]
+  echo "n=$nn radio_loss(1.8,54)= $&a0 $&a3 sdr_loss(1.8,7,54)= $&b0 $&b1 $&b3"
+end
+.endc
+.end

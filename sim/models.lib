@@ -1,0 +1,4 @@
+* Approximate diode models (verify against vendor SPICE models before freeze)
+.model BAS16 D(IS=4.352n N=1.906 RS=0.6458 BV=100 IBV=100u CJO=1.5p VJ=0.869 M=0.03 TT=3.48n)
+.model BAT54 D(IS=2e-7 N=1.04 RS=2.4 BV=30 IBV=1u CJO=10p VJ=0.47 M=0.3 TT=5n)
+.model D1N5711 D(IS=2.2n N=1.08 RS=25 BV=70 IBV=10u CJO=2p VJ=0.6 M=0.5)

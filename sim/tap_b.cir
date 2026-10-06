@@ -1,0 +1,26 @@
+* Mode B resistive tap: antenna(50) -> line node -> radio(50); tap Rt + reed -> SDR chain (50)
+.param rt=150
+V1 src 0 dc 0 ac 2
+Rs src line 50
+Rradio line 0 50
+* reed closed: 0.1 ohm + 5 nH
+Lreed line r1 5n
+Rreed r1 t1 0.1
+Rt t1 sdr {rt}
+Rsdr sdr 0 50
+.control
+set noaskquit
+foreach r 47 68 100 150 220 330 470
+  alterparam rt=$r
+  reset
+  ac lin 3 1.8e6 54e6
+  let lr = -20*log10(mag(v(line)))
+  let ls = -20*log10(mag(v(sdr)))
+  let a0=lr[0]
+  let a2=lr[2]
+  let b0=ls[0]
+  let b2=ls[2]
+  echo "Rt=$r radio_loss_dB(1.8,54)= $&a0 $&a2  sdr_loss_dB(1.8,54)= $&b0 $&b2"
+end
+.endc
+.end
