@@ -370,6 +370,10 @@
       },
       {
         "netclass": "RF",
+        "pattern": "/RXANT_IN"
+      },
+      {
+        "netclass": "RF",
         "pattern": "/SW_OUT"
       },
       {

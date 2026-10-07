@@ -116,7 +116,7 @@ def main():
     # connector labels
     for text, x, y in (("RADIO", 7.5, 2.6), ("ANT", 73.0, 2.6), ("SDR", 73.0, 30.2),
                        ("RX ANT", 71.5, 43.4), ("USB 5V", 14.0, 41.6),
-                       ("rig-iq v1 rev0.5  KN4KYD", 40.0, 23.5)):
+                       ("rig-iq v1 rev0.6  KN4KYD", 40.0, 23.5)):
         t = pcbnew.PCB_TEXT(board)
         t.SetText(text)
         t.SetPosition(pcbnew.VECTOR2I_MM(OX + x, OY + y))

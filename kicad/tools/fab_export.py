@@ -11,6 +11,7 @@ Parts assembled by hand (not in the JLC BOM/CPL): see HAND below.
 """
 import csv
 import os
+import re
 import shutil
 import subprocess
 import xml.etree.ElementTree as ET
@@ -26,6 +27,24 @@ HAND = {"T1", "T2",                    # hand-wound toroids
         "J1", "J2", "J3", "J4",        # edge-launch SMA, soldered by hand
         "J7",                          # SWD header (optional)
         "JP1", "JP2"}                  # solder jumpers (PCB only)
+
+# KiCad -> JLC rotation corrections (degrees, added to KiCad rotation), from
+# the community-maintained JLCKicadTools cpl_rotations_db.csv. The custom
+# LGA-32 (U1) comes from EasyEDA/LCSC and is already in JLC orientation.
+# Always confirm pin 1 of every IC in the JLC placement preview before ordering.
+ROT_FIX = [
+    (r"^SOT-23", -90),        # SOT-23, SOT-23-5, SOT-23-6
+    (r"^SOT-353", 180),
+    (r"^TSSOP-", 270),
+    (r"^USB_C_Receptacle_HRO_TYPE-C-31-M-12", 180),
+]
+
+
+def rot_fix(footprint):
+    for pat, deg in ROT_FIX:
+        if re.match(pat, footprint):
+            return deg
+    return 0
 
 
 def run(*args):
@@ -80,8 +99,9 @@ def main():
         for row in r:
             if row["Ref"] in HAND:
                 continue
+            rot = (float(row["Rot"]) + rot_fix(row["Package"])) % 360
             w.writerow([row["Ref"], row["PosX"] + "mm", row["PosY"] + "mm",
-                        "Top", row["Rot"]])
+                        "Top", f"{rot:g}"])
     os.remove(pos)
     print("fab files in", FAB)
 

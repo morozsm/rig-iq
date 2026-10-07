@@ -1,4 +1,4 @@
-# PCB — v1 prototype (schematic rev 0.5)
+# PCB — v1 prototype (schematic rev 0.6)
 
 `kicad/rig-iq/rig-iq.kicad_pcb` — 80 × 56 mm, 2 layers, 1.6 mm FR4.
 DRC: 0 errors, 0 unconnected, 0 schematic-parity issues; 2 cosmetic
@@ -11,21 +11,24 @@ warnings (USB-C footprint silkscreen clipped by the board edge).
       │ T2.N ↓ from RADIO                       │ T1.N → TAP
    T2 (voltage)  ── TAP (y = 28) ──────────────┴──── clippers ── U1 PE42540 ── SW_OUT ── SDR (SMA)
    │ FWD                                                          │ RF2
- R1||R2, detector, comparator      CH32X035 + override              └──── RXANT ── RX ANT (SMA)
+ R1–R4, detector, comparator       CH32X035 + override              └── RXANT ── C6 ── RX ANT (SMA)
  LEDs   USB-C   LDO              SWD   BOOT
 ```
 
 - Top: components, RF and HV traces, GND pour (priority 1).
 - Bottom: solid GND plane; only short digital crossings in the MCU area.
-- 181 GND stitching vias on a 3 mm grid outside component bodies, 3×3
-  vias in the PE42540 exposed pad.
+- 177 GND stitching vias on a 3 mm grid outside component bodies, 5 vias
+  ("+" pattern) in the PE42540 exposed pad.
+- PE42540 exposed pad: windowpane stencil, 4 × 1.1 mm paste windows
+  (≈ 51 % coverage); the vias sit in the gaps between windows, so no
+  paste wicks into them and the LGA does not float.
 
 ## Rules (`rig-iq.kicad_dru` + net classes)
 
 | Net class | Nets | Track | Clearance |
 |---|---|---|---|
 | HV | ANT, RADIO | 2.5 mm | 1.0 mm (≈ 300 V peak, 100 W at high SWR) |
-| RF | TAP, RXANT, SW_OUT, SDR_OUT, FWD_PORT, ISO_TERM1/4 | 0.8 mm, necked to 0.25 mm at U1 | 0.2 mm |
+| RF | TAP, RXANT, RXANT_IN, SW_OUT, SDR_OUT, FWD_PORT, ISO_TERM1/4 | 0.8 mm, necked to 0.25 mm at U1 | 0.2 mm |
 | PWR | +5V, +3V3 | 0.5 mm | 0.2 mm |
 | Default | everything else | 0.25 mm | 0.2 mm |
 
@@ -50,12 +53,16 @@ in KiCad, use KiCad's "Update PCB from Schematic" instead.
 `kicad/rig-iq/fab/`: `rig-iq-gerbers.zip`, `rig-iq-bom-jlc.csv`,
 `rig-iq-cpl-jlc.csv` (origin = board lower-left corner).
 
-- Check part rotations in the JLC placement preview (SOT-23, SOT-353,
-  TSSOP-20 often need a 90°/180° correction; the PE42540 footprint comes
-  from the LCSC/EasyEDA library, so its rotation should already match).
+- The CPL already applies the usual KiCad → JLC rotation corrections
+  (`ROT_FIX` in `fab_export.py`: SOT-23/-5/-6 −90°, SOT-353 180°,
+  TSSOP 270°, HRO USB-C 180°, from the community JLCKicadTools table).
+  Still confirm pin 1 of U1, U10, U20, U30, U31, D1–D5, D11 in the JLC
+  placement preview before paying. U1 (EasyEDA/LCSC footprint) gets no
+  correction.
 - LCSC numbers are set for every JLC-assembled part (verified on
-  lcsc.com 2026-10-07; 1k and 47k use Yageo parts because the usual
-  Uni-Royal ones were out of stock).
+  lcsc.com 2026-10-07; 1k uses a Yageo part because the usual Uni-Royal
+  one was out of stock). R1–R4: UNI-ROYAL 25121WJ0201T4E (C25474, 5 %);
+  1 % alternatives C2904498 (Milliohm) or C2073505 (Vishay 1.5 W).
 - Reserve PE42540 (83 pcs at LCSC) when ordering.
 - Not assembled by JLC (soldered by hand): T1, T2, J1–J4 (edge-launch
   SMA), J7 (SWD header, optional). JP1/JP2 are solder jumpers.

@@ -27,6 +27,8 @@
 - [ ] Review the layout in KiCad; check JLC rotations in the placement preview
 - [x] Verify the LGA-32 footprint (EasyEDA import) against the pSemi drawing
 - [x] LCSC numbers for all machine-assembled parts
+- [x] Rev 0.6 review fixes: DET_DIV on PA4 (ADC errata), 100k MCU drive,
+      RX ANT DC block, 4 W FWD termination, EP windowpane paste, CPL rotations
 
 ## Firmware (CH32X035)
 
@@ -37,6 +39,6 @@
 
 ## Later
 
-- [ ] SWR meter (needs a separate bridge; PA4 reserved)
+- [ ] SWR meter (needs a separate bridge; PA6 reserved)
 - [ ] Check which radios expose a USB panorama (e.g. FTDX101) to refine
       the target list

@@ -37,13 +37,14 @@ PLACE = {
     "J2": (2.6, 10, 180), "J1": (77.4, 10, 0),
     "T1": (44, 10, 0), "T2": (21, 28, 180),
     # FWD termination and detector
-    "R1": (3.5, 37, 90), "R2": (7.5, 37, 90),
+    "R1": (2.05, 37, 90), "R2": (6.05, 37, 90),
+    "R3": (2.05, 44.8, 90), "R4": (6.05, 44.8, 90),
     "D10": (13.5, 38, 180), "R20": (17.8, 38, 0), "C10": (17.5, 41, 90),
     "R21": (20.5, 41, 90), "R24": (24, 38.2, 90), "R25": (24, 42, 90),
     "U10": (28, 39.5, 0), "C11": (28, 43.3, 0),
     # LEDs
-    "LED1": (3, 42, 0), "R40": (6.5, 42, 0),
-    "LED2": (3, 45, 0), "R49": (6.5, 45, 0),
+    "LED1": (2, 51, 0), "R40": (5.5, 51, 0),
+    "LED2": (2, 53.6, 0), "R49": (5.5, 53.6, 0),
     # USB and power
     "J6": (14, 52.3, 0), "U31": (14, 44.5, 0),
     "R30": (10.5, 45.5, 90), "R31": (17.5, 45.5, 90),
@@ -64,14 +65,14 @@ PLACE = {
     "R9": (59.5, 43, 90), "D5": (62.5, 44, 0), "C5": (67, 37, 0),
     "J4": (77.4, 37, 0),
     # RX antenna input
-    "J3": (77.4, 50, 0), "D3": (70, 47.2, 0), "D4": (66, 47.2, 0),
+    "J3": (77.4, 50, 0), "C6": (72.0, 50, 0), "D3": (70, 47.2, 0), "D4": (66, 47.2, 0),
     "R8": (68, 52, 270),
 }
 
 NETCLASSES = {
     # name: (track mm, clearance mm, nets)
     "HV": (2.5, 1.0, ["/ANT", "/RADIO"]),
-    "RF": (0.8, 0.2, ["/TAP", "/RXANT", "/SW_OUT", "/SDR_OUT", "/FWD_PORT",
+    "RF": (0.8, 0.2, ["/TAP", "/RXANT", "/RXANT_IN", "/SW_OUT", "/SDR_OUT", "/FWD_PORT",
                       "/ISO_TERM1", "/ISO_TERM4"]),
     "PWR": (0.5, 0.2, ["+5V", "+3V3"]),
 }
@@ -245,10 +246,12 @@ def main():
     add_track(board, tap, [t21, (t14[0], y_tap), (u23[0], y_tap), (u23[0], u23[1] - neck)], 0.8)
     add_track(board, tap, [(u23[0], u23[1] - neck), u23], 0.25)
     add_track(board, tap, [t14, (t14[0], y_tap)], 0.8)
-    # RXANT: J3 -> left along its row -> U1 RF2 (bottom)
+    # RXANT: J3 -> DC block C6 -> left along its row -> U1 RF2 (bottom)
     j3 = pad("J3", "1")
+    c61, c62 = pad("C6", "1"), pad("C6", "2")
     u7 = pad("U1", "7")
-    add_track(board, rx, [j3, (u7[0], j3[1]), (u7[0], u7[1] + neck)], 0.8)
+    add_track(board, netinfo["/RXANT_IN"], [j3, c62], 0.8)
+    add_track(board, rx, [c61, (u7[0], c61[1]), (u7[0], u7[1] + neck)], 0.8)
     add_track(board, rx, [(u7[0], u7[1] + neck), u7], 0.25)
     # SW_OUT: U1 RFC (right) -> C5 ; SDR_OUT: C5 -> J4
     u13 = pad("U1", "13")
@@ -274,10 +277,11 @@ def main():
     v.SetNet(gnd)
     v.SetLocked(True)
     board.Add(v)
-    # thermal/ground vias in the PE42540 exposed pad
+    # ground vias in the PE42540 exposed pad: a "+" pattern that sits in the
+    # gaps of the 2x2 windowpane paste stencil, so no via wicks solder paste
     ep = pad("U1", "33")
-    for dx in (-0.9, 0, 0.9):
-        for dy in (-0.9, 0, 0.9):
+    for dx, dy in ((0, 0), (-0.9, 0), (0.9, 0), (0, -0.9), (0, 0.9)):
+        if True:
             v = pcbnew.PCB_VIA(board)
             v.SetPosition(pcbnew.VECTOR2I(ep[0] + pcbnew.FromMM(dx), ep[1] + pcbnew.FromMM(dy)))
             v.SetDrill(pcbnew.FromMM(0.3))
