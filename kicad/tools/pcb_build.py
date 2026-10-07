@@ -38,7 +38,7 @@ def mm(x, y):
 # ref: (x, y, rotation_deg) in board-local mm, top side
 PLACE = {
     # through line and coupler
-    "J2": (2.6, 10, 180), "J1": (77.4, 10, 0),
+    "J2": (2.7, 10, 180), "J1": (77.3, 10, 0),
     "T1": (44, 10, 0), "T2": (21, 28, 180),
     # FWD termination and detector
     "R1": (2.05, 37, 90), "R2": (6.05, 37, 90),
@@ -67,11 +67,11 @@ PLACE = {
     "R7": (34.5, 31.5, 270), "D1": (38.5, 31.5, 0), "D2": (42.5, 31.5, 0),
     # SDR output
     "R9": (59.5, 43, 90), "D5": (62.5, 44, 0), "C5": (67, 37, 0),
-    "J4": (77.4, 37, 0),
+    "J4": (77.3, 37, 0),
     # RX antenna input
     # D3/D4 clip on the connector side of the DC block C6, so they also
     # drain static from the RX antenna (C6 alone would leave it floating)
-    "J3": (77.4, 50, 0), "C6": (72.0, 50, 0), "D3": (71.4, 46.6, 0), "D4": (67.0, 46.6, 0),
+    "J3": (77.3, 50, 0), "C6": (72.0, 50, 0), "D3": (71.4, 46.6, 0), "D4": (67.0, 46.6, 0),
     "R8": (68, 52, 270),
 }
 
@@ -80,7 +80,7 @@ NETCLASSES = {
     "HV": (2.5, 1.0, ["/ANT", "/RADIO"]),
     "RF": (0.8, 0.2, ["/TAP", "/RXANT", "/RXANT_IN", "/SW_OUT", "/SDR_OUT", "/FWD_PORT",
                       "/ISO_TERM1", "/ISO_TERM4"]),
-    "PWR": (0.5, 0.2, ["+5V", "+3V3"]),
+    "PWR": (0.4, 0.2, ["+5V", "+3V3"]),
 }
 
 
@@ -299,9 +299,15 @@ def main():
     sw, sdr = netinfo["/SW_OUT"], netinfo["/SDR_OUT"]
     # through line, 2.5 mm, top
     t23 = pad("T2", "3")
-    j2 = pad("J2", "1")
-    add_track(board, radio, [j2, (t23[0], j2[1]), pad("T1", "1")], 2.5)
-    add_track(board, ant, [pad("T1", "2"), pad("J1", "1")], 2.5)
+    j2, j1 = pad("J2", "1"), pad("J1", "1")
+    # The SMA ground legs sit 1.95 mm from the centre pad: run the HV line at
+    # pad width (1.2 mm) until it is clear of them, then widen to 2.5 mm.
+    sma_neck = pcbnew.FromMM(3.8)   # round 2.5 mm end cap stays 1 mm off the legs
+    j2n, j1n = (j2[0] + sma_neck, j2[1]), (j1[0] - sma_neck, j1[1])
+    add_track(board, radio, [j2, j2n], 1.2)
+    add_track(board, radio, [j2n, (t23[0], j2[1]), pad("T1", "1")], 2.5)
+    add_track(board, ant, [pad("T1", "2"), j1n], 2.5)
+    add_track(board, ant, [j1n, j1], 1.2)
     add_track(board, radio, [t23, (t23[0], j2[1])], 1.0)
     # TAP spine: T2.1 -> along y=28 -> U1 RF3 (top); T1.4 drops onto it
     t21 = pad("T2", "1")

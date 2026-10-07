@@ -33,7 +33,45 @@ def dangling_uuids():
     return out
 
 
+def drc_items(kinds):
+    rpt = os.path.join(tempfile.mkdtemp(), "drc.json")
+    subprocess.run(["kicad-cli", "pcb", "drc", "--severity-all", "--format", "json",
+                    "-o", rpt, PCB], check=True, capture_output=True)
+    out = set()
+    for v in json.load(open(rpt)).get("violations", []):
+        if v.get("type") in kinds:
+            for it in v.get("items", []):
+                out.add(it["uuid"])
+    return out
+
+
+def widen_necks(min_mm=0.15):
+    """Freerouting sometimes necks a track below the board minimum width at a
+    fine-pitch pin. Widen such segments to the minimum, then undo any widening
+    that DRC reports as a clearance problem."""
+    board = pcbnew.LoadBoard(PCB)
+    w = pcbnew.FromMM(min_mm)
+    thin = {}
+    for t in board.GetTracks():
+        if t.GetClass() != "PCB_VIA" and not t.IsLocked() and t.GetWidth() < w:
+            thin[t.m_Uuid.AsString()] = t.GetWidth()
+            t.SetWidth(w)
+    if not thin:
+        return 0
+    pcbnew.SaveBoard(PCB, board)
+    bad = drc_items(("clearance", "shorting_items")) & set(thin)
+    if bad:
+        board = pcbnew.LoadBoard(PCB)
+        for t in board.GetTracks():
+            u = t.m_Uuid.AsString()
+            if u in bad:
+                t.SetWidth(thin[u])
+        pcbnew.SaveBoard(PCB, board)
+    return len(thin) - len(bad)
+
+
 def main():
+    print("widened router necks to the minimum width:", widen_necks())
     total = 0
     for _ in range(5):
         uuids = dangling_uuids()

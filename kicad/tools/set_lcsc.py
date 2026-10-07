@@ -36,6 +36,8 @@ LCSC = {
     "LED1": "C2286", "LED2": "C2286",                    # red 0603
     "D11": "C2135",                                      # BAT54C SOT-23
     "SW1": "C221895",                                    # C&K PTS810 4.2x3.2
+    # SMA edge-launch, BAT WIRELESS BWSMA-KE-P001 (1.6 mm board)
+    "J1": "C496550", "J2": "C496550", "J3": "C496550", "J4": "C496550",
 }
 
 

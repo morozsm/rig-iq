@@ -24,7 +24,6 @@ FAB = os.path.join(PRJ, "fab")
 
 # hand-assembled or not a component
 HAND = {"T1", "T2",                    # hand-wound toroids
-        "J1", "J2", "J3", "J4",        # edge-launch SMA, soldered by hand
         "J7",                          # SWD header (optional)
         "JP1", "JP2"}                  # solder jumpers (PCB only)
 

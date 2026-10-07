@@ -7351,6 +7351,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C496550"
+			(at 132.08 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Value" "RADIO"
 			(at 100.33 43.18 0)
 			(show_name no)
@@ -7361,7 +7372,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Coaxial:SMA_Amphenol_132289_EdgeMount"
+		(property "Footprint" "rig-iq:SMA_BWSMA-KE-P001_EdgeLaunch"
 			(at 100.33 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -11517,6 +11528,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C496550"
+			(at 132.08 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Value" "RXANT"
 			(at 25.4 128.27 180)
 			(show_name no)
@@ -11527,7 +11549,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Coaxial:SMA_Amphenol_132289_EdgeMount"
+		(property "Footprint" "rig-iq:SMA_BWSMA-KE-P001_EdgeLaunch"
 			(at 25.4 124.46 180)
 			(hide yes)
 			(show_name no)
@@ -14120,6 +14142,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C496550"
+			(at 132.08 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Value" "ANT"
 			(at 25.4 63.5 180)
 			(show_name no)
@@ -14130,7 +14163,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Coaxial:SMA_Amphenol_132289_EdgeMount"
+		(property "Footprint" "rig-iq:SMA_BWSMA-KE-P001_EdgeLaunch"
 			(at 25.4 59.69 180)
 			(hide yes)
 			(show_name no)
@@ -15577,6 +15610,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C496550"
+			(at 132.08 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Value" "SDR"
 			(at 287.02 83.82 0)
 			(show_name no)
@@ -15587,7 +15631,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Coaxial:SMA_Amphenol_132289_EdgeMount"
+		(property "Footprint" "rig-iq:SMA_BWSMA-KE-P001_EdgeLaunch"
 			(at 287.02 80.01 0)
 			(hide yes)
 			(show_name no)
