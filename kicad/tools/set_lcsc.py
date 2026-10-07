@@ -27,8 +27,8 @@ LCSC = {
     "R25": "C22978",                                     # 3.3k
     "R30": "C23186", "R31": "C23186",                    # 5.1k
     "R49": "C4190",                                      # 2.2k
-    # 1k (R40, R48) and 47k (R41, R42): Uni-Royal C21190 / C25819 out of
-    # stock at LCSC on 2026-10-07 -- pick an equivalent in the JLC tool.
+    "R40": "C22548", "R48": "C22548",                    # 1k Yageo RC0603FR-071KL
+    "R41": "C105579", "R42": "C105579",                  # 47k Yageo RC0603FR-0747KL
     "R1": "C35218", "R2": "C35218",                      # 100R 1 W 2512
     "LED1": "C2286", "LED2": "C2286",                    # red 0603
     "D11": "C2135",                                      # BAT54C SOT-23

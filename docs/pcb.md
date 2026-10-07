@@ -53,9 +53,9 @@ in KiCad, use KiCad's "Update PCB from Schematic" instead.
 - Check part rotations in the JLC placement preview (SOT-23, SOT-353,
   TSSOP-20 often need a 90°/180° correction; the PE42540 footprint comes
   from the LCSC/EasyEDA library, so its rotation should already match).
-- LCSC numbers are set for every part except the 1 kΩ (R40, R48) and
-  47 kΩ (R41, R42) resistors: the usual Uni-Royal parts were out of stock
-  at LCSC on 2026-10-07 — pick any 0603 1 % equivalent in the JLC tool.
+- LCSC numbers are set for every JLC-assembled part (verified on
+  lcsc.com 2026-10-07; 1k and 47k use Yageo parts because the usual
+  Uni-Royal ones were out of stock).
 - Reserve PE42540 (83 pcs at LCSC) when ordering.
 - Not assembled by JLC (soldered by hand): T1, T2, J1–J4 (edge-launch
   SMA), J7 (SWD header, optional). JP1/JP2 are solder jumpers.
