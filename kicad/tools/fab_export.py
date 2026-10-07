@@ -80,14 +80,20 @@ def main():
             continue
         fields = {f.get("name"): (f.text or "") for f in c.find("fields").findall("field")}
         fp = c.findtext("footprint").split(":")[1]
-        key = (c.findtext("value"), fp, fields.get("LCSC", ""))
-        groups.setdefault(key, []).append(ref)
+        lcsc = fields.get("LCSC", "")
+        # One BOM line per LCSC part: JLC deselects parts that appear on
+        # several lines (e.g. LED1 "TX" / LED2 "PWR", J1-J4 with port names).
+        key = (fp, lcsc) if lcsc else (fp, c.findtext("value"))
+        g = groups.setdefault(key, {"refs": [], "values": set()})
+        g["refs"].append(ref)
+        g["values"].add(c.findtext("value"))
     os.remove(xml)
     with open(os.path.join(FAB, "rig-iq-bom-jlc.csv"), "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["Comment", "Designator", "Footprint", "LCSC Part #"])
-        for (val, fp, lcsc), refs in sorted(groups.items(), key=lambda kv: kv[1][0]):
-            w.writerow([val, ",".join(sorted(refs)), fp, lcsc])
+        for (fp, lcsc), g in sorted(groups.items(), key=lambda kv: sorted(kv[1]["refs"])[0]):
+            w.writerow(["/".join(sorted(g["values"])), ",".join(sorted(g["refs"])), fp,
+                        lcsc if lcsc.startswith("C") else ""])
 
     # placement
     pos = os.path.join(FAB, "pos.csv")
