@@ -26,7 +26,7 @@ on JLC Economic PCBA). LCSC numbers verified 2026-10-07 for every machine-assemb
 | LED1 | 1 | LED 0603 | TX indicator (on while CMP_N low) | 0603 | B | $0.01 |
 | R1–R4 | 4 | 200 Ω 1 W | FWD port 50 Ω termination (1 W matched, ≤ 4 W open/short antenna) | 2512 | C25474 (5 %) | $0.04 |
 | R, C | 27 | 0603 passives | Bleeds, divider, threshold, pull-downs, decoupling, DC blocks (C5, C6) | 0603 | B | ~$0.3 total |
-| J1–J4 | 4 | SMA edge-launch (Amphenol 132289 footprint) — **hand-soldered** | ANT, RADIO, RX ANT, SDR | edge | — | ~$0.5 |
+| J1–J4 | 4 | SMA edge-launch BWSMA-KE-P001 | ANT, RADIO, RX ANT, SDR | edge | C496550 / E | $0.33 |
 | J6 | 1 | HRO TYPE-C-31-M-12 | USB-C power + data | SMD | C165948 / E | $0.19 |
 | J7 | 1 | 2.54 mm header | SWD (4-pin, WCH-LinkE) | THT | B | — |
 | JP1, JP2 | 2 | Solder jumpers (PCB only) | CW_HANG, RX_ANT | — | — | $0 |
@@ -38,8 +38,7 @@ extended parts → ≈ $30 feeder fees per order (one-off, not per board).
 
 | Ref | Part | Note | ~Price |
 |---|---|---|---|
-| T1, T2 | Tandem-match toroids: FT50-43 (or FT37-43), 10 turns 26 AWG, coax piece through each core | Stand on edge on the board; see `pcb.md` for wiring | $3 |
-| J1–J4 | Edge-launch SMA | Soldered by hand (not placed by JLC) | ~$2 |
+| T1, T2 | Tandem-match toroids: FT50-43 (FT82-43 as T2 fallback if FT50 runs hot), 10 turns 26 AWG, coax piece through each core | Stand on edge on the board; see `pcb.md` for wiring | $3 |
 | — | Enclosure | Prototype: FR4 panel box or 3D print + copper tape | $1–10 |
 
 ## Removed vs rev 0.1 (146 parts)

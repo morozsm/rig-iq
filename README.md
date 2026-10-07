@@ -33,8 +33,10 @@ appliance) — "panorama for any radio".
 
 1. **Protection switch** — MFJ-1708B-SDR replacement (MFJ ceased
    production in May 2024; the mid-range segment is empty).
-2. **USB panadapter** (v2) — the same RF board with an SDR and USB hub
-   inside, one cable to the computer.
+2. **USB panadapter** (v2) — the same RF board with an RTL-SDR Blog V4
+   module and a USB hub inside, one cable to the computer. IQ format is
+   RTL-SDR, so one RigStation driver serves both the built-in receiver
+   and users who already own an RTL-SDR.
 
 Pricing to be revisited after the prototype (minimal v1: ≈ $6–7 of
 machine-assembled parts + ≈ $3 hand-wound coupler per board).

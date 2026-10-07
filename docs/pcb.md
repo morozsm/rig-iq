@@ -82,8 +82,10 @@ in KiCad, use KiCad's "Update PCB from Schematic" instead.
   one was out of stock). R1–R4: UNI-ROYAL 25121WJ0201T4E (C25474, 5 %);
   1 % alternatives C2904498 (Milliohm) or C2073505 (Vishay 1.5 W).
 - Reserve PE42540 (83 pcs at LCSC) when ordering.
-- Not assembled by JLC (soldered by hand): T1, T2, J1–J4 (edge-launch
-  SMA), J7 (SWD header, optional). JP1/JP2 are solder jumpers.
+- Not assembled by JLC (soldered by hand): T1, T2, J7 (SWD header,
+  optional). JP1/JP2 are solder jumpers. J1–J4 (BWSMA-KE-P001, C496550)
+  are placed by JLC (Standard PCBA); ask for the bottom GND legs to be
+  soldered too.
 
 ## Hand assembly: tandem-match coupler
 
