@@ -1,12 +1,12 @@
 # Rig IQ — Architecture v1
 
 Status: accepted (2026-10-05), **reduced to the minimal v1 on 2026-10-06**
-(schematic rev 0.2, 48 parts, 0 logic ICs). Supersedes the "high-Z tap,
+(schematic rev 0.4, 53 parts, 0 logic ICs). Supersedes the "high-Z tap,
 1.8–500 MHz, MCU in the loop" sketch from the initial commit.
 
 Design goal of the minimal v1: **reliable operation with the smallest
 part count.** Everything that is not needed to prove the concept on the
-air (mode B reed tap, LNA, filters, metering, USB data) moved to
+air (mode B reed tap, LNA, filters, SWR metering) moved to
 "Next revision" below.
 
 ## Goal
@@ -24,12 +24,12 @@ detected — no PTT wire, no firmware in the protection path.
 | D2 | Power class: **≤ 200 W**. Install **between the radio and an amplifier**, never on the amplifier output. | On RX the amp is in bypass, so the antenna signal still reaches the box; on TX it sees only barefoot power. No kW design needed. |
 | D3 | Sampling: **tandem-match directional coupler** in a straight-through 50 Ω line. FWD port → TX detector; REV port → SDR path. | FWD sees only TX (RX leaks only via directivity). REV sees the antenna→radio wave, i.e. the RX signal; TX reaches it mainly via antenna reflection, 10–15 dB less stress than a non-directional tap. |
 | D4 | The 100 W path is **never switched**. Only the mW-level SDR path is. | Zero risk to the transceiver path; insertion loss < 0.1 dB. |
-| D5 | **Protection is hardware, timing is firmware.** Detector → comparator (fixed threshold ≈ 0.5 W, resistor divider) → **open-cathode diode override (BAT54C) pulls both switch CTL lines low** the moment TX is detected. An 8-pin MCU (ATtiny202) drives CTL1/CTL2 through 22 kΩ and only adds hang time and RX-input select. (Rev 0.1 used 12 logic packages + supervisor for the same function — replaced.) | The comparator wins over the MCU electrically, so a hung or buggy MCU cannot connect the SDR during TX. Hang/config in firmware cost 1 part instead of ~10. |
+| D5 | **Protection is hardware, timing is firmware.** Detector → comparator (fixed threshold ≈ 0.5 W, resistor divider) → **open-cathode diode override (BAT54C) pulls both switch control lines low** the moment TX is detected (V1 = V2 = 0 → RF1, a 50 Ω load = isolate). A USB MCU (WCH CH32X035, ~$0.5) drives V1/V2 through 47 kΩ and adds hang time, RX-input select, USB status/configuration, a forward-power meter and firmware update over USB. (Rev 0.2–0.3 used an ATtiny202 without USB.) (Rev 0.1 used 12 logic packages + supervisor for the same function — replaced.) | The comparator wins over the MCU electrically, so a hung or buggy MCU cannot connect the SDR during TX. Hang/config in firmware cost 1 part instead of ~10. |
 | D6 | **Defence in depth**: silicon antiparallel clipper (2× BAV99) on each switch input (always in circuit — PIN limiters do not limit at low HF), absorptive switch to 50 Ω on TX, BAT54S clamp after the switch at the SDR connector. Unpowered: the passive clippers guarantee survival (switch power-off isolation to be measured). | Each layer covers a failure of the previous one (first µs, switch failure, power loss). IMD of the BAT54S at RX levels after −20 dB coupling (≤ −30 dBm) is far below the −48 dBc measured in SPICE at −10 dBm tones. |
-| D7 | **Second input for a separate RX antenna** (Loop on Ground, K9AY, Beverage). Switch: **one** absorptive SP2T (F2912): RF1 = coupler tap, RF2 = RX ANT, COM = SDR; CTL1 = CTL2 = L is all-off (isolate, all ports 50 Ω). | Nearby RX antennas couple strongly to the TX antenna and need the same protection. One switch instead of a cascade: same isolation function, half the parts. |
-| D8 | Power: **USB-C, 5 V, power only** (D+/D−/SBU not connected) → 3.3 V LDO. Threshold fixed by resistors, hang time and RX-input select by solder jumpers read by the MCU ADC (one pin). Pull-downs hold CTL1/CTL2 low while the MCU is in reset/brown-out → isolate during power ramp (F2912 requirement) without a supervisor. | Simplest; no trimmer to drift, no supervisor, no USB data in v1. |
+| D7 | **Second input for a separate RX antenna** (Loop on Ground, K9AY, Beverage). Switch: **one** absorptive SP4T **pSemi PE42540** (10 Hz–8 GHz, in production, LCSC stock): RF1 = 49.9 Ω load (isolate), RF2 = coupler tap, RF3 = RX ANT, RF4 = 49.9 Ω load (spare), RFC = SDR. Decode V1V2: 00 RF1, 10 RF2, 01 RF3, 11 RF4 — the all-low state used by the override and by the reset pull-downs is isolation. RF pins held at 0 V DC (bleed resistors / loads), VSS_EXT grounded (internal negative-voltage generator). (Rev 0.2 used Axiro F2912 SP2T with a native all-off state — dropped 2026-10-06: no stock anywhere, Farnell discontinued, 10 pcs on order at RFMW.) | Nearby RX antennas couple strongly to the TX antenna and need the same protection. Trade-offs of PE42540: +$7.5/board, 5–8 µs switching (still ≫ faster than 2–8 ms TX rise), max +20 dBm into a terminated port below 6 MHz (clippers limit to +12…15 dBm), internal charge-pump spurs to be checked on the panorama. |
+| D8 | Power and data: **USB-C 5 V** (16-pin receptacle, D+/D− to the MCU through USBLC6 ESD) → 3.3 V LDO. Threshold fixed by resistors; hang time and RX-input select by two solder jumpers on MCU GPIOs. Pull-downs hold V1/V2 low while the MCU is in reset, in its USB bootloader or unprogrammed → isolate. Firmware update: hold BOOT (PC17 high) at power-up → WCH USB ISP; SWD header (WCH-LinkE) for recovery. Two LEDs: TX (hardware, on CMP_N) and power. | One cable; field firmware updates; no supervisor. |
 | D9 | Prototype uses an **external SDR via SMA** (RTL-SDR Blog V4 / RSPdx). Integrated SDR + USB hub is v2. | Validate the RF part in isolation first. |
-| D10 | **No DNP provisions in the minimal v1.** v2 control lives in the ATtiny202 firmware; v2 metering / USB data / integrated SDR get a new board. | Rev 0.1 carried an STM32 footprint, USB ESD, a second switch and DNP detectors: area and nets for features not yet validated. |
+| D10 | **No DNP provisions.** v2 functions that need only firmware (status, configuration, forward power) are in v1 via the CH32X035; SWR needs extra RF hardware (see "Next revision"); integrated SDR + USB hub is a new board. | Avoid area and nets for unvalidated features. |
 | D11 | **Tap mode A only** in v1: tandem-match REV port (N = 10, −20 dB). Mode B (4:1 transmission-line transformer tap + KT05-1A reed relay; SPICE: radio −1.0 dB, SDR −7.1…−7.6 dB) moved to "Next revision". | Mode B needs the reed relay, a driver and the PTT input to be safe with any keying ramp; first prove mode A on the air and measure whether the extra 13 dB is needed. |
 | D12 | **Connectors**: prototype — SMA edge-launch everywhere (machine-assembled, NanoVNA-friendly). Product — SO-239 on the through path, SMA for the SDR, BNC/SMA for RX ANT. Through-path board ends are laid out so a panel SO-239 centre pin lands directly on a PCB pad (no coax pigtails). | SMA is electrically fine at 200 W HF, but users have PL-259 on heavy coax; adapters lever and break SMA. |
 | D13 | **No PTT/SEND input** (removed 2026-10-06). Switching is by RF sense only. | The concept is "insert into the coax, works with any radio, no wiring". RF-sense isolates in < 1 µs at 0.5 W, long before full power; a SEND line would add almost nothing. Bring back only together with mode B (slow reed relay). |
@@ -41,19 +41,20 @@ detected — no PTT wire, no firmware in the protection path.
 | Mode B reed tap (4:1 TLT + KT05-1A) | 3 parts + driver, needs a PTT/SEND input for safety | On-air tests show mode A (−20 dB) is too deaf on 15–6 m |
 | LNA PHA-13LN+ (5 V, 139 mA) | $11.7, thin stock, noise only matters on quiet high bands | Same as above, or with mode B |
 | BCB high-pass / 54 MHz low-pass | RTL-SDR V4 has its own front-end filtering | Overload seen in practice |
-| Second F2912 (cascade, TX-monitor throw) | One SP2T already gives TAP / RX ANT / isolate | TX self-monitor wanted |
-| MCU with USB (STM32C071), USB ESD, metering detectors | No host software yet | RigStation integration of power/SWR |
-| Polyfuse, ferrites, supervisor, trimmer, logic gates | Replaced by LDO current limit, ATtiny BOD + pull-downs, fixed divider, firmware | — |
+| TX self-monitor path | Not needed for the panorama | TX self-monitor wanted (RF4 of the PE42540 is free for it) |
+| Reflected-power detector (SWR meter) | The REV port is shared with the SDR feed and clipped at ≈ +5…+15 dBm, so it cannot measure reflected power above ≈ 0.3 W | Separate SWR bridge / third transformer (decision pending); ADC pin PA4 reserved |
+| Polyfuse, ferrites, supervisor, trimmer, logic gates | Replaced by LDO current limit, MCU reset + pull-downs, fixed divider, firmware | — |
 
 ### Safety invariant (all revisions)
 
 **The MCU can only force isolation; it can never connect the SDR path
 while the hardware detector reports TX.** Enforced by topology: the
-comparator output pulls CTL1 and CTL2 to ≈ 0.2 V through the BAT54C
-against the MCU's 22 kΩ series resistors. During reset, brown-out or
+comparator output pulls V1 and V2 to ≈ 0.15 V through the BAT54C
+against the MCU's 47 kΩ series resistors (PE42540 VIL max 0.4 V). During reset, brown-out or
 an unprogrammed MCU the pins are high-Z and 100 kΩ pull-downs hold
-CTL1 = CTL2 = L (isolate). The watchdog resets a hung MCU into that
-state. Firmware must never drive CTL1 and CTL2 high together.
+V1 = V2 = 0 (RF1 50 Ω load = isolate). The watchdog resets a hung MCU into that
+state. Firmware never drives V1 and V2 high together; if it did, RF4 is also
+a 50 Ω load.
 
 ## Block diagram
 
@@ -68,10 +69,10 @@ ANT ═════╦════════ tandem-match coupler (N=10) ═�
 RX ANT ─►2× BAV99 clip                              │
          │                                   MCP6561 (VTH ≈ 71 mV ≈ 0.5 W)
          ▼                                          │ CMP_N (low = TX)
-   ┌───────────────────────┐   CTL1/CTL2      ┌─────┴──────────────┐
-   │ F2912 SP2T            │◄─────────────────│ BAT54C override    │
-   │ RF1 = TAP, RF2 = RXANT│  22k from MCU,   │ ATtiny202: hang,   │
-   │ both L = all-off      │  100k pull-down  │ input select       │◄── CFG jumpers
+   ┌───────────────────────┐   V1/V2          ┌─────┴──────────────┐
+   │ PE42540 SP4T          │◄─────────────────│ BAT54C override    │
+   │ RF2 = TAP, RF3 = RXANT│  47k from MCU,   │ CH32X035: hang,    │◄── DET_DIV (power meter)
+   │ 00 = RF1 50Ω = isolate│  100k pull-down  │ select, USB        │◄── jumpers, USB D+/D−
    └──────────┬────────────┘                  └────────────────────┘
               ▼
        BAT54S clamp → 100 nF DC block → SDR (SMA)
@@ -107,8 +108,8 @@ Requirements derived from the budget:
 ## Timing
 
 - Detector + comparator + diode override + switch: **< 1 µs** to
-  isolation (SPICE: detector t_on 0.18 µs; MCP6561 ≈ 50 ns; F2912
-  t_off 0.5 µs typ). No firmware in this path.
+  isolation (SPICE: detector t_on 0.18 µs; MCP6561 ≈ 50 ns; PE42540
+  5 µs typ / 8 µs max). No firmware in this path.
 - Transmitter envelopes rise in 2–8 ms (CW shaping, ALC), so the switch
   opens long before full power; the limiter covers only the first µs
   and any malfunction.
@@ -148,8 +149,9 @@ transformer core heating 6–20 W at 200 W and 0.6–1 dB main-line loss
 7. PCB stack-up: **2-layer** (1.6 mm FR4, solid bottom ground, CPWG on
    top) — sufficient up to 54 MHz. 4-layer only if the v2 integrated
    SDR/USB hub board needs it.
-8. F2912 stock (0 at LCSC on 2026-10-05). PE42521 fallback has no
-   all-off state: would need CTL logic change (isolate = select a 50 Ω
-   terminated throw) — confirm F2912 supply before layout.
+8. ~~F2912 stock~~ — replaced by PE42540 (D7). Verify the EasyEDA LGA-32
+   footprint against the pSemi package drawing; check the internal
+   negative-voltage-generator spurs on the panorama (if visible: feed
+   VSS_EXT externally).
 9. Exact threshold: VTH = 71 mV ≈ 0.5 W at the FWD port divider;
    adjust R25 after measuring on the prototype.

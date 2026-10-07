@@ -14,38 +14,24 @@ static int failures;
         }                                                              \
     } while (0)
 
-static void test_cfg_decode(void)
+static void test_cfg(void)
 {
-    /* Ideal codes and +/-5 % resistor-tolerance corners (1 % parts fitted). */
     rigiq_cfg_t c;
 
-    c = rigiq_decode_cfg(1023);
+    c = rigiq_make_cfg(false, false);
     CHECK(c.input == RIGIQ_SEL_TAP && c.hang_ticks == RIGIQ_MS_TO_TICKS(200));
-    c = rigiq_decode_cfg(512);
+    c = rigiq_make_cfg(true, false);
     CHECK(c.input == RIGIQ_SEL_TAP && c.hang_ticks == RIGIQ_MS_TO_TICKS(30));
-    c = rigiq_decode_cfg(682);
+    c = rigiq_make_cfg(false, true);
     CHECK(c.input == RIGIQ_SEL_RXANT && c.hang_ticks == RIGIQ_MS_TO_TICKS(200));
-    c = rigiq_decode_cfg(409);
-    CHECK(c.input == RIGIQ_SEL_RXANT && c.hang_ticks == RIGIQ_MS_TO_TICKS(30));
-
-    /* JP1 only, R45 +5 %, R46 -5 %: 1023*9.5/20 = 486 -> CW/TAP */
-    c = rigiq_decode_cfg(486);
-    CHECK(c.input == RIGIQ_SEL_TAP && c.hang_ticks == RIGIQ_MS_TO_TICKS(30));
-    /* JP1 only, R45 -5 %, R46 +5 %: 1023*10.5/20 = 537 -> CW/TAP */
-    c = rigiq_decode_cfg(537);
-    CHECK(c.input == RIGIQ_SEL_TAP && c.hang_ticks == RIGIQ_MS_TO_TICKS(30));
-    /* JP2 only, R45 +5 %, R47 -5 %: 1023*19/29.5 = 659 -> RXANT */
-    c = rigiq_decode_cfg(659);
-    CHECK(c.input == RIGIQ_SEL_RXANT && c.hang_ticks == RIGIQ_MS_TO_TICKS(200));
-    /* Both, R45 -5 %, (R46||R47) +5 %: 1023*7/16.5 = 434 -> RXANT/CW */
-    c = rigiq_decode_cfg(434);
+    c = rigiq_make_cfg(true, true);
     CHECK(c.input == RIGIQ_SEL_RXANT && c.hang_ticks == RIGIQ_MS_TO_TICKS(30));
 }
 
 static void test_boot_waits_hang(void)
 {
     rigiq_state_t s;
-    rigiq_init(&s, rigiq_decode_cfg(1023), 100);
+    rigiq_init(&s, rigiq_make_cfg(false, false), 100);
     uint16_t hang = s.cfg.hang_ticks;
 
     CHECK(rigiq_step(&s, false, 100) == RIGIQ_SEL_NONE);
@@ -56,7 +42,7 @@ static void test_boot_waits_hang(void)
 static void test_tx_isolates_and_hang_counts_from_end(void)
 {
     rigiq_state_t s;
-    rigiq_init(&s, rigiq_decode_cfg(409), 0); /* RXANT, 30 ms */
+    rigiq_init(&s, rigiq_make_cfg(true, true), 0); /* RXANT, 30 ms */
     uint16_t hang = s.cfg.hang_ticks;
 
     CHECK(rigiq_step(&s, false, 1000) == RIGIQ_SEL_RXANT);
@@ -74,7 +60,7 @@ static void test_tx_isolates_and_hang_counts_from_end(void)
 static void test_no_glitch_on_tick_wrap(void)
 {
     rigiq_state_t s;
-    rigiq_init(&s, rigiq_decode_cfg(1023), 0);
+    rigiq_init(&s, rigiq_make_cfg(false, false), 0);
     uint16_t t = 0;
 
     CHECK(rigiq_step(&s, false, 300) == RIGIQ_SEL_TAP);
@@ -91,7 +77,7 @@ static void test_no_glitch_on_tick_wrap(void)
 static void test_tx_across_wrap(void)
 {
     rigiq_state_t s;
-    rigiq_init(&s, rigiq_decode_cfg(1023), 0);
+    rigiq_init(&s, rigiq_make_cfg(false, false), 0);
     uint16_t hang = s.cfg.hang_ticks;
 
     CHECK(rigiq_step(&s, true, 65530) == RIGIQ_SEL_NONE);
@@ -101,7 +87,7 @@ static void test_tx_across_wrap(void)
 
 int main(void)
 {
-    test_cfg_decode();
+    test_cfg();
     test_boot_waits_hang();
     test_tx_isolates_and_hang_counts_from_end();
     test_no_glitch_on_tick_wrap();

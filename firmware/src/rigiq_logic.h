@@ -20,9 +20,9 @@
 #define RIGIQ_MS_TO_TICKS(ms) ((uint16_t)(((uint32_t)(ms) * RIGIQ_TICK_HZ + 999u) / 1000u))
 
 typedef enum {
-    RIGIQ_SEL_NONE = 0,  /* CTL1 = CTL2 = L: all ports isolated */
-    RIGIQ_SEL_TAP = 1,   /* CTL1 = H: coupler tap -> SDR */
-    RIGIQ_SEL_RXANT = 2, /* CTL2 = H: RX antenna -> SDR */
+    RIGIQ_SEL_NONE = 0,  /* V1 = V2 = 0: RF1 (50 ohm load), SDR isolated */
+    RIGIQ_SEL_TAP = 1,   /* V1 = 1: RF2, coupler tap -> SDR */
+    RIGIQ_SEL_RXANT = 2, /* V2 = 1: RF3, RX antenna -> SDR */
 } rigiq_sel_t;
 
 typedef struct {
@@ -36,8 +36,8 @@ typedef struct {
     bool settled;     /* hang time has fully elapsed since last_tx */
 } rigiq_state_t;
 
-/* Decode the CFG jumper ladder from a 10-bit ADC reading (VDD reference). */
-rigiq_cfg_t rigiq_decode_cfg(uint16_t adc);
+/* Build the configuration from the two solder jumpers (true = closed). */
+rigiq_cfg_t rigiq_make_cfg(bool cw_hang, bool rx_ant);
 
 /* Start in the "TX just ended" state: the SDR is connected only after
  * one full hang time of quiet following power-up or a watchdog reset. */

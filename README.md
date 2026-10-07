@@ -22,8 +22,9 @@ Key design points (details: [docs/architecture.md](docs/architecture.md)):
   Schottky clamp at the SDR port. Unpowered = clippers protect.
 - Second input for a separate RX antenna (Loop on Ground, K9AY, Beverage).
 - Minimal v1: 48 parts, no logic ICs; threshold by fixed divider, hang
-  time and input by solder jumpers (ATtiny202 firmware in `firmware/`).
-- USB-C 5 V power only. External SDR via SMA.
+  time and input by solder jumpers; CH32X035 USB MCU (status, power
+  meter, firmware update over USB; firmware in `firmware/`).
+- USB-C 5 V power and data. External SDR via SMA.
 
 ## Product story
 
