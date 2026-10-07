@@ -28,6 +28,7 @@ W, H = 80.0, 56.0              # board size (mm)
 EDGE_KEEPOUT = 0.5             # track/via keep-out frame along the edge (mm)
 MOUNT_FP = "MountingHole_3.2mm_M3_Pad_Via"
 MOUNT_HOLES = [(20, 4), (60, 4), (4, 24), (76, 24)]   # board-local mm
+TOOLING_HOLES = [(2.0, 2.0), (78.0, 2.0), (71.5, 54.5)]  # JLC PCBA, board-local mm
 
 
 def mm(x, y):
@@ -212,6 +213,22 @@ def main():
         for p in mh.Pads():
             p.SetNet(netinfo["GND"])
         board.Add(mh)
+
+    # JLC economic PCBA tooling holes (1.152 mm NPTH), opposite corners.
+    # Without them JLC drills its own in corners, where they would hit
+    # the SMA ground pads or the LEDs.
+    for i, (x, y) in enumerate(TOOLING_HOLES, 1):
+        th = pcbnew.FootprintLoad(lib_path("rig-iq"), "JLC_ToolingHole_1.152mm")
+        th.SetFPIDAsString("rig-iq:JLC_ToolingHole_1.152mm")
+        th.SetReference(f"TH{i}")
+        th.SetValue("tooling")
+        th.Reference().SetVisible(False)
+        th.Value().SetVisible(False)
+        th.SetBoardOnly(True)
+        th.SetExcludedFromBOM(True)
+        th.SetExcludedFromPosFiles(True)
+        th.SetPosition(mm(x, y))
+        board.Add(th)
 
     # outline
     rect = pcbnew.PCB_SHAPE(board)
