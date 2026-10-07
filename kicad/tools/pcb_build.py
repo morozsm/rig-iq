@@ -26,6 +26,8 @@ STDLIB = "/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints"
 OX, OY = 100.0, 100.0          # board origin in KiCad coordinates (mm)
 W, H = 80.0, 56.0              # board size (mm)
 EDGE_KEEPOUT = 0.5             # track/via keep-out frame along the edge (mm)
+MOUNT_FP = "MountingHole_3.2mm_M3_Pad_Via"
+MOUNT_HOLES = [(20, 4), (60, 4), (4, 24), (76, 24)]   # board-local mm
 
 
 def mm(x, y):
@@ -61,12 +63,14 @@ PLACE = {
     "U1": (54, 40, 0), "C40": (49.5, 36.5, 90), "C41": (47.5, 36.5, 90),
     "R10": (57.5, 35.2, 90), "R11": (51, 45, 270),
     # TAP clippers
-    "R7": (34.5, 31.5, 90), "D1": (38.5, 31.5, 0), "D2": (42.5, 31.5, 0),
+    "R7": (34.5, 31.5, 270), "D1": (38.5, 31.5, 0), "D2": (42.5, 31.5, 0),
     # SDR output
     "R9": (59.5, 43, 90), "D5": (62.5, 44, 0), "C5": (67, 37, 0),
     "J4": (77.4, 37, 0),
     # RX antenna input
-    "J3": (77.4, 50, 0), "C6": (72.0, 50, 0), "D3": (70, 47.2, 0), "D4": (66, 47.2, 0),
+    # D3/D4 clip on the connector side of the DC block C6, so they also
+    # drain static from the RX antenna (C6 alone would leave it floating)
+    "J3": (77.4, 50, 0), "C6": (72.0, 50, 0), "D3": (71.4, 46.6, 0), "D4": (67.0, 46.6, 0),
     "R8": (68, 52, 270),
 }
 
@@ -192,6 +196,23 @@ def main():
     if missing:
         print("placement entries without component:", sorted(missing))
 
+    # M3 mounting holes, plated and tied to GND (enclosure/chassis ground
+    # through the standoffs). Board-only: not in the schematic, BOM or CPL.
+    for i, (x, y) in enumerate(MOUNT_HOLES, 1):
+        mh = pcbnew.FootprintLoad(lib_path("MountingHole"), MOUNT_FP)
+        mh.SetFPIDAsString("MountingHole:" + MOUNT_FP)
+        mh.SetReference(f"H{i}")
+        mh.SetValue("M3")
+        mh.Reference().SetVisible(False)
+        mh.Value().SetVisible(False)
+        mh.SetBoardOnly(True)
+        mh.SetExcludedFromBOM(True)
+        mh.SetExcludedFromPosFiles(True)
+        mh.SetPosition(mm(x, y))
+        for p in mh.Pads():
+            p.SetNet(netinfo["GND"])
+        board.Add(mh)
+
     # outline
     rect = pcbnew.PCB_SHAPE(board)
     rect.SetShape(pcbnew.SHAPE_T_RECT)
@@ -271,7 +292,15 @@ def main():
     y_tap = pt(0, 28)[1]
     neck = pcbnew.FromMM(1.1)
     t14 = pad("T1", "4")
-    add_track(board, tap, [t21, (t14[0], y_tap), (u23[0], y_tap), (u23[0], u23[1] - neck)], 0.8)
+    # TAP clippers R7/D1/D2 hang below the spine: give the spine a vertex at
+    # each drop (no mid-segment T-junctions, Freerouting needs shared ends)
+    drops = sorted((p.GetPosition() for ref in ("R7", "D1", "D2")
+                    for p in fps[ref].Pads() if p.GetNetname() == "/TAP"), key=lambda v: v.x)
+    spine = [t21] + [(d.x, y_tap) for d in drops] + [(t14[0], y_tap), (u23[0], y_tap),
+                                                      (u23[0], u23[1] - neck)]
+    add_track(board, tap, spine, 0.8)
+    for d in drops:
+        add_track(board, tap, [(d.x, y_tap), (d.x, d.y)], 0.5)
     add_track(board, tap, [(u23[0], u23[1] - neck), u23], 0.25)
     add_track(board, tap, [t14, (t14[0], y_tap)], 0.8)
     # RXANT: J3 -> DC block C6 -> left along its row -> U1 RF2 (bottom)

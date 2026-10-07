@@ -27,6 +27,9 @@ warnings (USB-C footprint silkscreen clipped by the board edge).
   inside the poured copper of both layers (so it keeps the pours'
   clearance), and repeats until nothing is unconnected. Tested on a real
   failing route (1 unconnected → 0, no new DRC errors).
+- 4 × M3 mounting holes (plated, GND, board-only H1–H4) at (20, 4),
+  (60, 4), (4, 24), (76, 24) mm (board coordinates: origin top-left,
+  y down).
 - 0.5 mm track/via keep-out frame along the board edge (four rule areas),
   because Freerouting ignores the 0.2 mm copper-to-edge setting.
 - ~170 GND stitching vias on a 3 mm grid outside component bodies, 5 vias
@@ -55,9 +58,12 @@ kicad/tools/pcb_all.sh        # placement + spine, Freerouting, pours, DRC
 python3 kicad/tools/fab_export.py
 ```
 
-`pcb_build.py` holds the placement table and the hand-routed RF/HV
-spine; Freerouting 2.5 (needs Java) routes the rest; `pcb_finish.py`
-adds the top pour and stitching vias. Once the board is edited by hand
+`pcb_build.py` holds the placement table, the mounting holes, the edge
+keep-out and the hand-routed RF/HV spine (including the TAP clipper
+drops); Freerouting 2.5 (needs Java) routes the rest; `pcb_finish.py`
+adds the top pour, the logo, stitching vias and island tie vias;
+`pcb_cleanup.py` deletes router leftovers that KiCad's DRC reports as
+dangling. Once the board is edited by hand
 in KiCad, use KiCad's "Update PCB from Schematic" instead.
 
 ## Fabrication (JLCPCB)
@@ -98,6 +104,28 @@ RADIO, 50 Ω on ANT → FWD_PORT ≈ −20 dB, TAP much lower. If it is the
 other way round, swap the T1 winding ends (pads 3 and 4).
 
 Directional coupler topology was checked in SPICE (`sim/tandem_match.cir`).
+
+## Layout review (2026-10-07)
+
+Checked by rendering each layer and by script (net lengths/vias per
+layer, bottom tracks under RF tracks, decoupling distances, parts near
+the edge):
+
+- RF path: TAP, RXANT, SW_OUT, SDR_OUT, ISO_TERM have no vias and run on
+  top over an unbroken bottom plane; the through line has a solid plane
+  under it. FWD_PORT uses the bottom layer for ≈ 20 mm (1 % sample, not
+  critical).
+- Decoupling: U30 2.5 mm, U1 3.0 mm, U20 1.9–2.9 mm, U10 4.7 mm from the
+  supply pin — fine for this speed.
+- USB D+/D− run partly on the bottom with vias — acceptable for 12 Mbit/s.
+- Parts closest to the edge: R1/R3 (2512) 0.4 mm and LED1/LED2 0.8 mm
+  from the left edge, D20/SW1 1.3–2 mm from the bottom edge. If JLC adds
+  breakaway rails, ask for them on the top/bottom edges, not the left one
+  (V-cut stress can crack 2512 resistors).
+- Fixed in this review: D3/D4 moved to the connector side of C6 (static
+  drain for the RX antenna), TAP clipper drops in the hand-routed spine
+  (a route had once missed them), stitching vias keep clear of router
+  vias (hole-to-hole), router leftovers removed, mounting holes added.
 
 ## Open items
 

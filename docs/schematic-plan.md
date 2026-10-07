@@ -12,8 +12,8 @@ connected by name (local labels); see `architecture.md` for rationale.
 | RADIO | J2, T1 pad 1, T2 pad 3 (voltage winding) | |
 | FWD_PORT | T2 pad 2, R1–R4 (4× 200 Ω 1 W → 50 Ω, 4 W), D10 anode | TX wave only |
 | TAP | T1 pad 4 (current winding), T2 pad 1, R7 100k bleed, D1/D2 BAV99 (pin 3), U1.RF3 | RX wave, −20 dB |
-| RXANT_IN | J3, C6 | RX antenna input |
-| RXANT | C6 100 nF DC block, R8 100k bleed, D3/D4 BAV99 (pin 3), U1.RF2 | Keeps RF2 at 0 V DC (PE42540 requirement) |
+| RXANT_IN | J3, D3/D4 BAV99 (pin 3), C6 | RX antenna input; the clippers also drain static, since C6 blocks DC |
+| RXANT | C6 100 nF DC block, R8 100k bleed, U1.RF2 | Keeps RF2 at 0 V DC (PE42540 requirement) |
 | SW_OUT | U1.RFC, R9 100k to GND, D5 BAT54S (pin 3), C5 | R9 holds RFC at 0 V DC |
 | ISO_TERM1 / ISO_TERM4 | U1.RF1 / U1.RF4, R10 / R11 49.9 Ω to GND | Isolate loads |
 | SDR_OUT | C5 100 nF, J4 | DC block (SDR bias-T safe) |

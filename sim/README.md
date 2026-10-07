@@ -110,3 +110,11 @@ fc 60 MHz (values in `docs/schematic-plan.md`):
 Upper broadcast band (1.6–1.7 MHz) is only weakly attenuated (≈ 2 dB at
 1.6 MHz) — inherent with 160 m so close; revisit with an elliptic HPF
 if BCB overload shows up on the prototype.
+
+## Coupler port stress (`tandem_stress.py`)
+
+100 W radio as a Thevenin source (Rs = 50 Ω textbook, 5–250 Ω for PAs
+without fold-back), loads matched / open / short / SWR 3 / SWR 10 circles.
+With Rs = 50 Ω the FWD termination sees ≈ 1 W for every load and the TAP
+port up to ≈ 1 W (open/short). Extreme Rs values give much higher numbers
+only because the ideal source has no current or voltage limit.

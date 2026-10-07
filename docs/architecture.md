@@ -66,7 +66,7 @@ ANT ═════╦════════ tandem-match coupler (N=10) ═�
    100k bleed + 2× BAV99 clip                 4× 200 Ω 1 W (50 Ω, 4 W)
          │                                          │
          ▼                                     1N5711W → 1 nF → 100k/22k
-RX ANT ─►100 nF DC block, 2× BAV99 clip                              │
+RX ANT ─►2× BAV99 clip (also static drain) → 100 nF DC block          │
          │                                   MCP6561 (VTH ≈ 71 mV ≈ 0.5 W)
          ▼                                          │ CMP_N (low = TX)
    ┌───────────────────────┐   V1/V2          ┌─────┴──────────────┐
@@ -82,6 +82,31 @@ Note: SMF5.0A clamps at ≈ 9.2 V, above the TPS7A20 abs-max input
 (6.5 V). It stops ESD and hot-plug spikes; a sustained over-voltage
 source (wrong charger) can still kill the LDO. Acceptable for v1.
 ```
+
+## Coupler stress (`sim/tandem_stress.py`, 100 W, 14 MHz)
+
+The FWD port carries 1 % of the *forward* wave only; SWR does not change
+it. With a 50 Ω-source radio it stays at ≈ 1 W for any load (open, short,
+SWR 3, SWR 10). The TAP port carries 1 % of the reflected wave: up to
+≈ 1 W with the antenna open or shorted, absorbed by the D1/D2 clippers
+(≈ 0.12 W per BAV99, rated 0.25 W). The ideal-source model can show much
+more (tens of W) for a PA with a very low or high source impedance and
+no current/voltage limit; a real 100 W PA saturates and modern radios
+fold back on high SWR, so those numbers are not reachable. The FWD
+termination (4 × 1 W) keeps a 4× margin; the TAP clippers are the most
+stressed parts on the board (≈ 2× margin).
+
+There is nothing to switch off on the board itself: the through line is
+never interrupted by design (a relay opening 100 W under load creates the
+very fault it should prevent). A second protection stage belongs in the
+radio: its own SWR fold-back, plus — once a reflected-power detector
+exists (PA6 reserved) — an alarm over USB so RigStation unkeys the radio
+over CAT (see TODO).
+
+**DC on the coax.** T2's 10-turn winding is a DC short from the through
+line to ground (it also drains static). rig-iq must not sit on a coax that
+carries DC (coax-powered remote tuners, antenna switches, mast preamps):
+put it on the radio side of the bias-T injector.
 
 ## Level budget (to be verified on the prototype)
 

@@ -24,7 +24,9 @@
 ## Design
 
 - [x] PCB layout v1 (docs/pcb.md), coupler on board (two standing toroids)
-- [ ] Review the layout in KiCad; check JLC rotations in the placement preview
+- [x] Layout review (docs/pcb.md, "Layout review")
+- [ ] Check JLC rotations in the placement preview; if rails are added,
+      top/bottom edges only
 - [x] Verify the LGA-32 footprint (EasyEDA import) against the pSemi drawing
 - [x] LCSC numbers for all machine-assembled parts
 - [x] Rev 0.6 review fixes: DET_DIV on PA4 (ADC errata), 100k MCU drive,
@@ -40,5 +42,8 @@
 ## Later
 
 - [ ] SWR meter (needs a separate bridge; PA6 reserved)
+- [ ] SWR alarm → USB → RigStation unkeys the radio over CAT (second
+      protection stage on top of the radio's own SWR fold-back; needs the
+      reflected-power detector above)
 - [ ] Check which radios expose a USB panorama (e.g. FTDX101) to refine
       the target list

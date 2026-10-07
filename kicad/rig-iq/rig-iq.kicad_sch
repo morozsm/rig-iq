@@ -6393,7 +6393,7 @@
 		)
 		(uuid "86d43a3f-8200-4f50-819e-04788ce565ca")
 	)
-	(label "RXANT"
+	(label "RXANT_IN"
 		(at 152.4 134.62 90)
 		(effects
 			(font
@@ -6483,7 +6483,7 @@
 		)
 		(uuid "a2a8492d-dc20-45cc-abf6-ddbe251a3b45")
 	)
-	(label "RXANT"
+	(label "RXANT_IN"
 		(at 132.08 134.62 90)
 		(effects
 			(font

@@ -254,6 +254,8 @@ def main():
             b = p.GetBoundingBox()
             pads.append((to_mm(b.GetLeft()), to_mm(b.GetTop()),
                          to_mm(b.GetRight()), to_mm(b.GetBottom())))
+    vias = [(to_mm(v.GetPosition().x), to_mm(v.GetPosition().y))
+            for v in board.GetTracks() if v.GetClass() == "PCB_VIA"]
     for t in board.GetTracks():
         if t.GetNetname() == "GND":
             continue
@@ -273,6 +275,8 @@ def main():
                 if l - r < x < rr + r and t - r < y < b + r:
                     ok = False
                     break
+            if ok and any(math.hypot(x - vx, y - vy) < VIA_D + 0.4 for vx, vy in vias):
+                ok = False
             if ok:
                 for (l, t, rr, b) in pads:
                     if l - r - KEEP < x < rr + r + KEEP and t - r - KEEP < y < b + r + KEEP:
@@ -301,7 +305,9 @@ def main():
     keep_silk = ("T", "J", "SW", "LED", "JP", "U1", "U30")
     for fp in board.GetFootprints():
         ref = fp.GetReference()
-        if not ref.startswith(keep_silk) or ref in ("U10", "U20", "U31", "J6", "J7", "LED1", "LED2"):
+        # J1-J4 carry RADIO/ANT/SDR/RX ANT labels instead of references
+        if not ref.startswith(keep_silk) or ref in ("U10", "U20", "U31", "J1", "J2", "J3", "J4",
+                                                     "J6", "J7", "LED1", "LED2"):
             fp.Reference().SetLayer(pcbnew.F_Fab)
     # connector labels
     for text, x, y in (("RADIO", 7.5, 2.6), ("ANT", 73.0, 2.6), ("SDR", 73.0, 30.2),
