@@ -2,14 +2,13 @@
 
 ## Buy (2026-10-06)
 
-- [ ] Ferrite toroids FT37-43 (25 pcs, ~$7) and FT50-43 (25 pcs, ~$10) —
-      https://kitsandparts.com/toroids.php
-- [ ] Magnet wire, 26 AWG (0.4 mm), 50–100 ft — Kits and Parts or
-      Remington Industries (Amazon)
-- [ ] RG-316 coax ~1 m (through conductor for FT37; SMA pigtails are handy)
-      and a short piece of RG-58 (for FT50)
-- [ ] 4× SMA connectors (edge-launch or panel) for a coupler test fixture
-- [ ] WCH-LinkE programmer (~$5–7, AliExpress WCH store or Olimex)
+- [ ] Kits and Parts (https://kitsandparts.com): FT50-43 ×25 ($10),
+      FT82-43 ×10 ($8.50, fallback for T2 if FT50 runs hot on 160/80 m),
+      26 AWG solder-strippable magnet wire 3 × 10 ft ($1 each)
+- [ ] RG-316 (PTFE) coax, 3 ft — through conductor for both cores
+      (≈2.5 cm per core); RG-58 not needed
+- [x] SMA connectors — assembled by JLC (C496550)
+- [x] WCH-LinkE programmer (ordered 2026-10-07)
 - [ ] CH32X035 development board (WeAct / WCH, ~$3–5)
 - [ ] Reserve PE42540G-Z (LCSC C17553633, 83 pcs in stock) via JLC parts
       pre-order when the PCB is ready
