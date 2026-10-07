@@ -17,7 +17,12 @@ warnings (USB-C footprint silkscreen clipped by the board edge).
 
 - Top: components, RF and HV traces, GND pour (priority 1).
 - Bottom: solid GND plane; only short digital crossings in the MCU area.
-- 177 GND stitching vias on a 3 mm grid outside component bodies, 5 vias
+- Open Source Hardware logo (KiCad `Symbol:OSHW-Logo2_9.8x8mm_SilkScreen`,
+  board-only footprint LOGO1, not in BOM/CPL) on the top silkscreen
+  between T1 and the SDR jack.
+- `pcb_finish.py` adds one GND via to any top-pour fragment that has none
+  (placed inside the copper of both pours, so it keeps their clearance).
+- ~170 GND stitching vias on a 3 mm grid outside component bodies, 5 vias
   ("+" pattern) in the PE42540 exposed pad.
 - PE42540 exposed pad: windowpane stencil, 4 × 1.1 mm paste windows
   (≈ 51 % coverage); the vias sit in the gaps between windows, so no

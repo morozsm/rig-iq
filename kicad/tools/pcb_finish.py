@@ -18,6 +18,9 @@ STITCH_PITCH = 3.0     # mm
 VIA_D, VIA_DRILL = 0.6, 0.3
 KEEP = 0.45            # extra copper keep-out around a stitching via (mm)
 HV_KEEP = 1.3          # keep-out from the high-voltage through line (mm)
+STDLIB = "/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints"
+LOGO_FP = "OSHW-Logo2_9.8x8mm_SilkScreen"
+LOGO_AT = (65.0, 21.0)  # board-local mm: free area between T1 and the SDR jack
 
 
 def seg_dist(px, py, ax, ay, bx, by):
@@ -26,6 +29,90 @@ def seg_dist(px, py, ax, ay, bx, by):
         return math.hypot(px - ax, py - ay)
     t = max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)))
     return math.hypot(px - (ax + t * dx), py - (ay + t * dy))
+
+
+def _chains(poly, i):
+    """Outline i and its holes of a SHAPE_POLY_SET as lists of (x, y) mm."""
+    def pts(lc):
+        return [(pcbnew.ToMM(lc.CPoint(k).x), pcbnew.ToMM(lc.CPoint(k).y))
+                for k in range(lc.PointCount())]
+    return [pts(poly.Outline(i))] + [pts(poly.Hole(i, j)) for j in range(poly.HoleCount(i))]
+
+
+def _inside(x, y, chain):
+    c, n = False, len(chain)
+    for k in range(n):
+        (ax, ay), (bx, by) = chain[k], chain[(k + 1) % n]
+        if (ay > y) != (by > y) and x < ax + (y - ay) * (bx - ax) / (by - ay):
+            c = not c
+    return c
+
+
+def _edge_dist(x, y, chains, near=2.0):
+    d = 1e9
+    for ch in chains:
+        n = len(ch)
+        for k in range(n):
+            (ax, ay), (bx, by) = ch[k], ch[(k + 1) % n]
+            if min(ax, bx) - near > x or max(ax, bx) + near < x or \
+               min(ay, by) - near > y or max(ay, by) + near < y:
+                continue
+            d = min(d, seg_dist(x, y, ax, ay, bx, by))
+    return d
+
+
+def tie_islands(board, gnd):
+    """Give every top-pour fragment without a via one GND via to the bottom
+    plane. The via goes where it lies inside the poured copper on both
+    layers with margin, so it inherits the pours' clearance to other nets."""
+    zones = {z.GetLayer(): z for z in board.Zones() if z.GetNetname() == "GND"}
+    top = zones[pcbnew.F_Cu].GetFilledPolysList(pcbnew.F_Cu)
+    bot = zones[pcbnew.B_Cu].GetFilledPolysList(pcbnew.B_Cu)
+    bot_frags = [_chains(bot, i) for i in range(bot.OutlineCount())]
+    holes = [(pcbnew.ToMM(v.GetPosition().x), pcbnew.ToMM(v.GetPosition().y))
+             for v in board.GetTracks() if v.GetClass() == "PCB_VIA"]
+    for fp in board.GetFootprints():
+        for p in fp.Pads():
+            if p.HasHole():
+                holes.append((pcbnew.ToMM(p.GetPosition().x), pcbnew.ToMM(p.GetPosition().y)))
+    margin = VIA_D / 2 + 0.1
+    added = 0
+    for i in range(top.OutlineCount()):
+        frag = _chains(top, i)
+        if any(_inside(hx, hy, frag[0]) and not any(_inside(hx, hy, h) for h in frag[1:])
+               for hx, hy in holes):
+            continue                                   # already tied by a via/THT pad
+        xs = [p[0] for p in frag[0]]
+        ys = [p[1] for p in frag[0]]
+        best = None
+        y = min(ys) + margin
+        while y < max(ys) - margin:
+            x = min(xs) + margin
+            while x < max(xs) - margin:
+                if _inside(x, y, frag[0]) and not any(_inside(x, y, h) for h in frag[1:]):
+                    d = _edge_dist(x, y, frag)
+                    if d >= margin and all(math.hypot(x - hx, y - hy) > 1.0 for hx, hy in holes):
+                        for bf in bot_frags:
+                            if _inside(x, y, bf[0]) and not any(_inside(x, y, h) for h in bf[1:]) \
+                                    and _edge_dist(x, y, bf) >= margin:
+                                if best is None or d > best[0]:
+                                    best = (d, x, y)
+                                break
+                x += 0.1
+            y += 0.1
+        if best:
+            v = pcbnew.PCB_VIA(board)
+            v.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(best[1]), pcbnew.FromMM(best[2])))
+            v.SetDrill(pcbnew.FromMM(VIA_DRILL))
+            v.SetWidth(pcbnew.FromMM(VIA_D))
+            v.SetNet(gnd)
+            board.Add(v)
+            holes.append((best[1], best[2]))
+            added += 1
+            print(f"island via at ({best[1] - OX:.2f}, {best[2] - OY:.2f})")
+    if added:
+        pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+    return added
 
 
 def main():
@@ -52,6 +139,20 @@ def main():
     z.SetAssignedPriority(1)
     z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
     board.Add(z)
+
+    # Open Source Hardware logo on the top silkscreen (board-only footprint,
+    # not in the BOM or CPL). Added before via stitching so no via lands
+    # under the artwork.
+    logo = pcbnew.FootprintLoad(STDLIB + "/Symbol.pretty", LOGO_FP)
+    logo.SetFPIDAsString("Symbol:" + LOGO_FP)
+    logo.SetReference("LOGO1")
+    logo.Reference().SetVisible(False)
+    logo.Value().SetVisible(False)
+    logo.SetBoardOnly(True)
+    logo.SetExcludedFromBOM(True)
+    logo.SetExcludedFromPosFiles(True)
+    logo.SetPosition(pcbnew.VECTOR2I_MM(OX + LOGO_AT[0], OY + LOGO_AT[1]))
+    board.Add(logo)
 
     # obstacles for stitching vias: all non-GND copper and every courtyard
     pads, segs, courtyards = [], [], []
@@ -106,6 +207,7 @@ def main():
         y += STITCH_PITCH
 
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+    added += tie_islands(board, gnd)
 
     # keep silkscreen references only on parts placed or checked by hand
     keep_silk = ("T", "J", "SW", "LED", "JP", "U1", "U30")
