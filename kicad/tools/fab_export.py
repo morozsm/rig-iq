@@ -36,7 +36,9 @@ ROT_FIX = [
     (r"^SOT-23", -90),        # SOT-23, SOT-23-5, SOT-23-6
     (r"^SOT-353", 180),
     (r"^TSSOP-", 270),
-    (r"^USB_C_Receptacle_HRO_TYPE-C-31-M-12", 180),
+    # HRO TYPE-C-31-M-12 (C165948): no correction. The community table says
+    # 180, but in the JLC placement preview (2026-10-07) that put the
+    # receptacle mouth inward, with its leads at the board edge.
 ]
 
 
