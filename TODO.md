@@ -25,7 +25,8 @@
 
 - [x] PCB layout v1 (docs/pcb.md), coupler on board (two standing toroids)
 - [ ] Review the layout in KiCad; check JLC rotations in the placement preview
-- [ ] Verify the LGA-32 footprint (EasyEDA import) against the pSemi drawing
+- [x] Verify the LGA-32 footprint (EasyEDA import) against the pSemi drawing
+- [x] LCSC numbers for all parts except 1k / 47k (pick in JLC tool)
 
 ## Firmware (CH32X035)
 

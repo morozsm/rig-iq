@@ -3,7 +3,7 @@
 Matches `kicad/rig-iq/rig-iq.kicad_sch` (54 parts, 42 nets, ERC clean; schematic rev 0.5).
 Prices: LCSC qty-1, checked 2026-10-05 unless noted; stock is volatile.
 JLC class: B = basic, E = extended ($3.07 feeder fee per unique E part
-on JLC Economic PCBA). "TBD" = LCSC number not yet looked up.
+on JLC Economic PCBA). LCSC numbers verified 2026-10-07; 1 kΩ and 47 kΩ to be picked in the JLC tool (default parts out of stock).
 
 ## Machine-assembled
 

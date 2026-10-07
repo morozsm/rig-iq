@@ -29,7 +29,7 @@ warnings (USB-C footprint silkscreen clipped by the board edge).
 | PWR | +5V, +3V3 | 0.5 mm | 0.2 mm |
 | Default | everything else | 0.25 mm | 0.2 mm |
 
-Exceptions: 0.12 mm inside the PE42540 courtyard (0.5 mm pitch LGA),
+Exceptions: 0.127 mm (JLC standard 5 mil) for PE42540 pads (0.5 mm pitch LGA),
 0 mm edge clearance for the edge-launch SMA pads, solid (not thermal)
 zone connection for U1 and the USB-C shield.
 
@@ -50,10 +50,13 @@ in KiCad, use KiCad's "Update PCB from Schematic" instead.
 `kicad/rig-iq/fab/`: `rig-iq-gerbers.zip`, `rig-iq-bom-jlc.csv`,
 `rig-iq-cpl-jlc.csv` (origin = board lower-left corner).
 
-- Check part rotations in the JLC placement preview (LGA-32, SOT-23,
-  TSSOP-20 often need a 90°/180° correction).
-- BOM lines without an LCSC number (passives, LEDs, BAT54C, 2512
-  resistors, SW1) are matched by value and footprint in the JLC tool.
+- Check part rotations in the JLC placement preview (SOT-23, SOT-353,
+  TSSOP-20 often need a 90°/180° correction; the PE42540 footprint comes
+  from the LCSC/EasyEDA library, so its rotation should already match).
+- LCSC numbers are set for every part except the 1 kΩ (R40, R48) and
+  47 kΩ (R41, R42) resistors: the usual Uni-Royal parts were out of stock
+  at LCSC on 2026-10-07 — pick any 0603 1 % equivalent in the JLC tool.
+- Reserve PE42540 (83 pcs at LCSC) when ordering.
 - Not assembled by JLC (soldered by hand): T1, T2, J1–J4 (edge-launch
   SMA), J7 (SWD header, optional). JP1/JP2 are solder jumpers.
 
@@ -79,7 +82,10 @@ Directional coupler topology was checked in SPICE (`sim/tandem_match.cir`).
 
 ## Open items
 
-- Verify the LGA-32 footprint (EasyEDA import) against the pSemi package
-  drawing before ordering.
+- LGA-32 footprint checked against the pSemi drawing (Fig. 22, rev 6.01):
+  pitch 0.50, pad rows at ±2.21 mm, exposed pad 3.08 mm — match; pads are
+  0.30 × 0.55 mm vs the recommended 0.34 × 0.485 mm (acceptable). Pin 1
+  is at a corner and the numbering runs counter-clockwise as in the
+  drawing; the footprint is rotated 90° relative to it.
 - Product version: SO-239 panel connectors land on the ANT/RADIO pads
   (D12) — needs an enclosure decision.
