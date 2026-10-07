@@ -1,0 +1,29 @@
+* FL1 HPF (5th Butterworth, fc 1.5 MHz, T) + FL2 LPF (7th Cheb 0.1dB, fc 60 MHz, pi), 50 ohm, ideal parts
+V1 src 0 dc 0 ac 2
+Rs src a 50
+C1 a b 3.3n
+L2 b 0 3.3u
+C3 b c 1.0n
+L4 c 0 3.3u
+C5 c d 3.3n
+C6 d 0 62p
+L7 d e 180n
+C8 e 0 110p
+L9 e f 220n
+C10 f 0 110p
+L11 f g 180n
+C12 g 0 62p
+Rl g 0 50
+.control
+set noaskquit
+ac dec 200 100k 200meg
+let il = -20*log10(mag(v(g)))
+meas ac il_0p5MHz FIND il AT=0.5e6
+meas ac il_1MHz FIND il AT=1.0e6
+meas ac il_1p8MHz FIND il AT=1.8e6
+meas ac il_14MHz FIND il AT=14e6
+meas ac il_54MHz FIND il AT=54e6
+meas ac il_88MHz FIND il AT=88e6
+meas ac il_100MHz FIND il AT=100e6
+.endc
+.end

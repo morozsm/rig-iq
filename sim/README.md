@@ -97,3 +97,16 @@ Detection time (V_th = 70 mV, 100 W, 7 MHz):
   requires either a keying ramp ≥ 0.5 ms or the PTT/SEND input.**
 - Hang timer: 74LVC1G123, t ≈ R·C: C = 1 µF, R = 30 kΩ → 30 ms,
   200 kΩ → 200 ms. Detector decay (1 nF × 122 kΩ ≈ 0.12 ms) is negligible.
+
+## 5. SDR-path filters (`filters.cir`, ideal L/C)
+
+HPF 5th-order Butterworth fc 1.5 MHz + LPF 7th-order Chebyshev 0.1 dB
+fc 60 MHz (values in `docs/schematic-plan.md`):
+
+| f | 0.5 MHz | 1.0 MHz | 1.8 MHz | 14 MHz | 54 MHz | 88 MHz | 100 MHz |
+|---|---|---|---|---|---|---|---|
+| Loss | 48.8 dB | 18.6 dB | 0.75 dB | 0.10 dB | 0.0 dB | 33.2 dB | 43.5 dB |
+
+Upper broadcast band (1.6–1.7 MHz) is only weakly attenuated (≈ 2 dB at
+1.6 MHz) — inherent with 160 m so close; revisit with an elliptic HPF
+if BCB overload shows up on the prototype.

@@ -1,0 +1,9 @@
+# KiCad
+*.bak
+*-backups/
+fp-info-cache
+*.kicad_prl
+kicad/**/output/
+_autosave-*
+firmware/build/
+kicad/**/.kicad-mcp/

@@ -1,26 +1,28 @@
 # Rig IQ
 
 Automatic RF-sensing protection switch for SDR panadapters — a modern take
-on the MFJ-1708B-SDR concept: no relay, no PTT wire, no firmware in the
-protection path.
+on the MFJ-1708B-SDR concept: no relay, no PTT wire required, no firmware
+in the protection path.
 
 ## What it does
 
 Sits between the antenna and the transceiver. A tandem-match directional
 coupler in the straight-through 50 Ω line feeds the SDR on receive (REV
 port) and senses transmit power (FWD port). When TX power appears, a
-hardware detector → comparator → one-shot chain switches the SDR input to
-a 50 Ω termination in under a microsecond.
+hardware detector → comparator chain forces the SDR switch into its
+all-off (50 Ω) state in under a microsecond. An 8-pin MCU only adds the
+hang time and RX-input selection; it cannot override the detector.
 
 Key design points (details: [docs/architecture.md](docs/architecture.md)):
 
 - The 100 W path (ANT ↔ RADIO) is straight through — **never switched**.
 - **1.8–54 MHz** (HF + 6 m), **≤ 200 W**; with an amplifier, install
   between the radio and the amp.
-- Defence in depth: passive PIN limiter, absorptive SP3T switch, output
-  limiter/pad. Unpowered = isolated.
+- Defence in depth: silicon diode clippers, absorptive SP2T switch,
+  Schottky clamp at the SDR port. Unpowered = clippers protect.
 - Second input for a separate RX antenna (Loop on Ground, K9AY, Beverage).
-- No MCU in v1: threshold by trimmer, hang time by jumper.
+- Minimal v1: 48 parts, no logic ICs; threshold by fixed divider, hang
+  time and input by solder jumpers (ATtiny202 firmware in `firmware/`).
 - USB-C 5 V power only. External SDR via SMA.
 
 ## Product story
@@ -33,14 +35,16 @@ appliance) — "panorama for any radio".
 2. **USB panadapter** (v2) — the same RF board with an SDR and USB hub
    inside, one cable to the computer.
 
-Pricing to be revisited after part selection (v1 prototype BOM ≈ $50).
+Pricing to be revisited after the prototype (minimal v1: ≈ $6–7 of
+machine-assembled parts + ≈ $3 hand-wound coupler per board).
 
 ## Status
 
 - [x] Architecture v1 (decisions, level budget, timing)
 - [x] Functional BOM draft
 - [x] Datasheet-driven part selection (`docs/bom.md`)
-- [ ] Schematic (KiCad)
+- [x] Schematic (KiCad), minimal v1 rev 0.2, ERC clean (`kicad/rig-iq/`)
+- [x] Firmware draft, host-tested (`firmware/`)
 - [x] SPICE: tap modes, limiter, IMD, detector threshold & timing (`sim/`)
 - [ ] PCB layout (manual RF layout, AI-assisted review)
 - [ ] Prototype / measurements (insertion loss, directivity, isolation,
@@ -50,5 +54,6 @@ Pricing to be revisited after part selection (v1 prototype BOM ≈ $50).
 ## Docs
 
 - `docs/architecture.md` — architecture v1, decisions, level budget
-- `docs/bom.md` — functional BOM and cost estimate
+- `docs/bom.md` — BOM of the minimal v1 and cost estimate
+- `docs/schematic-plan.md` — net list, jumper decoding, override check
 - `docs/ideas-ru.md` — все идеи обсуждения (на русском)

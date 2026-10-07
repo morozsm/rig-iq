@@ -3,10 +3,12 @@
     "kicad": {
       "type": "stdio",
       "command": "uvx",
-      "args": ["kicad-mcp-pro==4.0.0"],
+      "args": [
+        "kicad-mcp-pro==4.0.0"
+      ],
       "env": {
         "KICAD_MCP_PROJECT_DIR": "/Users/moroz/Projects/rig-iq/kicad",
-        "KICAD_MCP_PROFILE": "build",
+        "KICAD_MCP_PROFILE": "schematic_authoring",
         "KICAD_MCP_OPERATING_MODE": "write"
       }
     }
