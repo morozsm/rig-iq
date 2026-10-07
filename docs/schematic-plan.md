@@ -1,6 +1,6 @@
-# Schematic — v1 (rev 0.4)
+# Schematic — v1 (rev 0.5)
 
-Single flat A3 sheet: `kicad/rig-iq/rig-iq.kicad_sch`. 53 parts,
+Single flat A3 sheet: `kicad/rig-iq/rig-iq.kicad_sch`. 54 parts,
 42 nets, ERC 0 errors / 0 warnings (kicad-cli, 2026-10-06). Nets are
 connected by name (local labels); see `architecture.md` for rationale.
 
@@ -8,11 +8,11 @@ connected by name (local labels); see `architecture.md` for rationale.
 
 | Net | Pins | Note |
 |---|---|---|
-| ANT | J1, M1.ANT | Through line, never switched |
-| RADIO | M1.LINE, J2 | |
-| FWD_PORT | M1.FWD, R1, R2 (2× 100 Ω 2 W → 50 Ω), D10 anode | TX wave only |
-| TAP | M1.REF, R7 100k bleed, D1/D2 BAV99 (pin 3), U1.RF2 | RX wave, −20 dB |
-| RXANT | J3, R8 100k bleed, D3/D4 BAV99 (pin 3), U1.RF3 | Separate RX antenna |
+| ANT | J1, T1 pad 2 | Through line, never switched |
+| RADIO | J2, T1 pad 1, T2 pad 3 (voltage winding) | |
+| FWD_PORT | T2 pad 2, R1, R2 (2× 100 Ω 1 W → 50 Ω), D10 anode | TX wave only |
+| TAP | T1 pad 4 (current winding), T2 pad 1, R7 100k bleed, D1/D2 BAV99 (pin 3), U1.RF3 | RX wave, −20 dB |
+| RXANT | J3, R8 100k bleed, D3/D4 BAV99 (pin 3), U1.RF2 | Separate RX antenna |
 | SW_OUT | U1.RFC, R9 100k to GND, D5 BAT54S (pin 3), C5 | R9 holds RFC at 0 V DC |
 | ISO_TERM1 / ISO_TERM4 | U1.RF1 / U1.RF4, R10 / R11 49.9 Ω to GND | Isolate loads |
 | SDR_OUT | C5 100 nF, J4 | DC block (SDR bias-T safe) |
@@ -22,7 +22,7 @@ connected by name (local labels); see `architecture.md` for rationale.
 | CMP_N | U10 OUT, LED1 cathode, D11 common cathode, U30.PA0 | Low = TX |
 | LED_A | R40 1k, LED1 anode | |
 | MCU_CTL1/2 | U30.PA1 / PA2 → R41 / R42 47k | |
-| CTL1 / CTL2 | R41 / R42, R43 / R44 100k pull-down, D11 anodes, U1.V1 / V2 | Override node |
+| CTL1 / CTL2 | R41 / R42, R43 / R44 100k pull-down, D11 anodes, U1.V2 / U1.V1 | Override node; CTL1 → V2 → RF3 (tap), CTL2 → V1 → RF2 (RX ANT) |
 | CFG_CW / CFG_RX | U30.PA5 / U30.PC1 (internal pull-ups), JP1 / JP2 to GND | Jumpers |
 | USB_DP / USB_DM | J6 A6+B6 / A7+B7, U31 USBLC6, U30.PC17 / PC16 | USB FS |
 | BOOT | R48 1k from 3V3 → SW1 → USB_DP | Hold at power-up = USB ISP |
@@ -56,7 +56,6 @@ inside VIL. MCU high, comparator high: V = 3.3 V × 100k / 147k ≈ 2.2 V
 
 ## Open items before layout
 
-- Footprint for M1 (tandem-match sub-assembly, THT).
 - Verify the LGA-32 footprint (`footprints/rig-iq.pretty`, imported from
   EasyEDA/LCSC C2151924, EP 3.08 mm) against the pSemi package drawing.
 - Schematic readability: blocks are grouped, nets connect by label;

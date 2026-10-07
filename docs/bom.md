@@ -1,6 +1,6 @@
 # Bill of materials — minimal v1 (schematic rev 0.2, 2026-10-06)
 
-Matches `kicad/rig-iq/rig-iq.kicad_sch` (53 parts, 42 nets, ERC clean; schematic rev 0.4).
+Matches `kicad/rig-iq/rig-iq.kicad_sch` (54 parts, 42 nets, ERC clean; schematic rev 0.5).
 Prices: LCSC qty-1, checked 2026-10-05 unless noted; stock is volatile.
 JLC class: B = basic, E = extended ($3.07 feeder fee per unique E part
 on JLC Economic PCBA). "TBD" = LCSC number not yet looked up.
@@ -9,7 +9,7 @@ on JLC Economic PCBA). "TBD" = LCSC number not yet looked up.
 
 | Ref | Qty | Part | Function | Pkg | LCSC / class | ~Price ea |
 |---|---|---|---|---|---|---|
-| U1 | 1 | pSemi PE42540G-Z SP4T absorptive, 10 Hz–8 GHz | RF1 = 50 Ω (isolate), RF2 = tap, RF3 = RX ANT, RF4 = 50 Ω | LGA-32 5×5 | C17553633 / E (83 pcs on 2026-10-06) | $8.93 |
+| U1 | 1 | pSemi PE42540G-Z SP4T absorptive, 10 Hz–8 GHz | RF1 = 50 Ω (isolate), RF3 = tap, RF2 = RX ANT, RF4 = 50 Ω | LGA-32 5×5 | C17553633 / E (83 pcs on 2026-10-06) | $8.93 |
 | R10, R11 | 2 | 49.9 Ω 1 % | RF1 / RF4 loads (isolate state) | 0603 | B | — |
 | R9 | 1 | 100 kΩ | Holds RFC at 0 V DC (PE42540 requirement; C5 blocks the SDR side) | 0603 | B | — |
 | U10 | 1 | MCP6561T-E/LT comparator, push-pull | TX detect, ≈ 50 ns | SC-70-5 | C144221 / E | $0.54 |
@@ -24,7 +24,7 @@ on JLC Economic PCBA). "TBD" = LCSC number not yet looked up.
 | D11 | 1 | BAT54C | Hardware override: CMP_N pulls CTL1/CTL2 low | SOT-23 | TBD | $0.03 |
 | D20 | 1 | SMF5.0A | VBUS TVS | SOD-123FL | C193402 / E | $0.03 |
 | LED1 | 1 | LED 0603 | TX indicator (on while CMP_N low) | 0603 | B | $0.01 |
-| R1, R2 | 2 | 100 Ω 2 W | FWD port 50 Ω termination | 2512 | TBD | $0.20 |
+| R1, R2 | 2 | 100 Ω 1 W | FWD port 50 Ω termination (0.5 W each at 100 W) | 2512 | TBD | $0.10 |
 | R, C | 26 | 0603 passives | Bleeds, divider, threshold, pull-downs, decoupling, DC block | 0603 | B | ~$0.3 total |
 | J1–J4 | 4 | SMA edge-launch (Amphenol 132289 footprint) | ANT, RADIO, RX ANT, SDR | edge | TBD | ~$0.5 |
 | J6 | 1 | HRO TYPE-C-31-M-12 | USB-C power + data | SMD | C165948 / E | $0.19 |
@@ -38,7 +38,8 @@ extended parts → ≈ $30 feeder fees per order (one-off, not per board).
 
 | Ref | Part | Note | ~Price |
 |---|---|---|---|
-| M1 | Tandem-match coupler: 2× FT37-43 (or FT50-43) + RG-316, N = 10 | Through-hole sub-assembly; footprint still to be drawn | $3 |
+| T1, T2 | Tandem-match toroids: FT50-43 (or FT37-43), 10 turns 26 AWG, coax piece through each core | Stand on edge on the board; see `pcb.md` for wiring | $3 |
+| J1–J4 | Edge-launch SMA | Soldered by hand (not placed by JLC) | ~$2 |
 | — | Enclosure | Prototype: FR4 panel box or 3D print + copper tape | $1–10 |
 
 ## Removed vs rev 0.1 (146 parts)

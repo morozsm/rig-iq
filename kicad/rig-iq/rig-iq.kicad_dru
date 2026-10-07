@@ -1,0 +1,17 @@
+(version 1)
+
+(rule "HV through line clearance"
+	(condition "A.NetClass == 'HV'")
+	(constraint clearance (min 1.0mm)))
+
+(rule "Edge-launch SMA pads touch the board edge"
+	(condition "A.Type == 'Pad' && (A.Parent == 'J1' || A.Parent == 'J2' || A.Parent == 'J3' || A.Parent == 'J4')")
+	(constraint edge_clearance (min 0mm)))
+
+(rule "PE42540 0.5 mm pitch LGA"
+	(condition "A.intersectsCourtyard('U1') || B.intersectsCourtyard('U1')")
+	(constraint clearance (min 0.12mm)))
+
+(rule "Solid GND connection for the RF switch and USB shield"
+	(condition "A.Type == 'Pad' && (A.Parent == 'U1' || A.Parent == 'J6') && A.NetName == 'GND'")
+	(constraint zone_connection solid))

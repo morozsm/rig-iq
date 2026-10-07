@@ -1,0 +1,45 @@
+* Tandem-match coupler topology check (as wired in schematic rev 0.5)
+*
+*   j1 = RADIO (TX source side), j2 = ANT
+*   T1 (current): 1 turn = through line j1->j2, N turns GND -> a (TAP)
+*   T2 (voltage): N turns j1 (RADIO) -> GND, 1 turn a (TAP) -> b (FWD_PORT)
+*   a and b each terminated in 50 ohm (SDR path / R1||R2)
+*
+* Result (ideal lossless cores, k = 0.995, FT37-43 AL = 420 nH/T^2, N = 10):
+*   matched load : FWD (b) = -20.0 dB, TAP (a) isolated (ideal model)
+*   open load    : both ports -26 dB (|Gamma| = 1)
+*   through-line loss at 14 MHz < 0.01 dB
+* Sampling the voltage on the ANT side instead (L2p j2 0) still works but
+* leaves 25-45 dB directivity; the RADIO side is the canonical connection.
+*
+* Run: ngspice -b tandem_match.cir
+.param N=10 AL=420n
+.param LONE={AL} LNT={AL*N*N}
+.param RL=50
+Vs src 0 AC 1
+Rs src j1 50
+L1p j1 j2 {LONE}
+L1s 0 a {LNT}
+K1 L1p L1s 0.995
+L2p j1 0 {LNT}
+L2s a b {LONE}
+K2 L2p L2s 0.995
+Ra a 0 50
+Rb b 0 50
+Rl j2 0 {RL}
+.control
+foreach rl 50 1e9
+  alterparam RL=$rl
+  reset
+  ac dec 20 1.8e6 54e6
+  let tap=db(v(a)/v(j1))
+  let fwd=db(v(b)/v(j1))
+  let il=db(v(j2)/v(j1))
+  meas ac tap14 find tap at=14e6
+  meas ac fwd14 find fwd at=14e6
+  meas ac fwd18 find fwd at=1.8e6
+  meas ac fwd50 find fwd at=50e6
+  meas ac il14 find il at=14e6
+end
+.endc
+.end

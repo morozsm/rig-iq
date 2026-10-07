@@ -1,6 +1,6 @@
 # Rig IQ firmware (CH32X035)
 
-Target: WCH CH32X035F7P6 (schematic rev 0.4). The ATtiny202 prototype
+Target: WCH CH32X035F7P6 (schematic rev 0.5). The ATtiny202 prototype
 firmware was retired when the board moved to a USB-capable MCU; the
 hardware-independent control logic (`src/rigiq_logic.c`) is kept and
 host-tested.
@@ -19,8 +19,8 @@ and the 100 kΩ pull-downs keep the switch isolated.
 | Pin | Port | Net | Use |
 |---|---|---|---|
 | 6 | PA0 | CMP_N | Comparator output, low = TX (input) |
-| 7 | PA1 | MCU_CTL1 | → 47k → PE42540 V1 (coupler tap) |
-| 8 | PA2 | MCU_CTL2 | → 47k → PE42540 V2 (RX antenna) |
+| 7 | PA1 | MCU_CTL1 | → 47k → PE42540 V2 → RF3 (coupler tap) |
+| 8 | PA2 | MCU_CTL2 | → 47k → PE42540 V1 → RF2 (RX antenna) |
 | 9 | PA3/A3 | DET_DIV | FWD detector after divider → ADC (power meter) |
 | 10 | PA4/A4 | — | Reserved for a reflected-power detector (SWR) |
 | 11 | PA5 | CFG_CW | JP1 to GND = 30 ms hang (internal pull-up) |

@@ -16,7 +16,7 @@ hang time and RX-input selection; it cannot override the detector.
 Key design points (details: [docs/architecture.md](docs/architecture.md)):
 
 - The 100 W path (ANT ↔ RADIO) is straight through — **never switched**.
-- **1.8–54 MHz** (HF + 6 m), **≤ 200 W**; with an amplifier, install
+- **1.8–54 MHz** (HF + 6 m), **≤ 100 W**; with an amplifier, install
   between the radio and the amp.
 - Defence in depth: silicon diode clippers, absorptive SP2T switch,
   Schottky clamp at the SDR port. Unpowered = clippers protect.
@@ -46,8 +46,9 @@ machine-assembled parts + ≈ $3 hand-wound coupler per board).
 - [x] Datasheet-driven part selection (`docs/bom.md`)
 - [x] Schematic (KiCad), minimal v1 rev 0.2, ERC clean (`kicad/rig-iq/`)
 - [x] Firmware draft, host-tested (`firmware/`)
+- [x] PCB layout v1 (80 × 56 mm, 2 layers, DRC clean, JLC files in
+      `kicad/rig-iq/fab/`, see `docs/pcb.md`)
 - [x] SPICE: tap modes, limiter, IMD, detector threshold & timing (`sim/`)
-- [ ] PCB layout (manual RF layout, AI-assisted review)
 - [ ] Prototype / measurements (insertion loss, directivity, isolation,
       response time, RX sensitivity per band)
 - [ ] Open-source decision (CERN-OHL-S candidate; one-way door — decide later)
@@ -57,4 +58,5 @@ machine-assembled parts + ≈ $3 hand-wound coupler per board).
 - `docs/architecture.md` — architecture v1, decisions, level budget
 - `docs/bom.md` — BOM of the minimal v1 and cost estimate
 - `docs/schematic-plan.md` — net list, jumper decoding, override check
+- `docs/pcb.md` — PCB floor plan, rules, fabrication and coupler assembly
 - `docs/ideas-ru.md` — все идеи обсуждения (на русском)

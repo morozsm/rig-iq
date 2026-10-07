@@ -21,8 +21,8 @@
 
 typedef enum {
     RIGIQ_SEL_NONE = 0,  /* V1 = V2 = 0: RF1 (50 ohm load), SDR isolated */
-    RIGIQ_SEL_TAP = 1,   /* V1 = 1: RF2, coupler tap -> SDR */
-    RIGIQ_SEL_RXANT = 2, /* V2 = 1: RF3, RX antenna -> SDR */
+    RIGIQ_SEL_TAP = 1,   /* CTL1 high (PE42540 V2): RF3, coupler tap -> SDR */
+    RIGIQ_SEL_RXANT = 2, /* CTL2 high (PE42540 V1): RF2, RX antenna -> SDR */
 } rigiq_sel_t;
 
 typedef struct {
