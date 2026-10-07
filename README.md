@@ -51,7 +51,7 @@ machine-assembled parts + ≈ $3 hand-wound coupler per board).
 - [x] SPICE: tap modes, limiter, IMD, detector threshold & timing (`sim/`)
 - [ ] Prototype / measurements (insertion loss, directivity, isolation,
       response time, RX sensitivity per band)
-- [ ] Open-source decision (CERN-OHL-S candidate; one-way door — decide later)
+- [x] Open-source licence: CERN-OHL-S-2.0 (hardware), MIT (firmware)
 
 ## Docs
 
@@ -60,3 +60,23 @@ machine-assembled parts + ≈ $3 hand-wound coupler per board).
 - `docs/schematic-plan.md` — net list, jumper decoding, override check
 - `docs/pcb.md` — PCB floor plan, rules, fabrication and coupler assembly
 - `docs/ideas-ru.md` — все идеи обсуждения (на русском)
+
+## Licence
+
+Copyright © 2026 Sergey Morozik, KN4KYD.
+
+- Hardware — schematic, PCB, footprints, symbols, simulations and
+  documentation (everything outside `firmware/`): CERN Open Hardware
+  Licence Version 2 – Strongly Reciprocal, `CERN-OHL-S-2.0`
+  ([LICENSE](LICENSE)).
+- Firmware (`firmware/`): MIT ([firmware/LICENSE](firmware/LICENSE)).
+
+This source describes Open Hardware and is distributed WITHOUT ANY
+EXPRESS OR IMPLIED WARRANTY, INCLUDING OF MERCHANTABILITY, SATISFACTORY
+QUALITY AND FITNESS FOR A PARTICULAR PURPOSE. Please see the CERN-OHL-S
+v2 for applicable conditions.
+
+Source location: this repository. As per CERN-OHL-S v2 section 4, should
+you produce hardware based on this source, you must where practicable
+maintain the Source Location visible on the external case or other
+products you make using this source.

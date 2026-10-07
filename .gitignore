@@ -7,3 +7,8 @@ kicad/**/output/
 _autosave-*
 firmware/build/
 kicad/**/.kicad-mcp/
+
+# OS / Python
+.DS_Store
+__pycache__/
+~*.lck

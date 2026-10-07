@@ -20,8 +20,15 @@ warnings (USB-C footprint silkscreen clipped by the board edge).
 - Open Source Hardware logo (KiCad `Symbol:OSHW-Logo2_9.8x8mm_SilkScreen`,
   board-only footprint LOGO1, not in BOM/CPL) on the top silkscreen
   between T1 and the SDR jack.
-- `pcb_finish.py` adds one GND via to any top-pour fragment that has none
-  (placed inside the copper of both pours, so it keeps their clearance).
+- Freerouting output differs between runs and can leave a GND pour
+  fragment (top, or a top/bottom pair) not tied to the main planes.
+  `pcb_finish.py` checks KiCad's connectivity after the pour; if anything
+  is unconnected it adds one GND via per isolated fragment group, placed
+  inside the poured copper of both layers (so it keeps the pours'
+  clearance), and repeats until nothing is unconnected. Tested on a real
+  failing route (1 unconnected → 0, no new DRC errors).
+- 0.5 mm track/via keep-out frame along the board edge (four rule areas),
+  because Freerouting ignores the 0.2 mm copper-to-edge setting.
 - ~170 GND stitching vias on a 3 mm grid outside component bodies, 5 vias
   ("+" pattern) in the PE42540 exposed pad.
 - PE42540 exposed pad: windowpane stencil, 4 × 1.1 mm paste windows

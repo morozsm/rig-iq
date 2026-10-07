@@ -61,57 +61,145 @@ def _edge_dist(x, y, chains, near=2.0):
     return d
 
 
-def tie_islands(board, gnd):
-    """Give every top-pour fragment without a via one GND via to the bottom
-    plane. The via goes where it lies inside the poured copper on both
-    layers with margin, so it inherits the pours' clearance to other nets."""
-    zones = {z.GetLayer(): z for z in board.Zones() if z.GetNetname() == "GND"}
-    top = zones[pcbnew.F_Cu].GetFilledPolysList(pcbnew.F_Cu)
-    bot = zones[pcbnew.B_Cu].GetFilledPolysList(pcbnew.B_Cu)
-    bot_frags = [_chains(bot, i) for i in range(bot.OutlineCount())]
-    holes = [(pcbnew.ToMM(v.GetPosition().x), pcbnew.ToMM(v.GetPosition().y))
-             for v in board.GetTracks() if v.GetClass() == "PCB_VIA"]
+class _Frag:
+    """One filled-polygon fragment of a GND pour (outline + holes, mm)."""
+
+    def __init__(self, poly, i):
+        self.chains = _chains(poly, i)
+        xs = [p[0] for p in self.chains[0]]
+        ys = [p[1] for p in self.chains[0]]
+        self.bbox = (min(xs), min(ys), max(xs), max(ys))
+        self.area = abs(poly.Outline(i).Area()) / 1e12
+
+    def contains(self, x, y, margin=0.0):
+        l, t, r, b = self.bbox
+        if not (l <= x <= r and t <= y <= b):
+            return False
+        if not _inside(x, y, self.chains[0]) or any(_inside(x, y, h) for h in self.chains[1:]):
+            return False
+        return margin == 0.0 or _edge_dist(x, y, self.chains) >= margin
+
+
+def _gnd_frags(board):
+    out = {}
+    for z in board.Zones():
+        if z.GetNetname() == "GND" and z.GetLayer() in (pcbnew.F_Cu, pcbnew.B_Cu):
+            poly = z.GetFilledPolysList(z.GetLayer())
+            out[z.GetLayer()] = [_Frag(poly, i) for i in range(poly.OutlineCount())]
+    return out[pcbnew.F_Cu], out[pcbnew.B_Cu]
+
+
+def _isolated_groups(board):
+    """Union-find over top/bottom GND pour fragments joined by GND vias and
+    GND through-hole pads. Returns the groups not joined to the main
+    (largest) top fragment, as lists of ("F"|"B", index)."""
+    top, bot = _gnd_frags(board)
+    nodes = [("F", i) for i in range(len(top))] + [("B", i) for i in range(len(bot))]
+    parent = {n: n for n in nodes}
+
+    def find(n):
+        while parent[n] != n:
+            parent[n] = parent[parent[n]]
+            n = parent[n]
+        return n
+
+    links = [(pcbnew.ToMM(v.GetPosition().x), pcbnew.ToMM(v.GetPosition().y))
+             for v in board.GetTracks() if v.GetClass() == "PCB_VIA" and v.GetNetname() == "GND"]
     for fp in board.GetFootprints():
         for p in fp.Pads():
-            if p.HasHole():
-                holes.append((pcbnew.ToMM(p.GetPosition().x), pcbnew.ToMM(p.GetPosition().y)))
+            if p.HasHole() and p.GetNetname() == "GND":
+                links.append((pcbnew.ToMM(p.GetPosition().x), pcbnew.ToMM(p.GetPosition().y)))
+    for x, y in links:
+        hit = [("F", i) for i, f in enumerate(top) if f.contains(x, y)] + \
+              [("B", i) for i, f in enumerate(bot) if f.contains(x, y)]
+        for n in hit[1:]:
+            parent[find(n)] = find(hit[0])
+    main_top = ("F", max(range(len(top)), key=lambda i: top[i].area))
+    groups = {}
+    for n in nodes:
+        if find(n) != find(main_top):
+            groups.setdefault(find(n), []).append(n)
+    return top, bot, main_top, list(groups.values())
+
+
+def _best_spot(frag, other, holes, margin):
+    """Point deepest inside `frag` that is also inside `other` (both with
+    margin) and away from every drilled hole."""
+    l, t, r, b = frag.bbox
+    best = None
+    y = t + margin
+    while y < b - margin:
+        x = l + margin
+        while x < r - margin:
+            if OX + 1.0 < x < OX + W - 1.0 and OY + 1.0 < y < OY + H - 1.0 \
+                    and frag.contains(x, y) and all(math.hypot(x - hx, y - hy) > 1.0 for hx, hy in holes):
+                d = _edge_dist(x, y, frag.chains)
+                if d >= margin and (best is None or d > best[0]) and other.contains(x, y, margin):
+                    best = (d, x, y)
+            x += 0.1
+        y += 0.1
+    return best
+
+
+def unconnected(board):
+    board.BuildConnectivity()
+    return board.GetConnectivity().GetUnconnectedCount(False)
+
+
+def tie_islands(board, gnd, max_passes=4):
+    """Join isolated GND pour fragments to the main pours.
+
+    KiCad's connectivity (ratsnest) decides whether anything is unconnected.
+    If so, the fragments are grouped geometrically (joined by GND vias and
+    through-hole pads; tracks and thermal spokes are ignored, so the groups
+    are a conservative superset) and each group that is not joined to the
+    main top pour gets one via placed inside one of its fragments and inside
+    the main pour of the other layer. The via sits in poured copper on both
+    layers with margin, so it inherits the pours' clearance to other nets.
+    Repeats until KiCad reports nothing unconnected."""
     margin = VIA_D / 2 + 0.1
     added = 0
-    for i in range(top.OutlineCount()):
-        frag = _chains(top, i)
-        if any(_inside(hx, hy, frag[0]) and not any(_inside(hx, hy, h) for h in frag[1:])
-               for hx, hy in holes):
-            continue                                   # already tied by a via/THT pad
-        xs = [p[0] for p in frag[0]]
-        ys = [p[1] for p in frag[0]]
-        best = None
-        y = min(ys) + margin
-        while y < max(ys) - margin:
-            x = min(xs) + margin
-            while x < max(xs) - margin:
-                if _inside(x, y, frag[0]) and not any(_inside(x, y, h) for h in frag[1:]):
-                    d = _edge_dist(x, y, frag)
-                    if d >= margin and all(math.hypot(x - hx, y - hy) > 1.0 for hx, hy in holes):
-                        for bf in bot_frags:
-                            if _inside(x, y, bf[0]) and not any(_inside(x, y, h) for h in bf[1:]) \
-                                    and _edge_dist(x, y, bf) >= margin:
-                                if best is None or d > best[0]:
-                                    best = (d, x, y)
-                                break
-                x += 0.1
-            y += 0.1
-        if best:
+    for _ in range(max_passes):
+        if unconnected(board) == 0:
+            break
+        top, bot, main_top, groups = _isolated_groups(board)
+        if not groups:
+            break
+        main_bot = max(range(len(bot)), key=lambda i: bot[i].area)
+        holes = [(pcbnew.ToMM(v.GetPosition().x), pcbnew.ToMM(v.GetPosition().y))
+                 for v in board.GetTracks() if v.GetClass() == "PCB_VIA"]
+        for fp in board.GetFootprints():
+            for p in fp.Pads():
+                if p.HasHole():
+                    holes.append((pcbnew.ToMM(p.GetPosition().x), pcbnew.ToMM(p.GetPosition().y)))
+        progress = False
+        for grp in groups:
+            spot = None
+            for side, i in grp:
+                if side == "F":
+                    spot = _best_spot(top[i], bot[main_bot], holes, margin)
+                else:
+                    spot = _best_spot(bot[i], top[main_top[1]], holes, margin)
+                if spot:
+                    break
+            if not spot:
+                continue
             v = pcbnew.PCB_VIA(board)
-            v.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(best[1]), pcbnew.FromMM(best[2])))
+            v.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(spot[1]), pcbnew.FromMM(spot[2])))
             v.SetDrill(pcbnew.FromMM(VIA_DRILL))
             v.SetWidth(pcbnew.FromMM(VIA_D))
             v.SetNet(gnd)
             board.Add(v)
-            holes.append((best[1], best[2]))
+            holes.append((spot[1], spot[2]))
             added += 1
-            print(f"island via at ({best[1] - OX:.2f}, {best[2] - OY:.2f})")
-    if added:
+            progress = True
+            print(f"island via at ({spot[1] - OX:.2f}, {spot[2] - OY:.2f}) for {grp}")
         pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+        if not progress:
+            break
+    left = unconnected(board)
+    if left:
+        print(f"WARNING: {left} unconnected item(s) left after tie_islands")
     return added
 
 

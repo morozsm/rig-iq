@@ -25,6 +25,7 @@ STDLIB = "/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints"
 
 OX, OY = 100.0, 100.0          # board origin in KiCad coordinates (mm)
 W, H = 80.0, 56.0              # board size (mm)
+EDGE_KEEPOUT = 0.5             # track/via keep-out frame along the edge (mm)
 
 
 def mm(x, y):
@@ -218,6 +219,33 @@ def main():
     z.SetAssignedPriority(0)
     z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
     board.Add(z)
+
+    # 0.5 mm track/via keep-out frame along the board edge. Exported to the
+    # DSN as keep-outs, so Freerouting cannot run tracks closer to the edge
+    # than the 0.2 mm edge clearance (it ignores that board setting).
+    lset = pcbnew.LSET()
+    lset.AddLayer(pcbnew.F_Cu)
+    lset.AddLayer(pcbnew.B_Cu)
+    e = EDGE_KEEPOUT
+    for x0, y0, x1, y1 in ((0, 0, W, e), (0, H - e, W, H), (0, e, e, H - e), (W - e, e, W, H - e)):
+        ra = pcbnew.ZONE(board)
+        ra.SetIsRuleArea(True)
+        ra.SetLayerSet(lset)
+        ra.SetDoNotAllowTracks(True)
+        ra.SetDoNotAllowVias(True)
+        ra.SetDoNotAllowPads(False)
+        ra.SetDoNotAllowFootprints(False)
+        if hasattr(ra, "SetDoNotAllowZoneFills"):      # KiCad 9+
+            ra.SetDoNotAllowZoneFills(False)
+        else:
+            ra.SetDoNotAllowCopperPour(False)
+        ra.SetZoneName("edge keep-out")
+        rol = ra.Outline()
+        rol.NewOutline()
+        for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):
+            p = mm(x, y)
+            rol.Append(p.x, p.y)
+        board.Add(ra)
 
     def pad(ref, num):
         p = fps[ref].FindPadByNumber(num)
