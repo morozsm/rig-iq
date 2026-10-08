@@ -58,7 +58,10 @@ BOOT_BORE = 2.2
 BOOT_TUBE_D = 5.0
 BOOT_GAP = 4.0        # tube bottom above board top (PTS810 is 2.5 mm tall)
 
+EDGE_R = 2.0          # fillet on the lid top and base bottom perimeter
+SEAM_CHAMFER = 0.5    # small chamfer on the outer seam edges
 FOOT_D = 10.0
+VENT_Y_MIN = -18.0     # top vents stop short of the LED labels
 FOOT_DEPTH = 0.8
 TEXT_DEPTH = 0.6
 FONT = "DejaVu Sans"
@@ -167,6 +170,7 @@ def vent_slots_top(L):
     y1 = max(f['courtyard'][3] for f in xs)
     X0, Y1 = L.xy(x0, y0)
     X1, Y0 = L.xy(x1, y1)
+    Y0 = max(Y0, VENT_Y_MIN)
     n = 4
     cut = None
     for i in range(n):
@@ -198,31 +202,73 @@ def text_solid(L, txt, X, Y, size, halign='center', z_face=None, depth=TEXT_DEPT
                   kind='bold'))
 
 
-def lid_labels(L):
-    parts = []
+LABEL_BIG = 4.5        # connector labels
+LABEL_SMALL = 3.5      # TX / PWR / BOOT
+LABEL_LOGO = 10.0
+
+
+def label_specs(L):
+    """(text, X, Y, size, halign) for every lid label."""
+    specs = []
+    edge = L.out_x - EDGE_R - 2.0
     for label, side, Y in L.smas():
         name = {'RXANT': 'RX ANT'}.get(label, label)
-        X = side * (L.out_x - 3.0)
-        parts.append(text_solid(L, name, X, Y, 3.0,
-                                halign='right' if side > 0 else 'left'))
-    Xu, _ = L.ref_xy('J6')
-    parts.append(text_solid(L, 'USB', Xu + 4.0, -L.out_y + 3.6, 3.0))
-    for ref, name in (('LED1', 'TX'), ('LED2', 'PWR')):
-        X, Y = L.ref_xy(ref)
-        parts.append(text_solid(L, name, X + 2.6, Y, 2.2, halign='left'))
+        specs.append((name, side * edge, Y, LABEL_BIG, 'right' if side > 0 else 'left'))
+    (Xt, Yt), (Xp, Yp) = L.ref_xy('LED1'), L.ref_xy('LED2')
+    # LEDs are only 2.6 mm apart: spread the labels up/down, TX above, PWR below
+    specs.append(('TX', Xt + 2.4, Yt + 2.0, LABEL_SMALL, 'left'))
+    specs.append(('PWR', Xp + 2.4, Yp - 1.0, LABEL_SMALL, 'left'))
     Xb, Yb = L.ref_xy('SW1')
-    parts.append(text_solid(L, 'BOOT', Xb, Yb + 4.2, 2.2))
-    parts.append(text_solid(L, 'rig-iq', 2.0, 6.0, 8.0))
-    out = parts[0]
-    for p in parts[1:]:
-        out = out.union(p)
+    specs.append(('BOOT', Xb, Yb + 5.0, LABEL_SMALL, 'center'))
+    specs.append(('rig-iq', 2.0, 6.0, LABEL_LOGO, 'center'))
+    return specs
+
+
+def front_labels(L):
+    """Labels on the front wall of the lid (USB sits there, the top corner is taken by TX/PWR)."""
+    Xu, _ = L.ref_xy('J6')
+    z = (L.z_top + USB_AXIS_DZ + USB_POCKET[1] / 2 + L.height - EDGE_R) / 2
+    return (cq.Workplane('XZ', origin=(0, -L.out_y + TEXT_DEPTH, 0))
+            .center(Xu, z)
+            .text('USB', LABEL_BIG, TEXT_DEPTH, font=FONT, halign='center',
+                  valign='center', kind='bold'))
+
+
+def lid_labels(L):
+    out = front_labels(L)
+    for txt, X, Y, size, halign in label_specs(L):
+        out = out.union(text_solid(L, txt, X, Y, size, halign=halign))
     return out
+
+
+def label_report(L):
+    """Bounding boxes of labels: pairwise gaps and distance to the flat top edge."""
+    boxes = []
+    for txt, X, Y, size, halign in label_specs(L):
+        bb = text_solid(L, txt, X, Y, size, halign=halign).val().BoundingBox()
+        boxes.append((txt, bb.xmin, bb.ymin, bb.xmax, bb.ymax))
+    lim_x, lim_y = L.out_x - EDGE_R, L.out_y - EDGE_R
+    lines = []
+    for txt, x0, y0, x1, y1 in boxes:
+        m = min(lim_x - x1, x0 + lim_x, lim_y - y1, y0 + lim_y)
+        lines.append(f"{txt:7s} x {x0:6.1f}..{x1:6.1f} y {y0:6.1f}..{y1:6.1f} edge margin {m:4.1f}")
+    for i in range(len(boxes)):
+        for j in range(i + 1, len(boxes)):
+            a, b = boxes[i], boxes[j]
+            gx = max(b[1] - a[3], a[1] - b[3])
+            gy = max(b[2] - a[4], a[2] - b[4])
+            gap = max(gx, gy)
+            if gap < 1.0:
+                lines.append(f"  close: {a[0]} / {b[0]} gap {gap:.2f}")
+    return lines
 
 
 # ----------------------------------------------------------------------- base
 def make_base(L):
     lap_top = L.z_split + LAP_H
-    outer = rounded_box(2 * L.out_x, 2 * L.out_y, L.z_split, CORNER_R)
+    outer = (rounded_box(2 * L.out_x, 2 * L.out_y, L.z_split, CORNER_R)
+             .faces('<Z').edges().fillet(EDGE_R)
+             .faces('>Z').edges().chamfer(SEAM_CHAMFER))
     inner = (cq.Workplane('XY', origin=(0, 0, FLOOR))
              .rect(2 * L.in_x, 2 * L.in_y).extrude(L.z_split)
              .edges('|Z').fillet(1.0))
@@ -264,14 +310,10 @@ def make_base(L):
     # rubber feet recesses
     for sx in (-1, 1):
         for sy in (-1, 1):
-            X = sx * (L.out_x - FOOT_D / 2 - 2.0)
-            Y = sy * (L.out_y - FOOT_D / 2 - 2.0)
+            X = sx * (L.out_x - FOOT_D / 2 - EDGE_R - 1.5)
+            Y = sy * (L.out_y - FOOT_D / 2 - EDGE_R - 1.5)
             base = base.cut(cq.Workplane('XY', origin=(X, Y, -1))
                             .circle(FOOT_D / 2).extrude(FOOT_DEPTH + 1))
-    try:
-        base = base.faces('<Z').edges().chamfer(0.6)
-    except Exception:
-        pass
     return base
 
 
@@ -280,7 +322,9 @@ def make_lid(L):
     z0 = L.z_split + SEAM
     outer = (cq.Workplane('XY', origin=(0, 0, z0))
              .rect(2 * L.out_x, 2 * L.out_y).extrude(L.height - z0)
-             .edges('|Z').fillet(CORNER_R))
+             .edges('|Z').fillet(CORNER_R)
+             .faces('>Z').edges().fillet(EDGE_R)
+             .faces('<Z').edges().chamfer(SEAM_CHAMFER))
     inner = (cq.Workplane('XY', origin=(0, 0, z0 - 1))
              .rect(2 * L.in_x, 2 * L.in_y).extrude(L.z_ceil - z0 + 1)
              .edges('|Z').fillet(1.0))
@@ -348,10 +392,6 @@ def make_lid(L):
     lid = lid.cut(vent_slots_top(L)).cut(vent_slots_side(L))
     labels = lid_labels(L)
     lid = lid.cut(labels)
-    try:
-        lid = lid.faces('>Z').edges().chamfer(0.8)
-    except Exception:
-        pass
     return lid, labels
 
 
@@ -461,6 +501,8 @@ def main():
         bb = obj.val().BoundingBox()
         print(f"{name}: {bb.xlen:.1f} x {bb.ylen:.1f} x {bb.zlen:.1f}, "
               f"vol {obj.val().Volume() / 1000:.1f} cm3")
+    for line in label_report(L):
+        print('label', line)
     issues = clearance_report(L, lid, base)
     print('clearance:', 'OK' if not issues else '')
     for i in issues:

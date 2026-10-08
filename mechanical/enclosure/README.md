@@ -29,7 +29,8 @@ Requires `cadquery` (2.x); `render.py` also needs `trimesh`, `pyvista`, `matplot
 | LEDs | column in the lid with two 1.9 mm bores; light pipes are 1.75 mm clear filament pieces cut to 18 mm |
 | BOOT | 2.2 mm poke hole with a guide tube down to 4 mm above SW1 |
 | Cooling | 4 slots in the lid and 4 in the left wall next to the 1 W FWD termination (R1..R4) |
-| Labels | debossed 0.6 mm on the lid top; `rig-iq-lid-labels.stl` fills them for a two-colour print |
+| Labels | debossed 0.6 mm, DejaVu Sans Bold: connectors 4.5 mm, TX/PWR/BOOT 3.5 mm, logo 10 mm; USB is on the front wall above the port; `rig-iq-lid-labels.stl` fills them for a two-colour print |
+| Edges | 3 mm vertical corners, 2 mm fillet around the lid top and the base bottom, 0.5 mm chamfer on both sides of the seam |
 | Feet | 4 recesses, 10 mm x 0.8 mm, for adhesive bumpers |
 
 Clearance report (component envelopes from courtyards x height table vs both
@@ -45,7 +46,9 @@ printed parts, lid vs base, PCB mock vs both parts): all zero.
 ## Printing (Bambu Lab H2D)
 
 - Material: PETG or ASA (the termination resistors dissipate up to ~1 W during TX; avoid PLA in a hot shack).
-- Base: floor down. Lid: top face down. No supports needed for either.
+- Base: floor down. Lid: top face down. No supports needed for either. The 2 mm
+  fillets on the bed side start nearly horizontal, so the first ~0.3 mm of the
+  rounding can droop slightly; it is cosmetic.
 - 0.2 mm layers, 4 walls, 4 top/bottom layers, 15-20 % gyroid.
 - Two-colour labels: load `rig-iq-lid.stl` and `rig-iq-lid-labels.stl` together as one object (parts), assign the labels to the second nozzle.
 - Light pipes: a black or dark lid keeps TX and PWR (2.6 mm apart) from bleeding into each other.
