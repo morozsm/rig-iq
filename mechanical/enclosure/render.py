@@ -75,6 +75,8 @@ def main():
          'Lid underside: clamp pillars, light-pipe column, BOOT tube', 40, -60)
     shot([(base, COL['base']), (pcb, COL['pcb'])], 'render-base-pcb.png',
          'Base with PCB mock in place', 40, -60)
+    shot([(base, COL['base'])], 'render-base-web.png',
+         'Base: standoffs and the support web under the PCB', 55, -60)
     shot([(moved(base, 0, flip=True), COL['base'])], 'render-base-bottom.png',
          'Base bottom: screw counterbores, feet recesses', 35, -60)
 

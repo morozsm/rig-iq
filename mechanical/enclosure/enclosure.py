@@ -44,7 +44,10 @@ USB_WEB = 0.6                      # wall left at the pocket floor
 
 # M3 fasteners: screw from the bottom through base standoff and PCB into a
 # heat-set insert in the lid pillar.  One screw set clamps everything.
-BOSS_D = 7.0
+BOSS_D = 9.0          # base standoff (counterbore 6.2 leaves a 1.4 mm wall)
+BOSS_FOOT_D = 13.0    # cone where the standoff meets the floor
+BOSS_FOOT_H = 2.5
+PILLAR_D = 8.0        # lid clamp pillar around the heat-set insert
 SCREW_CLR_D = 3.4
 CBORE_D = 6.2
 CBORE_H = 3.2
@@ -62,6 +65,20 @@ EDGE_R = 2.0          # fillet on the lid top and base bottom perimeter
 SEAM_CHAMFER = 0.5    # small chamfer on the outer seam edges
 FOOT_D = 10.0
 VENT_Y_MIN = -18.0     # top vents stop short of the LED labels
+VENT_W = 1.6           # vent slot width
+VENT_PITCH = 3.4       # slot pitch (web >= 1.8 mm so the bars actually print)
+VENT_N = 3             # minimum number of top slots
+
+# Support web: ribs under the PCB (base) and a stiffening lattice under the lid
+WEB_PITCH = 13.0       # lattice pitch, ribs at +/-45 deg
+WEB_T = 1.2            # rib thickness (3 perimeters)
+LEDGE_W = 1.5          # ledge under the board edge (overlap with the board)
+THT_KEEPOUT = 2.0      # clearance around bottom-side THT leads
+LID_RIB_D = 3.0        # lid lattice depth below the ceiling
+N_PINS = 4             # lid pins that hold the board down away from the screws
+PIN_D = 3.5
+PIN_GAP = 0.1          # pin tip above the board top
+PIN_CLEAR = 2.2        # free radius on the board top around a pin
 FOOT_DEPTH = 0.8
 TEXT_DEPTH = 0.6
 FONT = "DejaVu Sans"
@@ -171,12 +188,13 @@ def vent_slots_top(L):
     X0, Y1 = L.xy(x0, y0)
     X1, Y0 = L.xy(x1, y1)
     Y0 = max(Y0, VENT_Y_MIN)
-    n = 4
+    n = max(VENT_N, int((X1 - X0 - VENT_W) // VENT_PITCH) + 1)
+    xc = (X0 + X1) / 2
     cut = None
     for i in range(n):
-        X = X0 + 1.2 + i * (X1 - X0 - 2.4) / (n - 1)
+        X = xc + (i - (n - 1) / 2) * VENT_PITCH
         s = (cq.Workplane('XY', origin=(0, 0, L.z_ceil - 1))
-             .center(X, (Y0 + Y1) / 2).slot2D(Y1 - Y0 - 1.0, 1.6, angle=90)
+             .center(X, (Y0 + Y1) / 2).slot2D(Y1 - Y0 - 1.0, VENT_W, angle=90)
              .extrude(LID_T + 2))
         cut = s if cut is None else cut.union(s)
     return cut
@@ -263,6 +281,113 @@ def label_report(L):
     return lines
 
 
+# ------------------------------------------------------------------ web / pins
+def lattice(L, z0, h, bound):
+    """+/-45 deg ribs clipped to bound = (X0, Y0, X1, Y1)."""
+    X0, Y0, X1, Y1 = bound
+    span = math.hypot(X1 - X0, Y1 - Y0)
+    cx, cy = (X0 + X1) / 2, (Y0 + Y1) / 2
+    ribs = None
+    n = int(span / WEB_PITCH) + 1
+    for ang in (45, -45):
+        for k in range(-n, n + 1):
+            off = k * WEB_PITCH
+            ox = cx - off * math.sin(math.radians(ang))
+            oy = cy + off * math.cos(math.radians(ang))
+            r = (cq.Workplane('XY', origin=(0, 0, z0))
+                 .center(ox, oy).transformed(rotate=(0, 0, ang))
+                 .rect(2 * span, WEB_T).extrude(h))
+            ribs = r if ribs is None else ribs.union(r)
+    clip = (cq.Workplane('XY', origin=(0, 0, z0 - 1))
+            .center(cx, cy).rect(X1 - X0, Y1 - Y0).extrude(h + 2))
+    return ribs.intersect(clip)
+
+
+def bottom_keepouts(L, z0, h):
+    """Volumes the base web must avoid: THT leads and SMA ground legs under the board."""
+    cut = None
+    for f in L.board['footprints']:
+        if f['ref'].startswith(('H', 'TH')):
+            continue
+        for hx, hy, d in f['holes']:
+            X, Y = L.xy(hx, hy)
+            c = (cq.Workplane('XY', origin=(X, Y, z0 - 1))
+                 .circle(d / 2 + THT_KEEPOUT).extrude(h + 2))
+            cut = c if cut is None else cut.union(c)
+    for _, side, Y in L.smas():
+        x_edge = side * L.bw / 2
+        x_in = x_edge - side * 6.0          # bottom legs run ~5 mm under the board
+        x_out = side * (L.in_x + 1.0)
+        c = (cq.Workplane('XY', origin=(0, 0, z0 - 1))
+             .center((x_in + x_out) / 2, Y)
+             .rect(abs(x_out - x_in), SMA_FLANGE + 1.5).extrude(h + 2))
+        cut = c if cut is None else cut.union(c)
+    return cut
+
+
+def base_web(L):
+    """Ribs from the floor to the board bottom: lattice + ledge along the walls."""
+    z0, h = FLOOR - 0.01, L.z_bot - FLOOR + 0.01
+    web = lattice(L, z0, h, (-L.bw / 2 + 1.0, -L.bh / 2 + 1.0,
+                             L.bw / 2 - 1.0, L.bh / 2 - 1.0))
+    ring_o = (cq.Workplane('XY', origin=(0, 0, z0))
+              .rect(2 * L.in_x + 0.2, 2 * L.in_y + 0.2).extrude(h))
+    ring_i = (cq.Workplane('XY', origin=(0, 0, z0 - 1))
+              .rect(L.bw - 2 * LEDGE_W, L.bh - 2 * LEDGE_W).extrude(h + 2))
+    web = web.union(ring_o.cut(ring_i))
+    return web.cut(bottom_keepouts(L, z0, h))
+
+
+def pin_spots(L):
+    """Free spots on the board top, chosen far from the screws and from each other."""
+    obst = []
+    for f in L.board['footprints']:
+        if f['courtyard'] is None or f['ref'].startswith(('H', 'TH', 'LOGO')):
+            continue
+        obst.append(f['courtyard'])
+    holes = [(f['x'], f['y']) for f in L.board['footprints'] if f['ref'].startswith('H')]
+    x0, y0, x1, y1 = L.board['outline']
+    feats = [L.ref_xy('SW1'), L.ref_xy('LED1'), L.ref_xy('LED2')]
+    free = []
+    for xi in range(int((x0 + 4) * 2), int((x1 - 4) * 2) + 1):
+        for yi in range(int((y0 + 4) * 2), int((y1 - 3) * 2) + 1):
+            x, y = xi / 2, yi / 2
+            if any(math.hypot(max(a - x, 0, x - c), max(b - y, 0, y - d)) < PIN_CLEAR
+                   for a, b, c, d in obst):
+                continue
+            X, Y = L.xy(x, y)
+            if any(math.hypot(X - fx, Y - fy) < 6.0 for fx, fy in feats):
+                continue
+            free.append((x, y))
+    sup, picks = list(holes), []
+    for _ in range(N_PINS):
+        best = max(free, key=lambda p: min(math.hypot(p[0] - q[0], p[1] - q[1]) for q in sup))
+        picks.append(best)
+        sup.append(best)
+    return [L.xy(x, y) for x, y in picks]
+
+
+def lid_web(L):
+    """Stiffening lattice under the lid top, clear of tall parts and the vents."""
+    z0 = L.z_ceil - LID_RIB_D
+    web = lattice(L, z0, LID_RIB_D + 0.01,
+                  (-L.in_x, -L.in_y, L.in_x, L.in_y))
+    for f in L.board['footprints']:
+        cy = f['courtyard']
+        if cy is None or L.z_top + height_for(f['lib']) + 1.0 < z0:
+            continue
+        X0, Y1 = L.xy(cy[0] - 1, cy[1] - 1)
+        X1, Y0 = L.xy(cy[2] + 1, cy[3] + 1)
+        web = web.cut(cq.Workplane('XY', origin=(0, 0, z0 - 1))
+                      .center((X0 + X1) / 2, (Y0 + Y1) / 2)
+                      .rect(X1 - X0, Y1 - Y0).extrude(LID_RIB_D + 2))
+    vb = vent_slots_top(L).val().BoundingBox()
+    web = web.cut(cq.Workplane('XY', origin=(0, 0, z0 - 1))
+                  .center((vb.xmin + vb.xmax) / 2, (vb.ymin + vb.ymax) / 2)
+                  .rect(vb.xlen + 2.4, vb.ylen + 2.4).extrude(LID_RIB_D + 2))
+    return web
+
+
 # ----------------------------------------------------------------------- base
 def make_base(L):
     lap_top = L.z_split + LAP_H
@@ -286,7 +411,10 @@ def make_base(L):
     for X, Y in L.mounting():
         boss = (cq.Workplane('XY', origin=(X, Y, FLOOR - 0.01))
                 .circle(BOSS_D / 2).extrude(STANDOFF + 0.01))
-        base = base.union(boss)
+        foot = cq.Workplane('XY').add(cq.Solid.makeCone(
+            BOSS_FOOT_D / 2, BOSS_D / 2, BOSS_FOOT_H,
+            pnt=cq.Vector(X, Y, FLOOR - 0.01)))
+        base = base.union(boss).union(foot)
         dx = L.in_x - abs(X)
         dy = L.in_y - abs(Y)
         if dx < dy:
@@ -306,6 +434,11 @@ def make_base(L):
                  .circle(CBORE_D / 2).extrude(CBORE_H + 1))
         base = base.cut(hole).cut(cbore)
 
+    web = base_web(L)
+    for X, Y in L.mounting():
+        web = web.cut(cq.Workplane('XY', origin=(X, Y, -1))
+                      .circle(SCREW_CLR_D / 2).extrude(L.z_bot + 2))
+    base = base.union(web)
     base = base.cut(wall_cutters(L))
     # rubber feet recesses
     for sx in (-1, 1):
@@ -339,7 +472,7 @@ def make_lid(L):
     # pillars clamp the board at the mounting holes, M3 heat-set inserts
     for X, Y in L.mounting():
         p = (cq.Workplane('XY', origin=(X, Y, L.z_top))
-             .circle(BOSS_D / 2).extrude(L.z_ceil - L.z_top + 0.01))
+             .circle(PILLAR_D / 2).extrude(L.z_ceil - L.z_top + 0.01))
         lid = lid.union(p)
         dx = L.in_x - abs(X)
         dy = L.in_y - abs(Y)
@@ -353,6 +486,15 @@ def make_lid(L):
                    .center(X, Y + math.copysign(dy / 2, Y)).rect(1.6, dy + 0.5)
                    .extrude(L.z_ceil - rib_z0 + 0.01))
         lid = lid.union(rib)
+        lid = lid.cut(cq.Workplane('XY', origin=(X, Y, L.z_top - 0.1))
+                      .circle(INSERT_D / 2).extrude(INSERT_DEPTH + 0.1))
+
+    # stiffening lattice under the top and hold-down pins away from the screws
+    lid = lid.union(lid_web(L))
+    for X, Y in pin_spots(L):
+        lid = lid.union(cq.Workplane('XY', origin=(X, Y, L.z_top + PIN_GAP))
+                        .circle(PIN_D / 2).extrude(L.z_ceil - L.z_top - PIN_GAP + 0.01))
+    for X, Y in L.mounting():
         lid = lid.cut(cq.Workplane('XY', origin=(X, Y, L.z_top - 0.1))
                       .circle(INSERT_D / 2).extrude(INSERT_DEPTH + 0.1))
 
@@ -404,6 +546,19 @@ def make_board_mock(L):
     for X, Y in L.mounting():
         pcb = pcb.cut(cq.Workplane('XY', origin=(X, Y, z - 1))
                       .circle(1.6).extrude(PCB_T + 2))
+    # bottom-side protrusions: THT lead stubs and SMA ground legs
+    for f in L.board['footprints']:
+        if f['ref'].startswith(('H', 'TH')):
+            continue
+        for hx, hy, d in f['holes']:
+            X, Y = L.xy(hx, hy)
+            pcb = pcb.union(cq.Workplane('XY', origin=(X, Y, z - 1.8))
+                            .circle(d / 2).extrude(1.81))
+    for _, side, Y in L.smas():
+        cxl = side * (L.bw / 2 - 2.7)
+        for dy in (-2.55, 2.55):
+            pcb = pcb.union(cq.Workplane('XY', origin=(0, 0, z - 0.8))
+                            .center(cxl, Y + dy).rect(4.8, 1.2).extrude(0.81))
     zt = L.z_top
     axis = zt + sum(SMA_AXIS_DZ) / 2
     for _, side, Y in L.smas():

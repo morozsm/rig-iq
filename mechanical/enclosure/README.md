@@ -21,14 +21,15 @@ Requires `cadquery` (2.x); `render.py` also needs `trimesh`, `pyvista`, `matplot
 |---|---|
 | Outer size | 88.1 x 61.4 x 26.6 mm |
 | Parts | base (tray, 9.2 mm) + lid (19 mm), seam at board-top height |
-| Board support | 4 base standoffs (4 mm) under H1..H4, ribbed to the walls |
-| Clamp | 4 lid pillars press on the same pads from above; one set of 4 x M3 screws from the bottom goes standoff -> PCB -> heat-set insert in the lid pillar and holds the whole stack |
+| Board support | 4 base standoffs (4 mm, 9 mm OD on a 13 mm cone foot) under H1..H4; a +/-45 deg rib web (13 mm pitch) and a 1.5 mm ledge along the walls carry the rest of the board bottom, cut back 2 mm around every THT lead and around the SMA ground legs |
+| Clamp | 4 lid pillars (8 mm) press on the same pads from above; one set of 4 x M3 screws from the bottom goes standoff -> PCB -> heat-set insert in the lid pillar and holds the whole stack. 4 hold-down pins (3.5 mm, 0.1 mm above the board) on free spots of the board top keep the far side from lifting; spots are picked automatically from the courtyards |
+| Lid stiffening | 3 mm deep +/-45 deg rib lattice under the top, cut away over the toroids and the vents |
 | Alignment | half-lap joint between base and lid; SMA flanges sit against the inner wall, so the walls locate the board in X |
 | SMA (x4) | edge-launch threads pass through half-slots split between base and lid; the board drops into the base from above |
 | USB-C | through opening for the shell + outside pocket (12.8 x 7.2) for the cable overmold, 0.6 mm web |
 | LEDs | column in the lid with two 1.9 mm bores; light pipes are 1.75 mm clear filament pieces cut to 18 mm |
 | BOOT | 2.2 mm poke hole with a guide tube down to 4 mm above SW1 |
-| Cooling | 4 slots in the lid and 4 in the left wall next to the 1 W FWD termination (R1..R4) |
+| Cooling | 3 slots in the lid (1.6 mm, 3.4 mm pitch) and 4 in the left wall next to the 1 W FWD termination (R1..R4) |
 | Labels | debossed 0.6 mm, DejaVu Sans Bold: connectors 4.5 mm, TX/PWR/BOOT 3.5 mm, logo 10 mm; USB is on the front wall above the port; `rig-iq-lid-labels.stl` fills them for a two-colour print |
 | Edges | 3 mm vertical corners, 2 mm fillet around the lid top and the base bottom, 0.5 mm chamfer on both sides of the seam |
 | Feet | 4 recesses, 10 mm x 0.8 mm, for adhesive bumpers |
