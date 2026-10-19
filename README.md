@@ -66,6 +66,7 @@ machine-assembled parts + ≈ $3 hand-wound coupler per board).
 - `docs/bom.md` — BOM of the minimal v1 and cost estimate
 - `docs/schematic-plan.md` — net list, jumper decoding, override check
 - `docs/pcb.md` — PCB floor plan, rules, fabrication and coupler assembly
+- `docs/winding-guide-ru.md` — T1/T2 winding and bring-up checks, step by step (на русском)
 - `docs/competitors.md` — competitor review (2026-10-16)
 - `docs/ideas-ru.md` — все идеи обсуждения (на русском)
 

@@ -38,7 +38,7 @@ extended parts → ≈ $30 feeder fees per order (one-off, not per board).
 
 | Ref | Part | Note | ~Price |
 |---|---|---|---|
-| T1, T2 | Tandem-match toroids: FT50-43 (FT82-43 as T2 fallback if FT50 runs hot), 10 turns 26 AWG, coax piece through each core | Stand on edge on the board; see `pcb.md` for wiring | $3 |
+| T1, T2 | Tandem-match toroids: FT50-43, 10 turns 26 AWG, RG-316 piece through each core. No drop-in larger core: FT82-43 needs a new footprint and a taller case (`pcb.md`) | Stand on edge on the board; see `pcb.md` for wiring | $3 |
 | — | Enclosure | Prototype: FR4 panel box or 3D print + copper tape | $1–10 |
 
 ## Removed vs rev 0.1 (146 parts)

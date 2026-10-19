@@ -2,12 +2,18 @@
 
 ## Buy (2026-10-06)
 
-- [x] Kits and Parts (https://kitsandparts.com): FT50-43 ×25 ($10),
-      FT82-43 ×10 ($8.50, fallback for T2 if FT50 runs hot on 160/80 m),
-      26 AWG solder-strippable magnet wire 3 × 10 ft ($1 each)
+- [x] DigiKey SO 102103985 (2026-10-07; invoice 134094546, $53.12 total):
+      - 25 × Fair-Rite 5943000301 (FT50-43, 12.7 × 7.15 × 4.9 mm)
+      - 10 × Fair-Rite 5943000601 (FT82-43, 21.0 × 13.2 × 6.35 mm; not a
+        drop-in fallback for T2: it needs a new footprint and a taller
+        case, see `docs/pcb.md`)
+      - 3 ft RG-316 (PTFE) coax (9212762B0086): through conductor for both
+        cores (cut ≈45 mm per core, trim to 40 mm after a test fit, see `docs/winding-guide-ru.md`); RG-58
+        not needed
+      - SparkFun PRT-11363 magnet wire kit: 22 AWG 40 ft, 26 AWG 75 ft,
+        30 AWG 200 ft. Use 26 AWG. The enamel is not sold as
+        solder-strippable: scrape or sand the ends
       (on hand 2026-10-19)
-- [x] RG-316 (PTFE) coax, 3 ft — through conductor for both cores
-      (≈2.5 cm per core); RG-58 not needed (on hand 2026-10-19)
 - [x] SMA connectors — assembled by JLC (C496550)
 - [x] WCH-LinkE programmer (ordered 2026-10-07)
 - [x] CH32X035 development board (WeAct / WCH, ~$3–5) (on hand 2026-10-19)
@@ -23,10 +29,12 @@
       CH32X035F7P6, TSSOP-20)
 - [ ] Bring-up: wind and fit T1/T2 first, NanoVNA polarity check before
       power (`docs/pcb.md`), then first power-up on USB-C
-- [ ] Wind one tandem-match coupler (N = 10) on FT37-43; measure with
+- [ ] Wind one tandem-match coupler (N = 10) on FT50-43 (baseline; FT37-43
+      only as an optional experiment); measure with
       NanoVNA: coupling, directivity, through-line SWR/insertion loss,
       1.8–54 MHz
-- [ ] Check core heating at 100 W carrier (FT37 vs FT50)
+- [ ] Check core heating at 100 W carrier (FT50-43). There is no drop-in
+      larger core: if FT50-43 runs hot, the board and case need a revision
 
 ## Design
 

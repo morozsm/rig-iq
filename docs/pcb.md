@@ -98,18 +98,47 @@ through each core.
 
 | | T1 (current) | T2 (voltage) |
 |---|---|---|
-| Core | FT50-43 (FT37-43 fits the same pads) | same |
-| 1-turn | RG-58 (FT50) / RG-316 (FT37) through the core; centre conductor to pads 1 and 2 | same, carries only the sample |
+| Core | FT50-43 (FT37-43 fits the same pads, experiment only) | same |
+| 1-turn | RG-316 through the core; centre conductor to pads 1 and 2 | same, carries only the sample |
 | Shield | Faraday screen, soldered to pad 5 **only** (one end) | same |
 | N-turn | 10 turns 26 AWG, ends to pads 3 and 4 | same |
 | Pad 1 / 2 | RADIO / ANT | TAP / FWD_PORT |
 | Pad 3 / 4 | GND / TAP | RADIO / GND |
 
-Polarity check with a NanoVNA before the board is powered: signal into
-RADIO, 50 Ω on ANT → FWD_PORT ≈ −20 dB, TAP much lower. If it is the
-other way round, swap the T1 winding ends (pads 3 and 4).
+Polarity check with a NanoVNA before the board is powered. FWD_PORT has
+no connector, and without power nothing terminates TAP (U1 unpowered); with
+TAP open the coupler has no directivity at FWD (SPICE: −26 dB both ways).
+So probe TAP: NanoVNA CH1 via a short coax, centre to T1 pad 4 (TAP),
+braid to T1 pad 3 (GND); CH1 then terminates TAP and R1–R4 terminate FWD.
+
+- Signal into ANT (J1), 50 Ω on RADIO (J2): TAP ≈ −20 dB (receive wave).
+- Signal into RADIO (J2), 50 Ω on ANT (J1): TAP far lower (SPICE ideal
+  < −200 dB; a real coupler shows its directivity, expect 20 dB or more
+  below the first reading).
+
+If it is the other way round, swap the T1 winding ends (pads 3 and 4);
+reversing either T1 or T2 flips the direction, swapping T1 restores it
+(checked in SPICE).
 
 Directional coupler topology was checked in SPICE (`sim/tandem_match.cir`).
+Step-by-step winding and checks (Russian): `docs/winding-guide-ru.md`.
+
+Cores (43 material; AL from Amidon): FT50-43 = Fair-Rite 5943000301,
+12.7 × 7.15 × 4.9 mm, AL 440 nH/T²; FT37-43 9.50 × 4.75 × 3.20 mm,
+AL 350 nH/T²; FT82-43 = Fair-Rite 5943000601, 21.0 × 13.2 × 6.35 mm.
+
+- **No drop-in larger core.** FT82-43 does not fit this footprint: standing
+  on edge it is 21 mm tall (the enclosure allows 16 mm for the toroid,
+  `HEADROOM` 17 mm), and its 10.5 mm radius reaches over pads 3/4 (8.6 mm
+  from the core centre) and past the courtyard (−7.6 mm). Using it needs a
+  new footprint and a taller case, i.e. a board revision. If FT50-43 runs
+  hot at 100 W, that revision is the fix; no in-footprint fallback has been
+  verified.
+- **RG-316 as the through line** (T1 carries the full 100 W): PTFE,
+  M17/113 rating 1869 W at 10 MHz and 827 W at 50 MHz (Allied Wire; another
+  vendor gives 1350 W / 610 W), 900–1200 V rms working voltage. 100 W at
+  SWR 3 heats the line like ≈ 300 W matched; the piece is a few centimetres
+  long. RG-58 is not needed.
 
 ## Layout review (2026-10-07)
 

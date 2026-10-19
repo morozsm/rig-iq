@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400">
+<rect width="780" height="400" fill="white"/>
+<text x="380.0" y="32.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#000">Подготовка отрезка RG-316 (отрезать 40 мм, размеры в мм)</text>
+<rect x="40.0" y="168.0" width="204.0" height="4" fill="#b08000" stroke="#333" stroke-width="1"/>
+<text x="142.0" y="210.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">жила 12</text>
+<line x1="40.0" y1="188" x2="40.0" y2="196" stroke="#333"/>
+<rect x="244.0" y="164.0" width="25.5" height="12" fill="#f2f2f2" stroke="#333" stroke-width="1"/>
+<text x="256.8" y="228.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">PTFE 1,5</text>
+<line x1="244.0" y1="188" x2="244.0" y2="196" stroke="#333"/>
+<rect x="269.5" y="163.0" width="51.0" height="14" fill="#9aa" stroke="#333" stroke-width="1"/>
+<text x="295.0" y="210.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">оплётка 3</text>
+<line x1="269.5" y1="188" x2="269.5" y2="196" stroke="#333"/>
+<rect x="320.5" y="161.0" width="119.0" height="18" fill="#8a5a2b" stroke="#333" stroke-width="1"/>
+<text x="380.0" y="210.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">оболочка 7</text>
+<line x1="320.5" y1="188" x2="320.5" y2="196" stroke="#333"/>
+<rect x="439.5" y="164.0" width="25.5" height="12" fill="#f2f2f2" stroke="#333" stroke-width="1"/>
+<text x="452.2" y="228.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">PTFE 1,5</text>
+<line x1="439.5" y1="188" x2="439.5" y2="196" stroke="#333"/>
+<rect x="465.0" y="168.0" width="255.0" height="4" fill="#b08000" stroke="#333" stroke-width="1"/>
+<text x="592.5" y="210.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">жила 15</text>
+<line x1="465.0" y1="188" x2="465.0" y2="196" stroke="#333"/>
+<line x1="720.0" y1="188" x2="720.0" y2="196" stroke="#333"/>
+<rect x="339.2" y="100" width="81.6" height="45" fill="none" stroke="#555" stroke-width="2" stroke-dasharray="5,3"/>
+<rect x="339.2" y="195" width="0" height="0"/>
+<text x="380.0" y="92.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">кольцо 4,8 мм (по центру оболочки)</text>
+<path d="M295.0,163 L295.0,110 L215.0,110" fill="none" stroke="#2a7a2a" stroke-width="3"/>
+<text x="211.0" y="104.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="normal" fill="#000">провод к площадке 5</text>
+<text x="142.0" y="150.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">сторона А → площадка 1</text>
+<text x="584.0" y="150.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">сторона Б → площадка 2</text>
+<text x="40.0" y="275.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#000">Сторона А: оставить 3 мм оплётки, облудить, припаять к ней провод к площадке 5;</text>
+<text x="40.0" y="297.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#000">    дальше 1,5 мм белого PTFE, затем голая жила.</text>
+<text x="40.0" y="319.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#000">Сторона Б: оплётку обрезать вровень с оболочкой, ни одной проволочки наружу;</text>
+<text x="40.0" y="341.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#000">    дальше 1,5 мм PTFE, затем голая жила.</text>
+<text x="40.0" y="363.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#000">Лишнюю жилу откусить после примерки по площадкам 1 и 2.</text>
+</svg>
