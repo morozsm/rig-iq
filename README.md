@@ -32,7 +32,9 @@ Positioning: add-on module for **RigStation** (the RigPlane station-side
 appliance) — "panorama for any radio".
 
 1. **Protection switch** — MFJ-1708B-SDR replacement (MFJ ceased
-   production in May 2024; the mid-range segment is empty).
+   production in May 2024; the segment is still served by Intellitron
+   SDS-4000S, Mini-Kits EME222 and N2EME SDRSwitch, none of them with a
+   directional-coupler tap — see [docs/competitors.md](docs/competitors.md)).
 2. **USB panadapter** (v2) — the same RF board with an RTL-SDR Blog V4
    module and a USB hub inside, one cable to the computer. IQ format is
    RTL-SDR, so one RigStation driver serves both the built-in receiver
@@ -51,6 +53,9 @@ machine-assembled parts + ≈ $3 hand-wound coupler per board).
 - [x] PCB layout v1 (80 × 56 mm, 2 layers, DRC clean, JLC files in
       `kicad/rig-iq/fab/`, see `docs/pcb.md`)
 - [x] SPICE: tap modes, limiter, IMD, detector threshold & timing (`sim/`)
+- [x] v1 boards delivered assembled by JLCPCB, ENIG (2026-10-19);
+      T1, T2, J7 not fitted. Next: bring-up, winding T1/T2 first. Not
+      tested yet
 - [ ] Prototype / measurements (insertion loss, directivity, isolation,
       response time, RX sensitivity per band)
 - [x] Open-source licence: CERN-OHL-S-2.0 (hardware), MIT (firmware)
@@ -61,6 +66,7 @@ machine-assembled parts + ≈ $3 hand-wound coupler per board).
 - `docs/bom.md` — BOM of the minimal v1 and cost estimate
 - `docs/schematic-plan.md` — net list, jumper decoding, override check
 - `docs/pcb.md` — PCB floor plan, rules, fabrication and coupler assembly
+- `docs/competitors.md` — competitor review (2026-10-16)
 - `docs/ideas-ru.md` — все идеи обсуждения (на русском)
 
 ## Licence

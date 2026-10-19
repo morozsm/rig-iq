@@ -17,6 +17,8 @@ import xml.etree.ElementTree as ET
 
 import pcbnew
 
+from stackup import add_stackup
+
 PRJ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "rig-iq"))
 SCH = os.path.join(PRJ, "rig-iq.kicad_sch")
 PCB = os.path.join(PRJ, "rig-iq.kicad_pcb")
@@ -374,6 +376,7 @@ def main():
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     board.BuildConnectivity()
     pcbnew.SaveBoard(PCB, board)
+    add_stackup(PCB)               # copper finish ENIG (stackup.py)
     os.makedirs(os.path.dirname(DSN), exist_ok=True)
     ok = pcbnew.ExportSpecctraDSN(board, DSN)
     print("saved", PCB, "dsn export:", ok)

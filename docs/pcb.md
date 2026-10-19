@@ -3,6 +3,8 @@
 `kicad/rig-iq/rig-iq.kicad_pcb` — 80 × 56 mm, 2 layers, 1.6 mm FR4.
 DRC: 0 errors, 0 unconnected, 0 schematic-parity issues; 2 cosmetic
 warnings (USB-C footprint silkscreen clipped by the board edge).
+Status 2026-10-19: boards delivered assembled by JLCPCB, ENIG; T1, T2, J7
+not fitted (hand-solder). Bring-up next, T1/T2 first; not tested yet.
 
 ## Floor plan
 
@@ -71,6 +73,8 @@ in KiCad, use KiCad's "Update PCB from Schematic" instead.
 `kicad/rig-iq/fab/`: `rig-iq-gerbers.zip`, `rig-iq-bom-jlc.csv`,
 `rig-iq-cpl-jlc.csv` (origin = board lower-left corner).
 
+- Surface finish: ENIG (preferred) or leaded HASL. Never OSP, never lead-free HASL.
+  v1 was ordered with ENIG. Set it in the order form; the offered default may be OSP.
 - The CPL already applies the usual KiCad → JLC rotation corrections
   (`ROT_FIX` in `fab_export.py`: SOT-23/-5/-6 −90°, SOT-353 180°,
   TSSOP 270°, HRO USB-C 180°, from the community JLCKicadTools table).

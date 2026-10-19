@@ -8,6 +8,9 @@ Output: kicad/rig-iq/fab/
   rig-iq-bom-jlc.csv      Comment, Designator, Footprint, LCSC Part #
   rig-iq-cpl-jlc.csv      Designator, Mid X, Mid Y, Layer, Rotation
 Parts assembled by hand (not in the JLC BOM/CPL): see HAND below.
+Surface finish: ENIG (preferred) or leaded HASL. Never OSP, never lead-free HASL.
+The board stackup carries it into the Gerber job file (see stackup.py); export
+stops if the board says anything else. Still pick the same finish in the JLCPCB order form.
 """
 import csv
 import os
@@ -16,6 +19,8 @@ import shutil
 import subprocess
 import xml.etree.ElementTree as ET
 import zipfile
+
+from stackup import check_finish
 
 PRJ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "rig-iq"))
 PCB = os.path.join(PRJ, "rig-iq.kicad_pcb")
@@ -53,6 +58,7 @@ def run(*args):
 
 
 def main():
+    check_finish(PCB)  # before the old fab/ is removed
     if os.path.isdir(FAB):
         shutil.rmtree(FAB)
     gdir = os.path.join(FAB, "gerbers")

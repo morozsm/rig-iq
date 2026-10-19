@@ -2,19 +2,27 @@
 
 ## Buy (2026-10-06)
 
-- [ ] Kits and Parts (https://kitsandparts.com): FT50-43 ×25 ($10),
+- [x] Kits and Parts (https://kitsandparts.com): FT50-43 ×25 ($10),
       FT82-43 ×10 ($8.50, fallback for T2 if FT50 runs hot on 160/80 m),
       26 AWG solder-strippable magnet wire 3 × 10 ft ($1 each)
-- [ ] RG-316 (PTFE) coax, 3 ft — through conductor for both cores
-      (≈2.5 cm per core); RG-58 not needed
+      (on hand 2026-10-19)
+- [x] RG-316 (PTFE) coax, 3 ft — through conductor for both cores
+      (≈2.5 cm per core); RG-58 not needed (on hand 2026-10-19)
 - [x] SMA connectors — assembled by JLC (C496550)
 - [x] WCH-LinkE programmer (ordered 2026-10-07)
-- [ ] CH32X035 development board (WeAct / WCH, ~$3–5)
+- [x] CH32X035 development board (WeAct / WCH, ~$3–5) (on hand 2026-10-19)
 - [ ] Reserve PE42540G-Z (LCSC C17553633, 83 pcs in stock) via JLC parts
-      pre-order when the PCB is ready
+      pre-order when the PCB is ready — check on received boards whether
+      U1 is fitted (2026-10-19)
 
 ## Build and measure
 
+- [x] v1 boards (schematic rev 0.6) delivered assembled by JLCPCB, ENIG
+      (2026-10-19); T1, T2, J7 not fitted (hand-solder). Not tested yet
+- [ ] Verify U30 package on received boards (`firmware/README.md` assumes
+      CH32X035F7P6, TSSOP-20)
+- [ ] Bring-up: wind and fit T1/T2 first, NanoVNA polarity check before
+      power (`docs/pcb.md`), then first power-up on USB-C
 - [ ] Wind one tandem-match coupler (N = 10) on FT37-43; measure with
       NanoVNA: coupling, directivity, through-line SWR/insertion loss,
       1.8–54 MHz
