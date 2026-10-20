@@ -41,6 +41,11 @@ The PDFs are copyright of their manufacturers and are kept here as engineering r
 
 - CH32X035 reference manual (CH32X035RM.PDF): WCH serves it only through its web app; download it by hand from
   https://www.wch-ic.com/downloads/CH32X035RM_PDF.html and add it as `v1/CH32X035_reference-manual.pdf`.
+- STM32U5A5 datasheet and reference manual RM0456 (v2 MCU): st.com blocks scripted downloads
+  (bot protection on curl and Python); fetch by hand and add as `sdr-v2/STM32U5A5_datasheet.pdf`
+  and `sdr-v2/RM0456_STM32U5_reference-manual.pdf`:
+  https://www.st.com/resource/en/datasheet/stm32u5a5zj.pdf,
+  https://www.st.com/resource/en/reference_manual/rm0456-stm32u5-series-armbased-32bit-mcus-stmicroelectronics.pdf
 - Toroid cores FT50-43 (T1, T2): see `docs/winding-guide-ru.md`.
 - Passives (0603 R/C) and LEDs: generic, no datasheet kept.
 

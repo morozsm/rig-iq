@@ -56,13 +56,37 @@ USB 2.0 HS bridge, RigStation as host through an own SoapySDR module. Sources ar
   (≈ 74 dB SNR over the 3.9 MHz output band, ≈ −140 dBFS/Hz) about 13 dB above the ADC's own
   −153 dBFS/Hz noise floor. The serial CMOS lanes (62.5 Mb/s at /32) are too fast for the MCU's
   SPI slaves.
-- Chosen direction: **iCE40UP5K between ADC and MCU.** It captures the 16-bit DDR bus (I, Q),
-  packs 4 bytes per complex sample and drives DVP in 8-bit "JPEG" mode: PCLK 15.625 MHz at /32,
-  31.25 MHz at /16, well inside the 96 MHz limit. The CH32V307 forwards the DMA buffers over USB HS
-  bulk. Fallback if the CH32V307 USB HS rate falls short: iCE40 → FT232H synchronous FIFO
-  (40 MB/s; libftdi is LGPL, link it dynamically).
-- Cost effect: +iCE40UP5K (LCSC $5–8) + SPI configuration flash + 1.2 V core LDO, about +$8 per
-  unit over the earlier estimate of option B.
+- Earlier direction (superseded 2026-10-20, see below): iCE40UP5K between ADC and CH32V307,
+  packing the 16-bit DDR bus into an 8-bit DVP stream.
+
+## Decision 2026-10-20: ADC3544 + STM32 directly, no FPGA
+
+- Use the ADC's **FS/4 mixing with real output** (§8.3.4.2, register 0x26 bit 4 FS/4 MIX A): complex
+  decimation by N, then the result is sent as a *real* stream at twice the complex rate, centred at
+  F_out/4. For real output §8.3.4.6.1 allows **parallel SDR** (one DCLK edge), 16 bit wide:
+
+  | Complex decimation | Real output rate | Usable bandwidth | Bytes/s (16 bit) |
+  |---|---|---|---|
+  | /32 | 7.8125 MS/s | 3.125 MHz | 15.625 MB/s |
+  | /16 | 15.625 MS/s | 6.25 MHz | 31.25 MB/s |
+
+- Host side (RigStation): multiply by the sequence 1, −j, −1, +j (shift by −F_out/4), low-pass and
+  decimate by 2 to get complex I/Q back. Cheap on a Pi.
+- **To confirm with TI before the schematic:** the datasheet does not say in so many words that the
+  FS/4 real output may use the parallel SDR interface (it says "real output with SDR and DDR"; Table 8-4
+  covers real decimation). Question drafted for TI E2E. If the answer is no, the fallback is the iCE40
+  bridge above.
+- MCU: **STM32U5A5** (Cortex-M33, 160 MHz, 4 MB flash, 2.5 MB SRAM): USB OTG HS with embedded PHY and
+  an 8/16-bit PSSI (parallel synchronous slave interface) with DMA (STM32U5A5 datasheet, Features). PSSI
+  needs HCLK ≥ 2.5 × PDCK (ST community PSSI FAQ), i.e. PDCK ≤ 64 MHz at 160 MHz; we need 7.8 or
+  15.6 MHz. Run PSSI without DE/RDY (DERDYCFG = 000) as a continuous capture into GPDMA ping-pong
+  buffers. Known PSSI erratum (DE and RDY both enabled in output mode) does not apply to receive.
+  Price ≈ $12 at 100 pcs (TME, out of stock on 2026-10-20). Packages LQFP64…TFBGA216; check which
+  package brings out PSSI D0–D15, PDCK and the HS PHY pins together.
+- STM32F723 is out: the F72x/F73x line has the HS PHY but no camera interface.
+- CH32V307 is out for this path: DVP is 12 bits at most (about 10 dB of quantisation-noise penalty
+  on the 15.6 MS/s real stream).
+- Still to measure: STM32U5 USB HS sustained bulk rate (≥ 16 MB/s at /32, ≥ 32 MB/s at /16).
 
 ## Clock
 
@@ -84,3 +108,19 @@ USB 2.0 HS bridge, RigStation as host through an own SoapySDR module. Sources ar
    maximum; limiter, PE4312 attenuator, ~55 MHz LPF, transformer or FDA driver.
 3. iCE40 gateware: DDR capture, I/Q packing, DVP framing; SPI pass-through for ADC configuration or
    ADC SPI from the MCU directly.
+
+## Question for TI E2E (draft, to post)
+
+> **ADC3544: FS/4 mixing with real output on the parallel SDR CMOS interface?**
+>
+> We plan to use the ADC3544 at 122.88–125 MSPS with complex decimation by 16 or 32, the NCO, and
+> FS/4 mixing (register 0x26 bit 4) so that the DDC result leaves the device as a real stream at twice
+> the complex output rate. The receiver is a microcontroller parallel port that samples on one clock
+> edge only. §8.3.4.6.1 says parallel CMOS supports "complex decimation output with DDR CMOS interface
+> and real output with SDR and DDR CMOS interface".
+>
+> 1. Is the FS/4-mixed real output supported on the 16-bit parallel SDR interface (0x07 = 0xC8)?
+> 2. If yes, is DCLK then equal to the real output rate (2 × F_S / N, i.e. 15.625 MHz for N = 16 at
+>    125 MSPS), with the same tDV/setup timing as Table 7 (SDR CMOS)?
+> 3. Are there extra register settings beyond Table 8-10 for this mode (OP ORDER / Q-DEL in 0x27,
+>    FS/4 MIX PH)?
