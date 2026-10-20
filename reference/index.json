@@ -1,0 +1,302 @@
+{
+ "fetched": "2026-10-20",
+ "parts": [
+  {
+   "dir": "v1",
+   "file": "PE42540_SP4T-switch.pdf",
+   "lcsc": "C17553633",
+   "mpn": "PE42540G-Z",
+   "maker": "pSemi",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/4c4e8a6af8e398f3f9ed7a03795bb938.pdf?productCode=C17553633",
+   "note": "U1",
+   "status": "ok",
+   "size": 895379
+  },
+  {
+   "dir": "v1",
+   "file": "MCP6561_comparator.pdf",
+   "lcsc": "C144221",
+   "mpn": "MCP6561T-E/LT",
+   "maker": "MICROCHIP",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9f2306c1ade3495fb9d8053f09822571.pdf?productCode=C144221",
+   "note": "U10",
+   "status": "ok",
+   "size": 1192385
+  },
+  {
+   "dir": "v1",
+   "file": "CH32X035_datasheet.pdf",
+   "lcsc": "C56121189",
+   "mpn": "CH32X035F7P6",
+   "maker": "WCH",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/4390301b5db77a5ef7f0f84532b33771.pdf?productCode=C56121189",
+   "note": "U30",
+   "status": "ok",
+   "size": 803639
+  },
+  {
+   "dir": "v1",
+   "file": "USBLC6-2SC6_usb-esd.pdf",
+   "lcsc": "C7519",
+   "mpn": "USBLC6-2SC6",
+   "maker": "ST",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0d3a2ab954b34651a0695e7ccf534db0.pdf?productCode=C7519",
+   "note": "U31",
+   "status": "ok",
+   "size": 224255
+  },
+  {
+   "dir": "v1",
+   "file": "TPS7A2033_ldo.pdf",
+   "lcsc": "C2862740",
+   "mpn": "TPS7A2033PDBVR",
+   "maker": "TI",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e9493c53ea71c523359aed2b3e8071a4.pdf?productCode=C2862740",
+   "note": "U20",
+   "status": "ok",
+   "size": 9283143
+  },
+  {
+   "dir": "v1",
+   "file": "XC6206P332MR_ldo-alt.pdf",
+   "lcsc": "C5446",
+   "mpn": "XC6206P332MR-G",
+   "maker": "TOREX",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/221c990eb3a74b8a8233f22168ce0d59.pdf?productCode=C5446",
+   "note": "U20 alternative",
+   "status": "ok",
+   "size": 1049127
+  },
+  {
+   "dir": "v1",
+   "file": "BAV99_diode.pdf",
+   "lcsc": "C2500",
+   "mpn": "BAV99,215",
+   "maker": "Nexperia",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/8b7720fc960f8626e375ebd15030b1eb.pdf?productCode=C2500",
+   "note": "D1-D4",
+   "status": "ok",
+   "size": 203011
+  },
+  {
+   "dir": "v1",
+   "file": "BAT54S_schottky.pdf",
+   "lcsc": "C47546",
+   "mpn": "BAT54S,215",
+   "maker": "Nexperia",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3fa70e0d1f2c320a83604c0e0e47ce24.pdf?productCode=C47546",
+   "note": "D5",
+   "status": "ok",
+   "size": 212253
+  },
+  {
+   "dir": "v1",
+   "file": "BAT54C_schottky.pdf",
+   "lcsc": "C2135",
+   "mpn": "BAT54C",
+   "maker": "JSCJ",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5b474f3ae31f4955b5e416442eaeaed8.pdf?productCode=C2135",
+   "note": "D11",
+   "status": "ok",
+   "size": 484946
+  },
+  {
+   "dir": "v1",
+   "file": "1N5711W_schottky.pdf",
+   "lcsc": "C154843",
+   "mpn": "1N5711W-7-F",
+   "maker": "DIODES",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1d9d0cbb989c0848bbf3209028023740.pdf?productCode=C154843",
+   "note": "D10",
+   "status": "ok",
+   "size": 602854
+  },
+  {
+   "dir": "v1",
+   "file": "SMF5.0A_tvs.pdf",
+   "lcsc": "C193402",
+   "mpn": "SMF5.0A",
+   "maker": "MDD(Microdiode Semiconductor)",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/82c461b905225ff344e885083d94bbf3.pdf?productCode=C193402",
+   "note": "D20",
+   "status": "ok",
+   "size": 4056696
+  },
+  {
+   "dir": "v1",
+   "file": "R-2512-200R-1W.pdf",
+   "lcsc": "C25474",
+   "mpn": "25121WJ0201T4E",
+   "maker": "UNI-ROYAL",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25474",
+   "note": "R1-R4",
+   "status": "ok",
+   "size": 467557
+  },
+  {
+   "dir": "v1",
+   "file": "BWSMA-KE-P001_sma.pdf",
+   "lcsc": "C496550",
+   "mpn": "BWSMA-KE-P001",
+   "maker": "BAT WIRELESS",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7c879a63da0ce2c4dfeca5bcba605d6f.pdf?productCode=C496550",
+   "note": "J1-J4",
+   "status": "ok",
+   "size": 7411435
+  },
+  {
+   "dir": "v1",
+   "file": "TYPE-C-31-M-12_usb-c.pdf",
+   "lcsc": "C165948",
+   "mpn": "TYPE-C-31-M-12",
+   "maker": "Korean Hroparts Elec",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9e56b777c022540fcce7c7f67825f55e.pdf?productCode=C165948",
+   "note": "J6",
+   "status": "ok",
+   "size": 118176
+  },
+  {
+   "dir": "v1",
+   "file": "tactile-switch_boot.pdf",
+   "lcsc": "C221895",
+   "mpn": "PTS810SJG250SMTRLFS",
+   "maker": "C\\u0026K",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9ac992ed606e32e1a05ee92be38006dd.pdf?productCode=C221895",
+   "note": "SW1",
+   "status": "ok",
+   "size": 164881
+  },
+  {
+   "dir": "sdr-v2",
+   "file": "ADC3544_14b-125MSPS.pdf",
+   "lcsc": "",
+   "mpn": "",
+   "maker": "",
+   "url": "https://www.ti.com/lit/ds/symlink/adc3544.pdf",
+   "note": "ADC, option B",
+   "status": "ok",
+   "size": 3589387
+  },
+  {
+   "dir": "sdr-v2",
+   "file": "ADC354x_14b-10-65MSPS.pdf",
+   "lcsc": "",
+   "mpn": "",
+   "maker": "",
+   "url": "https://www.ti.com/lit/ds/symlink/adc3543.pdf",
+   "note": "ADC3543 sibling",
+   "status": "ok",
+   "size": 5489168
+  },
+  {
+   "dir": "sdr-v2",
+   "file": "CH32V307_datasheet.pdf",
+   "lcsc": "C2943979",
+   "mpn": "CH32V307VCT6",
+   "maker": "WCH",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3feba115063060d9c6ef679ef3dd19d6.pdf?productCode=C2943979",
+   "note": "MCU, DVP + USB HS",
+   "status": "ok",
+   "size": 1957115
+  },
+  {
+   "dir": "sdr-v2",
+   "file": "MS5351M_clock-gen.pdf",
+   "lcsc": "C1509083",
+   "mpn": "MS5351M",
+   "maker": "Hangzhou Ruimeng Tech",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/bfbb2b0c60ab819dfc29c40151b23f59.pdf?productCode=C1509083",
+   "note": "LO, option A",
+   "status": "ok",
+   "size": 576692
+  },
+  {
+   "dir": "sdr-v2",
+   "file": "PCM1808_audio-adc.pdf",
+   "lcsc": "C55513",
+   "mpn": "PCM1808PWR",
+   "maker": "TI",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/123fc00b1e2e42d784540e014c38fb88.pdf?productCode=C55513",
+   "note": "I/Q ADC, option A",
+   "status": "ok",
+   "size": 851379
+  },
+  {
+   "dir": "sdr-v2",
+   "file": "iCE40UP5K_fpga.pdf",
+   "lcsc": "C2678152",
+   "mpn": "ICE40UP5K-SG48I",
+   "maker": "Lattice",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f14b644eaa3b74549b67f249915d3a0c.pdf?productCode=C2678152",
+   "note": "glue, option B2",
+   "status": "ok",
+   "size": 2678009
+  },
+  {
+   "dir": "sdr-v2",
+   "file": "FT232H_usb-fifo.pdf",
+   "lcsc": "C51997",
+   "mpn": "FT232HL-REEL",
+   "maker": "FTDI",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/399319f3264f4fe2b32da5617add55e3.pdf?productCode=C51997",
+   "note": "USB FIFO, option B2",
+   "status": "ok",
+   "size": 1859443
+  },
+  {
+   "dir": "sdr-v2",
+   "file": "CTS-634-122.88MHz_xo.pdf",
+   "lcsc": "C2014652",
+   "mpn": "634L12283C2T",
+   "maker": "CTS",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e45586b73a94dd9575d7dfeaf95158b6.pdf?productCode=C2014652",
+   "note": "ADC clock candidate",
+   "status": "ok",
+   "size": 745886
+  },
+  {
+   "dir": "sdr-v2",
+   "file": "PE4312_step-attenuator.pdf",
+   "lcsc": "",
+   "mpn": "",
+   "maker": "",
+   "url": "https://www.psemi.com/pdf/datasheets/pe4312ds.pdf",
+   "note": "front end",
+   "status": "ok",
+   "size": 2618097
+  },
+  {
+   "dir": "sdr-v2",
+   "file": "CH32V30x_reference-manual.pdf",
+   "lcsc": "",
+   "mpn": "",
+   "maker": "",
+   "url": "https://radel.ru/upload/iblock/308/ep6986b5nd94bt1ktv4cuzf4qxky366s.PDF",
+   "note": "CH32FV2x_V3xRM-EN V2.2 (mirror; WCH serves it only through its web app): DVP, USBHS",
+   "status": "ok",
+   "size": 7771502
+  },
+  {
+   "dir": "sdr-v2",
+   "file": "Si5351A-B_clock-gen.pdf",
+   "lcsc": "",
+   "mpn": "",
+   "maker": "",
+   "url": "https://www.skyworksinc.com/-/media/Skyworks/SL/documents/public/data-sheets/Si5351-B.pdf",
+   "note": "MS5351M is a drop-in; register-compatible",
+   "status": "ok",
+   "size": 1531002
+  },
+  {
+   "dir": "sdr-v2",
+   "file": "AN619_Si5351-register-map.pdf",
+   "lcsc": "",
+   "mpn": "",
+   "maker": "",
+   "url": "https://www.skyworksinc.com/-/media/Skyworks/SL/documents/public/application-notes/AN619.pdf",
+   "note": "Si5351/MS5351M register programming",
+   "status": "ok",
+   "size": 1189762
+  }
+ ]
+}
