@@ -146,6 +146,10 @@ Coupler itself (real effects, not measurement errors):
 - Record a probe baseline: S21 with the red clip lifted a few mm from
   pad 4, in both A and B, to show how much of the leakage is the probe.
 - Note the NanoVNA firmware version and cable lengths.
+- Use a second 50 Ω termination: the 50 W dummy load (SO-239) through a
+  PL-259 to SMA adapter. Check its S11 on the NanoVNA first, up to
+  54 MHz. Use it as the DUT far-end termination and for ISOLN, not as
+  the calibration LOAD standard.
 
 #### Results
 
