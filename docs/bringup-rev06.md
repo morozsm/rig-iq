@@ -31,8 +31,7 @@ Notes:
 |---|---|---|
 | NanoVNA-H, 2.8" screen | S11/S21, 1.8–54 MHz | firmware version: TBD |
 | SMA cal kit: OPEN, SHORT, LOAD (male) | calibration; LOAD also terminates the far port of the DUT | stock NanoVNA kit |
-| SMA cable from PORT1 | drive the through line (ANT or RADIO SMA) | stock ≈20 cm; calibration reference plane is at its end |
-| SMA female–female barrel | THRU standard (PORT1 cable → PORT2) | stock kit |
+| SMA cable from PORT1 | drive the through line (ANT or RADIO SMA); THRU standard | stock ≈20 cm; calibration reference plane is at its end |
 | SMA–BNC adapter on PORT2 | interface for the probe | |
 | BNC-to-alligator clip lead | probe on T1 pad 4 (red, TAP) and pad 3 (black, GND) | length TBD; not de-embedded |
 
@@ -49,7 +48,8 @@ the TX test.
    - OPEN, SHORT and LOAD on the end of the PORT1 cable.
    - ISOLN: LOAD on the PORT1 cable, clip lead on PORT2 with the clips
      apart.
-   - THRU: PORT1 cable to PORT2 through the barrel, clip lead removed.
+   - THRU: the PORT1 cable screwed straight into PORT2 (no adapter),
+     clip lead removed.
    - DONE, then save to slot 4. Slots 0–3 hold the full-span
      calibrations; slot 0 loads at power-on.
    - Calibration check: LOAD reads 50.4 + j2.7 Ω, S11 ≈ −31 dB.
