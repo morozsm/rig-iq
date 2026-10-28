@@ -87,10 +87,10 @@ Probe and fixture:
   term that mostly hurts measurement B, so directivity probably reads
   *worse* than the board alone at the top of the band. The rising B
   trace (≈3–4 dB/octave) fits this.
-- **Clip contact.** Alligator clips on a small pad can make intermittent
-  contact. The flat A trace and the smooth phase argue against a
-  floating clip, which would show a trace rising ≈6 dB/octave. A
-  lift-off test is still the definitive check.
+- **Clip contact (checked).** Alligator clips on a small pad can make
+  intermittent contact. Ruled out here: the wiggle and lift-off tests
+  were done, and the A trace is flat with a smooth phase. A floating
+  clip would show a trace rising ≈6 dB/octave.
 - **Clip lead outside the calibration.** THRU was taken without the clip
   lead, so its loss and phase are not calibrated out. At HF this is
   probably a few tenths of a dB on the absolute level. It does not
