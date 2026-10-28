@@ -12,3 +12,6 @@ kicad/**/.kicad-mcp/
 .DS_Store
 __pycache__/
 ~*.lck
+
+# Third-party sources cloned locally (ch32fun)
+third_party/

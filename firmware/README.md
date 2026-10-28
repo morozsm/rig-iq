@@ -1,9 +1,8 @@
 # Rig IQ firmware (CH32X035)
 
-Target: WCH CH32X035F7P6 (schematic rev 0.6). The ATtiny202 prototype
-firmware was retired when the board moved to a USB-capable MCU; the
-hardware-independent control logic (`src/rigiq_logic.c`) is kept and
-host-tested.
+Target: WCH CH32X035F7P6 (schematic rev 0.6). The hardware-independent
+control logic (`src/rigiq_logic.c`) is host-tested; `src/main.c` and
+`src/hal.{c,h}` run it on the MCU (bring-up firmware, no USB yet).
 
 ## Safety model
 
@@ -42,14 +41,67 @@ That is safe: the MCU pins stay high-Z, the pull-downs keep the switch
 isolated and the TX detector still works; only the hang timer and USB
 status are missing until the next power cycle on a normal port.
 
+## Bring-up firmware (CH32X035F7P6)
+
+`src/main.c` + `src/hal.{c,h}` drive the PE42540 RF switch from the RF-sense
+comparator, using the hardware-independent logic in `src/rigiq_logic.c`
+(unit-tested on the host). Runtime support (startup, vector table, register
+headers) comes from [ch32fun](https://github.com/cnlohr/ch32fun).
+
+What it does:
+
+- Runs from the 48 MHz HSI. PA1 and PA2 are driven LOW first thing in `main()`.
+- PA0 (CMP_N, floating input, LOW = TX) is polled continuously; the result goes
+  through `rigiq_step()` and is written to PA1 (MCU_CTL1, RF3, coupler TAP ->
+  SDR) and PA2 (MCU_CTL2, RF2, RX antenna -> SDR). The two outputs are updated in
+  one BSHR write and are never both high. NONE = both low (SDR isolated).
+- PA5 (CFG_CW) and PC1 (CFG_RX) are inputs with pull-up, read once at startup
+  (jumper to GND = closed = true) into `rigiq_make_cfg(cw_hang, rx_ant)`.
+- Tick: SysTick at HCLK/1 (48 MHz), auto-reload at 46875 counts, interrupt at
+  1024 Hz incrementing a `volatile uint16_t`.
+- IWDG, prescaler /32, reload 400: about 320 ms nominal with a 40 kHz LSI. It is
+  fed once per main-loop pass. Isolation on TX stays a hardware function; a
+  watchdog reset restarts the logic in the "TX just ended" state.
+- PC16..PC19 (USB D-/D+, SWDIO/SWCLK) and PC10/PC11 are never configured. No USB
+  stack. All other pins stay at their reset default.
+
+### Build
+
+Toolchain: GNU RISC-V bare-metal GCC plus picolibc headers (Ubuntu 24.04:
+`apt-get install gcc-riscv64-unknown-elf picolibc-riscv64-unknown-elf`,
+GCC 13.2.0). Another prefix works with `make fw PREFIX=riscv-none-elf`; set
+`LIBC_INC=` if the libc headers live elsewhere.
+
+```sh
+# from the repository root
+git clone https://github.com/cnlohr/ch32fun.git third_party/ch32fun
+git -C third_party/ch32fun checkout 84799bb3ae73cf7c7e54a7126dbb21b12de6eab2
+
+cd firmware
+make test   # host unit tests
+make fw     # build/rigiq.elf, build/rigiq.bin, build/rigiq.map
+```
+
+Use another ch32fun checkout with `make fw CH32FUN=/path/to/ch32fun`.
+
+### Flash
+
+Install [wchisp](https://github.com/ch32-rs/wchisp). Connect USB, hold the BOOT
+button while powering up or pressing reset (the MCU enters the ROM bootloader),
+then:
+
+```sh
+make flash      # runs: wchisp flash build/rigiq.bin
+```
+
+Release BOOT and reset the board afterwards. This firmware has no USB
+functions, so re-enter the bootloader with BOOT for every re-flash.
+
 ## To do
 
-- CH32X035 HAL: GPIO, SysTick tick, IWDG watchdog, internal pull-ups.
 - USB CDC: status (TX, selected input), configuration, power readings.
 - Power meter: ADC on DET_DIV, per-unit calibration table (diode
   detector is non-linear below ~1 W), average and PEP.
-- Toolchain: GCC RISC-V + WCH EVT/ch32fun; flashing via wchisp (USB ISP)
-  or WCH-LinkE (SWD).
 
 ```
 make test   # host unit tests of src/rigiq_logic.c
