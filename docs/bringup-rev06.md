@@ -25,13 +25,129 @@ Notes:
 
 ### NanoVNA-H measurement
 
-Setup:
+#### Equipment
 
-- NanoVNA-H 2.8", 1.8–54 MHz, 101 points, SOLT + isolation + thru
-  calibration saved to slot 4
-- Port 2 connects to T1 pad 4 (TAP) and pad 3 (GND) through an SMA-BNC
-  adapter and a clip lead
-- The board is unpowered, so U1 sits in its default (unpowered) state
+| Item | Use | Notes |
+|---|---|---|
+| NanoVNA-H, 2.8" screen | S11/S21, 1.8–54 MHz | firmware version: TBD |
+| SMA cal kit: OPEN, SHORT, LOAD (male) | calibration; LOAD also terminates the far port of the DUT | stock NanoVNA kit |
+| SMA cable from PORT1 | drive the through line (ANT or RADIO SMA) | stock ≈20 cm; calibration reference plane is at its end |
+| SMA female–female barrel | THRU standard (PORT1 cable → PORT2) | stock kit |
+| SMA–BNC adapter on PORT2 | interface for the probe | |
+| BNC-to-alligator clip lead | probe on T1 pad 4 (red, TAP) and pad 3 (black, GND) | length TBD; not de-embedded |
+
+Not used: the 50 W dummy load and the SMA attenuator. They are kept for
+the TX test.
+
+#### Method
+
+1. **Range first.** Set the sweep to START 1.8 MHz, STOP 54 MHz, 101
+   points, IF BW 1 kHz, before calibrating. A first attempt calibrated
+   over the default 50 kHz–900 MHz sweep. With 101 points that leaves
+   about six points inside HF, so it was discarded.
+2. **Calibrate.** CAL → RESET → CALIBRATE:
+   - OPEN, SHORT and LOAD on the end of the PORT1 cable.
+   - ISOLN: LOAD on the PORT1 cable, clip lead on PORT2 with the clips
+     apart.
+   - THRU: PORT1 cable to PORT2 through the barrel, clip lead removed.
+   - DONE, then save to slot 4. Slots 0–3 hold the full-span
+     calibrations; slot 0 loads at power-on.
+   - Calibration check: LOAD reads 50.4 + j2.7 Ω, S11 ≈ −31 dB.
+3. **Probe.** Refit the clip lead on PORT2: red clip to T1 pad 4 (TAP),
+   black clip to T1 pad 3 (GND). Clip on bare solder, keep the clips
+   apart (pads are 6.4 mm apart), and route the lead away from the
+   through line where possible.
+4. **Contact check.** Wiggle the red clip; the trace must not jump. Lift
+   the red clip; S21 must drop by ≥ 20 dB. A floating clip shows up as a
+   trace rising with frequency (capacitive pickup), not a flat one.
+5. **Measurement A** (antenna → radio, the RX sample direction). PORT1
+   cable to ANT SMA, LOAD on RADIO SMA. Record S21 (LOGMAG, PHASE) and
+   S11 (LOGMAG, Smith) and photograph the screen.
+6. **Measurement B** (radio → antenna, the TX direction). Swap: PORT1
+   cable to RADIO, LOAD on ANT. Do not touch the clips between A and B.
+   Record the same traces.
+7. **Directivity** = S21(A) − S21(B) at each frequency.
+8. **Readout.** Use marker M1 at 54 MHz for the exact values. The 1.8 MHz
+   values were read off the 10 dB/div grid in the screen photos (±2 dB).
+
+The board is unpowered throughout, so U1 (PE42540) sits in its
+unpowered state.
+
+#### Possible sources of error (presumed, not verified)
+
+None of these has been isolated by a separate measurement yet. They are
+our best explanations, and each is labelled with how it probably shifts
+the result.
+
+Probe and fixture:
+
+- **Clip lead pickup (main suspect for the 6 m drop).** The lead is not
+  de-embedded. Its loop over the through line couples capacitively and
+  inductively, and that coupling grows with frequency. It adds a leakage
+  term that mostly hurts measurement B, so directivity probably reads
+  *worse* than the board alone at the top of the band. The rising B
+  trace (≈3–4 dB/octave) fits this.
+- **Clip contact.** Alligator clips on a small pad can make intermittent
+  contact. The flat A trace and the smooth phase argue against a
+  floating clip, which would show a trace rising ≈6 dB/octave. A
+  lift-off test is still the definitive check.
+- **Clip lead outside the calibration.** THRU was taken without the clip
+  lead, so its loss and phase are not calibrated out. At HF this is
+  probably a few tenths of a dB on the absolute level. It does not
+  affect A − B, because both use the same lead.
+
+Load on TAP:
+
+- **TAP is not a defined 50 Ω port.** It sees the VNA's 50 Ω in parallel
+  with the T2 winding and the unpowered U1. That probably explains why
+  coupling reads −26…−28 dB instead of the textbook −20 dB for N = 10.
+  It may also shift the balance between the current and voltage samples,
+  and so the directivity.
+- **U1 unpowered.** The PE42540 RF ports are in an undefined state
+  without supply. The coupler's termination will differ once the board
+  is powered and U1 selects the SDR port.
+
+Calibration and instrument:
+
+- **Isolation standard.** ISOLN was taken with the clip lead open on
+  PORT2, not with a second 50 Ω load. NanoVNA-H isolation is about
+  −70…−80 dB on HF, far below the −47…−61 dB measured in B, so the
+  effect is probably negligible.
+- **Instrument floor.** The NanoVNA-H S21 floor on HF is roughly
+  −70…−80 dB. The deepest B value (≈ −61 dB at 1.8 MHz) is only about
+  10–15 dB above it, so a better coupler null at the low end would not
+  be resolved, and directivity there may be understated.
+
+Readout:
+
+- **Values read from photos.** Only the 54 MHz values are exact (marker
+  M1). The 1.8 MHz values were read off the 10 dB/div grid on a photo
+  taken at an angle: ±2 dB, with parallax. An earlier quick read gave
+  −29 dB instead of −25.5 dB for A at 1.8 MHz.
+- **Point density.** 101 points over 1.8–54 MHz is about 0.5 MHz per
+  step. Enough for these broadband traces, not for narrow features.
+
+Coupler itself (real effects, not measurement errors):
+
+- **Directivity falls with frequency.** The inter-winding capacitance of
+  the 10-turn secondaries on FT50-43, and the T1/T2 phase error, both
+  grow with frequency. A share of the 6 m drop is probably real.
+- **Braid grounding.** The braid is grounded at side A only (pad 5).
+  Its layout relative to the through line affects capacitive coupling.
+  A different dress of the coax could move 6 m directivity by a few dB.
+
+#### For a publishable measurement
+
+- Solder an SMA pigtail (RG-316, short) to TAP/GND instead of the clip
+  lead. Better still, measure at the SDR SMA with the board powered and
+  U1 switched to the SDR port.
+- Export Touchstone files (NanoVNA-Saver over USB) for A and B. Plot full
+  curves and directivity per band: 1.8, 3.5, 7, 14, 21, 28 and 50 MHz.
+- Record a probe baseline: S21 with the red clip lifted a few mm from
+  pad 4, in both A and B, to show how much of the leakage is the probe.
+- Note the NanoVNA firmware version and cable lengths.
+
+#### Results
 
 ![Coupler directivity](img/coupler-directivity.svg)
 
