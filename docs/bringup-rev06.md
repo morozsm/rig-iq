@@ -180,10 +180,27 @@ Result: **PASS** on HF; 6 m is borderline against the ≥ 20 dB criterion.
   of it is the probe, so the board alone is probably slightly better.
 - **Through-line match.** Clean: SWR ≈ 1.07 at 54 MHz.
 
+### First power-up and flashing (2026-10-27, evening)
+
+- [x] USB-C from a charger through a USB tester: current below the
+      tester's resolution (blank MCU + power LED ≈ 0.6 mA)
+- [x] LED2 (power) on, LED1 (TX) off at idle
+- [x] 3V3 at J7 pin 1: 3.296 V
+- [x] USB ISP: BOOT held at plug-in, `wchisp info` on macOS reports
+      CH32X035F7P6 (48 KiB), bootloader 02.60, flash unprotected,
+      UID CD-AB-52-5E-A2-BD-C1-C7. The first attempt was missed (BOOT
+      released too early or the macOS accessory prompt); hold BOOT 2–3 s
+      after plugging in. The ROM bootloader times out after a while
+      without traffic
+- [x] Bring-up firmware (`firmware/`, commit 2194a41) flashed with
+      `wchisp flash`: 1024 bytes written, verify OK, device reset into
+      the application
+- [ ] Functional check of the firmware: NanoVNA P1 → ANT, P2 → SDR SMA,
+      50 Ω on RADIO. Expect S21 ≈ −26…−30 dB (TAP selected after the
+      200 ms hang); unplug USB → S21 drops (switch unpowered, isolated)
+
 ### Next
 
-- [ ] First power-up on USB-C: check 3.3 V, WCH ISP enumeration in BOOT
-- [ ] Test firmware: hold U1 on TAP → SDR (PA1) except on TX
 - [ ] VNA through the SDR port (switch powered), through-line insertion loss
 - [ ] TX test with IC-7300 into a 50 W dummy load. Never put the NanoVNA
       or the RTL-SDR on a port that carries TX; use the attenuator on the

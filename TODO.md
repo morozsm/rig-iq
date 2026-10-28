@@ -28,7 +28,7 @@
 - [x] Verify U30 package on received boards: TSSOP-20 confirmed (2026-10-27)
 - [x] Bring-up: T1/T2 wound and fitted, NanoVNA polarity check passed
       (2026-10-27, `docs/bringup-rev06.md`)
-- [ ] First power-up on USB-C (`docs/bringup-rev06.md`, Next)
+- [x] First power-up on USB-C and flashing (2026-10-27, `docs/bringup-rev06.md`)
 - [ ] Wind one tandem-match coupler (N = 10) on FT50-43 (baseline; FT37-43
       only as an optional experiment); measure with
       NanoVNA: coupling, directivity, through-line SWR/insertion loss,
