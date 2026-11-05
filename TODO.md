@@ -69,12 +69,15 @@
 
 ## Next board revision
 
-- [ ] PTT/SEND input (priority raised 2026-11-05): isolate the SDR while
-      PTT is pressed, independent of RF level. Silent SSB TX stays below
-      the comparator threshold, so the SDR stays on the coupler and sees
-      the radio's residual carrier reflected from the antenna (≈S9+20 on
-      the RSPdx). IC-7300 ACC SEND is pulled to ground on TX. Keep the
-      comparator as the backup path
+- [ ] Optional PTT/SEND input (keep RF sensing as the primary, cable-free
+      path; rig-iq must work with no wiring to the radio). Silent SSB TX
+      stays below the comparator threshold, so the SDR stays on the coupler
+      and sees the radio's residual carrier reflected from the antenna
+      (≈S9+20 on the RSPdx, ≈−53 dBm). That is harmless for the RSPdx and
+      matters only for fragile SDRs at very low power with a poor SWR. If
+      fitted, use it as an extra isolation source, OR-ed with CMP_N. The
+      cable-free alternative: RigStation already knows TX state over CAT
+      and could send "TX" to rig-iq over USB CDC (firmware forces RIGIQ_SEL_NONE)
 - [ ] T2 core for 100 W continuous (see "Build and measure")
 
 ## Firmware (CH32X035)
