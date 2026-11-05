@@ -365,6 +365,12 @@ the RSPdx. IC-7300 at 5 W.
   | SDR cable on the board, TX into the antenna | **yes** |
   | SDR cable on the board, TX into the dummy load | no: clean carrier + modulation |
 
+  Into the dummy load, the own carrier on the RSPdx is S8, SNR 43 dB:
+  ≈−79 dBm at the RSPdx, ≈−59 dBm at the SDR port behind the 20 dB
+  attenuator. Against +37 dBm on the line, that is ≈96 dB board isolation
+  during TX. It is still an upper bound on leakage, because the dummy
+  load and its coax may radiate a little.
+
   Conclusion: common-mode RF from the radiating antenna gets into the
   RSPdx. It travels on the feedline shields and board ground, into the
   SDR cable shield, then the RSPdx case and USB. Neither the switch nor
