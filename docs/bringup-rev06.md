@@ -393,6 +393,9 @@ the RSPdx. IC-7300 at 5 W.
     than many clip-ons.
   - At 5 W with both ferrites into the antenna, the waterfall shows only
     the own FM carrier: no haze, no comb.
+  - At 50 W with both ferrites into the antenna: no broadband haze. The
+    ≈70 kHz comb is present but weak, plus one faint full-width line at
+    unkey (a switching or radio transient; cosmetic).
 
   Installation recommendation: a ferrite (HF material, e.g. Fair-Rite
   31, 2–3 turns) on the SDR cable at the SDR end.
