@@ -210,6 +210,8 @@ open, bring-up firmware (commit 2194a41).
 | Powered, A (antenna → radio) | P1 on ANT, 50 Ω on RADIO | −21.05 dB | flat, ≈ −21 dB |
 | Powered, B (radio → antenna, TX) | P1 on RADIO, 50 Ω on ANT | −52.97 dB | ≈ −53…−55 dB |
 | **Directivity (A − B)** | | **≈ 32 dB** | **≈ 32–33 dB, flat** |
+| USB unplugged again, A | P1 on ANT, 50 Ω on RADIO | −36.83 dB | back to the unpowered level |
+| USB unplugged, B | P1 on RADIO, 50 Ω on ANT | −73.2 dB | at the NanoVNA noise floor |
 | Through line S11 | | −28.8…−29.2 dB, 52.2–52.5 + j2.7 Ω | |
 
 Findings:
