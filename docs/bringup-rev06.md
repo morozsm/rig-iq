@@ -367,8 +367,7 @@ the RSPdx. IC-7300 at 5 W.
 
   Into the dummy load, the own carrier on the RSPdx is S8, SNR 43 dB:
   ≈−79 dBm at the RSPdx, ≈−59 dBm at the SDR port behind the 20 dB
-  attenuator. Against +37 dBm on the line, that is ≈96 dB board isolation
-  during TX. It is still an upper bound on leakage, because the dummy
+  attenuator. (Recorded as 5 W; the run was actually at 50 W, see below.) It is still an upper bound on leakage, because the dummy
   load and its coax may radiate a little.
 
   Conclusion: common-mode RF from the radiating antenna gets into the
@@ -377,7 +376,26 @@ the RSPdx. IC-7300 at 5 W.
   the coupler causes it. It is an installation issue: fix it with a
   clip-on ferrite/choke on the SDR cable and the RSPdx USB cable, a
   metal case for the board, and station grounding. It disappears with
-  the receiver inside rig-iq. To do: confirm with ferrites.
+  the receiver inside rig-iq.
+
+  Confirmed with clip-on ferrites. Note: the broadband/comb runs above
+  were at 50 W, not 5 W, because RF POWER was left at 50 W after the power
+  steps. With 50 W into the dummy load, the own carrier reads S8 →
+  ≈−59 dBm at the SDR port vs +47 dBm on the line: **≈106 dB TX
+  isolation** (upper bound on board leakage).
+
+  - One ferrite on the SDR cable at the RSPdx removed the broadband haze
+    at 50 W. The ≈70 kHz comb remained; it is RSPdx/radio-related, also
+    seen with the RSPdx input terminated.
+  - A second ferrite (on the RSPdx USB cable) made it worse at 50 W:
+    common-mode currents redistributed. The first ferrite does most of the
+    work; several turns through one core on the SDR cable work better
+    than many clip-ons.
+  - At 5 W with both ferrites into the antenna, the waterfall shows only
+    the own FM carrier: no haze, no comb.
+
+  Installation recommendation: a ferrite (HF material, e.g. Fair-Rite
+  31, 2–3 turns) on the SDR cable at the SDR end.
 - **Not harmful at this level.** Overload in SDRconnect came from high
   RSPdx gain. But it shows a gap: RF sensing cannot see "PTT pressed,
   almost no RF". Worst case: power just below the threshold with a poor
