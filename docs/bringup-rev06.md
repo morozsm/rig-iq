@@ -325,6 +325,21 @@ the RSPdx. IC-7300 at 5 W.
   is sampled in the coupler's forward direction (−21 dB). With speech,
   the comparator trips and the level drops to ≈S7. Pauses longer than the
   200 ms hang reconnect the SDR.
+- **Where the TX signal on the RSPdx comes from** (FM, 5 W, antenna,
+  same frequency; RSPdx S-meter and SNR):
+
+  | RSPdx input | Level | SNR |
+  |---|---|---|
+  | 50 Ω load on the RSPdx input | S6 | 31 dB |
+  | SDR cable, far end open (board not connected) | ≈S9 | 40–41 dB |
+  | SDR cable on the board's SDR port | S9 | 42 dB |
+
+  The board adds only ≈1–2 dB over what the cable picks up from the air.
+  The ≈90–100 dB "isolation" figure is limited by stray pickup in the
+  shack (5 W radiated from a nearby antenna); the board's own leakage is
+  lower. A true number needs a shielded setup: the board in its case,
+  double-shielded coax, ferrites on the RSPdx USB cable, or the dummy
+  load instead of the antenna.
 - **Not harmful at this level.** Overload in SDRconnect came from high
   RSPdx gain. But it shows a gap: RF sensing cannot see "PTT pressed,
   almost no RF". Worst case: power just below the threshold with a poor
