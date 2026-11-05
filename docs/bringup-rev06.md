@@ -340,6 +340,18 @@ the RSPdx. IC-7300 at 5 W.
   lower. A true number needs a shielded setup: the board in its case,
   double-shielded coax, ferrites on the RSPdx USB cable, or the dummy
   load instead of the antenna.
+- **Power steps, FM, antenna, RSPdx behind a 20 dB attenuator**
+  (SDRconnect gain unchanged, AGC on):
+
+  | TX power | RSPdx level | SNR | LED1 | Overload |
+  |---|---|---|---|---|
+  | 5 W | S9 | 42 dB | on | no |
+  | 25 W | S9+0 | 44 dB | on | no |
+  | 50 W | S9+4 | 46 dB | on | no |
+
+  The level rises much less than the power (+10 dB power → +4 dB),
+  probably because of AGC. No overload at 50 W; most of the signal is
+  stray pickup (see the table above).
 - **Not harmful at this level.** Overload in SDRconnect came from high
   RSPdx gain. But it shows a gap: RF sensing cannot see "PTT pressed,
   almost no RF". Worst case: power just below the threshold with a poor
