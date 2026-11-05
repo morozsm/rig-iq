@@ -33,6 +33,15 @@
       only as an optional experiment); measure with
       NanoVNA: coupling, directivity, through-line SWR/insertion loss,
       1.8–54 MHz
+- [ ] Primary conductor experiment (RG-316 prep is the slow, fiddly step):
+      wind one T1/T2 pair with each option and repeat the A/B directivity
+      measurement (`docs/bringup-rev06.md`), IFBW ≤ 100 Hz:
+      1. RG-316 (baseline, measured 2026-10-27)
+      2. Hand-formable .086" coax (RG-405 class, tin-soaked braid: cuts
+         clean, no loose strands), e.g. Micro-Coax UT-085C-FORM,
+         Huber+Suhner SUCOFORM_86_CU (84084633); quickest source: cut an
+         SMA–SMA .086" hand-formable jumper
+      3. Bare PTFE-insulated wire, no shield (expect lower 6 m directivity)
 - [ ] Check core heating at 100 W carrier (FT50-43). There is no drop-in
       larger core: if FT50-43 runs hot, the board and case need a revision
 
