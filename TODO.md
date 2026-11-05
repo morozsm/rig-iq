@@ -67,10 +67,20 @@
 - [x] Rev 0.6 review fixes: DET_DIV on PA4 (ADC errata), 100k MCU drive,
       RX ANT DC block, 4 W FWD termination, EP windowpane paste, CPL rotations
 
+## Next board revision
+
+- [ ] PTT/SEND input (priority raised 2026-11-05): isolate the SDR while
+      PTT is pressed, independent of RF level. Silent SSB TX stays below
+      the comparator threshold, so the SDR stays on the coupler and sees
+      the radio's residual carrier reflected from the antenna (≈S9+20 on
+      the RSPdx). IC-7300 ACC SEND is pulled to ground on TX. Keep the
+      comparator as the backup path
+- [ ] T2 core for 100 W continuous (see "Build and measure")
+
 ## Firmware (CH32X035)
 
-- [ ] Minimal: GPIO, tick, watchdog, hang timer, input select (port of
-      `firmware/src/rigiq_logic.c`)
+- [x] Minimal: GPIO, tick, watchdog, hang timer, input select (port of
+      `firmware/src/rigiq_logic.c`); flashed and verified 2026-11-05
 - [ ] USB CDC: status, configuration, forward power
 - [ ] Power meter calibration (per unit) and PEP/average
 
