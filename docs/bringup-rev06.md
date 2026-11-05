@@ -218,6 +218,8 @@ Through line, board powered, P1 on ANT, P2 on RADIO (S21 at 1 dB/div):
 insertion loss ≈ 0.1 dB at 1.8 MHz rising to 0.16 dB at 54 MHz; S11
 −32.0 dB, 50.73 + j2.43 Ω at 54 MHz (far end terminated by the VNA port).
 
+Spreadsheet with all values and formulas: `docs/measurements/2026-11-05-nanovna-bringup.xlsx`.
+
 Findings:
 
 - **Through line is nearly transparent.** 0.1–0.16 dB, which includes
