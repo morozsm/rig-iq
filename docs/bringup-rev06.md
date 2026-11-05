@@ -331,8 +331,10 @@ the RSPdx. IC-7300 at 5 W.
   antenna SWR.
 - **Action:** add a PTT/SEND input (IC-7300 ACC SEND is pulled to
   ground on TX). Isolate the SDR on PTT, and keep the comparator as the
-  independent backup. To confirm the reflection path, repeat the silent
-  USB TX into the dummy load: the level should drop by tens of dB.
+  independent backup. Confirmed: silent USB TX into the dummy load
+  gives a much weaker signal on the RSPdx than into the antenna. What
+  remains is the coupler's reverse leakage (≈−53 dB) plus the load's
+  own SWR ≈1.1–1.3.
 
 ### Next
 
