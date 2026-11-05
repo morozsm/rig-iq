@@ -195,13 +195,42 @@ Result: **PASS** on HF; 6 m is borderline against the ≥ 20 dB criterion.
 - [x] Bring-up firmware (`firmware/`, commit 2194a41) flashed with
       `wchisp flash`: 1024 bytes written, verify OK, device reset into
       the application
-- [ ] Functional check of the firmware: NanoVNA P1 → ANT, P2 → SDR SMA,
-      50 Ω on RADIO. Expect S21 ≈ −26…−30 dB (TAP selected after the
-      200 ms hang); unplug USB → S21 drops (switch unpowered, isolated)
+- [x] Functional check of the firmware: done 2026-11-05, see below
+
+## 2026-11-05: firmware functional check, directivity at the SDR port
+
+Setup: NanoVNA-H, calibration slot 4, 1.8–54 MHz, IFBW 100 Hz, 101
+points. P2 on the SDR SMA through a plain SMA cable (no clip lead), 50 Ω
+on the far end of the through line. Board powered from USB, JP1/JP2
+open, bring-up firmware (commit 2194a41).
+
+| Measurement | Connection | S21 at SDR, 54 MHz | Across 1.8–54 MHz |
+|---|---|---|---|
+| Board unpowered | P1 on ANT, 50 Ω on RADIO | −36.8 dB | flat |
+| Powered, A (antenna → radio) | P1 on ANT, 50 Ω on RADIO | −21.05 dB | flat, ≈ −21 dB |
+| Powered, B (radio → antenna, TX) | P1 on RADIO, 50 Ω on ANT | −52.97 dB | ≈ −53…−55 dB |
+| **Directivity (A − B)** | | **≈ 32 dB** | **≈ 32–33 dB, flat** |
+| Through line S11 | | −28.8…−29.2 dB, 52.2–52.5 + j2.7 Ω | |
+
+Findings:
+
+- **Firmware works.** After power-up U1 selects RF3 (coupler TAP → SDR):
+  S21 rises from −36.8 dB to −21 dB.
+- **Coupling ≈ −21 dB, flat.** This matches the design value: −20 dB for
+  N = 10, plus ≈1 dB loss in U1 and traces. The −26…−28 dB seen on
+  2026-10-27 came from probing TAP with the clip lead while the
+  unpowered U1 also loaded it.
+- **Directivity ≈ 32 dB across the whole band**, including 6 m. On
+  2026-10-27 the clip-lead probe measured ≈19 dB at 54 MHz. Most of
+  that drop was probe pickup, as suspected, not the coupler.
+- **Unpowered U1 isolates poorly.** RF leaks to the SDR port at
+  −36.8 dB, only ≈16 dB below the selected TAP. That is acceptable,
+  because on TX the board is always powered and the comparator forces
+  RF1. Still, never rely on an unpowered board to protect an SDR.
 
 ### Next
 
-- [ ] VNA through the SDR port (switch powered), through-line insertion loss
+- [ ] Through-line insertion loss (S21 ANT → RADIO, board powered)
 - [ ] TX test with IC-7300 into a 50 W dummy load. Never put the NanoVNA
       or the RTL-SDR on a port that carries TX; use the attenuator on the
       SDR port
