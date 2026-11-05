@@ -309,6 +309,31 @@ Setup: antenna → ANT, IC-7300 → RADIO, SDRplay RSPdx (Ant A/B, 50 Ω)
   waterfall should blank while LED1 is on and return ≈200 ms after
   unkey. Also compare SNR on a quiet band (10/6 m).
 
+## 2026-11-05: TX with the RSPdx on the SDR port (real antenna)
+
+Setup: as for the first panorama, plus a 10–20 dB attenuator in front of
+the RSPdx. IC-7300 at 5 W.
+
+- **FM carrier, 5 W.** LED1 on; own signal on the RSPdx ≈S7, i.e.
+  ≈−85 dBm, assuming S9 = −73 dBm. Isolation from the line (+37 dBm) to
+  the SDR port is ≈100–110 dB. Safe, and seeing one's own signal faintly
+  on the panorama is useful.
+- **USB, PTT held, no speech.** LED1 stays off: RF is below the
+  comparator threshold, so U1 keeps the coupler on the SDR, and the RSPdx
+  shows ≈S9+20 (≈−53 dBm). This is the radio's residual carrier and TX
+  noise. Part of it reflects from the antenna (not perfectly matched) and
+  is sampled in the coupler's forward direction (−21 dB). With speech,
+  the comparator trips and the level drops to ≈S7. Pauses longer than the
+  200 ms hang reconnect the SDR.
+- **Not harmful at this level.** Overload in SDRconnect came from high
+  RSPdx gain. But it shows a gap: RF sensing cannot see "PTT pressed,
+  almost no RF". Worst case: power just below the threshold with a poor
+  antenna SWR.
+- **Action:** add a PTT/SEND input (IC-7300 ACC SEND is pulled to
+  ground on TX). Isolate the SDR on PTT, and keep the comparator as the
+  independent backup. To confirm the reflection path, repeat the silent
+  USB TX into the dummy load: the level should drop by tens of dB.
+
 ### Next
 
 - [ ] TX test with IC-7300 into a 50 W dummy load. Never put the NanoVNA
