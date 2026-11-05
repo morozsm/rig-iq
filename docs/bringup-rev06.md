@@ -214,8 +214,14 @@ open, bring-up firmware (commit 2194a41).
 | USB unplugged, B | P1 on RADIO, 50 Ω on ANT | −73.2 dB | at the NanoVNA noise floor |
 | Through line S11 | | −28.8…−29.2 dB, 52.2–52.5 + j2.7 Ω | |
 
+Through line, board powered, P1 on ANT, P2 on RADIO (S21 at 1 dB/div):
+insertion loss ≈ 0.1 dB at 1.8 MHz rising to 0.16 dB at 54 MHz; S11
+−32.0 dB, 50.73 + j2.43 Ω at 54 MHz (far end terminated by the VNA port).
+
 Findings:
 
+- **Through line is nearly transparent.** 0.1–0.16 dB, which includes
+  the ≈1 % (−21 dB) tapped by the coupler, the ferrites and the SMAs.
 - **Firmware works.** After power-up U1 selects RF3 (coupler TAP → SDR):
   S21 rises from −36.8 dB to −21 dB.
 - **Coupling ≈ −21 dB, flat.** This matches the design value: −20 dB for
@@ -232,7 +238,6 @@ Findings:
 
 ### Next
 
-- [ ] Through-line insertion loss (S21 ANT → RADIO, board powered)
 - [ ] TX test with IC-7300 into a 50 W dummy load. Never put the NanoVNA
       or the RTL-SDR on a port that carries TX; use the attenuator on the
       SDR port
