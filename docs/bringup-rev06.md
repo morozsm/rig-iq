@@ -238,6 +238,63 @@ Findings:
   because on TX the board is always powered and the comparator forces
   RF1. Still, never rely on an unpowered board to protect an SDR.
 
+## 2026-11-05: TX test with IC-7300 and T2 heating
+
+Setup: IC-7300 → RADIO, ANT → 50 W dummy load (SO-239), 50 Ω cal-kit
+load on the SDR port, board on USB, bring-up firmware. FM carrier,
+14.1 MHz unless noted. Temperatures from a thermal camera on the black
+ferrite (shiny brass/chrome and tinned parts read ~38 °C from
+reflections and must be ignored), confirmed by touch.
+
+TX detection and match:
+
+- LED1 (TX) lights at every power level, down to RF POWER 0 % on the
+  IC-7300 (a fraction of a watt). Threshold ≤ the radio's minimum
+  power. To check later: no false trips from nearby stations on a real
+  antenna.
+- SWR on the radio: 1.0 at 5 W, 1.1 at 25 W, ≈1.2–1.3 at 50 W. Probably
+  dummy-load heating; to confirm, measure the load alone at 50 W.
+
+T2 heating (T1 stays at room temperature, 24 °C):
+
+| Run | Power | Start | End | Rise |
+|---|---|---|---|---|
+| Single 10 s | 50 W | 30–32 °C | 40 °C | +8…10 °C |
+| 1st 30 s | 25 W | 24 °C | 35 °C | +11 °C |
+| 30 s pause | — | 35 °C | 31 °C | −4 °C |
+| 2nd 30 s | 25 W | 31 °C | 39 °C | +8 °C |
+| 30 s pause | — | 39 °C | 32 °C | −7 °C |
+| 3rd 30 s | 25 W | 32 °C | 40 °C | +8 °C (model predicted 39–40 °C) |
+
+First-order fit:
+
+- Time constant: ≈55–65 s.
+- Steady-state rise: ≈+26 °C at 25 W.
+- Loss in T2: ≈0.5–0.65 W at 25 W, ≈1 W at 50 W. Consistent with the
+  0.16 dB through-line loss measured small-signal. Nearly all board loss
+  is in the T2 ferrite, which carries the full line voltage across
+  10 turns.
+
+Predicted steady-state core temperature at 24 °C ambient, assuming loss
+scales with power:
+
+| Continuous carrier | T2 core |
+|---|---|
+| 25 W | ≈50 °C |
+| 50 W | ≈75–80 °C |
+| 100 W (FT8, RTTY) | ≈130 °C: not acceptable (near the 43-material Curie point, enamel limit) |
+| SSB/CW at 100 W | ≈50–75 °C depending on duty cycle |
+
+Conclusion: FT50-43 for T2 is fine for SSB/CW and for continuous
+carrier up to ~25–50 W, but not for 100 W digital modes. Options for the
+next revision:
+
+- two stacked FT50-43 cores for T2;
+- FT82-43 for T2 (new footprint, taller case);
+- a lower-loss material.
+
+The board needs no change for the current bring-up.
+
 ### Next
 
 - [ ] TX test with IC-7300 into a 50 W dummy load. Never put the NanoVNA

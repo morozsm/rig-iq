@@ -42,11 +42,11 @@
          Huber+Suhner SUCOFORM_86_CU (84084633); quickest source: cut an
          SMA–SMA .086" hand-formable jumper
       3. Bare PTFE-insulated wire, no shield (expect lower 6 m directivity)
-- [ ] Check core heating at 100 W carrier (FT50-43). There is no drop-in
-      larger core: if FT50-43 runs hot, the board and case need a revision
-
-## Design
-
+- [x] Core heating (2026-11-05, `docs/bringup-rev06.md`): T2 loses ≈1 W at
+      50 W; predicted ≈50 °C at 25 W and ≈75–80 °C at 50 W continuous,
+      ≈130 °C at 100 W. Not OK for 100 W digital modes
+- [ ] T2 for 100 W continuous: compare two stacked FT50-43, FT82-43 and
+      lower-loss material (loss, coupling at 160 m, footprint)
 - [x] PCB layout v1 (docs/pcb.md), coupler on board (two standing toroids)
 - [x] Layout review (docs/pcb.md, "Layout review")
 - [ ] Check JLC rotations in the placement preview; if rails are added,
