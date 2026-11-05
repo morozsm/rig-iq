@@ -45,8 +45,19 @@
 - [x] Core heating (2026-11-05, `docs/bringup-rev06.md`): T2 loses ≈1 W at
       50 W; predicted ≈50 °C at 25 W and ≈75–80 °C at 50 W continuous,
       ≈130 °C at 100 W. Not OK for 100 W digital modes
-- [ ] T2 for 100 W continuous: compare two stacked FT50-43, FT82-43 and
-      lower-loss material (loss, coupling at 160 m, footprint)
+- [ ] T2 for 100 W continuous. Options:
+      1. Two stacked FT50-43 on the current footprint (fits: same 12.7 mm
+         height, 9.8 mm along the coax). Try first, together with the
+         hand-formable coax. Prediction: about half the core loss, ≈70 °C at
+         100 W continuous instead of ≈130 °C, double inductance; watch
+         6 m directivity (longer winding)
+      2. FT82-43 standing: new footprint, case raised by ≈5–6 mm (lid
+         height is acceptable)
+      3. FT82-43 lying flat, primary passing vertically through the board
+         (plated hole under the core centre): low profile, larger footprint
+      4. Lower-loss material (check coupling at 160 m)
+      Measure each: A/B directivity at the SDR port + 25 W heating curve
+      (3 × 30 s TX / 30 s pause)
 - [x] PCB layout v1 (docs/pcb.md), coupler on board (two standing toroids)
 - [x] Layout review (docs/pcb.md, "Layout review")
 - [ ] Check JLC rotations in the placement preview; if rails are added,
