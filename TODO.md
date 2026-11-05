@@ -79,6 +79,22 @@
       cable-free alternative: RigStation already knows TX state over CAT
       and could send "TX" to rig-iq over USB CDC (firmware forces RIGIQ_SEL_NONE)
 - [ ] T2 core for 100 W continuous (see "Build and measure")
+- [ ] **Fail-safe SDR port when rig-iq is unpowered** (found 2026-11-05).
+      Unpowered PE42540 isolates poorly: the SDR port is only ≈16 dB below the
+      selected TAP (−36.8 dB from the line, direction antenna → radio).
+      TX with the board unpowered: the wave reflected from the antenna is
+      sampled in the forward direction. At 100 W and SWR 1.5–3, that puts
+      roughly 0…+7 dBm on the SDR port, enough to damage HackRF/RTL-SDR-class
+      inputs and marginal for others. Candidate fixes, combinable:
+      1. A normally-closed (NC) signal-relay contact or depletion-mode FET that
+         shunts the SDR port to ground/50 Ω while unpowered and opens when
+         5 V is present;
+      2. A passive limiter at the SDR connector (series R + antiparallel
+         Schottky/PIN diodes to ground), clamping to a few dBm;
+      3. Until then: document "never connect an SDR to an unpowered rig-iq",
+         and use an attenuator.
+      Verify first: unpowered board, 5 W into the antenna, RSPdx behind
+      20 dB. Predicted ≈−14 dBm at the SDR port for SWR 1.5.
 
 ## Firmware (CH32X035)
 
