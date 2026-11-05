@@ -295,6 +295,20 @@ next revision:
 
 The board needs no change for the current bring-up.
 
+## 2026-11-05: first panorama on a real antenna
+
+Setup: antenna → ANT, IC-7300 → RADIO, SDRplay RSPdx (Ant A/B, 50 Ω)
+→ SDR port, board on USB, SDRconnect on macOS, 20 m.
+
+- The panorama shows the same stations as the IC-7300 scope. Signals up
+  to ≈S7, no RSPdx overload. After the −21 dB coupler, band noise still
+  dominates the RSPdx noise floor on 20 m.
+- The evenly spaced comb of vertical lines on the waterfall is the
+  inverter air conditioner in the shack, not the board.
+- To do: a TX check with the RSPdx behind a 10–20 dB attenuator. The
+  waterfall should blank while LED1 is on and return ≈200 ms after
+  unkey. Also compare SNR on a quiet band (10/6 m).
+
 ### Next
 
 - [ ] TX test with IC-7300 into a 50 W dummy load. Never put the NanoVNA
