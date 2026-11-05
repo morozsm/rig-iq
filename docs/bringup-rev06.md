@@ -352,6 +352,26 @@ the RSPdx. IC-7300 at 5 W.
   The level rises much less than the power (+10 dB power → +4 dB),
   probably because of AGC. No overload at 50 W; most of the signal is
   stray pickup (see the table above).
+- **Broadband junk on the RSPdx during TX into the antenna** (FM 5 W,
+  RSPdx behind a 20 dB attenuator, no Overload): while PTT is held, the
+  whole 385 kHz span lights up. Inside it, bright blocks form a comb
+  spaced ≈70 kHz. It is continuous for the whole TX, so it is not
+  switching clicks.
+
+  | Condition | Broadband junk |
+  |---|---|
+  | RSPdx with a 50 Ω load on its input | no (only a weak 70 kHz comb) |
+  | SDR cable on the RSPdx, far end open | no |
+  | SDR cable on the board, TX into the antenna | **yes** |
+  | SDR cable on the board, TX into the dummy load | no: clean carrier + modulation |
+
+  Conclusion: common-mode RF from the radiating antenna gets into the
+  RSPdx. It travels on the feedline shields and board ground, into the
+  SDR cable shield, then the RSPdx case and USB. Neither the switch nor
+  the coupler causes it. It is an installation issue: fix it with a
+  clip-on ferrite/choke on the SDR cable and the RSPdx USB cable, a
+  metal case for the board, and station grounding. It disappears with
+  the receiver inside rig-iq. To do: confirm with ferrites.
 - **Not harmful at this level.** Overload in SDRconnect came from high
   RSPdx gain. But it shows a gap: RF sensing cannot see "PTT pressed,
   almost no RF". Worst case: power just below the threshold with a poor
