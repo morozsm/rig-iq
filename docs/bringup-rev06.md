@@ -439,7 +439,7 @@ corrected by Sergey.
   | Antenna, RF POWER min (≈0.1–0.5 W) | S9+20…30 |
   | Antenna, 5 W | S9+42 (one run) |
   | Antenna, 50 W | S9+30…40 |
-  | Dummy load, 5 W | S8, SNR 30 dB |
+  | Dummy load, 5 W | S8, SNR 39 dB |
 
   Into the dummy load the unpowered board leaks little (S8 ≈ −59 dBm at
   the port for +37 dBm). That is far better than the small-signal VNA
