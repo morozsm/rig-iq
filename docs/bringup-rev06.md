@@ -413,22 +413,28 @@ the RSPdx. IC-7300 at 5 W.
 ## 2026-11-05: unpowered board on a real antenna (fail-safe check)
 
 USB to rig-iq unplugged, RSPdx on the SDR port behind 20 dB, IC-7300 on
-RADIO, antenna on ANT.
+RADIO, antenna on ANT. TX runs at **50 W** FM; first recorded as 5 W,
+corrected by Sergey.
 
 - **RX.** Nothing from the antenna on the RSPdx: band noise and stations
   vanish. The unpowered U1 passes the TAP ≈16 dB weaker, below the RSPdx
-  floor.
-- **TX, FM 5 W into the antenna.** Own signal S9+36 ≈ −37 dBm at the
-  RSPdx, ≈ −17 dBm at the SDR port. Same setup with the board powered: S9+1, so
-  the unpowered board is ≈35 dB worse. It matches the prediction (≈−14 dBm at SWR 1.5):
-  the antenna-reflected wave is sampled in the forward direction, and the
-  unpowered switch barely blocks it.
-- **Scaled to 100 W:** ≈−4 dBm at the SDR port at this antenna's SWR, up
-  to ≈+7 dBm at SWR 3. That is enough to damage HackRF/RTL-SDR-class
-  inputs.
+  floor. This makes an unpowered board look "off and safe" — it is not.
+- **TX, FM 50 W into the antenna:**
+  - unpowered: own signal S9+36 ≈ −37 dBm at the RSPdx, ≈ −17 dBm at the
+    SDR port;
+  - powered, same setup: S9+1 → the unpowered board is ≈35 dB worse.
+- **Back-calculation.** −17 dBm = +47 dBm + reflection − 36.8 dB (unpowered
+  path) gives an antenna reflection of ≈−27 dB, i.e. this antenna is well
+  matched at 14.33 MHz (SWR ≈1.1).
+- **Scaling:**
+  - this antenna at 100 W: ≈−14 dBm at the SDR port;
+  - SWR 2 at 100 W: ≈+4 dBm;
+  - SWR 3 at 100 W: ≈+7 dBm. That is enough to damage HackRF/RTL-SDR-class
+    inputs.
 - **Action:** fail-safe SDR port in the next revision (TODO: NC shunt
-  and/or limiter). Until then, never connect an SDR to an unpowered
-  rig-iq; keep an attenuator on the SDR port.
+  and/or limiter); try both as bodges on rev 0.6 first. Until then, never
+  connect an SDR to an unpowered rig-iq; keep an attenuator on the SDR
+  port.
 
 ### Next
 

@@ -93,8 +93,10 @@
          Schottky/PIN diodes to ground), clamping to a few dBm;
       3. Until then: document "never connect an SDR to an unpowered rig-iq",
          and use an attenuator.
-      Verified 2026-11-05: unpowered, 5 W into the antenna → ≈−17 dBm at
-      the SDR port (S9+36 on the RSPdx behind 20 dB); ≈−4 dBm scaled to 100 W.
+      Verified 2026-11-05: unpowered, 50 W into a well-matched antenna
+      (SWR ≈1.1) → ≈−17 dBm at the SDR port (S9+36 on the RSPdx behind
+      20 dB; powered: S9+1). ≈−14 dBm at 100 W on this antenna; up to ≈+7 dBm
+      at 100 W and SWR 3.
 
 ## Firmware (CH32X035)
 
