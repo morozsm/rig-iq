@@ -7,9 +7,12 @@
  *   PA2  MCU_CTL2 output, high = RF2, RX antenna -> SDR
  *   PA5  CFG_CW   input, pull-up, jumper to GND = closed = true
  *   PC1  CFG_RX   input, pull-up, jumper to GND = closed = true
+ *   PA4  DET_DIV  analog input, forward-power detector after a divider (ADC channel 4)
  *
- * Deliberately NOT touched: PC16..PC19 (USB D-/D+, SWDIO/SWCLK) and
- * PC10/PC11 (bonded to PC17/PC16 in TSSOP-20). No USB stack.
+ * Deliberately NOT touched here: PC16..PC19 (USB D-/D+, SWDIO/SWCLK) and
+ * PC10/PC11 (bonded to PC17/PC16 in TSSOP-20; never enable pull-ups or
+ * outputs on them). PC16/PC17 are configured only by the USB library, see
+ * usb_cdc.c.
  */
 #ifndef RIGIQ_HAL_H
 #define RIGIQ_HAL_H
@@ -37,6 +40,12 @@ void hal_write_sel(rigiq_sel_t sel);
 /* Start the free-running RIGIQ_TICK_HZ tick (SysTick interrupt). */
 void hal_tick_start(void);
 uint16_t hal_tick(void);
+
+/* ADC on PA4 (channel 4 only: channels 3, 7, 11 and 15 are broken on some
+ * X035 lots). Non-blocking: start a conversion, poll for the result later. */
+void hal_adc_init(void);
+void hal_adc_start(void);
+bool hal_adc_read(uint16_t *raw); /* true and *raw set if a conversion has completed */
 
 /* Independent watchdog: start (~320 ms nominal) and feed. */
 void hal_iwdg_start(void);

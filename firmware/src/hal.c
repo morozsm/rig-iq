@@ -8,6 +8,8 @@
 #define PIN_CTL2 2u   /* GPIOA */
 #define PIN_CFG_CW 5u /* GPIOA */
 #define PIN_CFG_RX 1u /* GPIOC */
+#define PIN_DET_DIV 4u /* GPIOA, ADC channel 4 */
+#define ADC_CH_DET_DIV 4u
 
 #define MASK_CTL1 (1u << PIN_CTL1)
 #define MASK_CTL2 (1u << PIN_CTL2)
@@ -116,6 +118,45 @@ void hal_tick_start(void)
 uint16_t hal_tick(void)
 {
     return g_tick; /* aligned 16-bit load: atomic on this core */
+}
+
+/* ---- ADC (PA4 / channel 4), software-triggered single conversions ---- */
+
+void hal_adc_init(void)
+{
+    RCC->APB2PCENR |= RCC_APB2Periph_GPIOA | RCC_ADC1EN;
+
+    /* PA4 analog input (CNF=00, MODE=00). */
+    cfglr_set(&GPIOA->CFGLR, PIN_DET_DIV, GPIO_CFGLR_IN_ANALOG);
+
+    RCC->APB2PRSTR |= RCC_ADC1RST;
+    RCC->APB2PRSTR &= ~RCC_ADC1RST;
+
+    ADC1->CTLR2 |= ADC_ADON;
+    ADC1->CTLR3 = (ADC1->CTLR3 & ~ADC_CTLR3_CLK_DIV) | ADC_CTLR3_CLK_DIV_3; /* as in ch32fun adc_polled */
+
+    /* Regular sequence: one conversion, channel 4. */
+    ADC1->RSQR1 = 0;
+    ADC1->RSQR2 = 0;
+    ADC1->RSQR3 = ADC_CH_DET_DIV;
+    ADC1->SAMPTR2 |= ADC_SMP4; /* longest sample time for the divider's source impedance */
+
+    ADC1->CTLR2 |= ADC_ADON | ADC_EXTSEL; /* EXTSEL = all ones: software trigger */
+    Delay_Us(20);                         /* ADC power-up; caller runs this before hal_tick_start() */
+}
+
+void hal_adc_start(void)
+{
+    ADC1->CTLR2 |= ADC_SWSTART;
+}
+
+bool hal_adc_read(uint16_t *raw)
+{
+    if (!(ADC1->STATR & ADC_EOC)) {
+        return false;
+    }
+    *raw = (uint16_t)(ADC1->RDATAR & 0x0FFFu); /* reading RDATAR clears EOC */
+    return true;
 }
 
 /* ---- Independent watchdog ---- */

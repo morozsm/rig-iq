@@ -4,6 +4,8 @@
 #   make fw      cross-build build/rigiq.{elf,bin,map} for the CH32X035F7P6
 #   make flash   program build/rigiq.bin with wchisp (MCU in the ROM bootloader)
 #
+#   make fw USB_VDD=auto|3v3|5v   how the USB PHY is told the supply voltage (default auto)
+#
 # Target MCU: WCH CH32X035F7P6 (RISC-V QingKe V4C, TSSOP-20). Runtime support
 # (startup, vector table, register headers) comes from ch32fun.
 #
@@ -12,10 +14,15 @@
 # outputs in build/, and a plain `test` target, so the few rules it provides
 # (linker script generation, compile, link, objcopy) are reproduced here.
 
+# SAN="-fsanitize=address,undefined" make test   runs the same tests under sanitizers
+SAN ?=
+
 test:
 	@mkdir -p build
-	cc -std=c99 -Wall -Wextra -Werror -Isrc -o build/test_logic test/test_logic.c src/rigiq_logic.c
+	cc -std=c99 -Wall -Wextra -Werror $(SAN) -Isrc -o build/test_logic test/test_logic.c src/rigiq_logic.c
 	./build/test_logic
+	cc -std=c99 -Wall -Wextra -Werror $(SAN) -Isrc -o build/test_cmd test/test_cmd.c src/rigiq_cmd.c src/rigiq_logic.c
+	./build/test_cmd
 
 # ---- Firmware build -------------------------------------------------------
 
@@ -24,6 +31,9 @@ PREFIX  ?= riscv64-unknown-elf
 WCHISP  ?= wchisp
 # Libc headers (only stdio.h/stdint.h declarations are used by ch32fun; nothing is linked).
 LIBC_INC ?= /usr/lib/picolibc/riscv64-unknown-elf/include
+
+USB_VDD ?= 3v3  # rig-iq runs the MCU from the 3.3 V LDO (U20)
+FW_USB_VDD_MODE = $(if $(filter 3v3,$(USB_VDD)),1,$(if $(filter 5v,$(USB_VDD)),2,0))
 
 CC      = $(PREFIX)-gcc
 OBJCOPY = $(PREFIX)-objcopy
@@ -39,13 +49,16 @@ FW_COMMON = $(FW_ARCH) -DCH32X03x=1 -D$(FW_MCU) -DMCU_PACKAGE=1 \
             -Os -g -flto -ffunction-sections -fdata-sections -fmessage-length=0 \
             -msmall-data-limit=8 -fno-tree-loop-distribute-patterns \
             -static-libgcc -nostdlib \
+            -DRIGIQ_USB_VDD_MODE=$(FW_USB_VDD_MODE) \
             -Isrc -I$(LIBC_INC) -I$(CH32FUN)/ch32fun -I$(CH32FUN)/extralibs
 FW_WARN   = -Wall -Wextra
 
 FW_OUT  = build/fw
 FW_LD   = $(FW_OUT)/link.ld
 
-FW_OBJS = $(FW_OUT)/ch32fun.o $(FW_OUT)/main.o $(FW_OUT)/hal.o $(FW_OUT)/rigiq_logic.o
+FW_OBJS = $(FW_OUT)/ch32fun.o $(FW_OUT)/fsusb.o $(FW_OUT)/main.o $(FW_OUT)/hal.o \
+          $(FW_OUT)/usb_cdc.o $(FW_OUT)/rigiq_cmd.o $(FW_OUT)/rigiq_logic.o
+FW_HDRS = src/hal.h src/rigiq_logic.h src/rigiq_cmd.h src/usb_cdc.h src/usb_config.h src/funconfig.h
 
 fw: build/rigiq.bin
 	$(SIZE) build/rigiq.elf
@@ -61,15 +74,14 @@ $(FW_OUT)/ch32fun.o: $(CH32FUN)/ch32fun/ch32fun.c
 	@mkdir -p $(FW_OUT)
 	$(CC) $(FW_COMMON) -c -o $@ $<
 
-$(FW_OUT)/main.o: src/main.c src/hal.h src/rigiq_logic.h src/funconfig.h
+# ch32fun's USB FS device library (third-party, no -Wextra). It takes its
+# descriptors and options from src/usb_config.h.
+$(FW_OUT)/fsusb.o: $(CH32FUN)/extralibs/fsusb.c $(FW_HDRS)
 	@mkdir -p $(FW_OUT)
-	$(CC) $(FW_COMMON) $(FW_WARN) -c -o $@ $<
+	$(CC) $(FW_COMMON) -c -o $@ $<
 
-$(FW_OUT)/hal.o: src/hal.c src/hal.h src/rigiq_logic.h src/funconfig.h
-	@mkdir -p $(FW_OUT)
-	$(CC) $(FW_COMMON) $(FW_WARN) -c -o $@ $<
-
-$(FW_OUT)/rigiq_logic.o: src/rigiq_logic.c src/rigiq_logic.h
+# Our own sources: -Wall -Wextra.
+$(FW_OUT)/%.o: src/%.c $(FW_HDRS)
 	@mkdir -p $(FW_OUT)
 	$(CC) $(FW_COMMON) $(FW_WARN) -c -o $@ $<
 
