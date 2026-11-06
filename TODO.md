@@ -69,6 +69,16 @@
 
 ## Next board revision
 
+Decision 2026-11-05: rev 0.7 will not be ordered as a fix-only board or
+turned into a product. rev 0.6 with bodges stays the test bed and daily
+panadapter (with an external SDR and RigStation). The proven front end
+(coupler, comparator, switch, CH32X035 firmware, USB protocol) plus the
+fixes below go into the v2 board, which adds the own receiver. One PCB
+gives two builds: switch-only (receiver section not fitted) and switch +
+receiver. The changes are kept as a schematic delta and checked in ngspice
+(limiter, relay shunt, stacked T2) until the v2 layout.
+
+
 - [ ] Optional PTT/SEND input (keep RF sensing as the primary, cable-free
       path; rig-iq must work with no wiring to the radio). Silent SSB TX
       stays below the comparator threshold, so the SDR stays on the coupler
