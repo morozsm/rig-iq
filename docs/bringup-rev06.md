@@ -419,8 +419,8 @@ RADIO, antenna on ANT.
   vanish. The unpowered U1 passes the TAP ≈16 dB weaker, below the RSPdx
   floor.
 - **TX, FM 5 W into the antenna.** Own signal S9+36 ≈ −37 dBm at the
-  RSPdx, ≈ −17 dBm at the SDR port. That is ≈36 dB worse than with the
-  board powered (S9). It matches the prediction (≈−14 dBm at SWR 1.5):
+  RSPdx, ≈ −17 dBm at the SDR port. Same setup with the board powered: S9+1, so
+  the unpowered board is ≈35 dB worse. It matches the prediction (≈−14 dBm at SWR 1.5):
   the antenna-reflected wave is sampled in the forward direction, and the
   unpowered switch barely blocks it.
 - **Scaled to 100 W:** ≈−4 dBm at the SDR port at this antenna's SWR, up
