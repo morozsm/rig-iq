@@ -47,7 +47,9 @@
       ≈130 °C at 100 W. Not OK for 100 W digital modes
 - [ ] T2 for 100 W continuous. Options:
       1. Two stacked FT50-43 on the current footprint (fits: same 12.7 mm
-         height, 9.8 mm along the coax). Try first, together with the
+         height, 9.8 mm along the coax). Stack BOTH T1 and T2: ngspice shows
+         that doubling only T2 breaks the T1/T2 balance (directivity drops).
+         Try first, together with the
          hand-formable coax. Prediction: about half the core loss, ≈70 °C at
          100 W continuous instead of ≈130 °C, double inductance; watch
          6 m directivity (longer winding)
@@ -103,6 +105,15 @@ receiver. The changes are kept as a schematic delta and checked in ngspice
          Schottky/PIN diodes to ground), clamping to a few dBm;
       3. Until then: document "never connect an SDR to an unpowered rig-iq",
          and use an attenuator.
+      ngspice (2026-11-05, `sim/failsafe/RESULTS.md`):
+      - 1N5711 clamps weakly (RS ≈30 Ω): +7 dBm in → +5.1 dBm out, +20 → +15.8.
+        BAT85 pair: +7 → +1.6, +10 → +2.6, +20 → +6.4 dBm. 0.2 dB loss at 54 MHz,
+        invisible in RX (IM3 < −115 dBc at −40 dBm).
+      - The NC relay shunt is limited by contact-path inductance: 10 nH gives
+        46 / 29 / 23 / 17.5 dB at 1.8 / 14 / 28 / 54 MHz. Keep it ≤5 nH and put
+        no series resistor. Still enough to bring +7 dBm to ≈−10 dBm at 6 m.
+      - Plan: an NC relay with a short path, then a BAT85-class Schottky pair;
+        a 3–6 dB pad if ≤+3 dBm at +20 dBm in is required.
       Verified 2026-11-05: unpowered, 50 W into a well-matched antenna
       (SWR ≈1.1) → ≈−17 dBm at the SDR port (S9+36 on the RSPdx behind
       20 dB; powered: S9+1). ≈−14 dBm at 100 W on this antenna; up to ≈+7 dBm

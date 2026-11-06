@@ -1,0 +1,17 @@
+/usr/local/lib/python3.13/dist-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+  warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+D1N5711  L=1nH tr=0.1ns cos Cl=0p: steady pk 0.709 V, first-cycle pk 0.712 V (+0 %), >1.05x steady for 0.00 ns
+D1N5711  L=1nH tr=5.0ns cos Cl=0p: steady pk 0.709 V, first-cycle pk 0.709 V (+0 %), >1.05x steady for 0.00 ns
+D1N5711  L=3nH tr=0.1ns cos Cl=0p: steady pk 0.709 V, first-cycle pk 0.744 V (+5 %), >1.05x steady for 0.00 ns
+D1N5711  L=3nH tr=5.0ns cos Cl=0p: steady pk 0.709 V, first-cycle pk 0.709 V (+-0 %), >1.05x steady for 0.00 ns
+BAT85    L=1nH tr=0.1ns cos Cl=0p: steady pk 0.369 V, first-cycle pk 0.392 V (+6 %), >1.05x steady for 0.12 ns
+BAT85    L=1nH tr=5.0ns cos Cl=0p: steady pk 0.369 V, first-cycle pk 0.369 V (+0 %), >1.05x steady for 0.00 ns
+BAT85    L=3nH tr=0.1ns cos Cl=0p: steady pk 0.369 V, first-cycle pk 0.504 V (+37 %), >1.05x steady for 0.68 ns
+BAT85    L=3nH tr=5.0ns cos Cl=0p: steady pk 0.369 V, first-cycle pk 0.370 V (+0 %), >1.05x steady for 0.00 ns
+D1N4148  L=1nH tr=0.1ns cos Cl=0p: steady pk 0.670 V, first-cycle pk 0.670 V (+-0 %), >1.05x steady for 0.00 ns
+D1N4148  L=1nH tr=5.0ns cos Cl=0p: steady pk 0.670 V, first-cycle pk 0.670 V (+-0 %), >1.05x steady for 0.00 ns
+D1N4148  L=3nH tr=0.1ns cos Cl=0p: steady pk 0.667 V, first-cycle pk 0.667 V (+-0 %), >1.05x steady for 0.00 ns
+D1N4148  L=3nH tr=5.0ns cos Cl=0p: steady pk 0.667 V, first-cycle pk 0.667 V (+-0 %), >1.05x steady for 0.00 ns
+D1N5711  L=1nH tr=0.1ns sin Cl=0p: steady pk 0.709 V, first-cycle pk 0.709 V (+-0 %), >1.05x steady for 0.00 ns
+D1N5711  L=1nH tr=0.1ns cos Cl=5p: steady pk 0.709 V, first-cycle pk 0.709 V (+-0 %), >1.05x steady for 0.00 ns
+BAT85    L=1nH tr=0.1ns cos Cl=5p: steady pk 0.369 V, first-cycle pk 0.403 V (+9 %), >1.05x steady for 0.17 ns

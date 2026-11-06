@@ -1,0 +1,19 @@
+* Example: 14 MHz CW, +10 dBm available, antiparallel D1N5711 pair + 1 nH leads at the SDR SMA.
+* (sim1a_transfer.py generates this netlist for every model/level.)  Run: ngspice -b limiter_cw.cir
+.include models_rigiq.lib
+.options reltol=1e-6 abstol=1e-13 vntol=1e-9 method=gear
+V1 src 0 sin(0 2.0 14e6)
+Rs src a 50
+Rl a 0 50
+Vi1 a n1 0
+L1 n1 n2 1n
+D1 n2 0 D1N5711
+Vi2 a n3 0
+L2 n3 n4 1n
+D2 0 n4 D1N5711
+.tran 0.357n 5u 0 0.357n
+.control
+run
+meas tran vpk MAX v(a) from=3u to=5u
+.endc
+.end

@@ -1,0 +1,15 @@
+* Example: closed NC relay (50 mOhm + 10 nH to GND) on the SDR line; attenuation = -db(2*v(a)).
+Vs src 0 dc 0 ac 1
+Rs src a 50
+Rl a 0 50
+Rc a r1 0.05
+Lc r1 0 10n
+.ac dec 20 1e6 60e6
+.control
+run
+let att = -db(2*v(a))
+meas ac a18 find att at=1.8e6
+meas ac a14 find att at=14e6
+meas ac a54 find att at=54e6
+.endc
+.end

@@ -1,0 +1,18 @@
+* Example: small-signal S21 = 2*v(a), S11 = 2*v(a)-1 of the diode pair (0 V bias), 1-60 MHz.
+.include models_rigiq.lib
+Vs src 0 dc 0 ac 1
+Rs src a 50
+Rl a 0 50
+Vi1 a n1 0
+L1 n1 n2 1n
+D1 n2 0 D1N5711
+Vi2 a n3 0
+L2 n3 n4 1n
+D2 0 n4 D1N5711
+.ac dec 20 1e6 60e6
+.control
+run
+let il = -db(2*v(a))
+meas ac il54 find il at=54e6
+.endc
+.end

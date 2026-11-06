@@ -1,0 +1,18 @@
+* Diode models for the rig-iq SDR-port protection studies.
+* All are PUBLISHED parameter sets (see RESULTS.md for sources and uncertainty).
+*
+* D1N5711: Avago/HP HSMS-2800 (= 5082-2800 / 1N5711 class) "Typical SPICE
+*   parameters" table of the HSMS-280x datasheet: BV=75, CJ0=1.6p, EG=0.69,
+*   IBV=1e-5, IS=3e-8, N=1.08, PB(VJ)=0.65, PT(XTI)=2, M=0.5, RS=30.
+*   (Datasheet text extraction was scrambled; values were matched by order and
+*   sanity-checked: Vf(1 mA)=0.34 V < 0.41 V max, rd(5 mA) = RS+5.6 = 35 ohm
+*   = datasheet typ 35 ohm.)  CJO raised to 2.0 pF = datasheet max CT (package
+*   included), the conservative value requested.  D1N5711_C16 = original 1.6 pF.
+.model D1N5711     D(IS=3e-8 N=1.08 RS=30 BV=75 IBV=1e-5 CJO=2.0p VJ=0.65 M=0.5 EG=0.69 XTI=2)
+.model D1N5711_C16 D(IS=3e-8 N=1.08 RS=30 BV=75 IBV=1e-5 CJO=1.6p VJ=0.65 M=0.5 EG=0.69 XTI=2)
+* Variant with 10x lower IS (the value in sim/models.lib, IS=2.2n) to show sensitivity
+.model D1N5711_LO  D(IS=2.2e-9 N=1.08 RS=30 BV=75 IBV=1e-5 CJO=2.0p VJ=0.65 M=0.5 EG=0.69 XTI=2)
+* 1N4148: widely used "Philips/OnSemi-class" set: IS=2.52n N=1.752 RS=0.568 CJO=4p M=0.4 TT=20n
+.model D1N4148     D(IS=2.52n N=1.752 RS=0.568 BV=100 IBV=100u CJO=4p VJ=0.5 M=0.4 TT=20n EG=1.11 XTI=3)
+* BAT85 (Nexperia vendor SPICE model, assets.nexperia.com spice-model BAT85.txt)
+.model BAT85       D(IS=2.076e-7 N=1.023 BV=33 IBV=10e-6 RS=2.326 CJO=12.1p VJ=0.1319 M=0.2904 EG=0.69 XTI=2)

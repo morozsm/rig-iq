@@ -1,0 +1,167 @@
+[
+ {
+  "model": "D1N5711",
+  "lead": 1.0,
+  "tr": 0.1,
+  "phase": "cos",
+  "cl": 0,
+  "ss": 0.708857193,
+  "first_cycle_pk": 0.71206339,
+  "over_pct": 0.4523050667555095,
+  "ns_above_1p05": 0.0
+ },
+ {
+  "model": "D1N5711",
+  "lead": 1.0,
+  "tr": 5.0,
+  "phase": "cos",
+  "cl": 0,
+  "ss": 0.708857188,
+  "first_cycle_pk": 0.708857188,
+  "over_pct": 0.0,
+  "ns_above_1p05": 0.0
+ },
+ {
+  "model": "D1N5711",
+  "lead": 3.0,
+  "tr": 0.1,
+  "phase": "cos",
+  "cl": 0,
+  "ss": 0.708870691,
+  "first_cycle_pk": 0.74383134,
+  "over_pct": 4.931879600027078,
+  "ns_above_1p05": 0.0
+ },
+ {
+  "model": "D1N5711",
+  "lead": 3.0,
+  "tr": 5.0,
+  "phase": "cos",
+  "cl": 0,
+  "ss": 0.708870743,
+  "first_cycle_pk": 0.708870735,
+  "over_pct": -1.1285555379103585e-06,
+  "ns_above_1p05": 0.0
+ },
+ {
+  "model": "BAT85",
+  "lead": 1.0,
+  "tr": 0.1,
+  "phase": "cos",
+  "cl": 0,
+  "ss": 0.368608301,
+  "first_cycle_pk": 0.391507604,
+  "over_pct": 6.212367691632625,
+  "ns_above_1p05": 0.12
+ },
+ {
+  "model": "BAT85",
+  "lead": 1.0,
+  "tr": 5.0,
+  "phase": "cos",
+  "cl": 0,
+  "ss": 0.368608291,
+  "first_cycle_pk": 0.368608291,
+  "over_pct": 0.0,
+  "ns_above_1p05": 0.0
+ },
+ {
+  "model": "BAT85",
+  "lead": 3.0,
+  "tr": 0.1,
+  "phase": "cos",
+  "cl": 0,
+  "ss": 0.368932602,
+  "first_cycle_pk": 0.504043442,
+  "over_pct": 36.62209283418112,
+  "ns_above_1p05": 0.6799999999999999
+ },
+ {
+  "model": "BAT85",
+  "lead": 3.0,
+  "tr": 5.0,
+  "phase": "cos",
+  "cl": 0,
+  "ss": 0.368932599,
+  "first_cycle_pk": 0.369750722,
+  "over_pct": 0.22175405540671989,
+  "ns_above_1p05": 0.0
+ },
+ {
+  "model": "D1N4148",
+  "lead": 1.0,
+  "tr": 0.1,
+  "phase": "cos",
+  "cl": 0,
+  "ss": 0.669782165,
+  "first_cycle_pk": 0.669782154,
+  "over_pct": -1.642325009321155e-06,
+  "ns_above_1p05": 0.0
+ },
+ {
+  "model": "D1N4148",
+  "lead": 1.0,
+  "tr": 5.0,
+  "phase": "cos",
+  "cl": 0,
+  "ss": 0.669782166,
+  "first_cycle_pk": 0.669782158,
+  "over_pct": -1.1944181865786163e-06,
+  "ns_above_1p05": 0.0
+ },
+ {
+  "model": "D1N4148",
+  "lead": 3.0,
+  "tr": 0.1,
+  "phase": "cos",
+  "cl": 0,
+  "ss": 0.666937017,
+  "first_cycle_pk": 0.666936964,
+  "over_pct": -7.946777369483016e-06,
+  "ns_above_1p05": 0.0
+ },
+ {
+  "model": "D1N4148",
+  "lead": 3.0,
+  "tr": 5.0,
+  "phase": "cos",
+  "cl": 0,
+  "ss": 0.666937017,
+  "first_cycle_pk": 0.666936948,
+  "over_pct": -1.0345804501987743e-05,
+  "ns_above_1p05": 0.0
+ },
+ {
+  "model": "D1N5711",
+  "lead": 1.0,
+  "tr": 0.1,
+  "phase": "sin",
+  "cl": 0,
+  "ss": 0.708857163,
+  "first_cycle_pk": 0.708857153,
+  "over_pct": -1.4107214507674826e-06,
+  "ns_above_1p05": 0.0
+ },
+ {
+  "model": "D1N5711",
+  "lead": 1.0,
+  "tr": 0.1,
+  "phase": "cos",
+  "cl": 5,
+  "ss": 0.708844345,
+  "first_cycle_pk": 0.708844343,
+  "over_pct": -2.8214940384074794e-07,
+  "ns_above_1p05": 0.0
+ },
+ {
+  "model": "BAT85",
+  "lead": 1.0,
+  "tr": 0.1,
+  "phase": "cos",
+  "cl": 5,
+  "ss": 0.368611313,
+  "first_cycle_pk": 0.403036553,
+  "over_pct": 9.339170770377315,
+  "ns_above_1p05": 0.16999999999999998
+ }
+]

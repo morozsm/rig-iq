@@ -1,0 +1,62 @@
+/usr/local/lib/python3.13/dist-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+  warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+/home/claude/rigiq-sim/sim3_stack.py:53: RuntimeWarning: divide by zero encountered in log10
+  return f, drive, m1, m2, loss, 20 * np.log10(abs(2 * a)), 20 * np.log10(abs(2 * b)), 20 * np.log10(abs(thru))
+/home/claude/rigiq-sim/sim3_stack.py:53: RuntimeWarning: divide by zero encountered in log10
+  return f, drive, m1, m2, loss, 20 * np.log10(abs(2 * a)), 20 * np.log10(abs(2 * b)), 20 * np.log10(abs(thru))
+/home/claude/rigiq-sim/sim3_stack.py:53: RuntimeWarning: divide by zero encountered in log10
+  return f, drive, m1, m2, loss, 20 * np.log10(abs(2 * a)), 20 * np.log10(abs(2 * b)), 20 * np.log10(abs(thru))
+/home/claude/rigiq-sim/sim3_stack.py:53: RuntimeWarning: divide by zero encountered in log10
+  return f, drive, m1, m2, loss, 20 * np.log10(abs(2 * a)), 20 * np.log10(abs(2 * b)), 20 * np.log10(abs(thru))
+/home/claude/rigiq-sim/sim3_stack.py:53: RuntimeWarning: divide by zero encountered in log10
+  return f, drive, m1, m2, loss, 20 * np.log10(abs(2 * a)), 20 * np.log10(abs(2 * b)), 20 * np.log10(abs(thru))
+/home/claude/rigiq-sim/sim3_stack.py:53: RuntimeWarning: divide by zero encountered in log10
+  return f, drive, m1, m2, loss, 20 * np.log10(abs(2 * a)), 20 * np.log10(abs(2 * b)), 20 * np.log10(abs(thru))
+/home/claude/rigiq-sim/sim3_stack.py:53: RuntimeWarning: divide by zero encountered in log10
+  return f, drive, m1, m2, loss, 20 * np.log10(abs(2 * a)), 20 * np.log10(abs(2 * b)), 20 * np.log10(abs(thru))
+/home/claude/rigiq-sim/sim3_stack.py:53: RuntimeWarning: divide by zero encountered in log10
+  return f, drive, m1, m2, loss, 20 * np.log10(abs(2 * a)), 20 * np.log10(abs(2 * b)), 20 * np.log10(abs(thru))
+/home/claude/rigiq-sim/sim3_stack.py:53: RuntimeWarning: divide by zero encountered in log10
+  return f, drive, m1, m2, loss, 20 * np.log10(abs(2 * a)), 20 * np.log10(abs(2 * b)), 20 * np.log10(abs(thru))
+ideal|single (ref)
+     1.80 MHz: TAP rx  -20.10  TAP tx  -361.24  dir  100.0  FWDtx  -20.10  thru -0.000
+     3.66 MHz: TAP rx  -20.09  TAP tx  -330.96  dir  100.0  FWDtx  -20.09  thru -0.000
+     7.43 MHz: TAP rx  -20.09  TAP tx  -330.99  dir  100.0  FWDtx  -20.09  thru -0.000
+    15.08 MHz: TAP rx  -20.09  TAP tx  -337.03  dir  100.0  FWDtx  -20.09  thru -0.000
+    26.59 MHz: TAP rx  -20.09  TAP tx  -329.42  dir  100.0  FWDtx  -20.09  thru -0.001
+    54.00 MHz: TAP rx  -20.09  TAP tx  -329.45  dir  100.0  FWDtx  -20.09  thru -0.004
+ideal|T2 stacked x2
+     1.80 MHz: TAP rx  -20.10  TAP tx   -86.23  dir   66.1  FWDtx  -20.09  thru -0.000
+     3.66 MHz: TAP rx  -20.09  TAP tx   -80.06  dir   60.0  FWDtx  -20.09  thru -0.000
+     7.43 MHz: TAP rx  -20.09  TAP tx   -73.91  dir   53.8  FWDtx  -20.09  thru -0.000
+    15.08 MHz: TAP rx  -20.09  TAP tx   -67.75  dir   47.7  FWDtx  -20.09  thru -0.000
+    26.59 MHz: TAP rx  -20.09  TAP tx   -62.83  dir   42.7  FWDtx  -20.09  thru -0.001
+    54.00 MHz: TAP rx  -20.09  TAP tx   -56.68  dir   36.6  FWDtx  -20.09  thru -0.004
+ideal|T1+T2 stacked x2
+     1.80 MHz: TAP rx  -20.09  TAP tx     -inf  dir  100.0  FWDtx  -20.09  thru -0.000
+     3.66 MHz: TAP rx  -20.09  TAP tx  -350.35  dir  100.0  FWDtx  -20.09  thru -0.000
+     7.43 MHz: TAP rx  -20.09  TAP tx  -375.78  dir  100.0  FWDtx  -20.09  thru -0.000
+    15.08 MHz: TAP rx  -20.09  TAP tx  -330.99  dir  100.0  FWDtx  -20.09  thru -0.001
+    26.59 MHz: TAP rx  -20.09  TAP tx  -332.85  dir  100.0  FWDtx  -20.09  thru -0.004
+    54.00 MHz: TAP rx  -20.09  TAP tx  -334.79  dir  100.0  FWDtx  -20.09  thru -0.015
+loss|single (ref)
+     1.80 MHz: TAP rx  -20.12  TAP tx  -355.22  dir  100.0  FWDtx  -20.12  thru -0.000
+     3.66 MHz: TAP rx  -20.11  TAP tx  -349.19  dir  100.0  FWDtx  -20.11  thru -0.000
+     7.43 MHz: TAP rx  -20.11  TAP tx  -344.33  dir  100.0  FWDtx  -20.11  thru -0.000
+    15.08 MHz: TAP rx  -20.11  TAP tx  -348.99  dir  100.0  FWDtx  -20.11  thru -0.000
+    26.59 MHz: TAP rx  -20.11  TAP tx  -359.74  dir  100.0  FWDtx  -20.11  thru -0.001
+    54.00 MHz: TAP rx  -20.11  TAP tx  -330.42  dir  100.0  FWDtx  -20.11  thru -0.004
+loss|T2 stacked x2
+     1.80 MHz: TAP rx  -20.12  TAP tx   -86.26  dir   66.1  FWDtx  -20.10  thru -0.000
+     3.66 MHz: TAP rx  -20.11  TAP tx   -80.10  dir   60.0  FWDtx  -20.10  thru -0.000
+     7.43 MHz: TAP rx  -20.11  TAP tx   -73.94  dir   53.8  FWDtx  -20.10  thru -0.000
+    15.08 MHz: TAP rx  -20.11  TAP tx   -67.78  dir   47.7  FWDtx  -20.10  thru -0.000
+    26.59 MHz: TAP rx  -20.11  TAP tx   -62.86  dir   42.8  FWDtx  -20.10  thru -0.001
+    54.00 MHz: TAP rx  -20.11  TAP tx   -56.71  dir   36.6  FWDtx  -20.10  thru -0.004
+loss|T1+T2 stacked x2
+     1.80 MHz: TAP rx  -20.10  TAP tx  -331.12  dir  100.0  FWDtx  -20.10  thru -0.000
+     3.66 MHz: TAP rx  -20.10  TAP tx  -337.14  dir  100.0  FWDtx  -20.10  thru -0.000
+     7.43 MHz: TAP rx  -20.10  TAP tx  -327.60  dir  100.0  FWDtx  -20.10  thru -0.000
+    15.08 MHz: TAP rx  -20.10  TAP tx  -327.00  dir  100.0  FWDtx  -20.10  thru -0.001
+    26.59 MHz: TAP rx  -20.10  TAP tx  -329.70  dir  100.0  FWDtx  -20.10  thru -0.004
+    54.00 MHz: TAP rx  -20.10  TAP tx  -322.64  dir  100.0  FWDtx  -20.10  thru -0.015
