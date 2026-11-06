@@ -410,6 +410,26 @@ the RSPdx. IC-7300 at 5 W.
   remains is the coupler's reverse leakage (≈−53 dB) plus the load's
   own SWR ≈1.1–1.3.
 
+## 2026-11-05: unpowered board on a real antenna (fail-safe check)
+
+USB to rig-iq unplugged, RSPdx on the SDR port behind 20 dB, IC-7300 on
+RADIO, antenna on ANT.
+
+- **RX.** Nothing from the antenna on the RSPdx: band noise and stations
+  vanish. The unpowered U1 passes the TAP ≈16 dB weaker, below the RSPdx
+  floor.
+- **TX, FM 5 W into the antenna.** Own signal S9+36 ≈ −37 dBm at the
+  RSPdx, ≈ −17 dBm at the SDR port. That is ≈36 dB worse than with the
+  board powered (S9). It matches the prediction (≈−14 dBm at SWR 1.5):
+  the antenna-reflected wave is sampled in the forward direction, and the
+  unpowered switch barely blocks it.
+- **Scaled to 100 W:** ≈−4 dBm at the SDR port at this antenna's SWR, up
+  to ≈+7 dBm at SWR 3. That is enough to damage HackRF/RTL-SDR-class
+  inputs.
+- **Action:** fail-safe SDR port in the next revision (TODO: NC shunt
+  and/or limiter). Until then, never connect an SDR to an unpowered
+  rig-iq; keep an attenuator on the SDR port.
+
 ### Next
 
 - [ ] TX test with IC-7300 into a 50 W dummy load. Never put the NanoVNA
