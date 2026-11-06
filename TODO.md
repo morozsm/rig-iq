@@ -102,7 +102,7 @@
 
 - [x] Minimal: GPIO, tick, watchdog, hang timer, input select (port of
       `firmware/src/rigiq_logic.c`); flashed and verified 2026-11-05
-- [ ] USB CDC: status, configuration, forward power
+- [x] USB CDC: status, configuration, forward power (verified on hardware 2026-11-05)
 - [ ] Power meter calibration (per unit) and PEP/average
 
 ## Later

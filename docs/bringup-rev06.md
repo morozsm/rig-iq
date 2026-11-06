@@ -466,6 +466,36 @@ corrected by Sergey.
   connect an SDR to an unpowered rig-iq; keep an attenuator on the SDR
   port.
 
+## 2026-11-05: USB CDC firmware on hardware
+
+Firmware `afa2f38` (USB CDC, protocol in `firmware/README.md`) flashed
+with `wchisp`. After flashing, the chip resets back into the ROM
+bootloader (the bootloader holds the D+ pull-up). Unplug and replug USB
+without BOOT to start the application.
+
+- **Enumeration.** macOS enumerates it as "rig_iq", 1209:0001, serial =
+  chip UID; port `/dev/cu.usbmodem1101`.
+- **Commands.** `VER` → `OK rig-iq fw 0.2.0`. `GET`, `HANG` (300 → 200
+  ms) and `TX 1` / `TX 0` behave as specified; `FOO` → `ERR unknown`.
+- **Software TX expiry.** After a single `TX 1`, `swtx` drops at 2.00 s
+  and `sel` returns to TAP at 2.20 s (200 ms hang).
+- **Hardware TX** (IC-7300 FM into the dummy load, status polled at
+  10 Hz). `tx=1`/`sel=NONE` for the whole transmission; `sel=TAP`
+  returns 0.20 s after `tx=0` on every run.
+- **Forward-power detector** (`fwd=`, raw ADC 0..4095, 16-sample
+  average; idle `fwd=0…1`):
+
+  | TX power | fwd (median) |
+  |---|---|
+  | 5 W | 327 |
+  | 25 W | 889 |
+  | 50 W | 1458 |
+
+  The response is monotonic and stable within a few counts. It follows a
+  diode detector: roughly ∝ P^0.6–0.7 over this range. Extrapolated
+  100 W ≈2100, so there is headroom to 4095. A per-unit calibration table
+  will need more points, including below 5 W and at 100 W.
+
 ### Next
 
 - [ ] TX test with IC-7300 into a 50 W dummy load. Never put the NanoVNA
