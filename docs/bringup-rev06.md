@@ -441,13 +441,16 @@ corrected by Sergey.
   | Antenna, 50 W | S9+30…40 |
   | Dummy load, 5 W | S8, SNR 39 dB |
   | Dummy load, 50 W | S9+20, SNR 57–58 dB |
+  | Powered board, dummy load, 5 W (for comparison) | S7, SNR 32 dB |
   | Powered board, dummy load, 50 W (for comparison) | S8 |
 
   Into the dummy load, +10 dB of TX power raises the leak by ≈+19 dB SNR
   (≈+26 dB on the S-meter). The unpowered PE42540 leaks *super-linearly*:
   large RF swing starts to turn on its unbiased FETs. RSPdx compression
-  would bend the curve the other way, so the effect is real. At 50 W the
-  leak is ≈−33 dBm at the SDR port, ≈26 dB worse than the powered board.
+  would bend the curve the other way, so the effect is real. At 5 W the
+  unpowered board is ≈7 dB worse than the powered one (SNR 39 vs 32 dB);
+  at 50 W the leak is ≈−33 dBm at the SDR port, ≈26 dB worse than the
+  powered board.
   Extrapolation to 100 W is unsafe, and an antenna reflection adds on top.
   (This replaces an earlier guess that the unpowered switch self-biases
   and isolates better at high power; the dummy-load data contradicts it.)
