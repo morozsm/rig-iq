@@ -440,16 +440,19 @@ corrected by Sergey.
   | Antenna, 5 W | S9+42 (one run) |
   | Antenna, 50 W | S9+30…40 |
   | Dummy load, 5 W | S8, SNR 39 dB |
+  | Dummy load, 50 W | S9+20, SNR 57–58 dB |
+  | Powered board, dummy load, 50 W (for comparison) | S8 |
 
-  Into the dummy load the unpowered board leaks little (S8 ≈ −59 dBm at
-  the port for +37 dBm). That is far better than the small-signal VNA
-  value of −73 dB for this direction, which suggests the unpowered PE42540
-  self-biases under RF and isolates better at high power. The danger
-  comes from the antenna-reflected wave, which the unpowered switch passes
-  in the coupler's forward direction, and from low TX power, where
-  self-biasing is weak. RSPdx compression/AGC may also distort the
-  high-level readings. To do: a controlled run with AGC off, fixed gain,
-  40 dB in front of the RSPdx, and 5/25/50 W.
+  Into the dummy load, +10 dB of TX power raises the leak by ≈+19 dB SNR
+  (≈+26 dB on the S-meter). The unpowered PE42540 leaks *super-linearly*:
+  large RF swing starts to turn on its unbiased FETs. RSPdx compression
+  would bend the curve the other way, so the effect is real. At 50 W the
+  leak is ≈−33 dBm at the SDR port, ≈26 dB worse than the powered board.
+  Extrapolation to 100 W is unsafe, and an antenna reflection adds on top.
+  (This replaces an earlier guess that the unpowered switch self-biases
+  and isolates better at high power; the dummy-load data contradicts it.)
+  To do: a controlled run with AGC off, fixed gain, 40 dB in front of the
+  RSPdx, and 5/25/50 W.
 - **Action:** fail-safe SDR port in the next revision (TODO: NC shunt
   and/or limiter); try both as bodges on rev 0.6 first. Until then, never
   connect an SDR to an unpowered rig-iq; keep an attenuator on the SDR
