@@ -431,6 +431,25 @@ corrected by Sergey.
   - SWR 2 at 100 W: ≈+4 dBm;
   - SWR 3 at 100 W: ≈+7 dBm. That is enough to damage HackRF/RTL-SDR-class
     inputs.
+- **The unpowered response is non-linear and noisy** (RSPdx behind 20 dB,
+  AGC on; readings scatter by ~10 dB between runs):
+
+  | Unpowered board | RSPdx |
+  |---|---|
+  | Antenna, RF POWER min (≈0.1–0.5 W) | S9+20…30 |
+  | Antenna, 5 W | S9+42 (one run) |
+  | Antenna, 50 W | S9+30…40 |
+  | Dummy load, 5 W | S8, SNR 30 dB |
+
+  Into the dummy load the unpowered board leaks little (S8 ≈ −59 dBm at
+  the port for +37 dBm). That is far better than the small-signal VNA
+  value of −73 dB for this direction, which suggests the unpowered PE42540
+  self-biases under RF and isolates better at high power. The danger
+  comes from the antenna-reflected wave, which the unpowered switch passes
+  in the coupler's forward direction, and from low TX power, where
+  self-biasing is weak. RSPdx compression/AGC may also distort the
+  high-level readings. To do: a controlled run with AGC off, fixed gain,
+  40 dB in front of the RSPdx, and 5/25/50 W.
 - **Action:** fail-safe SDR port in the next revision (TODO: NC shunt
   and/or limiter); try both as bodges on rev 0.6 first. Until then, never
   connect an SDR to an unpowered rig-iq; keep an attenuator on the SDR
