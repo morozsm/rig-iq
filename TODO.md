@@ -71,14 +71,28 @@
 
 ## Next board revision
 
-Decision 2026-11-05: rev 0.7 will not be ordered as a fix-only board or
-turned into a product. rev 0.6 with bodges stays the test bed and daily
-panadapter (with an external SDR and RigStation). The proven front end
-(coupler, comparator, switch, CH32X035 firmware, USB protocol) plus the
-fixes below go into the v2 board, which adds the own receiver. One PCB
-gives two builds: switch-only (receiver section not fitted) and switch +
-receiver. The changes are kept as a schematic delta and checked in ngspice
-(limiter, relay shunt, stacked T2) until the v2 layout.
+Decision 2026-11-05 (revised the same evening):
+- The ADC3544 + STM32U5A5 receiver is too expensive (≈$120 cost at 100 pcs,
+  level with an RSPdx at retail), so it goes to the archive.
+- Product line, built from ONE PCB with assembly variants (parts not fitted):
+  - **rig-iq Switch**: rev 0.6 front end + fixes. For users with their own
+    SDR (RSPdx, Airspy, RTL-SDR). Target cost ≈$30–45.
+  - **rig-iq Lite**: Switch + a built-in Tayloe (QSD) receiver (MS5351M LO,
+    analog switch, op-amps, 96–192 kHz audio ADC), streamed as USB audio
+    (≈±48…96 kHz panorama around the operating frequency, like a radio's
+    built-in scope). Target cost ≈$55, retail ≈$99–129.
+- rev 0.6 with bodges stays the test bed and daily panadapter.
+- Open design points for the shared board:
+  - one MCU for both builds: switch control + USB CDC (+ USB audio and I2S
+    for Lite). CH32X035 has no I2S; candidates are RP2040 (PIO I2S +
+    USB FS) or an STM32 with I2S + USB FS;
+  - routing of the PE42540 SDR output: SMA (Switch) vs the internal
+    receiver (Lite). Use a 0 Ω/solder option or a second small RF switch
+    so Lite can still feed an external SDR;
+  - the fail-safe SDR port (NC shunt + BAT85 pair) is needed in both
+    builds;
+  - QSD prototype first: panorama quality, I/Q balance, LO from MS5351M,
+    TX behaviour.
 
 
 - [ ] Optional PTT/SEND input (keep RF sensing as the primary, cable-free
