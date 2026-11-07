@@ -502,3 +502,43 @@ without BOOT to start the application.
       or the RTL-SDR on a port that carries TX; use the attenuator on the
       SDR port
 - [ ] Core heating at 100 W carrier
+
+## 2026-11-06: 1N5711 limiter bodge on the SDR port
+
+Antiparallel pair of 1N5711 (DO-35, through-hole) soldered across the SDR
+SMA: center pin to the two ground legs, one diode per ground leg, both on
+the top side. Leads form loops of ≈1 cm (≈8–10 nH). Purpose: rehearsal of
+the fail-safe limiter and a check of the SPICE model before the BAT85
+arrives (`sim/failsafe/RESULTS.md`).
+
+Diode check (multimeter diode mode): single 1N5711 Vf = 0.273 V; pair in
+place, signal to ground, 0.269 V in both directions.
+
+NanoVNA-H, calibration slot 4, 1.8–54 MHz, 101 points, board on USB,
+JP1/JP2 open. Same connections as on 2026-11-05.
+
+| Measurement | Connection | 2026-11-05, no diodes | 2026-11-06, 1N5711 pair |
+|---|---|---|---|
+| Unpowered, A | P1 ANT, P2 SDR, 50 Ω on RADIO | −36.8 dB | −36.9 dB |
+| Powered, A, 54 MHz | P1 ANT, P2 SDR, 50 Ω on RADIO | −21.05 dB | −21.48 dB |
+| Powered, B, 54 MHz | P1 RADIO, P2 SDR, 50 Ω on ANT | −52.97 dB | −53.65 dB |
+| Directivity (A − B), 54 MHz | | ≈32 dB | ≈32.2 dB |
+| Through line S21, 54 MHz | P1 ANT, P2 RADIO | −0.16 dB | −0.17 dB |
+| Through line S11, 54 MHz | P1 ANT, P2 RADIO | −32.0 dB | −31.2 dB, 50.3 + j2.7 Ω |
+
+Findings:
+
+- **The limiter costs ≈0.4 dB of coupling at 54 MHz** (diode capacitance
+  ≈2 pF for the pair plus the lead loops). Invisible in RX on HF/6 m:
+  band noise is tens of dB above the receiver floor.
+- **Directivity and the through line are unchanged.** The diodes stay
+  off at NanoVNA levels.
+- **Measurement pitfall.** The first attempt showed S11 ≈ 0 dB
+  (1.3 − j123 Ω, an open with ≈24 pF) at ANT with or without the load on
+  RADIO. Load and cable were fine on their own; DC continuity ANT↔RADIO
+  was fine. After reseating the SMA on ANT everything read normal: a
+  half-mated SMA. Check S11 on the input port first; ≈0 dB means a bad
+  connection, not a board fault.
+
+Next: TX test with the limiter (powered and unpowered, RSPdx behind
+20 dB), then BAT85 in place of 1N5711 with short leads, no loops.
