@@ -42,6 +42,11 @@
          Huber+Suhner SUCOFORM_86_CU (84084633); quickest source: cut an
          SMA–SMA .086" hand-formable jumper
       3. Bare PTFE-insulated wire, no shield (expect lower 6 m directivity)
+      4. Bare wire inside a copper-foil or thin brass-tube shield, grounded
+         at one end only (keeps the electrostatic screen without coax prep)
+      Production option if 3 or 4 holds directivity: have a winder supply
+      the secondary on a pinned toroid header; the primary becomes a plain
+      wire or pin through the header, no coax stripping on the line
 - [x] Core heating (2026-11-05, `docs/bringup-rev06.md`): T2 loses ≈1 W at
       50 W; predicted ≈50 °C at 25 W and ≈75–80 °C at 50 W continuous,
       ≈130 °C at 100 W. Not OK for 100 W digital modes
