@@ -35,10 +35,15 @@ appliance) — "panorama for any radio".
    production in May 2024; the segment is still served by Intellitron
    SDS-4000S, Mini-Kits EME222 and N2EME SDRSwitch, none of them with a
    directional-coupler tap — see [docs/competitors.md](docs/competitors.md)).
-2. **USB panadapter** (v2) — the same RF board with an RTL-SDR Blog V4
-   module and a USB hub inside, one cable to the computer. IQ format is
-   RTL-SDR, so one RigStation driver serves both the built-in receiver
-   and users who already own an RTL-SDR.
+2. **Panorama receiver built in** — decided 2026-11-05: one PCB, two
+   assembly variants. **rig-iq Switch** is the protection switch for
+   users with their own SDR (any SoapySDR device, e.g. RSPdx or Airspy).
+   **rig-iq Lite** adds a built-in Tayloe (QSD) receiver streamed as USB
+   audio: a ≈±48…96 kHz panorama around the operating frequency, one
+   cable to the computer. An RTL-SDR module inside the box or bundled
+   with it is no longer planned (the RTL-SDR Blog V4 is end-of-life), and
+   the direct-sampling ADC3544 receiver is archived as too expensive.
+   See `TODO.md`, "Next board revision".
 
 Pricing to be revisited after the prototype (minimal v1: ≈ $6–7 of
 machine-assembled parts + ≈ $3 hand-wound coupler per board).
@@ -54,10 +59,14 @@ machine-assembled parts + ≈ $3 hand-wound coupler per board).
       `kicad/rig-iq/fab/`, see `docs/pcb.md`)
 - [x] SPICE: tap modes, limiter, IMD, detector threshold & timing (`sim/`)
 - [x] v1 boards delivered assembled by JLCPCB, ENIG (2026-10-19);
-      T1, T2, J7 not fitted. Next: bring-up, winding T1/T2 first. Not
-      tested yet
-- [ ] Prototype / measurements (insertion loss, directivity, isolation,
-      response time, RX sensitivity per band)
+      T1, T2, J7 not fitted
+- [x] rev 0.6 bring-up, 2026-10-27 … 2026-11-06 (`docs/bringup-rev06.md`):
+      coupling −21 dB flat, directivity ≈32 dB, through loss 0.10–0.16 dB,
+      TX isolation to the SDR port ≈106 dB, panorama on a real antenna with
+      an RSPdx, USB CDC firmware 0.2.0 verified. rev 0.6 is a prototype
+      and test bed, not a product
+- [ ] Open from the bring-up: fail-safe SDR port when unpowered, T2 core
+      for 100 W continuous, QSD receiver prototype (`TODO.md`)
 - [x] Open-source licence: CERN-OHL-S-2.0 (hardware), MIT (firmware)
 
 ## Docs

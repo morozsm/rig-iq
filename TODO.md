@@ -81,11 +81,13 @@ Decision 2026-11-05 (revised the same evening):
   level with an RSPdx at retail), so it goes to the archive.
 - Product line, built from ONE PCB with assembly variants (parts not fitted):
   - **rig-iq Switch**: rev 0.6 front end + fixes. For users with their own
-    SDR (RSPdx, Airspy, RTL-SDR). Target cost ≈$30–45.
+    SDR (any SoapySDR device, e.g. RSPdx, Airspy). Target cost ≈$30–45.
   - **rig-iq Lite**: Switch + a built-in Tayloe (QSD) receiver (MS5351M LO,
     analog switch, op-amps, 96–192 kHz audio ADC), streamed as USB audio
     (≈±48…96 kHz panorama around the operating frequency, like a radio's
     built-in scope). Target cost ≈$55, retail ≈$99–129.
+- No RTL-SDR in the product: no module inside the enclosure and none
+  bundled (the earlier v1/v2 plan is dropped).
 - rev 0.6 with bodges stays the test bed and daily panadapter.
 - Open design points for the shared board:
   - one MCU for both builds: switch control + USB CDC (+ USB audio and I2S

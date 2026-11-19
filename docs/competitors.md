@@ -54,8 +54,9 @@ measurements.
    competitors offer either an SDR switch or an RTR-type interface.
 4. USB-C power/telemetry/power meter, open hardware (CERN-OHL-S), ≈$10 BOM
    vs $79–299 retail.
-5. v2: built-in RTL-SDR + USB hub, RigStation integration — "panorama for
-   any radio" rather than a bare switch.
+5. rig-iq Lite: built-in Tayloe (QSD) receiver streamed as USB audio,
+   RigStation integration — "panorama for any radio" rather than a bare
+   switch (decided 2026-11-05; the earlier built-in RTL-SDR plan is dropped).
 
 ## Weaknesses / risks
 
