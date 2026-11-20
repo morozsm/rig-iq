@@ -102,6 +102,11 @@ Decision 2026-11-05 (revised the same evening):
     TX behaviour.
 
 
+- [ ] rig-iq Lite audio ADC: PCM1820 (113 dB, 192 kHz, active, ≈$2–3;
+      PCM1821 106 dB pin-compatible fallback). CS5361/CS5381 are obsolete.
+      Test the dynamic range enhancer (DRE, up to 123 dB) on vs off: strong
+      carrier plus a weak one in the same panorama, look for gain-step
+      spurs and noise-floor pumping in the waterfall. Default: DRE off
 - [ ] Optional PTT/SEND input (keep RF sensing as the primary, cable-free
       path; rig-iq must work with no wiring to the radio). Silent SSB TX
       stays below the comparator threshold, so the SDR stays on the coupler
