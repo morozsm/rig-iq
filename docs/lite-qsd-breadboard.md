@@ -6,10 +6,14 @@ software is SDR++ (or HDSDR) with the 2i2 as the I/Q source.
 
 Input: the rev 0.6 SDR port (powered board only, same rule as for the RSPdx).
 
+Revision 2 (2026-11-19): values updated from the ngspice study in `sim/qsd/`:
+6 dB pad and a 5-pole LPF at the input, 2.2k/22k amp resistors, 1% sampling
+caps, larger Vref cap, I/Q swap confirmed.
+
 ## Block diagram
 
 ```
- SDR SMA ──C1 0.1µ──┬── 1A (U1 pin 7)        U1 = SN74CBT3253D (half 1), 5 V
+ SDR SMA ─ 6 dB pad ─ LPF ─C1 0.1µ─┬── 1A (U1 pin 7)        U1 = SN74CBT3253D (half 1), 5 V
                     │                         1B1 (6) ──C4──┐
          Vref ─R3 10k┘                        1B2 (5) ──C5──┤ 4 × 15 nF to GND
                                               1B3 (4) ──C6──┤ (10–22 nF OK, film/C0G)
@@ -27,11 +31,12 @@ Input: the rev 0.6 SDR port (powered board only, same rule as for the RSPdx).
 S0 is driven at 0°, S1 at 90° (both at the receive frequency F). Over one
 period (S1,S0) steps 01 → 11 → 10 → 00, which selects 1B2 → 1B4 → 1B3 → 1B1:
 a Gray sequence, one switch at a time. Phases: 1B2 = 0°, 1B4 = 90°,
-1B3 = 180°, 1B1 = 270°. If the spectrum comes out mirrored, swap I/Q in
-SDR++ (or swap the two 2i2 inputs).
+1B3 = 180°, 1B1 = 270°. Simulation: Q leads I for F+Δ, so the upper sideband
+lands at negative baseband: enable I/Q swap in SDR++ (or swap the 2i2 inputs).
 
-Bandwidth of the detector ≈ 1 / (π · 4 · 50 Ω · C): 15 nF → ≈ ±100 kHz,
-matched to the 2i2 at 192 kHz.
+Simulated −3 dB bandwidth: 49 kHz with 15 nF (fits the 2i2 at 96 kHz),
+74 kHz with 10 nF (use for 192 kHz). The simple 1/(π·4·50·C) estimate is
+optimistic because the amp inputs and the source share the caps.
 
 ## U1 SN74CBT3253D (SOIC-16 on the PA0006 adapter)
 
@@ -43,7 +48,7 @@ matched to the 2i2 at 192 kHz.
 | 4 | 1B3 | C6 → GND |
 | 5 | 1B2 | C5 → GND |
 | 6 | 1B1 | C4 → GND |
-| 7 | 1A | C1 from SDR SMA; R3 10k to Vref |
+| 7 | 1A | C1 from the pad + LPF; R3 10k to Vref |
 | 8 | GND | GND |
 | 9–13 | 2A, 2B1–2B4 | not connected |
 | 14 | S0 | Si5351 CLK0 (0°) |
@@ -55,27 +60,30 @@ them directly at 5 V supply.
 
 ## U2 MCP6022-I/P (DIP-8), single 5 V supply
 
-Each half is a difference amplifier, gain Rf/Rin = 100k/10k = 10 (20 dB).
+Each half is a difference amplifier, gain Rf/Rin = 22k/2.2k = 10 (20 dB).
+2.2k/22k instead of 10k/100k lowers the amp noise by ≈4 dB (estimate) for
+0.6 dB less gain.
 
 | Pin | Name | Connect to |
 |---|---|---|
-| 1 | OUTA | C10 10 µF (+ toward U2) → jack TIP; 100k Rf back to pin 2 |
-| 2 | −INA | 10k from 1B3 (U1 pin 4); 100k from pin 1 |
-| 3 | +INA | 10k from 1B2 (U1 pin 5); 100k to Vref |
+| 1 | OUTA | C10 10 µF (+ toward U2) → jack TIP; 22k Rf back to pin 2 |
+| 2 | −INA | 2.2k from 1B3 (U1 pin 4); 100k from pin 1 |
+| 3 | +INA | 2.2k from 1B2 (U1 pin 5); 22k to Vref |
 | 4 | VSS | GND |
-| 5 | +INB | 10k from 1B4 (U1 pin 3); 100k to Vref |
-| 6 | −INB | 10k from 1B1 (U1 pin 6); 100k from pin 7 |
-| 7 | OUTB | C11 10 µF (+ toward U2) → jack RING; 100k Rf back to pin 6 |
+| 5 | +INB | 2.2k from 1B4 (U1 pin 3); 22k to Vref |
+| 6 | −INB | 2.2k from 1B1 (U1 pin 6); 100k from pin 7 |
+| 7 | OUTB | C11 10 µF (+ toward U2) → jack RING; 22k Rf back to pin 6 |
 | 8 | VDD | +5 V, 0.1 µF to GND at the pin |
 
-Optional: 10 pF across each 100k feedback resistor (≈160 kHz roll-off,
+Optional: 47 pF across each 22k feedback resistor (≈150 kHz roll-off,
 mild anti-alias). Optional: 100k from each jack side of C10/C11 to GND
 (keeps the caps discharged when unplugged).
 
 ## Vref (2.5 V)
 
-+5 V ─ 10k ─┬─ 10k ─ GND, 10 µF from the midpoint to GND. Feeds R3 and the
-two 100k "+IN" resistors.
++5 V ─ 10k ─┬─ 10k ─ GND, 47–100 µF from the midpoint to GND. Feeds R3 and
+the two 22k "+IN" resistors. Accuracy does not matter (2.3–2.7 V is fine);
+noise does, because Vref reaches the outputs at unity gain.
 
 ## Si5351 (Adafruit 5640) and the controller
 
@@ -89,25 +97,39 @@ two 100k "+IN" resistors.
 | CLK1 | U1 pin 2 (S1) |
 
 +5 V for U1 and U2 comes from Pico VBUS (pin 40). Keep CLK0/CLK1 wires
-short and equal length.
+short and equal length: LO phase error dominates image rejection (35–48 dB
+raw in simulation; ≈50 ps per cm of mismatch is ≈1° at 54 MHz).
 
 Quadrature limit: the Si5351 makes a 90° offset only in integer mode with
 an output divider ≤ 127, so F ≥ ≈ 4.8 MHz (VCO 600–900 MHz). Prototype 1
 covers 40 m and up. 160/80 m need F × 4 from the Si5351 and a 74AC74
 divide-by-4 (Johnson counter); add later.
 
+## Input pad and low-pass filter
+
+- 6 dB π pad: 150 Ω shunt – 39 Ω series – 150 Ω shunt. The detector input
+  swings from 14 to 206 Ω; the pad keeps the coupler tap at ≥ 14 dB return loss.
+- 5-pole LPF for 40 m (cutoff ≈ 9 MHz): 220 pF shunt – 1.5 µH – 680 pF shunt –
+  1.5 µH – 220 pF shunt. Without it 3F/5F/7F are only −9.4/−14/−16.8 dB;
+  with it 3F is −51 dB. Ready-made 1.5 µH chokes are fine (SRF ≫ 50 MHz,
+  Q ≥ 30); mount the two coils at right angles. Other bands need their own
+  filter (band plan in `sim/qsd/RESULTS.md`).
+
 ## Passives
 
 | Ref | Value | Qty |
 |---|---|---|
+| Pad | 150 Ω, 39 Ω, 150 Ω | 3 |
+| LPF | 220 pF, 680 pF, 220 pF; 1.5 µH × 2 | 3 + 2 |
 | C1 | 0.1 µF ceramic | 1 |
-| C4–C7 | 15 nF film or C0G (10–22 nF OK, all four equal) | 4 |
+| C4–C7 | 15 nF film or C0G, 1% (10 nF for 192 kHz) | 4 |
 | Decoupling | 0.1 µF ceramic | 3 |
-| C10, C11, Vref | 10 µF electrolytic or ceramic | 3 |
+| C10, C11 | 10 µF | 2 |
+| Vref cap | 47–100 µF | 1 |
 | R3, Vref divider | 10k | 3 |
-| Amp Rin | 10k | 4 |
-| Amp Rf / +IN to Vref | 100k | 4 |
-| Optional | 10 pF; 100k bleeders | 2; 2 |
+| Amp Rin | 2.2k, 1% | 4 |
+| Amp Rf / +IN to Vref | 22k, 1% | 4 |
+| Optional | 47 pF; 100k bleeders | 2; 2 |
 
 Matching matters more than absolute values: use the same batch for the
 four 15 nF caps and for each 10k/100k set; I/Q balance depends on it.
