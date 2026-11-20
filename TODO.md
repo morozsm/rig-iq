@@ -117,6 +117,11 @@ Decision 2026-11-05 (revised the same evening):
       vendor-request protocol, so HDSDR (ExtIO_Si570), SDR Console, CuteSDR
       and usbsoftrock tune the LO with no rig-iq software. Check which apps
       still support it and the USB VID/PID they expect
+- [ ] rig-iq Lite analog supply: separate low-noise LDO (e.g. LP5907 /
+      TPS7A20 class, ≈6–7 µVrms) for the QSD, op amps and ADC AVDD. A clean
+      5 V cannot come from 5 V USB, so run the analog chain at 3.3 V:
+      SN74CBTLV3253 instead of SN74CBT3253, MCP6022 at 3.3 V, Vref 1.65 V.
+      Re-check headroom and Ron in sim/qsd before the layout
 - [ ] Optional PTT/SEND input (keep RF sensing as the primary, cable-free
       path; rig-iq must work with no wiring to the radio). Silent SSB TX
       stays below the comparator threshold, so the SDR stays on the coupler
