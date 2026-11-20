@@ -42,8 +42,10 @@ optimistic because the amp inputs and the source share the caps.
 
 Adapter note (2026-11-19): PA0006 is the 300 mil (wide) SOIC-16 adapter; the
 SN74CBT3253D is 150 mil (narrow). The leads only reach the inner pad ends.
-It was soldered anyway, all 16 pins checked for continuity. For new builds
-use PA0005 (150 mil) or a universal narrow/wide SOIC-to-DIP adapter.
+It was soldered anyway, all 16 pins checked for continuity.
+Lesson for every BOM: check the package variant and body width (TI suffix
+D = SOIC narrow 150 mil, DW = SOIC wide 300 mil, PW = TSSOP) against the
+adapter or footprint before ordering.
 
 | Pin | Name | Connect to |
 |---|---|---|
