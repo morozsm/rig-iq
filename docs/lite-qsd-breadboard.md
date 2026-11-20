@@ -141,3 +141,65 @@ four 15 nF caps and for each 10k/100k set; I/Q balance depends on it.
 3. 2i2 at 192 kHz, gain knobs equal, SDR++ audio source. Feed a signal from
    the NanoVNA (CW at 7.15 MHz) into the SMA: one carrier at +50 kHz.
 4. Rev 0.6 SDR port → SMA, 40 m band; compare with the RSPdx on the same port.
+
+## Breadboard layout (830-point board)
+
+Drawing: `docs/lite-qsd-breadboard.html` (schematic + breadboard, open in a
+browser). Generator: `docs/tools/lite_qsd_breadboard_layout.py`.
+
+- Top rails: red = +5 V (Pico VBUS), blue = GND. Bottom rails: red = Vref 2.5 V,
+  blue = GND. Tie the two blue rails at both ends.
+- U1 (PA0006) in columns 20–27, notch left: pin 1 at f20 … pin 8 at f27,
+  pin 9 at e27 … pin 16 at e20. U2 in columns 12–15: pin 1 at f12 … pin 4 at
+  f15, pin 5 at e15 … pin 8 at e12.
+- Jack 1699 in columns 1–4 (top half): TIP → j7 (C10), RING → a7 (C11),
+  SLEEVE → GND rail. SMA center → i44, shield → bottom GND rail.
+- Si5351 and Pico on a second board: CLK0 → a22 (S0), CLK1 → i21 (S1), short
+  equal wires. Pico VBUS → top red rail, GND → top blue rail.
+- L1 lies flat along row f; stand L2 upright (coils at right angles).
+
+| Group | Part | From | To |
+|---|---|---|---|
+| U1 power and control | wire | d20 | top +5V rail |
+| U1 power and control | capacitor C 0.1µ | c20 | top GND rail |
+| U1 power and control | wire | d21 | top +5V rail |
+| U1 power and control | wire | g20 | bottom GND rail |
+| U1 power and control | wire | j27 | bottom GND rail |
+| Sampling caps C7 C6 C5 C4, 15 nF | capacitor | j22 | bottom GND rail |
+| Sampling caps C7 C6 C5 C4, 15 nF | capacitor | j23 | bottom GND rail |
+| Sampling caps C7 C6 C5 C4, 15 nF | capacitor | j24 | bottom GND rail |
+| Sampling caps C7 C6 C5 C4, 15 nF | capacitor | j25 | bottom GND rail |
+| I channel | resistor 2.2k | g24 | g14 |
+| I channel | resistor 2.2k | h23 | h13 |
+| I channel | resistor 22k | i14 | bottom Vref rail |
+| I channel | resistor Rf 22k | j12 | j13 |
+| I channel | capacitor C10 10µ | h12 | h7 |
+| Q channel | wire | h22 | d18 |
+| Q channel | wire | i25 | d17 |
+| Q channel | resistor 2.2k | c18 | c15 |
+| Q channel | resistor 2.2k | b17 | b14 |
+| Q channel | resistor 22k | a15 | a16 |
+| Q channel | wire | d16 | bottom Vref rail |
+| Q channel | resistor Rf 22k | a13 | a14 |
+| Q channel | capacitor C11 10µ | d13 | d7 |
+| U2 power | wire | d12 | top +5V rail |
+| U2 power | capacitor C 0.1µ | c12 | top GND rail |
+| U2 power | wire | g15 | bottom GND rail |
+| RF input: pad, LPF, C1, bias | resistor 150 | h44 | bottom GND rail |
+| RF input: pad, LPF, C1, bias | resistor 39 | g44 | g41 |
+| RF input: pad, LPF, C1, bias | resistor 150 | h41 | bottom GND rail |
+| RF input: pad, LPF, C1, bias | capacitor 220p | i41 | bottom GND rail |
+| RF input: pad, LPF, C1, bias | inductor L1 1.5µH | f41 | f37 |
+| RF input: pad, LPF, C1, bias | capacitor 680p | h37 | bottom GND rail |
+| RF input: pad, LPF, C1, bias | inductor L2 1.5µH | g37 | g34 |
+| RF input: pad, LPF, C1, bias | capacitor 220p | h34 | bottom GND rail |
+| RF input: pad, LPF, C1, bias | capacitor C1 0.1µ | i34 | i30 |
+| RF input: pad, LPF, C1, bias | wire | j30 | j26 |
+| RF input: pad, LPF, C1, bias | resistor R3 10k | h26 | bottom Vref rail |
+| Vref divider | resistor 10k | a50 | top +5V rail |
+| Vref divider | wire | e50 | f50 |
+| Vref divider | resistor 10k | h50 | bottom GND rail |
+| Vref divider | wire | j50 | bottom Vref rail |
+| Vref divider | capacitor 100µ | bottom Vref rail | bottom GND rail |
+| Ground rails | wire | top GND rail | bottom GND rail |
+| Ground rails | wire | top GND rail | bottom GND rail |
