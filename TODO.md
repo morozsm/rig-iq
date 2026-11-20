@@ -107,6 +107,11 @@ Decision 2026-11-05 (revised the same evening):
       Test the dynamic range enhancer (DRE, up to 123 dB) on vs off: strong
       carrier plus a weak one in the same panorama, look for gain-step
       spurs and noise-floor pumping in the waterfall. Default: DRE off
+- [ ] rig-iq Lite MCU: WCH CH32V305/307 (USB High Speed with on-chip PHY,
+      I2S, internal flash, ≈$1.5–2, same toolchain as CH32X035). Needed for
+      192 kHz × 24-bit stereo over USB Audio 2.0; USB Full Speed (RP2040,
+      RP2350) tops out at 96 kHz × 24 or 192 kHz × 16. Prototype path:
+      Nucleo U5A5 as UAC2 device (tone generator, then PCM1808 module)
 - [ ] Optional PTT/SEND input (keep RF sensing as the primary, cable-free
       path; rig-iq must work with no wiring to the radio). Silent SSB TX
       stays below the comparator threshold, so the SDR stays on the coupler
