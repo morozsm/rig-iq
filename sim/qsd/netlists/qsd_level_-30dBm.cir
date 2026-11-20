@@ -1,0 +1,74 @@
+* QSD breadboard (Tayloe detector) - generated
+
+* Behavioral macromodel of MCP6022 (Microchip SPICE model could not be downloaded).
+* GBW 10 MHz, A0 100 dB, SR 7 V/us, rail-to-rail in/out (output within 25 mV of rails),
+* Cin 6 pF per input.  Output current limit (~20 mA) NOT modelled (loads here are < 1 mA).
+.subckt mcp6022 inp inn out vcc vss
+.param gbw=10meg cp=10p a0=1e5 sr=7meg
+.param gm={2*3.14159265*gbw*cp} imax={sr*cp} rp={a0/(2*3.14159265*gbw*cp)}
+Cip inp 0 6p
+Cin inn 0 6p
+Bg 0 n1 I={imax*tanh(gm*(v(inp)-v(inn))/imax)}
+R1 n1 0 {rp}
+C1 n1 0 {cp}
+* soft clamp of internal node (prevents wind-up)
+Bcl n1 0 I={0.2*(max(v(n1)-v(vcc)-0.3,0)+min(v(n1)-v(vss)+0.3,0))}
+Bo nb 0 V={min(max(v(n1),v(vss)+0.025),v(vcc)-0.025)}
+Ro nb out 20
+.ends
+
+.model swm sw(vt=1.98 vh=0.17 ron=5 roff=1e+08)
+Vdd vcc 0 5
+Rd1 vcc vref 10k
+Rd2 vref 0 10k
+Cd vref 0 10u
+Bs vs 0 V=0.02*sin(2*pi*7110000*time+0)
+Rs vs m0 50.0
+Vsense m0 m 0
+C1 m a 1e-07
+Rb a vref 10k
+Ca a 0 1e-11
+Vs0 s0 0 PULSE(0 3.3 0 2n 2n 6.84225e-08 1.4084507e-07)
+Vs1 s1 0 PULSE(0 3.3 3.52112676e-08 2n 2n 6.84225e-08 1.4084507e-07)
+Bc2 c2 0 V=3.3*(1-v(s1)/3.3)*(v(s0)/3.3)
+Bc4 c4 0 V=3.3*(v(s1)/3.3)*(v(s0)/3.3)
+Bc3 c3 0 V=3.3*(v(s1)/3.3)*(1-v(s0)/3.3)
+Bc1 c1 0 V=3.3*(1-v(s1)/3.3)*(1-v(s0)/3.3)
+Sw1 a b1 c1 0 swm
+Cb1 b1 0 1.5e-08
+Cp1 b1 0 5e-12
+Sw2 a b2 c2 0 swm
+Cb2 b2 0 1.5e-08
+Cp2 b2 0 5e-12
+Sw3 a b3 c3 0 swm
+Cb3 b3 0 1.5e-08
+Cp3 b3 0 5e-12
+Sw4 a b4 c4 0 swm
+Cb4 b4 0 1.5e-08
+Cp4 b4 0 5e-12
+Rp1 b2 p1 10000.0
+Rg1 p1 vref 100000.0
+Rn1 b3 n1 10000.0
+Rf1 outi n1 100000.0
+Xu1 p1 n1 outi vcc 0 mcp6022
+Rp2 b4 p2 10000.0
+Rg2 p2 vref 100000.0
+Rn2 b1 n2 10000.0
+Rf2 outq n2 100000.0
+Xu2 p2 n2 outq vcc 0 mcp6022
+Coi outi li 10u
+Rli li 0 60k
+Coq outq lq 10u
+Rlq lq 0 60k
+.ic v(vcc)=5 v(vref)=2.5 v(a)=2.5 v(b1)=2.5 v(b2)=2.5 v(b3)=2.5 v(b4)=2.5 v(p1)=2.5 v(n1)=2.5 v(p2)=2.5 v(n2)=2.5 v(outi)=2.5 v(outq)=2.5 v(li)=0 v(lq)=0 v(m)=0
+.ic v(xu1.n1)=2.5 v(xu1.nb)=2.5 v(xu2.n1)=2.5 v(xu2.nb)=2.5
+.options reltol=0.0001 abstol=1e-12 vntol=1e-9 method=trap
+.tran 5e-09 0.0003 0 5e-09 uic
+.control
+set filetype=ascii
+run
+linearize v(outi) v(outq) v(a)
+wrdata /home/claude/rig-iq-qsd/sim/qsd/_work/level_-30.dat v(outi) v(outq) v(a)
+quit
+.endc
+.end
