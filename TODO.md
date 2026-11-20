@@ -112,6 +112,11 @@ Decision 2026-11-05 (revised the same evening):
       192 kHz × 24-bit stereo over USB Audio 2.0; USB Full Speed (RP2040,
       RP2350) tops out at 96 kHz × 24 or 192 kHz × 16. Prototype path:
       Nucleo U5A5 as UAC2 device (tone generator, then PCM1808 module)
+- [ ] rig-iq Lite USB control: composite device = UAC2 stereo input
+      (left I, right Q) + CDC (rig-iq protocol) + the SoftRock/PE0FKO Si570
+      vendor-request protocol, so HDSDR (ExtIO_Si570), SDR Console, CuteSDR
+      and usbsoftrock tune the LO with no rig-iq software. Check which apps
+      still support it and the USB VID/PID they expect
 - [ ] Optional PTT/SEND input (keep RF sensing as the primary, cable-free
       path; rig-iq must work with no wiring to the radio). Silent SSB TX
       stays below the comparator threshold, so the SDR stays on the coupler
