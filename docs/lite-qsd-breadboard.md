@@ -121,6 +121,10 @@ divide-by-4 (Johnson counter); add later.
   with it 3F is −51 dB. Ready-made 1.5 µH chokes are fine (SRF ≫ 50 MHz,
   Q ≥ 30); mount the two coils at right angles. Other bands need their own
   filter (band plan in `sim/qsd/RESULTS.md`).
+- Alternative with 1 µH axial chokes (no 1.5 µH at hand): 150 pF – 1 µH –
+  470 pF – 1 µH – 150 pF. Same 50 Ω design scaled by 1.5: cutoff ≈ 13.5 MHz,
+  3F rejection roughly 25–30 dB (estimate, not simulated). Prefer axial RF
+  chokes or air coils over radial drum power inductors.
 
 ## Passives
 
