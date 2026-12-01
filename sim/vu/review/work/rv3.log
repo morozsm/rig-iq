@@ -1,0 +1,56 @@
+  mesh x: 80 cells, min 0.4590 max 1.847, worst neighbour ratio 2.70
+  mesh y: 53 cells, min 0.0326 max 0.998, worst neighbour ratio 2.54
+  mesh z: 39 cells, min 0.0119 max 1.000, worst neighbour ratio 2.41
+[rv_through_n10] cells = 165360  (nx,ny,nz = [80, 53, 39])
+openEMS - fixed number of threads: 2
+ ---------------------------------------------------------------------- 
+ | openEMS 64bit -- version v0.37.0-87-gccb4472
+ | (C) 2010-2026 Thorsten Liebig <thorsten.liebig@gmx.de>  GPL license
+ ---------------------------------------------------------------------- 
+	Used external libraries:
+		CSXCAD -- Version: v0.7.0-11-g7a24c75
+		hdf5   -- Version: 2.2.0
+		          compiled against: HDF5 library version: 2.2.0
+		tinyxml -- compiled against: 2.6.2
+		fparser
+		boost  -- compiled against: 1_90
+		zlib   -- Version: 1.3.2
+		          compiled against: 1.3.2
+
+Create FDTD operator (compressed SSE + multi-threading)
+FDTD simulation size: 81x54x40 --> 174960 FDTD cells 
+FDTD timestep is: 3.3081e-14 s; Nyquist rate: 25190 timesteps @6.00017e+08 Hz
+openEMS::SetupFDTD: Warning, the timestep seems to be very small --> long simulation. Check your mesh!?
+Excitation signal length is: 314907 timesteps (1.04174e-08s)
+Max. number of timesteps: 900000 ( --> 2.85799 * Excitation signal length)
+openEMS::SetupFDTD: Warning, max. number of timesteps is smaller than three times the excitation. 
+	You may want to choose a higher number of max. timesteps... 
+Create FDTD engine (compressed SSE + multi-threading)
+Setup time: 0.510074 s
+Running FDTD engine... this may take a while... grab a cup of coffee?!?
+[@        5s] Timestep:        12594 || Speed:  432.7 MC/s ( 2473 TS/s) || Energy: ~0.00e+00 (- 0.00dB)
+[@        9s] Timestep:        25188 || Speed:  492.0 MC/s ( 2812 TS/s) || Energy: ~0.00e+00 (- 0.00dB)
+[@       13s] Timestep:        37782 || Speed:  524.0 MC/s ( 2995 TS/s) || Energy: ~7.73e-18 (- 0.00dB)
+[@       18s] Timestep:        50376 || Speed:  487.2 MC/s ( 2784 TS/s) || Energy: ~7.73e-18 (- 0.00dB)
+[@       22s] Timestep:        62970 || Speed:  491.8 MC/s ( 2811 TS/s) || Energy: ~1.60e-16 (- 0.00dB)
+[@       27s] Timestep:        75564 || Speed:  502.4 MC/s ( 2871 TS/s) || Energy: ~1.60e-16 (- 0.00dB)
+[@       33s] Timestep:        94455 || Speed:  540.8 MC/s ( 3091 TS/s) || Energy: ~1.96e-14 (- 0.00dB)
+[@       39s] Timestep:       113346 || Speed:  546.5 MC/s ( 3124 TS/s) || Energy: ~1.49e-13 (- 0.00dB)
+[@       43s] Timestep:       125940 || Speed:  506.3 MC/s ( 2894 TS/s) || Energy: ~1.49e-13 (- 0.00dB)
+[@       47s] Timestep:       138534 || Speed:  532.7 MC/s ( 3045 TS/s) || Energy: ~1.19e-12 (- 0.00dB)
+[@       51s] Timestep:       151128 || Speed:  546.5 MC/s ( 3124 TS/s) || Energy: ~1.19e-12 (- 0.00dB)
+[@       55s] Timestep:       163722 || Speed:  548.3 MC/s ( 3134 TS/s) || Energy: ~4.89e-12 (- 0.00dB)
+[@     1m01s] Timestep:       182613 || Speed:  548.5 MC/s ( 3135 TS/s) || Energy: ~3.62e-13 (-11.30dB)
+[@     1m08s] Timestep:       201504 || Speed:  514.5 MC/s ( 2940 TS/s) || Energy: ~1.36e-12 (- 5.55dB)
+[@     1m12s] Timestep:       214098 || Speed:  539.5 MC/s ( 3083 TS/s) || Energy: ~6.97e-13 (- 8.46dB)
+[@     1m16s] Timestep:       226692 || Speed:  538.5 MC/s ( 3078 TS/s) || Energy: ~5.49e-14 (-19.49dB)
+[@     1m22s] Timestep:       239286 || Speed:  369.6 MC/s ( 2113 TS/s) || Energy: ~1.63e-14 (-24.76dB)
+[@     1m26s] Timestep:       251880 || Speed:  546.4 MC/s ( 3123 TS/s) || Energy: ~1.53e-14 (-25.05dB)
+[@     1m30s] Timestep:       264474 || Speed:  497.6 MC/s ( 2844 TS/s) || Energy: ~2.24e-15 (-33.40dB)
+[@     1m35s] Timestep:       277068 || Speed:  493.6 MC/s ( 2821 TS/s) || Energy: ~3.72e-17 (-51.18dB)
+[@     1m39s] Timestep:       289662 || Speed:  531.4 MC/s ( 3037 TS/s) || Energy: ~1.80e-17 (-54.33dB)
+[@     1m43s] Timestep:       302256 || Speed:  504.5 MC/s ( 2883 TS/s) || Energy: ~4.18e-18 (-60.68dB)
+RunFDTD: end-criteria of -60dB reached after 302256 timesteps (-60.68dB)
+Time for 302256 iterations with 174960 cells : 103.892 sec
+Speed: 509.016 MCells/s 
+[rv_through_n10] done in 104 s
