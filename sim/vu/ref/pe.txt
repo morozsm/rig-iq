@@ -1,0 +1,805 @@
+                                                                                                                  Product Specification
+                                                                                                                  PE42540
+                                                                                                                  UltraCMOS® SP4T RF Switch
+Product Description                                                                                               10 Hz - 8 GHz
+
+The PE42540 is a HaRP™ technology-enhanced                                                                        Features
+absorptive SP4T RF switch developed on UltraCMOS®                                                                  HaRP™ technology enhanced
+process technology. This switch is designed specifically                                                                Fast settling time
+to support the requirements of the test equipment and
+ATE market. It is comprised of four symmetric RF ports                                                                  Eliminates gate and phase lag
+and has very high isolation. An on-chip CMOS decode                                                                     No drift in insertion loss and phase
+logic facilitates a two-pin low voltage CMOS control                                                               High linearity: 58 dBm IIP3
+interface and an optional external Vss feature. High
+ESD tolerance and no blocking capacitor requirements                                                               Low insertion loss: 0.8 dB @ 3 GHz,
+make this the ultimate in integration and ruggedness.                                                                  1.0 dB @ 6 GHz and 1.2 dB @ 8 GHz
+                                                                                                                   High isolation: 45 dB @ 3 GHz,
+The PE42540 is manufactured on Peregrine’s                                                                             39 dB @ 6 GHz and 31 dB @ 8 GHz
+UltraCMOS® process, a patented variation of silicon-on-                                                            Maximum power handling: 30 dBm @
+insulator (SOI) technology on a sapphire substrate,                                                                    8 GHz
+offering the performance of GaAs with the economy
+and integration of conventional CMOS.                                                                              High ESD tolerance of 2kV HBM on RFC
+                                                                                                                       and 1kV HBM on all other pins
+
+
+
+
+Figure 1. Functional Diagram                                                                                  Figure 2. Package Type
+                                       RFC                                                                         32-lead 5x5 mm LGA
+
+
+
+
+RF1                                                                                     RF2
+          ESD                                                           ESD
+
+
+            50                                                    50
+
+
+RF3                                                                                     RF4
+          ESD                                                           ESD
+
+
+            50                                                    50
+                           CMOS Control/
+                           Driver and ESD
+
+                                                                         71-0067
+
+                       VDD        V1         V2        VssEXT
+
+
+
+Document No. 70-0299-09      |     www.psemi.com                                                     ©2010-2012 Peregrine Semiconductor Corp. All rights reserved.
+                                                                                                                                                                 Page 1 of 12
+                 Logo updated under non-rev change. Peregrine products are protected under one or more of the following U.S. Patents: http://patents.psemi.com
+                                                                                                                                                                                PE42540
+                                                                                                                                                                      Product Specification
+
+
+
+
+Table 1. Electrical Specifications @ 25°C, VDD = 3.3V, VssEXT = 0V (ZS = ZL = 50Ω)
+             Parameter                                                           Condition                                                Min            Typ             Max       Unit
+                                                                                                                                                 1
+ Operating Frequency                                                                                                                     10 Hz                          8 GHz
+                                                                                10 Hz-9 kHz                                                              0.7              1.0       dB
+                                                                                 3000 MHz                                                                0.8              1.1       dB
+ RFC-RFX Insertion Loss                                                          6000 MHz                                                                1.0              1.3       dB
+                                                                                 7500 MHz                                                                1.1              1.5       dB
+                                                                                 8000 MHz                                                                1.2              1.6       dB
+                                                                                10 Hz-9 kHz                                                70             80                        dB
+                                                                                 3000 MHz                                                  40             45                        dB
+ RFX-RFX Isolation                                                               6000 MHz                                                  34             39                        dB
+                                                                                 7500 MHz                                                  27             32                        dB
+                                                                                 8000 MHz                                                  25             31                        dB
+                                                                                10 Hz-9 kHz                                                74             84                        dB
+                                                                                 3000 MHz                                                  40             45                        dB
+ RFC-RFX Isolation                                                               6000 MHz                                                  28             33                        dB
+                                                                                 7500 MHz                                                  24             29                        dB
+                                                                                 8000 MHz                                                  21             27                        dB
+                                                                                10 Hz-9 kHz                                                               24                        dB
+                                                                                 3000 MHz                                                                 23                        dB
+ Return Loss (RFC to active port)                                                6000 MHz                                                                 18                        dB
+                                                                                 7500 MHz                                                                 14                        dB
+                                                                                 8000 MHz                                                                 13                        dB
+
+                                                                                10 Hz-9 kHz                                                               35                        dB
+                                                                                 3000 MHz                                                                 18                        dB
+ Return Loss (terminated port)                                                   6000 MHz                                                                 13                        dB
+                                                                                 7500 MHz                                                                 11                        dB
+                                                                                 8000 MHz                                                                 10                        dB
+
+                                                  50% CTRL to 0.05dB final value (-40 to 85 ºC) Rising Edge                                               14              18        μs
+ Settling Time
+                                                  50% CTRL to 0.05dB final value (-40 to 85 ºC) Falling Edge                                              15              45        μs
+ Switching Time (TSW)                                                50% CTRL to 90% or 10% RF                                                             5               8        μs
+       1
+ P1dB Input 1 dB Compression
+                                                              All bands @ 1:1 VSWR, 100% duty cycle                                        31             33                       dBm
+ RFX-RFC
+ Input IP3                                                                        8000 MHz                                                                58                       dBm
+ Input IP2                                                                        8000 MHz                                                               100                       dBm
+
+Note 1: Maximum Operating Pin (50Ω) is shown in Table 3. Please refer to Figures 4, 5, and 6 when operating the part at low frequency
+
+
+
+
+©2010-2012 Peregrine Semiconductor Corp. All rights reserved.                                              Document No. 70-0299-09                   |   UltraCMOS® RFIC Solutions
+Page 2 of 12
+                      Logo updated under non-rev change. Peregrine products are protected under one or more of the following U.S. Patents: http://patents.psemi.com
+PE42540
+Product Specification
+
+
+
+
+Figure 3. Pin Configuration (Top View)                                                                 Table 3. Operating Ranges
+                                                                                                                        Parameter                         Min       Typ       Max     Unit
+                            VssEXT
+                      GND
+
+
+
+
+                                                     GND
+
+
+                                                                  GND
+                                                                        GND
+                                                           VDD
+                                     V2
+                                               V1
+                                                                                                       VDD Supply Voltage                                 3.0           3.3   3.55     V
+                                                                                                       VssEXT Negative Power Supply
+                                                                                                                                                          -3.6      -3.3      -3.0     V
+                                                                                                       Voltage1
+                                                                                                       Iss Negative Supply Current                                      -10   -40     µA
+                                                                                                       IDD Power Supply Current
+                                                                                                           VDD = 3.3V, VssEXT = 0V,                                     90    160     µA
+                                                                                                           Temp = 85°C
+                                                                                                       IDD Power Supply Current
+                                                                                                                                                                               50     µA
+                                                                                                           VDD = 3.6V, VssEXT used
+                                                                                                       VCTRL Control Voltage High                         1.2       1.5       VDD      V
+
+                                                                                                       VCTRL Control Voltage Low                            0            0    0.4      V
+
+                                                                                                       ICTRL Control Current                                                   1      µA
+                                                                                                                        2
+                                                                                                       PIN Thru Path (50Ω, RF Power in)                                       figs.
+                                                                                                           9 kHz - 8 GHz                                                      4,5,6
+                      GND
+                            GND
+                                     GND
+                                               GND
+                                                     RFC
+                                                           GND
+
+
+                                                                        GND
+                                                                  GND
+
+
+
+
+                                                                                                       Pmax Max power into termination
+                                                                                                                                                                              figs.
+                                                                                                           (50Ω)
+                                                                                                                                                                              4,5,6
+                                                                                                           9 kHz ≤ 6 MHz2,3
+Table 2. Pin Descriptions                                                                                                                                                      20     dBm
+                                                                                                           6 MHz - 8 GHz2,3
+     Pin #          Pin Name                                     Description                           Pmax Max power, hot switching (50Ω)                                    figs.
+                                                                                                           9 kHz ≤ 6 MHz2,3                                                   4,5,6
+  1, 3-6, 8,                                                                                               6 MHz - 8 GHz2,3                                                    20     dBm
+ 9-12, 14-17,
+                       GND                 Ground                                                      TOP Operating temperature range                    -40                 +85     °C
+19-22, 24-26,
+   28, 32                                                                                              Notes:    1. Applies only when external Vss power supply is used. Otherwise,
+                                                                                                                 VssEXT = 0
+         2             RF42                RF I/O                                                                2. 100% duty cycle (-40 to +85° C, 1:1 VSWR)
+                                                                                                                 3. Do not exceed 20 dBm
+         7             RF22                RF I/O
+                              2
+         13            RFC                 RF Common
+                              2
+         18            RF1                 RF I/O
+                              2
+         23            RF3                 RF I/O
+         27             VDD                Supply
+         29              V1                Switch control input, CMOS logic level
+         30              V2                Switch control input, CMOS logic level
+                                           External Vss Negative Voltage
+         31           VssEXT1
+                                           Control
+                                           Exposed solder pad: Ground for
+    Paddle             GND
+                                           proper operation
+Notes:    1. Use VssEXT (pin 31, VssEXT = -VDD) to bypass and disable internal
+          negative voltage generator. Connect VssEXT (pin 31) to GND
+          (VssEXT = 0V) to enable internal negative voltage generator
+          2. All RF pins must be DC blocked with an external series capacitor
+          or held at 0 VDC
+
+
+
+
+Document No. 70-0299-09                    |         www.psemi.com                                          ©2010-2012 Peregrine Semiconductor Corp. All rights reserved.
+                                                                                                                                                                              Page 3 of 12
+                        Logo updated under non-rev change. Peregrine products are protected under one or more of the following U.S. Patents: http://patents.psemi.com
+                                                                                                                                                                            PE42540
+                                                                                                                                                                     Product Specification
+
+
+
+
+Table 4. Absolute Maximum Ratings                                                                   Switching Frequency
+         Parameter/Condition                       Min         Max        Unit                      The PE42540 has a maximum 25 kHz switching
+TST Storage temperature range                       -60        +150         °C                      rate when the internal negative voltage generator
+VDD Supply Voltage                                 -0.3          4          V                       is used (pin 31 = GND). The rate at which the
+                                                                                                    PE42540 can be switched is only limited to the
+VCTRL Control Voltage, V1 and V2                                 4          V
+                                                                                                    switching time (Table 1) if an external negative
+PIN Thru Path (50Ω, RF Power in)                               figs.
+                                                                                                    supply is provided at (pin 31 = VssEXT).
+    9 kHz - 8 GHz                                              4,5,6
+Pmax Max power into termination (50Ω)                          figs.
+    9 kHz ≤ 6 MHz1                                             4,5,6
+                                                                                                    Optional External Vss Control (VssEXT)
+    6 MHz - 8 GHz                                               20        dBm                       For proper operation, the VssEXT control pin must
+VESD ESD Voltage HBM    2
+                                                                                                    be grounded or tied to the Vss voltage specified
+   RFC                                                         2000         V                       in Table 3. When the VssEXT control pin is
+   All Pins                                                    1000         V
+                                                                                                    grounded, FETs in the switch are biased with an
+VESD ESD Voltage MM, all pins3                                 100          V                       internal voltage generator. For applications that
+Notes: 1. Do not exceed 20 dBm                                                                      require the lowest possible spur performance,
+       2. HBM, MIL-STD 883 Method 3015.7
+       3. MM JEDEC JESD22-A115-A                                                                    VssEXT can be applied externally to bypass the
+                                                                                                    internal negative voltage generator.
+Exceeding absolute maximum ratings may cause
+permanent damage. Operation should be                                                               Spurious Performance
+restricted to the limits in the Operating Ranges
+                                                                                                    The typical spurious performance of the PE42540
+table. Operation between operating range
+                                                                                                    is -144 dBm when VssEXT = 0V (pin 31 = GND). If
+maximum and absolute maximum for extended
+                                                                                                    further improvement is desired, the internal
+periods may reduce reliability.
+                                                                                                    negative voltage generator can be disabled by
+                                                                                                    setting VssEXT = -VDD.
+Electrostatic Discharge (ESD) Precautions
+When handling this UltraCMOS® device, observe                                                       Table 5. Truth Table
+the same precautions that you would use with                                                        State                                     V1                            V2
+other ESD-sensitive devices. Although this device
+                                                                                                    RF1 on                                     0                             0
+contains circuitry to protect it from damage due to
+                                                                                                    RF2 on                                     1                             0
+ESD, precautions should be taken to avoid
+exceeding the specified rating.                                                                     RF3 on                                     0                             1
+                                                                                                    RF4 on                                     1                             1
+Latch-Up Avoidance
+Unlike conventional CMOS devices, UltraCMOS®
+                                                                                                    Moisture Sensitivity Level
+devices are immune to latch-up.
+                                                                                                    The Moisture Sensitivity Level rating for the
+                                                                                                    PE42540 in the 32-lead 5x5 mm LGA package is
+                                                                                                    MSL3.
+
+
+
+
+©2010-2012 Peregrine Semiconductor Corp. All rights reserved.                                             Document No. 70-0299-09                  |    UltraCMOS® RFIC Solutions
+Page 4 of 12
+                     Logo updated under non-rev change. Peregrine products are protected under one or more of the following U.S. Patents: http://patents.psemi.com
+PE42540
+Product Specification
+
+
+
+
+Low Frequency Operation
+Table 6 shows the minimum and maximum
+voltage limits when operating the device under
+various VDD and VssEXT voltage conditions below
+9 kHz. Refer to Figures 4, 5, and 6 to determine
+the maximum operating power over the frequency
+range of the device.
+
+Table 6. Instantaneous RF Pin Voltage Limits
+         for Operation Below 9 kHz
+                         Minimum Peak                 Maximum Peak
+  VDD     VssEXT
+                        Voltage at RF Port           Voltage at RF Port
+
+ ≥3.0       0.0                -0.2                             1.2
+  3.0      -3.0                -0.6                             1.6
+  3.3      -3.3                -0.3                             1.3
+  3.5      -3.5                -0.1                             1.1
+  3.6      -3.6                 0.0                             1.0
+
+
+Maximum Operating Power vs. Frequency
+Figures 4, 5, and 6 show the power limit of the
+device will increase with frequency. As the
+frequency increases, the contours and maximum
+power limit will increase as shown in the curves.
+
+
+
+
+Document No. 70-0299-09         |     www.psemi.com                                                     ©2010-2012 Peregrine Semiconductor Corp. All rights reserved.
+                                                                                                                                                                    Page 5 of 12
+                    Logo updated under non-rev change. Peregrine products are protected under one or more of the following U.S. Patents: http://patents.psemi.com
+                                                                                                                                                                                      PE42540
+                                                                                                                                                                               Product Specification
+
+
+
+
+Figure 4. Maximum Operating Power vs. Frequency (Tambient = 25oC)
+                      35
+
+                      30
+
+                      25
+
+                      20
+ Input Power (dBm)
+
+
+
+
+                      15
+
+                      10
+
+                       5
+
+                       0
+
+                      -5                                            VssEXT = -3 .0V , VDD = +3.0 V
+                                                                    VssEXT = 0.0V, VDD ≥ +3.0V
+                -10
+                                                                    VssEXT= -3.5V, VDD=+3.5V
+                -15
+                           0   1          10           100          1,000        10,000       100 ,00 0 1,000,000
+                                                     Frequency (kHz)
+
+
+Figure 5. Maximum Operating Power vs. Frequency (Tambient = 50oC)
+                      35
+
+                      30
+
+                      25
+
+                      20
+ Input Power (dBm)
+
+
+
+
+                      15
+
+                      10
+
+                       5
+
+                       0
+
+                      -5                                              VssEXT = -3 .0V , VDD = +3.0 V
+                                                                      VssEXT = 0.0V, VDD ≥ +3.0V
+                 -10
+                                                                      VssEXT= -3.5V, VDD=+3.5V
+                 -15
+                           0   1          10           100          1,000        10,000       100 ,00 0 1,000,000
+                                                     Frequency (kHz)
+
+
+Figure 6. Maximum Operating Power vs. Frequency (Tambient = 85oC)
+                      35
+
+                      30
+
+                      25
+
+                      20
+  Input Power (dBm)
+
+
+
+
+                      15
+
+                      10
+
+                       5
+
+                       0
+
+                      -5                                              VssEXT = -3 .0V , VDD = +3.0 V
+                                                                      VssEXT = 0.0V, VDD ≥ +3.0V
+                 -10
+                                                                      VssEXT= -3.5V, VDD=+3.5V
+                 -15
+                           0   1          10           100          1,000        10,000       100 ,00 0 1,000,000
+
+                                                   Frequency (kHz)
+
+
+©2010-2012 Peregrine Semiconductor Corp. All rights reserved.                                                       Document No. 70-0299-09                |      UltraCMOS® RFIC Solutions
+Page 6 of 12
+                               Logo updated under non-rev change. Peregrine products are protected under one or more of the following U.S. Patents: http://patents.psemi.com
+PE42540
+Product Specification
+
+
+Figure 7. Insertion Loss vs. VDD                                                                   Figure 8. Insertion Loss vs. Temp
+          (Temp = 25°C, Vss = 0)                                                                             (VDD = 3.3V, Vss = 0)
+
+
+
+
+                              Frequency (Hz)                                                                                          Frequency (Hz)
+
+Figure 9. Insertion Loss                                                                           Figure 10. Isolation: RFX-RFX vs. VDD
+          (Temp = 25°C, VDD = 3.3V, Vss = 0)                                                                  (Temp = 25°C, Vss = 0)
+
+
+
+
+                             Frequency (Hz)                                                                                            Frequency (Hz)
+
+Figure 11. Isolation: RFX-RFX vs. Temp                                                             Figure 12. Isolation: RFX-RFC vs. VDD
+           (VDD = 3.3V, Vss = 0)                                                                              (Temp = 25°C, Vss = 0)
+
+
+
+
+                              Frequency (Hz)                                                                                        Frequency (Hz)
+
+Document No. 70-0299-09         |     www.psemi.com                                                     ©2010-2012 Peregrine Semiconductor Corp. All rights reserved.
+                                                                                                                                                                    Page 7 of 12
+                    Logo updated under non-rev change. Peregrine products are protected under one or more of the following U.S. Patents: http://patents.psemi.com
+                                                                                                                                                                          PE42540
+                                                                                                                                                                   Product Specification
+
+
+Figure 13. Isolation: RFX-RFC vs. Temp                                                            Figure 14. Active Port Return Loss vs. VDD
+           (VDD = 3.3V, Vss = 0)                                                                             (Temp = 25°C, Vss = 0)
+
+
+
+
+                            Frequency (Hz)                                                                                          Frequency (Hz)
+
+Figure 15. Active Port Return Loss vs. Temp                                                       Figure 16. Terminated Port Return Loss vs. VDD
+           (VDD = 3.3V, Vss = 0)                                                                             (Temp = 25°C, Vss = 0)
+
+
+
+
+                            Frequency (Hz)                                                                                           Frequency (Hz)
+
+Figure 17. Terminated Port Return Loss vs. Temp                                                   Figure 18. RFC Port Return Loss vs. VDD
+           (VDD = 3.3V, Vss = 0)                                                                             (Temp = 25°C, Vss = 0)
+
+
+
+
+                           Frequency (Hz)                                                                                            Frequency (Hz)
+
+©2010-2012 Peregrine Semiconductor Corp. All rights reserved.                                           Document No. 70-0299-09                |      UltraCMOS® RFIC Solutions
+Page 8 of 12
+                   Logo updated under non-rev change. Peregrine products are protected under one or more of the following U.S. Patents: http://patents.psemi.com
+PE42540
+Product Specification
+
+
+
+
+Figure 19. RFC Port Return Loss vs. Temp
+           (VDD = 3.3V, Vss = 0)
+
+
+
+
+                                         Frequency (Hz)
+
+
+
+
+Figure 20. Linearity Performance
+           (Temp = 25°C, VDD = 3.3V, Vss = 0)
+
+                    120
+
+
+                    100
+
+
+                     80
+            [dBm]
+          (dBm)
+
+
+
+
+                     60
+Linearity
+Linearity
+
+
+
+
+                     40
+                                                                                                                                                    Nominal IIP3
+                                                                                                                                                    [dBm]
+                                                                                                                                                    Nominal IIP2
+                     20                                                                                                                             [dBm]
+
+
+
+                      0
+                     10.0E+3              100.0E+3                    1.0E+6                    10.0E+6                   100.0E+6                     1.0E+9                  1.0E+10
+                                                                                                                                                                               10.0E+
+
+                                                                                        Frequency (Hz)
+                                                                                       Frequency   [Hz]
+
+
+
+
+Document No. 70-0299-09                    |     www.psemi.com                                                     ©2010-2012 Peregrine Semiconductor Corp. All rights reserved.
+                                                                                                                                                                                 Page 9 of 12
+                               Logo updated under non-rev change. Peregrine products are protected under one or more of the following U.S. Patents: http://patents.psemi.com
+                                                                                                                                                                                        PE42540
+                                                                                                                                                                              Product Specification
+
+
+
+
+Evaluation Kit                                                                                                   Figure 21. Evaluation Board Layouts
+The SP4T switch EK Board was designed to ease
+customer evaluation of Peregrine’s PE42540. The
+RF common port is connected through a 50Ω
+transmission line via the top SMA connector, J1.
+RF1, RF2, RF3 and RF4 are connected through
+50Ω transmission lines via SMA connectors J2, J4,
+J3 and J5, respectively. A through 50Ω transmission
+is available via SMA connectors J6 and J7. This
+transmission line can be used to estimate the loss of
+the PCB over the environmental conditions being
+evaluated.
+The board is constructed of a four metal layer
+material with a total thickness of 62 mils. The dual                                                                                                                                     101-0515
+clad top RF layer is Rogers RO4003 material with
+an 8 mil RF core and er = 3.55. The middle layers
+provide ground for the transmission lines. The
+transmission lines were designed using a coplanar
+waveguide with ground plane model using a trace
+width of 15 mils, trace gaps of 10 mils, and metal
+thickness of 2.1 mils.
+
+
+
+
+Figure 22. Evaluation Board Schematic
+                                                                                                                 J1
+                                                                                                                      RFC
+                                                                                                                16
+                                                                                                                15
+                                                                                                                14
+                                                                                                                13
+                                                                                                                12
+                                                                                                                11
+                                                                                                                10
+                                                                                                                9
+                                                                                                                 GND
+                                                                                                                 GND
+                                                                                                                 GND
+
+                                                                                                                 GND
+                                                                                                                 GND
+                                                                                                                 GND
+                                                                                                                 GND
+                                                                                                                 RFC
+
+
+
+
+                                                                                RF1
+                                                                                                     17   GND                       GND    8
+                                                                                                                                                      RF2
+                                                            J2                                       18   RF1                        RF2   7                                    J4
+                                                                                                     19   GND                       GND    6
+                                                                                                     20   GND         PE42540
+                                                                                                                                    GND    5
+                                                                                                     21   GND                       GND    4
+                                                                               RF3
+                                                                                                     22   GND               U1
+                                                                                                                                    GND    3
+                                                                                                                                                      RF4
+                                                            J3                                       23   RF3                        RF4   2                                    J5
+                                                                                                     24   GND                       GND    1
+                                                                                                                 GND
+                                                                                                                 GND
+
+                                                                                                                 GND
+
+
+
+                                                                                                                 GND
+                                                                                                                 VDD
+
+
+
+                                                                                                                 VSS
+                                                                                                                 V1
+                                                                                                                 V2
+                                                                                                                25
+                                                                                                                26
+                                                                                                                27
+                                                                                                                28
+                                                                                                                29
+                                                                                                                30
+                                                                                                                31
+                                                                                                                32
+
+
+
+
+                                               R1   R2
+                                               1M   1M
+
+        J8
+        HEADER 14
+                                                     R3          0 OHM
+    2    2           1   1
+    4                    3                                               R4      0 OHM
+         4           3
+    6    6           5   5
+                                                                                                                                                 J6                                                 J7
+    8    8           7   7
+                                                     R5          0 OHM
+   10    10          9   9                                                                                                                                               Through Line
+   12                    11                                              R6     0 OHM
+         12         11
+   14    14         13   13
+
+
+                                                                                              C1          C2                C3     C4
+                                       C5                C6
+                                                                                              22pF        22pF              22pF   22pF
+                                       0.1uF             0.1uF
+
+                                                                                                                                                                                          102-0612
+
+
+
+
+©2010-2012 Peregrine Semiconductor Corp. All rights reserved.                                                           Document No. 70-0299-09             |    UltraCMOS® RFIC Solutions
+Page 10 of 12
+                              Logo updated under non-rev change. Peregrine products are protected under one or more of the following U.S. Patents: http://patents.psemi.com
+PE42540
+Product Specification
+
+
+
+
+Figure 23. Package Drawing
+                                                                         0.10 C
+                   A                         5.00                        (2X)                                                                                    0.34
+                                                                                                                     3.03±0.05
+                                                                                                                                                                (x32)
+             B                                                                    DETAIL A                                                              0.485
+                                                                                                                                                                                       0.50
+                                                                                                                                                        (x32)                           (x28)
+                                                                                                        17                             24
+                                                                                  0.50
+                                                                                  (x28)
+                                                                                                 16                                          25
+
+
+
+
+            5.00                                                         3.50                                                                     3.03±0.05                                     4.90
+                                                                                                                                                              3.08
+
+                                                                             0.34
+                                                                            (x32)
+                                                                                                                                             32
+                                                                            0.26±0.05             9
+                                                                              (x32)
+     0.10 C                                                                                            8                              1
+     (2X)                                                                                                                                 0.435±0.050                        3.08
+                                                                                                                       3.50                   (x32)                          4.90
+  Pin #1 Corner                                                                                                                                   DETAIL B
+                                         TOP VIEW                                                            BOTTOM VIEW                                         RECOMMENDED LAND PATTERN
+                                                                                     1.01 MAX                                                                                       181-0022
+      0.10 C
+
+                   0.70
+                                                                                                              0.10     C A B
+       0.05 C
+                                                                                                              0.05     C
+  SEATING PLANE
+                                                                                                           ALL FEATURES
+                                             SIDE VIEW            0.24             C
+
+                                                 0.10
+
+                                                                                          0.15
+
+  0.535
+                                                 0.04
+                                                                      0.424
+
+                                                                                                      45° CHAMFER
+
+                          0.11
+     0.10
+                 DETAIL A                                           DETAIL B
+
+
+
+
+Figure 24. Marking Specifications
+
+
+
+
+                                    42540
+                                    YYWW                                            YYWW = Date Code
+
+                                    ZZZZZZ                                          ZZZZZ = Last six digits of Lot Number
+
+                                                              17-0085
+
+
+
+
+Document No. 70-0299-09                      |          www.psemi.com                                                            ©2010-2012 Peregrine Semiconductor Corp. All rights reserved.
+                                                                                                                                                                                    Page 11 of 12
+                                 Logo updated under non-rev change. Peregrine products are protected under one or more of the following U.S. Patents: http://patents.psemi.com
+                                                                                                                                                                                              PE42540
+                                                                                                                                                                                   Product Specification
+
+
+
+
+Figure 25. Tape and Reel Drawing
+
+
+
+
+                                                                                      Tape Feed Direction
+
+
+Notes:    1. 10 sprocket hole pitch cumulative tolerance ±0.02                         Ao = 5.25 ± 0.05 mm
+          2. Camber not to exceed 1 mm in 100 mm                                       Bo = 5.25 ± 0.05 mm
+          3. Material: PS + C                                                          Ko = 1.1 ± 0.05 mm
+          4. Ao and Bo measured as indicated
+          5. Ko measured from a plane on the inside bottom of
+          the pocket to the top surface of the carrier
+          6. Pocket position relative to sprocket hole measured
+          as true position of pocket, not pocket hole
+
+
+
+
+Table 7. Ordering Information
+               Order Code                                         Description                                           Package                                         Shipping Method
+            PE42540LGBC-Z                                PE42540 SP4T RF switch                            Green 32-lead 5x5 mm LGA                                      3000 units / T&R
+               EK42540-03                                  PE42540 Evaluation kit                                    Evaluation kit                                             1 / Box
+
+
+
+
+Sales Contact and Information
+For Sales and contact information please visit www.psemi.com.
+Advance Information: The product is in a formative or design stage. The datasheet contains            No patent rights or licenses to any circuits described in this datasheet are implied or granted to any third
+design target specifications for product development. Specifications and features may change in       party.
+any manner without notice. Preliminary Specification: The datasheet contains preliminary data.
+                                                                                                      Peregrine’s products are not designed or intended for use in devices or systems intended for surgical
+Additional data may be added at a later date. Peregrine reserves the right to change specifications
+                                                                                                      implant, or in other applications intended to support or sustain life, or in any application in which the
+at any time without notice in order to supply the best possible product. Product Specification:
+                                                                                                      failure of the Peregrine product could create a situation in which personal injury or death might occur.
+The datasheet contains final data. In the event Peregrine decides to change the specifications,
+                                                                                                      Peregrine assumes no liability for damages, including consequential or incidental damages, arising out of
+Peregrine will notify customers of the intended changes by issuing a CNF (Customer Notification
+Form).                                                                                                the use of its products in such applications.
+The information in this datasheet is believed to be reliable. However, Peregrine assumes no           The Peregrine name, logo, UltraCMOS and UTSi are registered trademarks and HaRP, MultiSwitch and
+liability for the use of this information. Use shall be entirely at the user’s own risk.              DuNE are trademarks of Peregrine Semiconductor Corp.
+
+
+
+©2010-2012 Peregrine Semiconductor Corp. All rights reserved.                                                        Document No. 70-0299-09                     |      UltraCMOS® RFIC Solutions
+Page 12 of 12
+                           Logo updated under non-rev change. Peregrine products are protected under one or more of the following U.S. Patents: http://patents.psemi.com
+

@@ -1,0 +1,106 @@
+{
+ "values_nH_pF": {
+  "L1": 150.0,
+  "C2": 68.0,
+  "L3": 220.0,
+  "C4": 68.0,
+  "L5": 150.0,
+  "C1": 24.0,
+  "L2": 47.0,
+  "C3": 15.0,
+  "L4": 47.0,
+  "C5": 24.0
+ },
+ "nominal_parasitics": {
+  "il_hf_max": 0.45247313890174445,
+  "rl_hf_min": 16.880456530167415,
+  "il_vu_max": 0.387193472690277,
+  "rl_vu_min": 19.63980307908568,
+  "rej_hf_port_in_VU_min": 46.53977432717302,
+  "rej_vu_port_in_HF_min": 43.30454437745493
+ },
+ "heavy_parasitics": {
+  "il_hf_max": 0.8534396101782714,
+  "rl_hf_min": 16.67422640191227,
+  "il_vu_max": 0.7510612639470814,
+  "rl_vu_min": 20.9228136672945,
+  "rej_hf_port_in_VU_min": 47.55258418027211,
+  "rej_vu_port_in_HF_min": 43.3154865537751
+ },
+ "ideal_parts": {
+  "il_hf_max": 0.08629741270744938,
+  "rl_hf_min": 17.060952556316153,
+  "il_vu_max": 0.06329237864179135,
+  "rl_vu_min": 18.395969917387784,
+  "rej_hf_port_in_VU_min": 45.31805035764813,
+  "rej_vu_port_in_HF_min": 43.291838045283995
+ },
+ "esl_sweep": {
+  "0.3nH": {
+   "il_hf_max": 0.45,
+   "rl_hf_min": 16.87,
+   "il_vu_max": 0.39,
+   "rl_vu_min": 19.57,
+   "rej_hf_port_in_VU_min": 46.28,
+   "rej_vu_port_in_HF_min": 43.32
+  },
+  "0.5nH": {
+   "il_hf_max": 0.45,
+   "rl_hf_min": 16.88,
+   "il_vu_max": 0.39,
+   "rl_vu_min": 19.64,
+   "rej_hf_port_in_VU_min": 46.54,
+   "rej_vu_port_in_HF_min": 43.3
+  },
+  "1.0nH": {
+   "il_hf_max": 0.45,
+   "rl_hf_min": 16.9,
+   "il_vu_max": 0.38,
+   "rl_vu_min": 19.74,
+   "rej_hf_port_in_VU_min": 47.19,
+   "rej_vu_port_in_HF_min": 43.26
+  },
+  "1.5nH": {
+   "il_hf_max": 0.46,
+   "rl_hf_min": 16.92,
+   "il_vu_max": 0.38,
+   "rl_vu_min": 19.78,
+   "rej_hf_port_in_VU_min": 47.86,
+   "rej_vu_port_in_HF_min": 43.21
+  }
+ },
+ "lq_sweep": {
+  "Q15": {
+   "il_hf_max": 1.32,
+   "rl_hf_min": 16.26,
+   "il_vu_max": 1.19,
+   "rl_vu_min": 22.35,
+   "rej_hf_port_in_VU_min": 46.89,
+   "rej_vu_port_in_HF_min": 43.41
+  },
+  "Q25": {
+   "il_hf_max": 0.82,
+   "rl_hf_min": 16.61,
+   "il_vu_max": 0.73,
+   "rl_vu_min": 20.74,
+   "rej_hf_port_in_VU_min": 46.69,
+   "rej_vu_port_in_HF_min": 43.36
+  },
+  "Q50": {
+   "il_hf_max": 0.45,
+   "rl_hf_min": 16.88,
+   "il_vu_max": 0.39,
+   "rl_vu_min": 19.64,
+   "rej_hf_port_in_VU_min": 46.54,
+   "rej_vu_port_in_HF_min": 43.3
+  },
+  "Q80": {
+   "il_hf_max": 0.31,
+   "rl_hf_min": 16.98,
+   "il_vu_max": 0.26,
+   "rl_vu_min": 19.25,
+   "rej_hf_port_in_VU_min": 46.49,
+   "rej_vu_port_in_HF_min": 43.28
+  }
+ }
+}

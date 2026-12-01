@@ -1,0 +1,13 @@
+* rig-iq VU diplexer, nominal values (E12 coils, E24 C0G caps)
+* P1=COM(node1) P2=HF(node2) P3=VU(node3)
+L1 1 4 150.0n
+C2 4 0 68.0p
+L3 4 5 220.0n
+C4 5 0 68.0p
+L5 5 2 150.0n
+C1 1 6 24.0p
+L2 6 0 47.0n
+C3 6 7 15.0p
+L4 7 0 47.0n
+C5 7 3 24.0p
+.end

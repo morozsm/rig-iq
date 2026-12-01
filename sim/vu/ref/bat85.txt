@@ -1,0 +1,385 @@
+                       DISCRETE SEMICONDUCTORS
+
+
+
+
+  DATA SHEET
+
+  book, halfpage
+
+
+
+
+                   M3D050
+
+
+
+
+  BAT85
+  Schottky barrier diode
+Product specification                            2000 May 25
+Supersedes data of 1996 Mar 20
+Philips Semiconductors                                                                                Product specification
+
+
+     Schottky barrier diode                                                                                       BAT85
+
+FEATURES                                  DESCRIPTION
+• Low forward voltage                     Planar Schottky barrier diode with an integrated protection ring against static
+• Guard ring protected                    discharges, encapsulated in a hermetically-sealed subminiature SOD68
+                                          (DO-34) package. The diode is suitable for mounting on a 2 E (5.08 mm) pitch.
+• Hermetically-sealed leaded glass
+  package.
+
+
+APPLICATIONS                                                         k
+                                                      handbook, halfpage                        a
+• Ultra high-speed switching
+• Voltage clamping                                                                                           MAM193
+
+• Protection circuits
+                                               Fig.1 Simplified outline (SOD68; DO-34), pin configuration and symbol.
+• Blocking diodes.
+
+
+LIMITING VALUES
+In accordance with the Absolute Maximum Rating System (IEC 60134).
+ SYMBOL                  PARAMETER                                   CONDITIONS                MIN.          MAX.         UNIT
+VR           continuous reverse voltage                                                    −             30           V
+IF           continuous forward current                                                    −             200          mA
+IF(AV)       average forward current                  PCB mounting, lead length = 4 mm; −                200          mA
+                                                      VRWM = 25 V; a = 1.57; δ = 0.5;
+                                                      Tamb = 50 °C; see Fig.2
+IFRM         repetitive peak forward current          tp ≤ 1 s; δ 0.5                      −             300          mA
+IFSM         non-repetitive peak forward current      tp ≤ 10 ms                           −             5            A
+Tstg         storage temperature                                                           −65           +150         °C
+Tj           junction temperature                                                          −             125          °C
+Tamb         operating ambient temperature                                                 −65           +125         °C
+
+
+
+
+2000 May 25                                                     2
+Philips Semiconductors                                                                       Product specification
+
+
+  Schottky barrier diode                                                                                BAT85
+
+ELECTRICAL CHARACTERISTICS
+Tamb = 25 °C; unless otherwise specified.
+
+ SYMBOL                    PARAMETER                                  CONDITIONS                 MAX.     UNIT
+VF          forward voltage                               see Fig.3
+                                                              IF = 0.1 mA                    240         mV
+                                                              IF = 1 mA                      320         mV
+                                                              IF = 10 mA                     400         mV
+                                                              IF = 30 mA                     500         mV
+                                                              IF = 100 mA                    800         mV
+IR          reverse current                               VR = 25 V; see Fig.4               2           µA
+trr         reverse recovery time                         when switched from IF = 10 mA to   4           ns
+                                                          IR = 10 mA; RL = 100 Ω;
+                                                          measured at IR = 1 mA; see Fig.6
+Cd          diode capacitance                             f = 1 MHz; VR = 1 V; see Fig.5     10          pF
+
+
+THERMAL CHARACTERISTICS
+
+ SYMBOL                    PARAMETER                                  CONDITIONS             VALUE        UNIT
+Rth j-a     thermal resistance from junction to ambient   note 1                                  320         K/W
+Note
+1. Refer to SOD68 standard mounting conditions.
+
+
+
+
+2000 May 25                                               3
+Philips Semiconductors                                                                                                         Product specification
+
+
+  Schottky barrier diode                                                                                                                   BAT85
+
+GRAPHICAL DATA
+
+
+                                                        MRA540                                                                        MLD358
+        250                                                                      103
+handbook, halfpage                                                       handbook, halfpage
+  I F(AV)
+                                                                                IF                                  (1) (2) (3)
+   (mA)                                                                        (mA)
+       200
+                                                                                 102
+
+
+          150
+
+                                                                                  10
+
+          100
+
+                                                                                              (1)   (2) (3)
+                                                                                      1
+            50
+
+
+
+               0                                                                10−1
+                   0                50       100               150                        0                   0.4         0.8               1.2
+                                                         o                                                                        VF (V)
+                                                   Tamb ( C)
+
+                                                                            (1) Tamb = 125 °C.
+                                                                            (2) Tamb = 85 °C.
+                                                                            (3) Tamb = 25 °C.
+
+
+                                                                            Fig.3             Forward current as a function of forward
+                             Fig.2 Derating curve.                                            voltage; typical values.
+
+
+
+
+                                                         MGC682                                                                       MGC681
+          5
+       10halfpage                                                                 12
+handbook,                                                                handbook, halfpage
+    IR
+                              (1)                                               Cd
+   (nA)
+          10   4                                                               (pF)
+
+
+
+          10 3                                                                     8
+                              (2)
+
+          10 2
+
+
+           10                                                                      4
+
+
+            1
+                              (3)
+
+       10 −1                                                                       0
+                   0                10        20               30                         0                   10          20                30
+                                                    V (V)                                                                         VR (V)
+                                                     R
+
+
+
+
+   (1) Tamb = 85 °C.
+   (2) Tamb = 25 °C.                                                        f = 1 MHz.
+   (3) Tamb = −40 °C.
+
+                                                                            Fig.5             Diode capacitance as a function of reverse
+   Fig.4               Reverse current as a function of reverse                               voltage; typical values.
+                       voltage; typical values.
+
+2000 May 25                                                          4
+Philips Semiconductors                                                Product specification
+
+
+   Schottky barrier diode                                                     BAT85
+
+
+
+
+    I
+handbook,
+     F
+          halfpage
+
+
+                     dI F
+                     dt
+
+
+
+
+                                                     10% t
+
+                            Qr
+                                                     90%
+
+    IR                              tf               MRC129 - 1
+
+
+
+
+               Fig.6 Reverse recovery definitions.
+
+
+
+
+2000 May 25                                                       5
+Philips Semiconductors                                                                                Product specification
+
+
+  Schottky barrier diode                                                                                            BAT85
+
+PACKAGE OUTLINE
+Hermetically sealed glass package; axial leaded; 2 leads                                                                  SOD68
+
+
+
+
+                                                                              (1)
+
+
+                                                                                                              b
+
+
+                         D                                  L                       G1   L
+
+
+
+
+  DIMENSIONS (mm are the original dimensions)
+                                  G1                                                          0        2           4 mm
+              b         D                   L
+    UNIT
+             max.      max.      max.      min.                                                       scale
+
+     mm       0.55      1.6       3.04     25.4
+
+  Note
+  1. The marking band indicates the cathode.
+
+       OUTLINE                                            REFERENCES                      EUROPEAN
+                                                                                                              ISSUE DATE
+       VERSION                 IEC                JEDEC                EIAJ              PROJECTION
+
+          SOD68                                   DO-34                                                           97-06-09
+
+
+
+
+2000 May 25                                                             6
+Philips Semiconductors                                                                                     Product specification
+
+
+  Schottky barrier diode                                                                                            BAT85
+
+DATA SHEET STATUS
+
+                               PRODUCT
+  DATA SHEET STATUS                                                             DEFINITIONS (1)
+                                STATUS
+Objective specification      Development       This data sheet contains the design target or goal specifications for
+                                               product development. Specification may change in any manner without
+                                               notice.
+Preliminary specification    Qualification     This data sheet contains preliminary data, and supplementary data will be
+                                               published at a later date. Philips Semiconductors reserves the right to
+                                               make changes at any time without notice in order to improve design and
+                                               supply the best possible product.
+Product specification        Production        This data sheet contains final specifications. Philips Semiconductors
+                                               reserves the right to make changes at any time without notice in order to
+                                               improve design and supply the best possible product.
+
+Note
+1. Please consult the most recently issued data sheet before initiating or completing a design.
+
+DEFINITIONS                                                         DISCLAIMERS
+Short-form specification  The data in a short-form                 Life support applications  These products are not
+specification is extracted from a full data sheet with the          designed for use in life support appliances, devices, or
+same type number and title. For detailed information see            systems where malfunction of these products can
+the relevant data sheet or data handbook.                           reasonably be expected to result in personal injury. Philips
+                                                                    Semiconductors customers using or selling these products
+Limiting values definition  Limiting values given are in
+                                                                    for use in such applications do so at their own risk and
+accordance with the Absolute Maximum Rating System
+                                                                    agree to fully indemnify Philips Semiconductors for any
+(IEC 60134). Stress above one or more of the limiting
+                                                                    damages resulting from such application.
+values may cause permanent damage to the device.
+These are stress ratings only and operation of the device           Right to make changes  Philips Semiconductors
+at these or at any other conditions above those given in the        reserves the right to make changes, without notice, in the
+Characteristics sections of the specification is not implied.       products, including circuits, standard cells, and/or
+Exposure to limiting values for extended periods may                software, described or contained herein in order to
+affect device reliability.                                          improve design and/or performance. Philips
+                                                                    Semiconductors assumes no responsibility or liability for
+Application information  Applications that are
+                                                                    the use of any of these products, conveys no licence or title
+described herein for any of these products are for
+                                                                    under any patent, copyright, or mask work right to these
+illustrative purposes only. Philips Semiconductors make
+                                                                    products, and makes no representations or warranties that
+no representation or warranty that such applications will be
+                                                                    these products are free from patent, copyright, or mask
+suitable for the specified use without further testing or
+                                                                    work right infringement, unless otherwise specified.
+modification.
+
+
+
+
+2000 May 25                                                     7
+Philips Semiconductors – a worldwide company
+Argentina: see South America                                                   Netherlands: Postbus 90050, 5600 PB EINDHOVEN, Bldg. VB,
+Australia: 3 Figtree Drive, HOMEBUSH, NSW 2140,                                Tel. +31 40 27 82785, Fax. +31 40 27 88399
+Tel. +61 2 9704 8141, Fax. +61 2 9704 8139                                     New Zealand: 2 Wagener Place, C.P.O. Box 1041, AUCKLAND,
+Austria: Computerstr. 6, A-1101 WIEN, P.O. Box 213,                            Tel. +64 9 849 4160, Fax. +64 9 849 7811
+Tel. +43 1 60 101 1248, Fax. +43 1 60 101 1210                                 Norway: Box 1, Manglerud 0612, OSLO,
+Belarus: Hotel Minsk Business Center, Bld. 3, r. 1211, Volodarski Str. 6,      Tel. +47 22 74 8000, Fax. +47 22 74 8341
+220050 MINSK, Tel. +375 172 20 0733, Fax. +375 172 20 0773                     Pakistan: see Singapore
+Belgium: see The Netherlands                                                   Philippines: Philips Semiconductors Philippines Inc.,
+Brazil: see South America                                                      106 Valero St. Salcedo Village, P.O. Box 2108 MCC, MAKATI,
+                                                                               Metro MANILA, Tel. +63 2 816 6380, Fax. +63 2 817 3474
+Bulgaria: Philips Bulgaria Ltd., Energoproject, 15th floor,
+51 James Bourchier Blvd., 1407 SOFIA,                                          Poland: Al.Jerozolimskie 195 B, 02-222 WARSAW,
+Tel. +359 2 68 9211, Fax. +359 2 68 9102                                       Tel. +48 22 5710 000, Fax. +48 22 5710 001
+Canada: PHILIPS SEMICONDUCTORS/COMPONENTS,                                     Portugal: see Spain
+Tel. +1 800 234 7381, Fax. +1 800 943 0087                                     Romania: see Italy
+China/Hong Kong: 501 Hong Kong Industrial Technology Centre,                   Russia: Philips Russia, Ul. Usatcheva 35A, 119048 MOSCOW,
+72 Tat Chee Avenue, Kowloon Tong, HONG KONG,                                   Tel. +7 095 755 6918, Fax. +7 095 755 6919
+Tel. +852 2319 7888, Fax. +852 2319 7700                                       Singapore: Lorong 1, Toa Payoh, SINGAPORE 319762,
+Colombia: see South America                                                    Tel. +65 350 2538, Fax. +65 251 6500
+Czech Republic: see Austria                                                    Slovakia: see Austria
+Denmark: Sydhavnsgade 23, 1780 COPENHAGEN V,                                   Slovenia: see Italy
+Tel. +45 33 29 3333, Fax. +45 33 29 3905                                       South Africa: S.A. PHILIPS Pty Ltd., 195-215 Main Road Martindale,
+Finland: Sinikalliontie 3, FIN-02630 ESPOO,                                    2092 JOHANNESBURG, P.O. Box 58088 Newville 2114,
+Tel. +358 9 615 800, Fax. +358 9 6158 0920                                     Tel. +27 11 471 5401, Fax. +27 11 471 5398
+France: 51 Rue Carnot, BP317, 92156 SURESNES Cedex,                            South America: Al. Vicente Pinzon, 173, 6th floor,
+Tel. +33 1 4099 6161, Fax. +33 1 4099 6427                                     04547-130 SÃO PAULO, SP, Brazil,
+Germany: Hammerbrookstraße 69, D-20097 HAMBURG,                                Tel. +55 11 821 2333, Fax. +55 11 821 2382
+Tel. +49 40 2353 60, Fax. +49 40 2353 6300                                     Spain: Balmes 22, 08007 BARCELONA,
+Hungary: see Austria                                                           Tel. +34 93 301 6312, Fax. +34 93 301 4107
+India: Philips INDIA Ltd, Band Box Building, 2nd floor,                        Sweden: Kottbygatan 7, Akalla, S-16485 STOCKHOLM,
+254-D, Dr. Annie Besant Road, Worli, MUMBAI 400 025,                           Tel. +46 8 5985 2000, Fax. +46 8 5985 2745
+Tel. +91 22 493 8541, Fax. +91 22 493 0966                                     Switzerland: Allmendstrasse 140, CH-8027 ZÜRICH,
+Indonesia: PT Philips Development Corporation, Semiconductors Division,        Tel. +41 1 488 2741 Fax. +41 1 488 3263
+Gedung Philips, Jl. Buncit Raya Kav.99-100, JAKARTA 12510,                     Taiwan: Philips Semiconductors, 6F, No. 96, Chien Kuo N. Rd., Sec. 1,
+Tel. +62 21 794 0040 ext. 2501, Fax. +62 21 794 0080                           TAIPEI, Taiwan Tel. +886 2 2134 2886, Fax. +886 2 2134 2874
+Ireland: Newstead, Clonskeagh, DUBLIN 14,                                      Thailand: PHILIPS ELECTRONICS (THAILAND) Ltd.,
+Tel. +353 1 7640 000, Fax. +353 1 7640 200                                     209/2 Sanpavuth-Bangna Road Prakanong, BANGKOK 10260,
+Israel: RAPAC Electronics, 7 Kehilat Saloniki St, PO Box 18053,                Tel. +66 2 745 4090, Fax. +66 2 398 0793
+TEL AVIV 61180, Tel. +972 3 645 0444, Fax. +972 3 649 1007                     Turkey: Yukari Dudullu, Org. San. Blg., 2.Cad. Nr. 28 81260 Umraniye,
+Italy: PHILIPS SEMICONDUCTORS, Via Casati, 23 - 20052 MONZA (MI),              ISTANBUL, Tel. +90 216 522 1500, Fax. +90 216 522 1813
+Tel. +39 039 203 6838, Fax +39 039 203 6800                                    Ukraine: PHILIPS UKRAINE, 4 Patrice Lumumba str., Building B, Floor 7,
+Japan: Philips Bldg 13-37, Kohnan 2-chome, Minato-ku,                          252042 KIEV, Tel. +380 44 264 2776, Fax. +380 44 268 0461
+TOKYO 108-8507, Tel. +81 3 3740 5130, Fax. +81 3 3740 5057                     United Kingdom: Philips Semiconductors Ltd., 276 Bath Road, Hayes,
+Korea: Philips House, 260-199 Itaewon-dong, Yongsan-ku, SEOUL,                 MIDDLESEX UB3 5BX, Tel. +44 208 730 5000, Fax. +44 208 754 8421
+Tel. +82 2 709 1412, Fax. +82 2 709 1415                                       United States: 811 East Arques Avenue, SUNNYVALE, CA 94088-3409,
+Malaysia: No. 76 Jalan Universiti, 46200 PETALING JAYA, SELANGOR,              Tel. +1 800 234 7381, Fax. +1 800 943 0087
+Tel. +60 3 750 5214, Fax. +60 3 757 4880                                       Uruguay: see South America
+Mexico: 5900 Gateway East, Suite 200, EL PASO, TEXAS 79905,                    Vietnam: see Singapore
+Tel. +9-5 800 234 7381, Fax +9-5 800 943 0087                                  Yugoslavia: PHILIPS, Trg N. Pasica 5/v, 11000 BEOGRAD,
+Middle East: see Italy                                                         Tel. +381 11 3341 299, Fax.+381 11 3342 553
+
+
+For all other countries apply to: Philips Semiconductors,                                                   Internet: http://www.semiconductors.philips.com
+International Marketing & Sales Communications, Building BE-p, P.O. Box 218,
+5600 MD EINDHOVEN, The Netherlands, Fax. +31 40 27 24825
+
+
+ © Philips Electronics N.V. 2000                                                                                                                     SCA 69
+ All rights are reserved. Reproduction in whole or in part is prohibited without the prior written consent of the copyright owner.
+ The information presented in this document does not form part of any quotation or contract, is believed to be accurate and reliable and may be changed
+ without notice. No liability will be accepted by the publisher for any consequence of its use. Publication thereof does not convey nor imply any license
+ under patent- or other industrial or intellectual property rights.
+
+Printed in The Netherlands                 613514/04/pp8                     Date of release: 2000 May 25               Document order number:   9397 750 07024
+
