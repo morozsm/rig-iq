@@ -44,6 +44,28 @@ fix-only respin of 0.6.
 | P13 | Diplexer: LPF 150/220/150 nH with 68/68 pF; HPF 24/15/24 pF with 47/47 nH (0603). Sim: ≤0.45 dB HF, ≤0.39 dB VU, ≥43 dB between branches | One SDR sees both bands |
 | P11 | **SMA on every port, prototype and product** (Sergey, 2026-11-30); replaces D12's SO-239 plan. Product: SMA anchored to the enclosure wall (bulkhead nut or a board-edge launch clamped by the case) so a heavy PL-259 adapter cannot lever the PCB joint | Rated for 100 W on HF and 75 W at 450 MHz; NanoVNA-friendly; one connector type |
 
+## Lite receiver and product line (decided 2026-12-07)
+
+Sergey agreed these after the ADC studies (`docs/lite-wideband-adc.md`,
+`docs/lite-audio-adc-384-768.md`, `docs/lite-tvchip-adc.md`). Numbers are
+estimates at 100 pcs until a real BOM with LCSC part numbers exists.
+
+| # | Decision | Why |
+|---|---|---|
+| L1 | Three products from one PCB: **Switch** (no receiver, user's own SDR), **Lite** (built-in QSD, AK5552), **Lite-Wide** (same QSD, AD7380) | One design; buyer picks span and price |
+| L2 | Lite ADC = **AKM AK5552 at 384 kHz**: alias-clean span ≈±107 kHz (PCM1820 at 192 kHz is flat only to ±57.6 kHz). Native 192 kHz mode for the UAC2 sound-card compatibility mode, no MCU decimation. Finished Lite ≈$66–70, retail ≈$119–129 | ≈2× the span for ≈+$5; on-chip decimation filter ≈85 dB, so only a 2nd-order anti-alias stage |
+| L3 | Lite-Wide ADC = **ADI AD7380** (AD7381 14-bit / AD7383 same footprint): ±500 kHz like the IC-7300 scope. Finished ≈$86–90, retail ≈$139–149. Weak point: external anti-alias filter only ≈40–45 dB. Later SKU, after Lite is validated | AD7381 is only ≈10 % cheaper (ADI 1ku list $17.56 vs $19.50); AD7383 not cheaper |
+| L4 | Rejected: RTL2832U / MSi2500 as ADC behind the QSD (8-bit ≈70 dB two-tone DR, no franchised source; MSi2500 unobtainable). Rejected: Si4732-class receivers (demodulated audio only, no I/Q) | See `docs/lite-tvchip-adc.md` |
+| L5 | ADC link: ADC is clock master, CH32V305 receives over **SPI slave RX + DMA** (CH32V305 datasheet guarantees I2S only to 8 MHz; SPI to 72 MHz). LRCK alignment needs a workaround (second SPI slave or timer capture). Wide mode: custom USB HS bulk stream + SoapySDR driver in Core; ≤192 kHz: UAC2 | Verify on a dev board before layout |
+| L6 | LO = **original Si5351A** (MS5351M is pin- and register-compatible; footprint takes either). **4f LO + ÷4 flip-flop divider** for 1.8–30 MHz (covers 160/80 m, which direct quadrature mode below ≈4.8 MHz cannot); fast flip-flop (74AUC74 / NC7SV74 class, not 74LVC74). 6 m: 216 MHz is above the 200 MHz spec, so bench-test (`tools/pico/si5351_test.py`); fallback = direct quadrature mode (phase offset) on 6 m | LCSC Si5351A-B-GTR ≈$0.64 @100, 9k in stock (Findchips, 2026-12-07) |
+| L7 | **Switched input LPF bank** before the QSD (Tayloe responds at 3f/5f): LPF ≈4.5 MHz (160/80), ≈11.5 MHz (60/40/30), ≈32 MHz (20–10), separate 6 m branch; 5th-order, wirewound ceramic-core SMD inductors (no multilayer ferrite chips), C0G caps; analog mux. ≈$3–5. Values and tolerance by ngspice Monte-Carlo | Removes harmonic false signals; replaces the single LPF |
+| L8 | **LNA with bypass** after the PE42540 (protected in TX), per-band default: bypass on 80/40/20 m, on for 15/10/6 m and VHF/UHF; user override. ≈$1–3 | Tap costs 21–30 dB; LNA on low HF only eats overload headroom |
+| L9 | **I/Q imbalance correction in Core** (host DSP, blind adaptive) + spare Si5351 output as a calibration tone for self-calibration of phase, frequency and level | 35–48 dB raw image rejection → 60–70 dB, free |
+| L10 | Plain crystal + one-time software frequency calibration; footprint compatible with a 3225 TCXO | Drift of tens to hundreds of Hz is invisible on a panorama |
+| L11 | Standalone receiver mode: antenna on **RX ANT** (PE42540 RF2, bypasses the coupler) — firmware mode only. Marketed as a bonus, not as a general SDR (RSP1B ≈$130 covers 1 kHz–2 GHz / 10 MHz) | No hardware change |
+| L12 | Later / to think: digital step attenuator with a "see your own TX" panorama mode (needs a safety review of the TX isolation invariant); REV detector for SWR (≈$1) | Sergey: "интересно, пока думаем" |
+| L13 | After schematic + preliminary values: a Russian-language info package for fellow hams (schematic, device and function description) to gather feedback before the open-hardware release; no critical unreleased details | Sergey, 2026-12-07 |
+
 ## Phases
 
 1. **Design studies (cloud, simulation)** — done 2026-11-30, `sim/vu/RESULTS.md`. Open: clamp level of the HSMS-286x pair at +29 dBm.

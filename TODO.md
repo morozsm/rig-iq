@@ -102,7 +102,18 @@ Decision 2026-11-05 (revised the same evening):
     TX behaviour.
 
 
-- [ ] rig-iq Lite audio ADC: PCM1820 (113 dB, 192 kHz, active, ≈$2–3;
+- [ ] rig-iq Lite / Lite-Wide decisions 2026-12-07: see
+      `docs/rev07-dual-band-plan.md` L1–L13 (AK5552 384 kHz for Lite,
+      AD7380 for Lite-Wide, Si5351A + 4f/÷4 LO, LPF bank, LNA with bypass,
+      I/Q correction in Core). The PCM1820 item below is superseded by L2
+- [ ] Bench: Si5351A and MS5351M at 216 MHz (`tools/pico/si5351_test.py`,
+      watch on the RSPdx); note the highest clean frequency for each
+- [ ] Dev-board check: AK5552 → CH32V305 SPI-slave capture at 384 kHz with
+      LRCK alignment; USB HS sustained throughput
+- [ ] ngspice Monte-Carlo: LPF bank values and tolerances; ÷4 divider timing
+- [ ] Info package in Russian for fellow hams (after schematic with
+      preliminary values)
+- [ ] (superseded by L2) rig-iq Lite audio ADC: PCM1820 (113 dB, 192 kHz, active, ≈$2–3;
       PCM1821 106 dB pin-compatible fallback). CS5361/CS5381 are obsolete.
       Test the dynamic range enhancer (DRE, up to 123 dB) on vs off: strong
       carrier plus a weak one in the same panorama, look for gain-step
