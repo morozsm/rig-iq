@@ -1,4 +1,4 @@
-Lite: 206 placed parts (0 on the bottom), 160 without an LCSC number
+Lite: 207 placed parts (0 on the bottom), 161 without an LCSC number
   C201  10uF  (TBD)
   C203  10uF  (TBD)
   C205  10uF  (TBD)
@@ -159,7 +159,8 @@ Lite: 206 placed parts (0 on the bottom), 160 without an LCSC number
   U14  TPS7A2025  (TPS7A2025PDBVR)
   X2  24.576MHz XO  (TBD)
   Y1  25MHz CL10pF  (TBD)
-Lite-Wide: 214 placed parts (69 on the bottom), 155 without an LCSC number
+  SH1  shield frame  (Wurth 3670473)
+Lite-Wide: 215 placed parts (69 on the bottom), 156 without an LCSC number
   C201  10uF  (TBD)
   C203  10uF  (TBD)
   C205  10uF  (TBD)
@@ -315,3 +316,4 @@ Lite-Wide: 214 placed parts (69 on the bottom), 155 without an LCSC number
   R913  1k  (TBD)
   U14  TPS7A2025  (TPS7A2025PDBVR)
   Y1  25MHz CL10pF  (TBD)
+  SH1  shield frame  (Wurth 3670473)

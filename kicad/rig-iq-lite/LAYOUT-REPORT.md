@@ -1,16 +1,22 @@
-# rig-iq Lite / Lite-Wide daughterboard: layout report (draft C, 2026-12-08)
+# rig-iq Lite / Lite-Wide daughterboard: layout report (draft D, 2026-12-08)
 
 **Status: a draft. Do not order.** Nothing has been built or measured. The bench-gated risks of
 `SCHEMATIC-REPORT.md` section 8 come first. Draft B worked through the findings of
-`docs/reviews/2026-12-08-lite-layout-review.md` (fix log in section 12). **Draft C re-places the Lite-Wide section
-and closes M3** (section 15; it also lists what the re-placement cost). Draft C has not been independently reviewed.
-**Decisions that are not the layout's to take are in section 14.**
+`docs/reviews/2026-12-08-lite-layout-review.md`, draft C closed M3 (section 15). **Draft D replaces the partial
+fence by a standard two-piece shield can over the RF section** (section 7; fix log in section 12; mechanical BOM in
+section 16). Drafts C and D have not been independently reviewed.
+**Decisions that are not the layout's to take are in section 14. The first one is a screw-head clearance that does
+not meet the 2.5 mm keep-out.**
 
 ![floorplan](output/floorplan.png)
 
-| Top | Bottom |
+| Top (frame fitted) | Bottom |
 |---|---|
 | ![top](output/render-top.png) | ![bottom](output/render-bottom.png) |
+
+| Cover on, from above | Cover on, tilted (envelope model, not the maker's STEP) |
+|---|---|
+| ![cover](output/render-top-cover.png) | ![cover tilted](output/render-cover.png) |
 
 ## 1. Result
 
@@ -20,7 +26,7 @@ and closes M3** (section 15; it also lists what the re-placement cost). Draft C 
 | ERC | **0 violations** (`output/erc.rpt`) |
 | Probe of the filled board (`output/probe.txt`) | sections 4 to 6; review items in section 12 |
 | Mating, re-checked against the merged `main` board file (rev 0.7 with silk labels) | J1 / J1101 24 pins and H1 to H3 / H1101 to H1103: **0.000 mm**; pin 19 is the spare (`HDR_P19` there, unconnected here) |
-| Manufacturing verdict | **INCOMPLETE**: no JLC DFM or placement preview, no Gerber viewer, 160 / 155 parts without an LCSC number |
+| Manufacturing verdict | **INCOMPLETE**: no JLC DFM or placement preview, no Gerber viewer, 161 / 156 parts without an LCSC number (the shield frame is one of them) |
 
 DRC rules that are looser than KiCad's defaults, each for a stated reason:
 
@@ -63,16 +69,13 @@ Mating, read back from the board file (mm from the daughterboard's top-left corn
 
 ## 3. Floorplan
 
-Signal flow is left to right along the top, then down and back left:
-
-1. J2 (U.FL), pad and clamp: top left.
-2. LPF bank: U1 and U15 at x = 12.5 and 45, six branches as columns between them. The buses are nested L shapes, so
-   only `LPF_IN` and `LPF_OUT` need one short hop each on L4 at U1, with ground vias beside it.
-3. 3 dB pad option, then the mixer U2 at the top right; sampling capacitors 3.5 to 5.0 mm from its pins.
-4. I and Q op-amps (U3, U4) below the mixer, with identical placement cells.
-5. AK5552 at the bottom with mirrored input networks; AD7380 on the bottom side.
-6. LO (Y1, Si5351A, dividers, select mux) across the middle, feeding the mixer from the left.
-7. 5 V boost (U12, L201) bottom left, as far from the mixer, LPF and ADC as the board allows.
+1. J2 (U.FL): top left, **outside the can**, 1.6 mm from the frame wall. `LITE_RF` passes under the wall on L3.
+2. Under the can: input pad and clamp (a column left of U1), LPF bank between U1 (x = 12.4) and U15 (x = 43.15), the
+   3 dB pad option above the mixer, mixer U2 right of U15, sampling capacitors below it.
+3. I and Q op-amps (U3, U4) below the can on the right, with identical placement cells.
+4. AK5552 at the bottom with mirrored input networks; AD7380 on the bottom side.
+5. LO (Y1, Si5351A, dividers, select mux) across the middle, outside the can.
+6. 5 V boost (U12, L201) bottom left.
 
 **Boost ground return:** there is no separate ground net or L2 split. L2 stays solid; the boost parts are grouped so
 that their loop closes locally, far from the sensitive blocks. Treat boost spurs as a bench item.
@@ -94,10 +97,10 @@ calculator was not run.
 | Probe item | Result |
 |---|---|
 | RF to top pour | 0.400 mm minimum |
-| Signal vias within 0.65 mm of RF tracks or pads | 0 |
-| Bottom-side pads under RF | **14** (was 0): C811, C812, R811, R812, R821, C855, C856 under the `LPF_IN` run, with L2 and L3 ground between. Lite-Wide parts; bare pads in Lite |
-| L3 / L4 copper in the U.FL and mixer keep-out boxes | none |
-| L2 under RF | solid except via antipads: the two bus hops (and 0.15 to 0.23 mm2 of the neighbouring LPF1 / LPF6 strips), and the `Q1` / `Q2` layer changes |
+| Signal vias within 0.65 mm of RF tracks or pads | **3** (was 0): the `P0` via to `QSD_IN` 0.44 mm, a `3V3_QSD` via to `LPF_OUT` 0.45 mm, an `LPF_S1` via to `LPF6_IN` 0.60 mm |
+| Bottom-side pads under RF | **10** (draft C 14): C214, C811, C855, R811, R812, R821 pads under the `LPF_IN` run, with L2 and L3 ground between |
+| L3 / L4 copper in the U.FL and mixer keep-out boxes | only the nets that belong there: `LITE_RF` (the stripline), and under the mixer `LO_S0`, `LO_S1`, `P1`, `U2_UNUSED`, all on L3 |
+| L2 under RF and LO | solid except via antipads. **More of them than draft C:** the stripline ends (2 mm2), the two bus hops and the two taps on `LPF_IN` (5.7 mm2 under that net), the LO select and divider layer changes |
 
 **Deviation: tracks do pass under RF and LO lines.** No clock, I2C, SPI or I2S net does. What does:
 
@@ -108,11 +111,17 @@ calculator was not run.
 * next to `Q2` and `LO_S1` on L3 / L4: ground, `LO_I2`, `VBIAS`, `VCC25` and one filter node
   (`Net-(C824-Pad1)`) (list in `output/probe.txt`).
 
+**Under the can wall** (`output/can-check.txt`): `LITE_RF`, `LPF_IN` (its tap to U11 / R305), `LO_S0`, `LO_S1`
+and `P0` to `P3` cross on **L3**; nothing but ground is on L1 near the land. `LITE_RF` there is a 0.27 mm stripline
+between L2 (1.065 mm above) and L4 (0.21 mm below), about 50 ohm by a closed-form estimate (no field solver, 2.6 mm
+long). Ground vias: above it at x = 4.7 and 7.1, below at 4.7, 5.2 and 6.8.
+
 **RF option stubs:** the DNP resistors R303 (pad bypass) and R308 / R309 / R311 (3 dB pad) leave pad stubs of
 about 1.5 to 2 mm on four RF nets, the same in both variants. At 54 MHz they are electrically negligible.
 
-**LPF inductors are parallel**, not orthogonal as the spec's layout rules suggest (marked EST there). Coupling
-between branches can limit stop-band rejection: measure it.
+**LPF inductors are parallel**, not orthogonal as the spec's layout rules suggest (marked EST there, review N4).
+Draft D did not rotate them: the can fixed the bank's height, and the columns moved 1.35 mm left as they were.
+Coupling between branches can limit stop-band rejection: measure it.
 
 ## 5. LO and I/Q symmetry
 
@@ -120,7 +129,7 @@ Shortest copper path, pad centre to pad centre:
 
 | LO path | mm | vias |
 |---|---|---|
-| `LO_S0` R909 to U2 / `LO_S1` R908 to U2 | **29.74 / 29.73** | 0 / 0 |
+| `LO_S0` R909 to U2 / `LO_S1` R908 to U2 (draft C 29.74 / 29.73, 0 vias) | **23.04 / 23.08** | 2 / 2 |
 | `LO_Y2` / `LO_Y1`, mux to series R | **1.43 / 1.43** | 0 / 0 |
 | `Q1` / `Q2`, flip-flop to mux | **11.96 / 11.78** | 2 / 2 |
 | `LO4F` to U8 clock 1 / clock 2 | 11.72 / 17.07 | 0 |
@@ -133,10 +142,10 @@ blocks are not.
 
 | Leg | mixer to sampling cap | to coupling cap | op-amp to ADC resistor |
 |---|---|---|---|
-| I+ (`P0`) | 5.0 | 24.0 (2 vias) | 13.4 |
-| I- (`P3`) | 3.8 | 11.1 | 13.3 |
-| Q+ (`P2`) | 3.5 | 31.0 (2 vias) | 11.0 |
-| Q- (`P1`) | 4.0 | 10.7 (2 vias) | 19.3 |
+| I+ (`P0`) | 2.8 (was 5.0) | 26.3, 2 vias (24.0) | 13.4 |
+| I- (`P3`) | 4.1 (was 3.8) | 11.6, 2 vias (11.1, none) | 13.3 |
+| Q+ (`P2`) | 3.6 (was 3.5) | **37.9, 4 vias** (31.0, 2) | 11.0 |
+| Q- (`P1`) | 3.0 (was 4.0) | 15.8, 2 vias (10.7, 2) | 19.3 |
 
 By my estimate this does not matter at baseband (under 0.01 degree at 200 kHz, tens of milliohms against kiloohm
 level resistors), but pickup is not equal on the legs. Check image rejection on 40 m and 6 m.
@@ -150,24 +159,76 @@ level resistors), but pickup is not equal on the legs. Check image rejection on 
 | LRCK / `ADC_D1` | 2.5 mm | 35.8 mm |
 
 BICK and SDTO differ by **4.6 mm** in total (spec: within 5 mm; draft B had 1.0 mm). `ADC_CLK`, `ADC_CS` and
-`ADC_D0` were re-routed in draft C and have 5, 4 and 6 vias.
+`ADC_D0` were re-routed in draft C and have 5, 4 and 6 vias. Draft D did not touch these lines.
 
 `AK_MCLK` is 6.6 mm.
 
 ## 7. Shielding
 
-The fence is footprint SH1: ground strips (mask open, no paste) around the RF / LPF / mixer / LO area, with 24
-ground vias beside them.
+**A standard two-piece can: Wurth WE-SHC seamless, frame 3670473 + cover 3671473**, tin-plated steel, frame
+47.3 x 23.3 x 5.3 mm, cover 47.9 x 23.9 x 3.5 mm, inner height 5.0 mm (requirement: 3.0). Masach MS473-10F / -10C
+has the same outline. Footprint `rig-iq-lite:WE_SHC_3670473_Frame` (SH1), drawn from the Wurth datasheet of
+3670473 (rev 002.000). No hand-bent screen.
 
-**It is partial: 46 % of the perimeter.** Strips are cut wherever other copper or a screw head is in the way; the
-right and lower sides are almost open. **A standard solder-down can will not seat on it as a closed frame.** Use it
-for a hand-formed copper-foil or bent-sheet screen soldered at the strips, or give the fence its own corridor in the
-next revision (which needs more board area or tighter placement).
+![floorplan with frame and cover outlines](output/floorplan.png)
 
-* Height inside: allow **at least 3.0 mm**. Assumed tallest parts: 1008 inductors about 2 mm, mated U.FL plug about
-  2.5 mm.
-* J2 is inside the fence, so the screen needs a notch for the coax.
-* The baseband op-amps and the ADC are outside.
+**Why this one**
+
+| Candidate | Result |
+|---|---|
+| (a) LCSC / JLC library frame + cover | none of this size found (jlcsearch queries: only clips and small items, plus the BMI-S-205 frame C7429170, which is too narrow) |
+| (b) Laird BMI-S-210 (44 x 30.5 x 3) | does not fit: 30.5 mm of height cannot be placed above J1's pins and between H1 / H2, and 44 mm does not hold the pad, the bank, both muxes and the mixer side by side |
+| (c) Wurth WE-SHC 44 / 50 mm squares, Laird BMI-S-230 (50.8 x 38.1) | do not fit between J1 and the screws |
+| **Wurth 3670473 / Masach MS473-10** | **the only catalogue size found that holds the whole RF section in this outline**, with the one compromise below |
+
+The search covered Wurth, Laird, Masach and the LCSC index; Leader Tech, Harwin and TE catalogues were not readable
+or not checked.
+
+**Price and supply** (not checked at a distributor; an undated aggregator listing of Mouser prices): frame about
+USD 3.4, cover about USD 3.2 at 10 pieces. **No LCSC number.** The frame is in the JLC BOM and CPL as SH1 so that JLC
+can machine-place it as a global-sourced or consigned part (it has a pick-up disc; tray packed). Whether JLC accepts
+it was not checked. The cover is a loose part.
+
+**Fit** (board-local mm, from the board's top left)
+
+| Item | Value |
+|---|---|
+| Centre | (29.5, 12.45), midway between H1 and H2 |
+| Frame outline / cover outline | x 5.85 to 53.15 / 5.55 to 53.45; y 0.8 to 24.1 / 0.5 to 24.4 |
+| J1 | pin pads start 0.15 mm below the datasheet land; the land is cut back to 0.3 mm there |
+| H1 / H2 | **frame wall 2.35 mm and cover skirt 2.05 mm from the screw axis: the 2.5 mm keep-out is not met** |
+| H3 | not near the can |
+| J2 | outside; signal pad 1.6 mm from the wall |
+| Under it | all 56 RF parts checked: input pad, D301, LPF bank, U1, U15, U2, C502 to C505, C218 (`output/can-check.txt`) |
+
+**The H1 / H2 compromise.** The cover's lower edge is 1.8 mm above the board (5.3 - 3.5, nominal). A screw head of
+4.5 mm diameter and 1.7 mm height or less clears the frame wall by 0.1 mm and passes under the cover edge. That means
+a **cheese-head M2.5 (ISO 1207 / DIN 84 class) with no washer at H1 and H2**; check the head height of the actual
+screw (ISO 1207 allows 1.8 mm), and check the fit on the first board. A pan head (5 mm) does not fit.
+
+**Land, mask, paste**
+
+| Layer | Drawn | Datasheet |
+|---|---|---|
+| Copper | continuous ring, 1.5 mm wide, outer 48.5 x 24.5, R2.6; cut back to 2.4 mm radius at H1 / H2 and 0.3 mm at J1 | 1.5 mm, 48.5 x 24.5, R2.6 |
+| Mask opening | **1.1 mm** wide: deviation, so that the stitching vias beside it stay tented | read as 1.5 mm |
+| Paste | 0.5 mm stripe, broken every 7 mm by 0.8 mm | "0,5 recommended tin paste mask layer": I read this as the stripe width. **Confirm with the maker or the assembler** |
+
+**Ground and crossings** (`pcblite_cancheck.py`)
+
+* 85 ground vias along the land. Largest pitch **2.5 mm at one place**, (9.9, 23.9): J1 pin 1 on one side and the
+  `LPF_IN` line on the other leave no room. Everywhere else 2.05 mm or less.
+* No signal track or signal pad on L1 within 0.127 mm of the land. Every signal passes the wall on L3.
+* 22 via pads reach 0.025 mm into the mask opening; no drill hole does.
+
+**Not covered**
+
+* The baseband op-amps, the ADCs and the LO are outside the can.
+* **No second can over the LO is provided.** A 16.5 x 16.5 mm can would cover Y1, U7 and U9 only (not U8 / U10),
+  and its land would hit 21 L1 nets and 14 parts as placed now. Adding it needs its own re-placement of the LO.
+* The cover has no coax notch and needs none.
+* Total height above the main board: 11 mm stack + 1.6 mm board + 5.3 mm can, about 18 mm. Check it against the
+  enclosure.
 
 ## 8. Manufacturing files
 
@@ -181,22 +242,22 @@ Gerbers, drill and CPL share one origin, the lower left board corner. (The main 
 the page origin and the CPL from the board corner; check the alignment in its placement preview.)
 
 Checked: BOM and CPL references agree (J1 is in the BOM only: through-hole, solder by hand, **bottom side**); no
-unfitted part in a CPL; Lite has no bottom paste; outline 59.0 x 54.7 mm. Holes: 260 x 0.2 mm, 389 x 0.25 mm, one
+unfitted part in a CPL; SH1 (shield frame) is in both BOMs, both CPLs and the paste layer; Lite has no bottom paste; outline 59.0 x 54.7 mm. Holes: 350 x 0.2 mm, 343 x 0.25 mm, one
 0.33 mm, 24 x 1.0 mm, 3 x 2.7 mm non-plated. The 0.2 mm drills (via 0.45 / 0.2) may cost extra, and there are more of
 them than in draft A.
 
 **CPL rotation offsets** (added to the KiCad angle; community JLCKicadTools table, **not verified against JLC**):
 SOT-23 -90, SOT-353 180, SOT-363 180, TSSOP / SSOP / SOIC / VSSOP / MSOP / QFN / VQFN 270, tantalum (CP_EIA) 180.
-No offset for chip R / C / L, crystals, U.FL. **Check every polarised part in the placement preview**, and the
+No offset for chip R / C / L, crystals, U.FL, SH1. **Check every polarised part in the placement preview**, and the
 bottom-side parts of Lite-Wide in particular.
 
 ## 9. Open items
 
 1. Bench gates below, before any order.
-2. LCSC numbers: 160 (Lite) / 155 (Lite-Wide) parts have none. Stock risks are in `SCHEMATIC-REPORT.md` section 10.
+2. LCSC numbers: 161 (Lite) / 156 (Lite-Wide) parts have none, SH1 among them. Stock risks are in `SCHEMATIC-REPORT.md` section 10.
 3. X1, X2, Y1: no part chosen; footprints assume the usual 3225 pinout.
 4. JLC impedance calculator, DFM upload, placement preview, a Gerber viewer pass.
-5. The review fixes and draft C have not had a second independent review.
+5. The review fixes and drafts C and D have not had a second independent review.
 6. Section 14: decisions for the coordinator.
 7. Autorouted nets are clean in DRC but untidy: many short segments, corners and detours. Hand cleanup in KiCad is
    worthwhile.
@@ -209,7 +270,8 @@ bottom-side parts of Lite-Wide in particular.
 | BICK 24.576 MHz into the CH32V305 | TP704, TP707, TP708, TP703, ground TP711; 33 ohm R728 to R730 |
 | Si5351A at 216 MHz | TP901, TP904 / 905, ground TP906; `LO_DIRECT` high, or move the 0 ohm links R908 / R909 to R910 / R911 |
 | Image rejection before and after calibration | I/Q baseband test points |
-| LPF branch response and stop band (parallel inductors, partial screen) | `LITE_RF` to TP501 |
+| LPF branch response and stop band (parallel inductors), cover on and off | `LITE_RF` to TP501 |
+| Shield: screw heads at H1 / H2 clear the frame and cover; frame solder joint all round | first assembled board |
 | Boost spurs in the baseband spectrum, boost on and off | Lite, `AVDD_A` |
 | MCU and I2C spurs through the stack, with and without the screen | ADC output |
 | Fit: header mating, standoffs, toroid and underside clearance | assembled stack |
@@ -224,6 +286,8 @@ bottom-side parts of Lite-Wide in particular.
 ```
 python3 kicad/tools/pcblite_gen.py            # placement, hand routes, frozen copper, silk, board, BOM / CPL
 sh kicad/tools/pcblite_kicad.sh               # DRC, ERC, renders, assembly drawings, layer images, probe
+python3 kicad/tools/pcblite_cancheck.py       # shield rules on the finished board
+python3 kicad/tools/pcblite_mech.py           # mechanical rows of the variant BOMs
 python3 kicad/tools/fab_export.py lite
 ```
 
@@ -231,8 +295,12 @@ python3 kicad/tools/fab_export.py lite
   placer chose are frozen in `pcblite_placed.py`; the review fixes are in `MOVES`, the draft C positions in `WIDE_C`.
 * **`output/route-cache.json` now holds all copper of the board.** The generator replays it and routes nothing, so a
   regeneration takes seconds and gives the committed board. A part moved in the tables does not drag its copper.
-* `pcblite_wide.py` (input `output/wide-base.json`) is the record of how the Lite-Wide section was routed. The result
-  was touched up afterwards (section 15), so running it again does not reproduce the board.
+* `pcblite_can.py` holds the can: dimensions, land, paste, stitching vias. `pcblite_3d.py` makes the envelope
+  models and the renders with the cover.
+* `pcblite_shield.py` (input `output/shield-base.json`, draft C's copper) is the record of how draft D was routed: one
+  run from that input, then resumed runs and a few point edits of the frozen copper. **Running it again does not
+  reproduce the board.** Draft C's `pcblite_wide.py` no longer runs against this generator and was removed (git
+  history has it).
 * `pcblite_finish.py` now uses negotiated congestion. The earlier one-victim rip-up queue did not converge on the new
   placement.
 * `pcblite_wtable.py` makes the table of section 15, `pcblite_cudiff.py` lists which nets' copper differs between
@@ -263,41 +331,65 @@ separately. O7 (floating Wide copper in Lite) is
 much reduced with draft C (Wide filter and input nets: 378 mm in draft B, 182 mm now), but the `LEG_P*` branches to
 the Wide filter grew (section 15).
 
+### Draft D: standard shield can
+
+Before = draft C (d1ef36f), after = draft D. From `output/probe.txt` unless said otherwise.
+
+| Item | Draft C | Draft D |
+|---|---|---|
+| Screen | partial fence, 46 % of the perimeter, hand-formed screen | standard frame + cover, continuous land |
+| M1: C501 to U2 pin 16 / pin 15 | 1.4 mm / n.a., no vias | **1.8 / 2.4 mm**, no vias. Worse: U2's courtyard now limits how close C501 can sit (copper gap about 0.55 mm). The review asked for under 1.5 mm |
+| M1: C303 to C501; narrowest `3V3_QSD` | 11.6 mm; 0.35 | 7.9 mm; 0.35 |
+| M2: `VREF_Q` returns C503 / C504 and C502 / C505 to C218 | 2.2 and 3.8 mm, no vias | 2.2 and 3.6 mm, no vias, all on the L1 island |
+| M3: `W_AP` / `W_AN` / `W_BP` / `W_BN` copper | 8.1 / 7.9 / 3.2 / 7.0 mm | 8.1 / 7.9 / 3.2 / 7.1 mm |
+| M3: `W3_P2` U20 to R823; C844 / C845 to U6 | 11.8 mm; 1.5 / 1.4 mm | same |
+| M3: digital copper within 0.5 mm of a filter node on L3 / L4 | none | none |
+| LO clock copper within 0.5 mm of a filter node | 10.7 mm | 3.7 mm (`LO_I2` 1.7, `SI_CLK1` 1.9) |
+| `W2_P3` copper (re-routed) | 16.3 mm | **23.4 mm** |
+| N1 pin to capacitor distances | section 12 table | unchanged (C713 10.0 mm) |
+| N2: `LO_S1` within 1 mm of `P3`, same layer | 2.3 mm | **4.3 mm** (at the U2 pins and where both enter the mixer area) |
+| N4: LPF inductors with a ground via within 2 mm | 18 of 18 | 18 of 18; not rotated |
+| N5: L4 copper under the H3 standoff | ground only | ground only |
+| Lite bottom-side parts | 0 | 0 |
+| DRC / parity / ERC | 0 / 0 / 0, 2 J1 silk warnings | same |
+
+**Costs beside the table:** the I/Q legs to the coupling capacitors are longer and less alike (section 5); the LO
+select lines now have two vias each; three signal vias are near RF (section 4); `AIN2P` / `AIN2N`, `LO_I1` and
+`LO_I2` and 60-odd other nets have changed copper (`pcblite_cudiff.py`); `Q1`, `Q2`, `LO_Y1` / `LO_Y2`, the Si5351
+clock and crystal nets and `AIN1P` / `AIN1N` are unchanged.
+
 ## 13. Silk labels and assembly drawings
 
-All texts 0.8 or 1.0 mm high, 0.15 mm stroke, 0 or 90 degrees; off pads, mask openings, bodies, RF and LO lines and
-other silk; inside the board. Counts from `output/silk.txt`:
+All texts 0.8 or 1.0 mm high, 0.15 mm stroke, 0 or 90 degrees; off pads, mask openings, bodies, RF and LO lines,
+the frame land and other silk; inside the board; and **on the same side of the can wall as their part**. Counts from
+`output/silk.txt`:
 
 | Class | On silk | Not on silk |
 |---|---|---|
-| Test points (all 37 labelled with net / function) | 37 / 37 | none |
-| ICs | 20 / 20 | none |
-| Connectors | 2 / 2 | none |
-| Crystals / oscillators | 3 / 3 | none |
-| Diodes | 1 / 1 | none |
-| Inductors / ferrites | 19 / 23 | L421, L422, L423, L432 |
-| Resistors | 33 / 104 | 71, listed in `output/silk.txt` |
-| Capacitors | 42 / 135 | 93, listed in `output/silk.txt` |
-| LEDs, transistors, transformers | none on this board | |
+| Test points | **36 / 37** | TP901 (`LO4F`): no room on its side of the wall |
+| ICs / connectors / crystals / diodes | 20 / 2 / 3 / 1, all | none |
+| Inductors / ferrites | 16 / 23 | L411, L412, L413, L421, L422, L423, L433 (draft C: 4 missing) |
+| Resistors | 35 / 104 | listed in `output/silk.txt` |
+| Capacitors | 42 / 135 | listed in `output/silk.txt` |
 
-* **Four filter inductors have no designator: L421, L422, L423, L432.** Their branches are packed so that no 0.8 mm
-  text fits beside them without covering a neighbouring body or the 50 ohm line. Use the assembly drawing.
-* Short forms on the silk: `QSD` = `QSD_IN`, `S0` / `S1` = `LO_S0` / `LO_S1`, `LP0` to `LP3` = `LEG_P0` to `LEG_P3`,
-  `VREFQ` = `VREF_Q`, `AVDD` = `AVDD_A`, `MCLK` / `BICK` / `LRCK` / `SDTO` / `TESTO` = the `AK_` nets.
-* Leader lines: FB201, FB202, FB204, L401, L403, L431, TP102, TP803, U12, U15, U9.
-* Pin-1 / polarity: every IC, diode, connector, crystal, oscillator and polarised capacitor carries its library
-  footprint's mark; the check found none that needed an added dot. This board has no LEDs.
-* Resistors and capacitors are named where there is clean room; the dense clusters are left to the drawing.
+* Short forms on the silk: **`QS` = `QSD_IN` (TP501)**, `S0` / `S1` = `LO_S0` / `LO_S1`, `LP0` to `LP3` = `LEG_P0` to
+  `LEG_P3`, `VREFQ` = `VREF_Q`, `AVDD` = `AVDD_A`, `MCLK` / `BICK` / `LRCK` / `SDTO` / `TESTO` = the `AK_` nets.
+* Leader lines: FB201, FB202, FB204, L401, L403, L432, TP803, U1, U11, U12, U7, U9, Y1.
+* Pin-1 / polarity marks are those of the library footprints.
 
-Every reference, including the unnamed ones, is on the assembly drawings:
-[`output/assembly-top.pdf`](output/assembly-top.pdf) / `.png` and
+Every reference is on the assembly drawings: [`output/assembly-top.pdf`](output/assembly-top.pdf) / `.png` and
 [`output/assembly-bottom.pdf`](output/assembly-bottom.pdf) / `.png` (bottom seen from below).
 
 ![silk labels, close-up](output/render-top-labels.png)
 
 ## 14. Open decisions for the coordinator
 
-None of these was done. Item 2 is layout work that I could not finish; the others need a decision outside the layout.
+None of these was done; each needs a decision outside the layout.
+
+0. **Shield can (section 7).** Accept the Wurth 3670473 / 3671473 can with 2.35 mm from H1 / H2 axis to the frame
+   wall (keep-out asked: 2.5) and cheese-head screws there. The alternatives are a larger daughterboard outline
+   (which changes the main board) or a custom-stamped frame. Also: confirm that JLC can source and place the frame,
+   and the reading of the datasheet's paste note.
 
 1. **J1 at the board edge (review O1).** Pins 23 / 24 are 0.21 mm from the edge and the header body overhangs it;
    this is the source of the two DRC warnings. Options: (a) leave it, and let JLC DFM judge; (b) move the lower edge
@@ -309,8 +401,7 @@ None of these was done. Item 2 is layout work that I could not finish; the other
 4. **Local bypass per sampling capacitor (alternative in review M2)** and a second 100 nF at U2 pin 15 (review M1):
    schematic additions. Not needed if the bench ripple check passes.
 5. **R902 only in direct-mode builds (review O5):** a BOM variant change.
-6. **Shield screen and orthogonal LPF inductors (N4, section 7):** both want more board area. Decide after the
-   stop-band measurement.
+6. **Orthogonal LPF inductors (N4):** wants more board area. Decide after the stop-band measurement.
 
 ## 15. Draft C: the Lite-Wide section re-placed (M3)
 
@@ -386,3 +477,23 @@ Op-amp supply pins, which draft B had left as far as 119 mm from their capacitor
 | `Net-(U19B-+)` | 14.3 / 2 | 1.9 / 0 | 17.1 / 2 | 3.7 / 0 | I2C_SDA 7.5 | none |
 | `Net-(U20A-+)` | 7.4 / 0 | 6.0 / 2 | 9.2 / 0 | 7.7 / 2 | none | none |
 | `Net-(U20B-+)` | 12.6 / 0 | 3.5 / 0 | 14.6 / 0 | 5.5 / 0 | I2C_SCL 2.2 | none |
+
+## 16. Mechanical BOM
+
+Rows with `SpecRef = MECHANICAL` in `output/bom-lite.csv` and `output/bom-lite-wide.csv`, the same for both variants.
+
+| Ref | Qty | Part | MPN / spec | LCSC | Who fits it |
+|---|---|---|---|---|---|
+| SH1 | 1 | Shield frame 47.3 x 23.3 x 5.3 mm | Wurth 3670473 (alt. Masach MS473-10F) | none | **JLC machine placed** (global sourcing or consigned) |
+| MECH1 | 1 | Shield cover 47.9 x 23.9 x 3.5 mm | Wurth 3671473 (alt. MS473-10C) | none | loose in the box |
+| MECH2 | 1 | U.FL to U.FL jumper, 1.13 mm micro-coax, 50 ohm, 50 mm (100 mm works too) | generic | none | loose |
+| MECH3 | 3 | Standoff M2.5 x 11 mm, female-female, 5 mm across flats or less | generic | none | loose |
+| MECH4 | 2 | Screw M2.5 x 5, cheese head, head 4.5 mm dia x 1.7 mm high or less (H1, H2 top); nylon preferred | ISO 1207 / DIN 84 class | none | loose |
+| MECH5 | 4 | Screw M2.5 x 5, head up to 5 mm (H3 top, and 3 from under the main board) | generic | none | loose |
+| MECH6 | 1 | Nylon washer M2.5, 5 mm OD x 0.5 mm (under the screw head at H3) | generic | none | loose |
+
+* **Standoff length:** 8.5 mm socket J1101 (HCTL PM254-2-12-Z-8.5) plus the 2.5 mm insulator of a standard 2.54 mm
+  header = 11 mm, as in `docs/spec/lite-header-pinout.md`. J1 itself (BOM, hand soldered, bottom side) needs standard
+  6 mm mating pins. Check the real header's insulator height.
+* **Coax:** main J1002 is at main-board (22.25, 53.25), outside the daughterboard outline; J2 is at (31.7, 45.3).
+  About 12 mm apart in plan and 13 mm in height, so 50 mm leaves slack.

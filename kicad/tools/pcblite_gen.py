@@ -2,7 +2,7 @@
 
     python3 kicad/tools/pcblite_gen.py [--no-route]
 
-Placement, hand routes (RF, LO, I/Q), ground fan-out, autorouting of the rest, shield fence, board file and rules.
+Placement, hand routes (RF, LO, I/Q), ground fan-out, autorouting of the rest, shield can, board file and rules.
 Zones are written unfilled: KiCad fills them and runs the real DRC (pcblite_kicad.sh). Once the board is edited by
 hand in KiCad, stop using this script: it overwrites the board.
 """
@@ -14,6 +14,7 @@ import time
 
 import pcblite_model as LM
 import pcblite_layout as L
+import pcblite_can as CAN
 import pcblite_finish
 import pcblite_trim
 import pcb07_model as M
@@ -57,6 +58,8 @@ def thru_boxes(comp):
 
 
 def place_fixed(b):
+    b.rf_names, b.small = L.RF_NETS, L.SMALL_VIAS
+    CAN.add_items(b)
     for ref, spec in L.FIXED.items():
         x, y, a = spec[:3]
         b.add_comp(LM.make_comp(ref, b.parts[ref], x, y, a, spec[3] if len(spec) > 3 else 'F'))
@@ -94,10 +97,6 @@ def points(b, pts, net):
     return out
 
 
-def fence_segments():
-    return list(zip(L.FENCE, L.FENCE[1:] + L.FENCE[:1]))
-
-
 def place_auto(b):
     corridors, below = [], []
     for net, layer, width, pts in L.routes(lambda r, p: b.pos(r, p) if r in b.comps else (-9.0, -9.0)):
@@ -107,7 +106,7 @@ def place_auto(b):
             continue
         xy = points(b, pts, net)
         (corridors if layer == 'F' else below).extend(([a, c], width / 2 + 0.2) for a, c in zip(xy, xy[1:]) if math.dist(a, c) > 1e-4)
-    fence = [([a, c], L.FENCE_W / 2 + 0.05) for a, c in fence_segments()]
+    fence = [(q, 0.05) for q in CAN.quads(CAN.LAND_W)]
     vias = [([(x, y)], 0.4) for _, x, y in L.SIGNAL_VIAS]
     vias += [([(x, b.pos(ref, pad)[1])], 0.4) for _, x, ref, pad in L.PAD_VIAS]
     vias += [([(x, y)], 1.0) for x, y in L.HOP_VIAS]
@@ -248,7 +247,7 @@ def hand_check(b):
 
 def hop_ground_vias(b):
     for x, y in L.HOP_VIAS:
-        for d, a in ((d, a) for d in (0.8, 0.9, 1.0, 1.1, 1.3, 1.5) for a in range(0, 360, 10)):
+        for d, a in ((d, a) for d in (0.8, 0.9, 1.0, 1.1, 1.3, 1.5, 1.8, 2.0, 2.2) for a in range(0, 360, 10)):
             vx = round(x + d * math.cos(math.radians(a)), 3)
             vy = round(y + d * math.sin(math.radians(a)), 3)
             if b.via_free('GND', vx, vy):
@@ -343,13 +342,7 @@ def fanout(b):
 
 
 def fences(b):
-    """via rows: both sides of the shield strip and along the RF lines"""
-    for p0, p1 in fence_segments():
-        d = math.dist(p0, p1)
-        ux, uy = (p1[0] - p0[0]) / d, (p1[1] - p0[1]) / d
-        for side in (1, -1):
-            off = (L.FENCE_W / 2 + 0.4) * side
-            GEN.via_row(b, 'GND', (p0[0] - uy * off, p0[1] + ux * off), (p1[0] - uy * off, p1[1] + ux * off), 2.0, 0.4)
+    """via rows along the RF lines"""
     for net, layer, width, p0, p1 in list(b.tracks):
         if net not in L.RF_NETS or layer != M.F or math.dist(p0, p1) < 3.0:
             continue
@@ -483,70 +476,6 @@ def stitching(b, pitch=2.2):
         y += pitch
 
 
-def shield(b):
-    """solder pads of the shield can: the fence centre line cut wherever other copper is closer than 0.4 mm.
-    -> list of (x, y, length, horizontal), fraction of the perimeter covered"""
-    pads, total, covered = [], 0.0, 0.0
-    step = 0.1
-    others = [it for it in b.items() if it.net != 'GND' and M.F in it.layers]
-    parts = [it for it in b.items() if it.kind == 'pad' and M.F in it.layers]
-    for p0, p1 in fence_segments():
-        d = math.dist(p0, p1)
-        total += d
-        horizontal = abs(p1[1] - p0[1]) < 1e-6
-        ux, uy = (p1[0] - p0[0]) / d, (p1[1] - p0[1]) / d
-        run = None
-        n = int(d / step)
-        for k in range(n + 2):
-            t = min(k * step, d)
-            x, y = p0[0] + ux * t, p0[1] + uy * t
-            spot = ([(x, y)], L.FENCE_W / 2)
-            ok = k <= n and not any(M.shape_dist(spot, it.shape) < 0.4 for it in others) \
-                and not any(math.hypot(x - hx, y - hy) < 2.6 + L.FENCE_W / 2 for hx, hy in L.HOLES.values()) \
-                and not any(M.shape_dist(spot, it.shape) < 0.25 for it in parts) \
-                and L.FENCE_W / 2 + 0.05 < x < b.W - L.FENCE_W / 2 - 0.05 \
-                and L.FENCE_W / 2 + 0.05 < y < b.H - L.FENCE_W / 2 - 0.05
-            if ok:
-                run = [t, t] if run is None else [run[0], t]
-            elif run is not None:
-                length = run[1] - run[0]
-                if length >= 1.0:
-                    mid = (run[0] + run[1]) / 2
-                    pads.append((round(p0[0] + ux * mid, 3), round(p0[1] + uy * mid, 3), round(length, 3),
-                                 horizontal))
-                    covered += length
-                run = None
-    for x, y, length, horizontal in pads:
-        w, h = (length, L.FENCE_W) if horizontal else (L.FENCE_W, length)
-        b.index.add(M.Item(([(x - w / 2, y - h / 2), (x + w / 2, y - h / 2), (x + w / 2, y + h / 2),
-                             (x - w / 2, y + h / 2)], 0.0), [M.F], 'GND', 'pad', 'SH1', '1'))
-    return pads, covered / total
-
-
-def shield_vias(b, pads, pitch=1.4):
-    """ground vias along both sides of every shield pad (the can's return, and no top-pour island without one)"""
-    count, bare = 0, []
-    off = L.FENCE_W / 2 + R.VIA_D / 2 + 0.1
-    for x, y, length, horizontal in pads:
-        here = 0
-        for side in (off, -off):
-            t, last = -length / 2 + 0.3, -9.0
-            while t <= length / 2 - 0.3:
-                vx, vy = (x + t, y + side) if horizontal else (x + side, y + t)
-                vx, vy = round(vx, 3), round(vy, 3)
-                if t - last >= pitch and b.via_free('GND', vx, vy, smd_gap=0.08) and \
-                        b.free(([(vx, vy)], R.VIA_D / 2), M.ALL, 'GND') and \
-                        not any(M.inside(vx, vy, k) for k in b.keepouts):
-                    b.add_via('GND', vx, vy)
-                    last = t
-                    here += 1
-                t += 0.1
-        count += here
-        if not here:
-            bare.append((x, y))
-    print(f'shield: {count} ground vias beside the pads, pads without one: {bare}')
-
-
 def check(b):
     clear, court, unconnected = [], [], []
     seen = set()
@@ -607,9 +536,8 @@ def replay(b, old):
         b.add_via(net, x, y)
     b.failures = []
     GEN.clearance_nets = pcblite_finish.clearance              # the rules this copper was routed to
-    b.shield_pads, b.shield_cover = shield(b)
-    print(f'replayed {len(b.tracks)} track segments, {len(b.vias)} vias; shield strip {len(b.shield_pads)} pads, '
-          f'{100 * b.shield_cover:.0f} % of the perimeter')
+    CAN.add_items(b)
+    print(f'replayed {len(b.tracks)} track segments, {len(b.vias)} vias')
     return b
 
 
@@ -644,9 +572,6 @@ def build(route=True):
         return_vias(b)
         stitching(b)
         print(f'after stitching: {len(b.vias)} vias, {len(b.tracks)} track segments')
-    b.shield_pads, b.shield_cover = shield(b)
-    shield_vias(b, b.shield_pads)
-    print(f'shield strip: {len(b.shield_pads)} pads, {100 * b.shield_cover:.0f} % of the perimeter')
     return b
 
 

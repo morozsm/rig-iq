@@ -2,22 +2,22 @@ ICs: 20/20 on silk
 connectors: 2/2 on silk
 crystals / oscillators: 3/3 on silk
 diodes: 1/1 on silk
-inductors / ferrites: 19/23 on silk; not on silk: L421, L422, L423, L432
-resistors: 33/104 on silk; not on silk: R104, R105, R202, R203, R204, R205, R206, R207, R208, R213, R301, R302, R303, R304, R305, R308, R309, R310, R311, R501, R502, R601, R602, R603, R611, R612, R613, R621, R622, R623, R632, R633, R701, R702, R703, R711, R712, R713, R714, R716, R717, R718, R719, R720, R721, R722, R724, R726, R727, R728, R729, R730, R802, R812, R814, R823, R832, R833, R841, R901, R902, R903, R904, R905, R906, R908, R909, R910, R911, R912, R913
-capacitors: 42/135 on silk; not on silk: C201, C202, C203, C208, C209, C210, C211, C212, C215, C216, C218, C219, C220, C301, C303, C304, C305, C306, C402, C403, C411, C412, C413, C414, C421, C422, C423, C424, C425, C431, C432, C433, C434, C441, C442, C443, C444, C452, C453, C501, C502, C503, C504, C602, C603, C611, C612, C613, C621, C622, C623, C631, C632, C633, C642, C643, C644, C701, C702, C703, C704, C706, C707, C708, C709, C710, C711, C712, C713, C715, C801, C803, C804, C821, C823, C832, C833, C835, C841, C842, C843, C844, C845, C847, C901, C902, C903, C904, C906, C907, C908, C909, C910
-test point labels: 37
-  TP501  QSD  side F  (56.4, 10.1)  0.8 mm  90 deg
+inductors / ferrites: 16/23 on silk; not on silk: L411, L412, L413, L421, L422, L423, L433
+resistors: 35/104 on silk; not on silk: R104, R105, R202, R203, R204, R207, R208, R211, R213, R301, R302, R303, R304, R305, R308, R309, R310, R311, R502, R601, R602, R603, R611, R612, R613, R621, R622, R623, R632, R633, R701, R702, R703, R711, R712, R713, R714, R716, R717, R718, R719, R720, R721, R722, R724, R726, R727, R728, R729, R730, R802, R812, R814, R823, R832, R833, R841, R901, R902, R903, R904, R905, R906, R908, R909, R910, R911, R912, R913
+capacitors: 42/135 on silk; not on silk: C203, C204, C208, C209, C210, C211, C212, C215, C216, C219, C220, C301, C302, C303, C304, C306, C402, C403, C411, C412, C413, C414, C421, C422, C423, C424, C425, C431, C432, C433, C434, C441, C442, C443, C444, C451, C452, C453, C454, C501, C502, C503, C504, C505, C602, C603, C611, C612, C613, C621, C622, C623, C631, C632, C633, C641, C642, C701, C702, C703, C704, C706, C707, C708, C709, C710, C711, C712, C713, C715, C801, C803, C804, C821, C823, C832, C833, C835, C841, C842, C843, C844, C845, C847, C901, C902, C903, C904, C906, C907, C908, C909, C910
+test point labels: 36
+  TP501  QS  side F  (51.05, 5.65)  0.8 mm  90 deg
   TP101  3V3D  side F  (0.85, 29.2)  0.8 mm  90 deg
-  TP102  GND  side F  (4, 19.5)  1 mm  90 deg
-  TP103  GND  side F  (2.85, 17)  1 mm  0 deg
-  TP104  GND  side F  (8.95, 2.75)  1 mm  0 deg
+  TP102  GND  side F  (0.85, 20.75)  0.8 mm  90 deg
+  TP103  GND  side F  (0.85, 18)  0.8 mm  90 deg
+  TP104  GND  side F  (8.65, 2.75)  1 mm  0 deg
   TP201  AVDD  side F  (19.9, 53.75)  1 mm  0 deg
-  TP202  VBIAS  side F  (4.95, 24.3)  0.8 mm  0 deg
-  TP203  VREFQ  side F  (4.3, 14.25)  1 mm  0 deg
+  TP202  VBIAS  side F  (4.25, 20.8)  1 mm  90 deg
+  TP203  VREFQ  side F  (4, 15.35)  1 mm  90 deg
   TP502  P0  side F  (54.75, 23.75)  1 mm  90 deg
   TP503  P1  side F  (55.95, 27.5)  1 mm  0 deg
-  TP504  P2  side F  (49.9, 23.75)  1 mm  90 deg
-  TP505  P3  side F  (51.6, 27.3)  1 mm  0 deg
+  TP504  P2  side F  (55.6, 21.6)  1 mm  0 deg
+  TP505  P3  side F  (43.4, 21.5)  1 mm  0 deg
   TP601  LP0  side F  (57.75, 48.25)  1 mm  90 deg
   TP602  LP3  side F  (53, 52.5)  1 mm  90 deg
   TP603  LP2  side F  (54.45, 52.9)  1 mm  90 deg
@@ -27,9 +27,8 @@ test point labels: 37
   TP707  LRCK  side F  (32.6, 50)  1 mm  90 deg
   TP708  SDTO  side F  (30, 50)  1 mm  90 deg
   TP711  GND  side F  (0.9, 35.5)  1 mm  90 deg
-  TP901  LO4F  side F  (27.3, 24.6)  1 mm  0 deg
-  TP902  S1  side F  (45, 35.7)  1 mm  0 deg
-  TP903  S0  side F  (42.8, 24.9)  1 mm  0 deg
+  TP902  S1  side F  (45, 33.9)  1 mm  0 deg
+  TP903  S0  side F  (45.7, 27.3)  0.8 mm  90 deg
   TP904  Q1  side F  (33.8, 38.12)  1 mm  0 deg
   TP905  Q2  side F  (31.6, 38.12)  1 mm  0 deg
   TP906  GND  side F  (37.35, 39.7)  1 mm  0 deg
@@ -43,5 +42,5 @@ test point labels: 37
   TP802  W_AN  side B  (38.2, 42)  1 mm  0 deg
   TP803  W_BP  side B  (22.2, 45.15)  0.8 mm  0 deg
   TP804  W_BN  side B  (22.2, 46.95)  1 mm  0 deg
-leader lines: FB201, FB202, FB204, L401, L403, L431, TP102, TP803, U12, U15, U9
+leader lines: FB201, FB202, FB204, L401, L403, L432, TP803, U1, U11, U12, U7, U9, Y1
 added pin-1 dots: none

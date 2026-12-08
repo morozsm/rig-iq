@@ -13,6 +13,7 @@ $CLI sch erc --severity-all -o $PRJ/output/erc.rpt $PRJ/rig-iq-lite.kicad_sch
 for side in top bottom; do
     $CLI pcb render --side $side --width 1600 --height 1500 -o $PRJ/output/render-$side.png $PCB > /dev/null
 done
+python3 tools/pcblite_3d.py --render      # shield envelope models, renders with the cover on
 python3 tools/pcblite_assembly.py       # assembly drawings (every designator), PDF + PNG; needs pdftoppm
 # close-up of the top silk labels (zoomed render)
 $CLI pcb render --side top --width 2100 --height 1700 --zoom 2 --pan 2,-1.5,0 -o $PRJ/output/render-top-labels.png $PCB > /dev/null

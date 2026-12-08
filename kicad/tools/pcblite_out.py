@@ -11,6 +11,7 @@ import pcb07_route as R
 import pcblite_model as LM
 import pcblite_layout as L
 import pcblite_silk as SILK
+import pcblite_can as CAN
 import stackup as STACKUP
 
 Q, n = G.q, K.n
@@ -67,33 +68,64 @@ def board_text(text, x, y, layer='F.SilkS', size=0.8):
     return node
 
 
+FP_NAME = 'WE_SHC_3670473_Frame'
+
+
+def custom_pad(sample, poly, layers, key, net=None):
+    """a pad of arbitrary shape: the polygon, with a small round anchor on the land centre line"""
+    ax, ay = CAN.at(sample, -0.2)
+    pts = [['xy', n(x - ax), n(y - ay)] for x, y in poly]
+    node = ['pad', Q('1' if net else ''), 'smd', 'custom', ['at', n(ax), n(ay)], ['size', '0.3', '0.3'],
+            ['layers'] + [Q(v) for v in layers]]
+    if net:
+        node += [['net', Q(net)], ['zone_connect', '2']]
+    node += [['options', ['clearance', 'outline'], ['anchor', 'circle']],
+             ['primitives', ['gr_poly', ['pts'] + pts, ['width', '0'], ['fill', 'yes']]], K.uid('pad', 'SH1', *key)]
+    return node
+
+
+def fab_rect(w, h, layer, width, key):
+    x0, y0 = CAN.CX - w / 2, CAN.CY - h / 2
+    return ['fp_rect', ['start', n(x0), n(y0)], ['end', n(x0 + w), n(y0 + h)],
+            ['stroke', ['width', n(width)], ['type', 'solid']], ['fill', 'no'], ['layer', Q(layer)],
+            K.uid('rect', 'SH1', key)]
+
+
 def shield_node(b):
-    node = ['footprint', Q('rig-iq-lite:ShieldFence_Lite'), ['layer', Q('F.Cu')], K.uid('fp', 'SH1'),
+    node = ['footprint', Q('rig-iq-lite:' + FP_NAME), ['layer', Q('F.Cu')], K.uid('fp', 'SH1'),
             ['at', n(K.OX), n(K.OY)],
-            ['property', Q('Reference'), Q('SH1'), ['at', '0', '0', '0'], ['layer', Q('F.Fab')], ['hide', 'yes'],
-             K.uid('prop', 'SH1', 'Reference'), ['effects', ['font', ['size', '0.8', '0.8'], ['thickness', '0.12']]]],
-            ['property', Q('Value'), Q('shield can fence'), ['at', '0', '0', '0'], ['layer', Q('F.Fab')],
-             ['hide', 'yes'], K.uid('prop', 'SH1', 'Value'),
+            ['property', Q('Reference'), Q('SH1'), ['at', n(CAN.CX), n(CAN.CY - CAN.HY), '0'], ['layer', Q('F.Fab')],
+             K.uid('prop', 'SH1', 'Reference'), ['effects', ['font', ['size', '1', '1'], ['thickness', '0.15']]]],
+            ['property', Q('Value'), Q(f'WE-SHC {CAN.FRAME_MPN} frame + {CAN.COVER_MPN} cover'), ['at', '0', '0', '0'],
+             ['layer', Q('F.Fab')], ['hide', 'yes'], K.uid('prop', 'SH1', 'Value'),
              ['effects', ['font', ['size', '0.8', '0.8'], ['thickness', '0.12']]]],
             ['attr', 'smd', 'board_only', 'exclude_from_pos_files', 'exclude_from_bom']]
-    for k, (x, y, length, horizontal) in enumerate(b.shield_pads):
-        w, h = (length, L.FENCE_W) if horizontal else (L.FENCE_W, length)
-        # mask opening, no paste: the can is optional and soldered by hand
-        node.append(['pad', Q('1'), 'smd', 'rect', ['at', n(x), n(y)], ['size', n(w), n(h)],
-                     ['layers', Q('F.Cu'), Q('F.Mask')], ['net', Q(b.full['GND'])],
-                     ['zone_connect', '2'], K.uid('pad', 'SH1', k)])
+    node.append(fab_rect(CAN.FRAME[0], CAN.FRAME[1], 'F.Fab', 0.1, 'frame'))
+    node.append(fab_rect(CAN.COVER[0], CAN.COVER[1], 'F.Fab', 0.05, 'cover'))
+    gnd = b.full['GND']
+    # copper: the datasheet land; mask: a narrower opening on it (vias beside it stay tented); paste: stripes
+    for k, (smp, poly) in enumerate(CAN.polygons(CAN.LAND_W, 12)):
+        node.append(custom_pad(smp, poly, ('F.Cu',), ('cu', k), gnd))
+    for k, (smp, poly) in enumerate(CAN.polygons(CAN.MASK_W, 12)):
+        node.append(custom_pad(smp, poly, ('F.Cu', 'F.Mask'), ('mask', k), gnd))
+    for k, (smp, poly) in enumerate(CAN.polygons(CAN.PASTE_W, 12, CAN.paste_gaps())):
+        node.append(custom_pad(smp, poly, ('F.Paste',), ('paste', k)))
+    x, y = CAN.COVER[0] / 2, CAN.COVER[1] / 2
+    node.append(['model', Q('${KIPRJMOD}/footprints/shield-frame.wrl'),
+                 ['offset', ['xyz', n(CAN.CX), n(-CAN.CY), '0']], ['scale', ['xyz', '1', '1', '1']],
+                 ['rotate', ['xyz', '0', '0', '0']]])
     return node
 
 
 def write_library(node):
-    """the shield fence as a project footprint library, so that DRC can compare it"""
+    """the shield frame as a project footprint library, so that DRC can compare it"""
     lib = LM.PRJ / 'footprints' / 'rig-iq-lite.pretty'
     lib.mkdir(parents=True, exist_ok=True)
     body = [c for c in node[2:] if not (isinstance(c, list) and str(c[0]) in ('at', 'uuid'))]
     body = [[x for x in c if not (isinstance(x, list) and str(x[0]) in ('uuid', 'net'))] if isinstance(c, list) else c
             for c in body]
-    mod = ['footprint', Q('ShieldFence_Lite'), ['version', '20260206'], ['generator', Q('pcblite_gen')]] + body
-    (lib / 'ShieldFence_Lite.kicad_mod').write_text(G.dump(mod) + '\n')
+    mod = ['footprint', Q(FP_NAME), ['version', '20260206'], ['generator', Q('pcblite_gen')]] + body
+    (lib / f'{FP_NAME}.kicad_mod').write_text(G.dump(mod) + '\n')
     (LM.PRJ / 'fp-lib-table').write_text(
         '(fp_lib_table\n  (version 7)\n  (lib (name "rig-iq-lite")(type "KiCad")'
         '(uri "${KIPRJMOD}/footprints/rig-iq-lite.pretty")(options "")(descr ""))\n)\n')
@@ -256,6 +288,11 @@ def write_bom_cpl(b):
             rot = comp.angle + next((d for pat, d in ROT_FIX if re.match(pat, name)), 0)
             rows.append([ref, '%.3fmm' % comp.x, '%.3fmm' % (b.H - comp.y), 'Bottom' if comp.side == 'B' else 'Top',
                          '%g' % (rot % 360)])
+        # the shield frame is machine placed (no LCSC number: JLC global sourcing or consignment); the cover is
+        # a loose part and is not in these files
+        groups[(FP_NAME, 'SH1')] = {'refs': ['SH1'], 'values': {f'Wurth {CAN.FRAME_MPN} shield frame'}, 'lcsc': ''}
+        rows.append(['SH1', '%.3fmm' % CAN.CX, '%.3fmm' % (b.H - CAN.CY), 'Top', '0'])
+        missing.append(f'  SH1  shield frame  (Wurth {CAN.FRAME_MPN})')
         with open(fab / f'{LM.NAME}-{variant}-bom-jlc.csv', 'w', newline='') as f:
             w = csv.writer(f)
             w.writerow(['Comment', 'Designator', 'Footprint', 'LCSC Part #'])

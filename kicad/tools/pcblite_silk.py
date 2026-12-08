@@ -13,6 +13,7 @@ import pcb07_model as M
 import pcb07_refs as R7
 import pcb07_tp as TP
 import pcblite_layout as L
+import pcblite_can as CAN
 
 STROKE = R7.STROKE
 R7.LEADER_REACH = 9.0          # farther than on the main board: the LPF bank and the bead row are dense
@@ -32,11 +33,19 @@ CLASSES = [  # name, reference pattern, required on silk
 ]
 # board texts on the bottom silk: (text, x, y, size)
 TEXTS_B = [('rig-iq Lite RX: fit J1 on this side', 30.0, 20.0, 1.0), ('J1 pin 1', 15.0, 22.5, 0.8),
-           ('J2 = LITE_RF   draft C', 30.0, 16.0, 1.0)]
+           ('J2 = LITE_RF   draft D', 30.0, 16.0, 1.0)]
 # labels whose free slot is narrower than the search grid: ref -> (x, y, size, angle). Checked like all others.
-TP_FIXED = {'TP501': (56.4, 10.1, 0.8, 90)}          # between the U2 outline and the QSD_IN line
+TP_FIXED = {'TP501': (51.05, 5.65, 0.8, 90)}          # between C306 and the pad, inside the shield wall
+TP_SHORT = {'TP501': 'QS'}                            # 'QSD' does not fit there
+NO_LABEL = {'TP901'}                                  # no room on its side of the shield wall: assembly drawing
 LOST = []             # test points without a label (must stay empty: the writer stops)
 POLAR = re.compile(r'(U|D|J|X|Y)\d+|C(214|710)')
+
+
+def same_side(side, x, y, px, py):
+    """a top-side text stays on its part's side of the shield wall"""
+    inside = lambda u, v: abs(u - CAN.CX) < CAN.HX and abs(v - CAN.CY) < CAN.HY
+    return side != 'F' or inside(x, y) == inside(px, py)
 
 
 def side_pads(comp, side):
@@ -63,10 +72,8 @@ def obstacle_list(b, side):
         elif comp.side == side:
             out += [(s, R7.GAP_SILK) for s in R7.silk_graphics(comp)]
             out += R7.solid(ref, comp)
-    if side == 'F':
-        for x, y, length, horizontal in b.shield_pads:
-            w, h = (length, L.FENCE_W) if horizontal else (L.FENCE_W, length)
-            out.append((R7.rect(x - w / 2, y - h / 2, x + w / 2, y + h / 2), R7.GAP_PAD))
+    if side == 'F':                                  # the frame land and its wall: nothing is printed there
+        out += [((q, 0.0), R7.GAP_PAD) for q in CAN.quads(CAN.LAND_W)]
     else:
         out += [(TP.box(x, y, text, size, 0), R7.GAP_TEXT) for text, x, y, size in TEXTS_B]
     layer = M.F if side == 'F' else M.B
@@ -106,11 +113,11 @@ def add_dot(b, ref, ob, side):
 
 
 def tp_labels(b, side, raw, ob, placed, extents):
-    tps = {r: c for r, c in b.comps.items() if r.startswith('TP') and c.side == side}
+    tps = {r: c for r, c in b.comps.items() if r.startswith('TP') and c.side == side and r not in NO_LABEL}
     out, leaders = [], []
     for ref, (x, y, size, angle) in TP_FIXED.items():
         if ref in tps:
-            text = TP_TEXT[b.net_of(ref, 1)]
+            text = TP_SHORT.get(ref, TP_TEXT[b.net_of(ref, 1)])
             shape = TP.box(x, y, text, size, angle)
             if not ob.free(shape):
                 raise SystemExit(f'the fixed silk label of {ref} is no longer free')
@@ -125,7 +132,8 @@ def tp_labels(b, side, raw, ob, placed, extents):
         others = [(c.x, c.y) for r, c in tps.items() if r != ref]
         options = []
         for tier in TP.candidates(b, comp, text, fixed, others):
-            options = [o for o in tier if TP.first_free([o], []) is not None]
+            options = [o for o in tier if same_side(side, o[1], o[2], comp.x, comp.y)
+                       and TP.first_free([o], []) is not None]
             if options:
                 break
         room[ref] = options
@@ -226,7 +234,8 @@ def place_side(b, side):
         refs = sorted((r for r in wanted if klass(r) == name), key=lambda r: int(re.sub(r'\D', '', r)))
         sizes = (1.0, 0.8) if required else (0.8,)
         tiers = R7.TIERS if required else R7.TIERS_PASSIVE
-        room = {r: R7.candidates(b, r, wanted[r], ob, extents, sizes, tiers) for r in refs}
+        room = {r: [c for c in R7.candidates(b, r, wanted[r], ob, extents, sizes, tiers)
+                    if same_side(side, c[1], c[2], wanted[r].x, wanted[r].y)] for r in refs}
         order = sorted(refs, key=lambda r: len(room[r]))
         best = None
         for _ in range(12 if required else 1):
@@ -248,7 +257,7 @@ def place_side(b, side):
             for ref in order:
                 if ref not in got:
                     pick = R7.with_leader(b, ref, ob, extents, placed)
-                    if pick:
+                    if pick and same_side(side, pick[1], pick[2], wanted[ref].x, wanted[ref].y):
                         got[ref] = pick
                         placed += [pick[5], (list(pick[6]), STROKE / 2)]
                         leaders.append((ref, pick[6], side))

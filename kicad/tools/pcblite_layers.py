@@ -7,13 +7,14 @@ import pcb07_check as C
 import pcb07_model as M
 import pcb07_render as P
 import pcblite_layout as L
+import pcblite_can as CAN
 import pcblite_model as LM
 
 C.PCB = LM.PRJ / f'{LM.NAME}.kicad_pcb'
 NAMES = {M.F: ('layer1-top', 'L1  SIGNAL / RF'), M.I1: ('layer2-gnd', 'L2  GROUND'),
          M.I2: ('layer3', 'L3  GND / SIGNAL'), M.B: ('layer4-bottom', 'L4  SEEN FROM TOP')}
-BLOCKS = [('RF IN + PAD', 1.2, 6.8, 9.6, 23.0), ('LPF BANK  6 BRANCHES', 9.8, 1.2, 47.8, 23.0),
-          ('QSD MIXER', 48.4, 5.4, 58.2, 21.8), ('LO: SI5351 / DIV 4 / SELECT', 12.0, 25.0, 46.4, 38.8),
+BLOCKS = [('IN PAD', 6.9, 6.6, 10.0, 22.4), ('LPF BANK  6 BRANCHES', 10.2, 1.9, 40.4, 23.1),
+          ('QSD MIXER', 45.2, 1.9, 52.2, 23.1), ('LO: SI5351 / DIV 4 / SELECT', 12.0, 25.0, 46.4, 38.8),
           ('I   BASEBAND   Q', 46.8, 26.0, 58.8, 41.4), ('AK5552', 33.0, 39.4, 50.0, 54.2),
           ('5 V BOOST', 11.4, 43.0, 20.0, 54.2), ('LDO', 20.4, 45.0, 30.0, 54.2)]
 
@@ -60,8 +61,8 @@ def main():
         cv.poly([(cx - len(label) * 0.4 * size, cy - 0.8), (cx + len(label) * 0.4 * size, cy - 0.8),
                  (cx + len(label) * 0.4 * size, cy + 0.8), (cx - len(label) * 0.4 * size, cy + 0.8)], (0, 0, 0), 0.75)
         cv.text(label, cx, cy, size, (255, 255, 255))
-    for p0, p1 in zip(L.FENCE, L.FENCE[1:] + L.FENCE[:1]):
-        cv.capsule(p0, p1, 0.12, (120, 255, 160))
+    for w, h in (CAN.FRAME[:2], CAN.COVER[:2]):                 # shield frame and cover outlines
+        cv.rect((CAN.CX - w / 2, CAN.CY - h / 2, CAN.CX + w / 2, CAN.CY + h / 2), (120, 255, 160), 0.12)
     cv.save(LM.OUT / 'floorplan.png')
     print('layer images written')
 

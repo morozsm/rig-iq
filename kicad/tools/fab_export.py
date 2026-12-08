@@ -111,7 +111,7 @@ def gerbers_lite():
             tree = G.parse(text)
             for fp in G.kids(tree, "footprint"):
                 ref = next(str(p[2]) for p in G.kids(fp, "property") if str(p[1]) == "Reference")
-                if ref in parts and LM.fitted(parts[ref], variant):
+                if ref == "SH1" or ref in parts and LM.fitted(parts[ref], variant):
                     continue
                 for pad in list(G.kids(fp, "pad")):
                     layers = G.kid(pad, "layers")
