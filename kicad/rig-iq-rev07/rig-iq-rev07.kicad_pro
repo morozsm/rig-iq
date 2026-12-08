@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "filename": "rig-iq-rev07.kicad_pro",
+    "version": 3
+  },
+  "schematic": {
+    "variants": [
+      {
+        "name": "HF",
+        "description": "HF strip only, Switch tier"
+      },
+      {
+        "name": "VU",
+        "description": "VHF/UHF strip only, Switch tier"
+      },
+      {
+        "name": "D4",
+        "description": "Dual, four RF connectors, Switch tier (= base)"
+      },
+      {
+        "name": "D1",
+        "description": "Dual, one-jack (RADIO-HF-link-VU-ANT), Switch tier"
+      },
+      {
+        "name": "HF-Lite",
+        "description": "HF strip only, LNA + Lite header (AK5552)"
+      },
+      {
+        "name": "VU-Lite",
+        "description": "VHF/UHF strip only, LNA + Lite header (AK5552)"
+      },
+      {
+        "name": "D4-Lite",
+        "description": "Dual, four RF connectors, LNA + Lite header (AK5552)"
+      },
+      {
+        "name": "D1-Lite",
+        "description": "Dual, one-jack (RADIO-HF-link-VU-ANT), LNA + Lite header (AK5552)"
+      },
+      {
+        "name": "HF-Wide",
+        "description": "HF strip only, LNA + Lite header, Lite-Wide (AD7380)"
+      },
+      {
+        "name": "VU-Wide",
+        "description": "VHF/UHF strip only, LNA + Lite header, Lite-Wide (AD7380)"
+      },
+      {
+        "name": "D4-Wide",
+        "description": "Dual, four RF connectors, LNA + Lite header, Lite-Wide (AD7380)"
+      },
+      {
+        "name": "D1-Wide",
+        "description": "Dual, one-jack (RADIO-HF-link-VU-ANT), LNA + Lite header, Lite-Wide (AD7380)"
+      }
+    ]
+  },
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": []
+  }
+}

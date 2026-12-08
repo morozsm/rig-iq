@@ -6,6 +6,8 @@
 > - **A2 detectors: accepted.** One detector output and one comparator per band, combined in hardware logic into the override (logical OR of TX on either band); keep the DNP 0 Ω R_TIE. Both FWD levels go to MCU ADC pins. The blank-MCU override invariant must hold.
 > - **LPF bank (Lite open question 6): adopt six branches** — add a 160 m branch (f_c ≈2.3 MHz) and a 20–15 m branch (f_c ≈22.5 MHz) via a second mux pair, so 3f rejection is ≥ ~40 dB on every band. 7th-order Chebyshev kept.
 > - Pin numbers marked unverified (PE42540, U10, 2.5 V LDO) must be taken from datasheets during schematic capture; HSMS-28xx parts are consigned to JLC.
+> - **Fix round 1 (2026-12-07, after `docs/reviews/2026-12-07-schematic-review.md`).** J_LITE is a female socket on the main board (see `lite-header-pinout.md`); the BAT54C override is replaced by a 74LVC2G08 AND with a hardware hold-off (12-20 ms);
+>   DC blocks fitted on the SDR port and RX ANT; HSMS-28xx replaced by SMS7630 / SMS7621 / BAT15-03W (`sim/vu/skyworks/RESULTS.md`). The HF strip follows rev 0.6: there is no separate `REV_HF` net, the reverse port is `TAP_HF`.
 
 
 Status: DRAFT 1, 2026-12-07. Written for a later KiCad-capture step (no KiCad available when written).
@@ -246,7 +248,7 @@ The rev 0.6 netlist for the HF strip was not found. **Reproduce the rev 0.6 HF s
 | Cores | 2 x FT50-43 (stacked, N = 10) | plan P2 |
 | Through conductor | 1 turn through both cores | EST (standard tandem match) |
 | Tap ratio | about -21 dB at the TAP_HF port (N = 10 gives -20 dB plus load) | SIM (`RESULTS.md` section 3, "HF tap -21 dB @ 144") |
-| Interface nets | `ANT_HF`, `RADIO_HF` (through line), `TAP_HF` (to the diplexer LPF or `R_BYP_HF`), `FWD_HF` (to the HF detector), `REV_HF` (to the REV footprint, DNP) | |
+| Interface nets | `ANT_HF`, `RADIO_HF` (through line), `TAP_HF` (to the diplexer LPF or `R_BYP_HF`), `FWD_HF` (to the HF detector); the reverse port is `TAP_HF` itself (REV footprint, DNP) | |
 | Insertion loss | 0.10-0.16 dB over 1.8-54 MHz measured on rev 0.6 | measured, plan |
 | At 450 MHz | 0.26 dB nominal / range 0.13-0.71 dB, 2.9 dB bound if the ferrite is a lossy sleeve | EST (`RESULTS.md` section 5) |
 
@@ -571,7 +573,7 @@ Notes: every signal pin has a GND neighbour (pins 10, 12). `ADC_CLK` and `ADC_D0
 
 ## 13. REV detector footprint (DNP, L12)
 
-Footprint copy of the HF detector (7.1, with divider) fed from the `REV_HF` winding output; output `OUT_REV` -> `REV_ADC` (PC0). A third op-amp section (second `TLV9002`, DNP) provides the x10. The VU strip has no separate reverse port (its ANT-end port is also the RX tap, 5.1), so VU SWR needs a different tap (open question Q14).
+Footprint copy of the HF detector (7.1, with divider) fed from `TAP_HF` (the reverse port of the tandem match); output `OUT_REV_HF` -> `REV_HF_ADC` (PC0). A third op-amp section (second `TLV9002`, DNP) provides the x10. The VU strip has no separate reverse port (its ANT-end port is also the RX tap, 5.1), so VU SWR needs a different tap (open question Q14).
 
 ## 14. Test points and the 50 ohm coupon
 

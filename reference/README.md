@@ -50,3 +50,31 @@ The PDFs are copyright of their manufacturers and are kept here as engineering r
 - Passives (0603 R/C) and LEDs: generic, no datasheet kept.
 
 Notes taken from these documents for the v2 receiver: `docs/sdr-v2-datasheet-notes.md`.
+
+## rev07/ (rig-iq rev 0.7 main board)
+
+Fetched 2026-12-07 during schematic capture; used to verify pinouts, packages and limits.
+
+| File | Part (maker) | Source URL |
+|---|---|---|
+| [rev07/PE4239_spdt.pdf](rev07/PE4239_spdt.pdf) | PE4239 SPDT (pSemi) | https://www.psemi.com/pdf/datasheets/pe4239ds.pdf |
+| [rev07/ERA-3SM+_mmic.pdf](rev07/ERA-3SM+_mmic.pdf) | ERA-3SM+ (Mini-Circuits) | https://www.minicircuits.com/pdfs/ERA-3SM+.pdf |
+| [rev07/Mini-Circuits_WW107_case.pdf](rev07/Mini-Circuits_WW107_case.pdf) | case WW107 | https://www.minicircuits.com/case_style/WW107.pdf |
+| [rev07/Mini-Circuits_PL-075_layout.pdf](rev07/Mini-Circuits_PL-075_layout.pdf) | PCB layout PL-075 | https://www.minicircuits.com/pcb/98-pl075.pdf |
+| [rev07/HSMS-286x_detector-diodes.pdf](rev07/HSMS-286x_detector-diodes.pdf) | HSMS-286x (Avago/Broadcom, Farnell copy) | https://www.farnell.com/datasheets/89210.pdf |
+| [rev07/HSMS-285x_zero-bias-diode.pdf](rev07/HSMS-285x_zero-bias-diode.pdf) | HSMS-285x (Agilent/Broadcom, Farnell copy) | https://www.farnell.com/datasheets/57844.pdf |
+| [rev07/SN74LVC1G11_and-gate.pdf](rev07/SN74LVC1G11_and-gate.pdf) | SN74LVC1G11 (TI) | https://www.ti.com/lit/ds/symlink/sn74lvc1g11.pdf |
+| [rev07/TLV9002_opamp.pdf](rev07/TLV9002_opamp.pdf) | TLV9002 (TI) | https://www.ti.com/lit/ds/symlink/tlv9002.pdf |
+| [rev07/G6K_relay.pdf](rev07/G6K_relay.pdf) | G6K-2F-Y (Omron) | https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k.pdf |
+| [rev07/AO3401A_pmos.pdf](rev07/AO3401A_pmos.pdf) | AO3401A (AOS) | https://www.aosmd.com/pdfs/datasheet/AO3401A.pdf |
+| [rev07/SN74LVC2G08_dual-and.pdf](rev07/SN74LVC2G08_dual-and.pdf) | SN74LVC2G08 (TI), override gate | https://www.ti.com/lit/ds/symlink/sn74lvc2g08.pdf |
+| [rev07/SN74LVC1G97_configurable-gate.pdf](rev07/SN74LVC1G97_configurable-gate.pdf) | SN74LVC1G97 (TI), hold-off gate | https://www.ti.com/lit/ds/symlink/sn74lvc1g97.pdf |
+| [rev07/BAT54WS_diodes.pdf](rev07/BAT54WS_diodes.pdf) | BAT54WS-7-F (Diodes Inc.), hold-off diode | https://www.diodes.com/datasheet/download/BAT54WS.pdf |
+| [rev07/SMS7621_SMS7630_skyworks.pdf](rev07/SMS7621_SMS7630_skyworks.pdf) | SMS7621 / SMS7630 (Skyworks 200041AB) | LCSC datasheet of C74287, copied from `sim/vu/skyworks/ref/` |
+| [rev07/BAT15-03W_infineon.pdf](rev07/BAT15-03W_infineon.pdf) | BAT15-03W (Infineon), clamps | copied from `sim/vu/skyworks/ref/` |
+
+The Omron G6K sheet (`rev07/G6K_relay.pdf`, pages 6-7) gives the K1001 pin map and coil polarity. The HSMS
+sheets are no longer used by the schematic.
+
+The PE42540, MCP6561, TPS7A2033 (`v1/`) and CH32V30x (`sdr-v2/CH32V307_datasheet.pdf`) documents
+already here were used as well.

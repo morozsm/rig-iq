@@ -1,0 +1,647 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "370df99a-b3ba-53ae-a6e1-9fbf1c64c564")
+	(paper "A3")
+	(title_block
+		(title "rig-iq rev 0.7 main board: top level")
+		(date "2026-12-07")
+		(rev "0.7-draft")
+		(company "rig-iq")
+	)
+	(lib_symbols)
+	(text "rig-iq rev 0.7 main board - DRAFT schematic. Spec: docs/spec/rev07-main-schematic-spec.md"
+		(exclude_from_sim no)
+		(at 20.32 20.32 0)
+		(effects
+			(font
+				(size 2.0 2.0)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "2270e348-45d0-5afe-9f34-f89b656d0fb9")
+	)
+	(text "Assembly variants (KiCad variants): HF, VU, D4 (= base), D1, each also -Lite and -Wide. Fields \"Variants\"/\"Option\"."
+		(exclude_from_sim no)
+		(at 20.32 25.4 0)
+		(effects
+			(font
+				(size 2.0 2.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "b11c2834-be41-50f5-9b84-09d10eb70aa3")
+	)
+	(text "RF chain: strips -> diplexer -> RF3 -> PE42540 RFC -> LNA/bypass -> SDR/Lite select -> fail-safe -> J_SDR"
+		(exclude_from_sim no)
+		(at 20.32 31.75 0)
+		(effects
+			(font
+				(size 2.0 2.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "0abf9382-f628-5eba-9243-ee02a68676a1")
+	)
+	(text "TX protection is hardware only: detectors -> comparators -> AND -> hold-off -> 74LVC2G08 forces CTL1/CTL2 low."
+		(exclude_from_sim no)
+		(at 20.32 38.1 0)
+		(effects
+			(font
+				(size 2.0 2.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "db0e22e4-c71f-53b3-ab5c-6dc501a32ca8")
+	)
+	(text "Report: kicad/rig-iq-rev07/SCHEMATIC-REPORT.md. No PCB layout in this revision."
+		(exclude_from_sim no)
+		(at 20.32 44.45 0)
+		(effects
+			(font
+				(size 2.0 2.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "42f1b2f7-b43d-5a17-9aa1-15997a01b98f")
+	)
+	(sheet
+		(at 25.4 64.77)
+		(size 80.01 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "6ecbcbe9-1ad7-53cf-a95d-f80f0f15782d")
+		(property "Sheetname" "power"
+			(at 25.4 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 25.4 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "rig-iq-rev07"
+				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564"
+					(page "2")
+				)
+			)
+		)
+	)
+	(text "Power and USB"
+		(exclude_from_sim no)
+		(at 27.94 81.28 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left bottom)
+		)
+		(uuid "2f20d067-cfa2-58ce-bd17-c9b0168f1c71")
+	)
+	(sheet
+		(at 119.38 64.77)
+		(size 80.01 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "87cc4184-dd09-5566-bc47-e4933a017930")
+		(property "Sheetname" "mcu"
+			(at 119.38 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mcu.kicad_sch"
+			(at 119.38 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "rig-iq-rev07"
+				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564"
+					(page "3")
+				)
+			)
+		)
+	)
+	(text "MCU CH32V305RBT6"
+		(exclude_from_sim no)
+		(at 121.92 81.28 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left bottom)
+		)
+		(uuid "42659a34-e951-52a4-91d2-aea750f63839")
+	)
+	(sheet
+		(at 214.63 64.77)
+		(size 80.01 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "1e79be2b-78a4-5733-a8dd-c2d6af92f8a4")
+		(property "Sheetname" "hf_strip"
+			(at 214.63 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "hf_strip.kicad_sch"
+			(at 214.63 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "rig-iq-rev07"
+				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564"
+					(page "4")
+				)
+			)
+		)
+	)
+	(text "HF strip (tandem match, rev 0.6)"
+		(exclude_from_sim no)
+		(at 217.17 81.28 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left bottom)
+		)
+		(uuid "4338fec6-f097-5d8f-b881-f6554d37741d")
+	)
+	(sheet
+		(at 309.88 64.77)
+		(size 80.01 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "bd4dffa4-5722-5899-a794-1850a68a8ebd")
+		(property "Sheetname" "vu_strip"
+			(at 309.88 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "vu_strip.kicad_sch"
+			(at 309.88 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "rig-iq-rev07"
+				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564"
+					(page "5")
+				)
+			)
+		)
+	)
+	(text "VHF/UHF strip (coupled microstrip)"
+		(exclude_from_sim no)
+		(at 312.42 81.28 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left bottom)
+		)
+		(uuid "67826ad8-35e3-5997-b31f-e623c7da393b")
+	)
+	(sheet
+		(at 25.4 115.57)
+		(size 80.01 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "0247bae9-bfae-52a1-8bcf-8c3bc43b349e")
+		(property "Sheetname" "diplexer"
+			(at 25.4 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "diplexer.kicad_sch"
+			(at 25.4 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "rig-iq-rev07"
+				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564"
+					(page "6")
+				)
+			)
+		)
+	)
+	(text "Diplexer into RF3"
+		(exclude_from_sim no)
+		(at 27.94 132.08 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left bottom)
+		)
+		(uuid "e7d8c734-19da-59dc-beb2-d9004f5f1095")
+	)
+	(sheet
+		(at 119.38 115.57)
+		(size 80.01 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "b60fb7ec-d619-505d-8b8b-f201a7112aa5")
+		(property "Sheetname" "detectors"
+			(at 119.38 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "detectors.kicad_sch"
+			(at 119.38 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "rig-iq-rev07"
+				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564"
+					(page "7")
+				)
+			)
+		)
+	)
+	(text "FWD detectors, ADC gain"
+		(exclude_from_sim no)
+		(at 121.92 132.08 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left bottom)
+		)
+		(uuid "bdf23ae6-97f1-5fb9-99bb-71d6326ae6b5")
+	)
+	(sheet
+		(at 214.63 115.57)
+		(size 80.01 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "2aaf40f8-9d4c-59ac-9f37-e14523b8b71c")
+		(property "Sheetname" "override"
+			(at 214.63 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "override.kicad_sch"
+			(at 214.63 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "rig-iq-rev07"
+				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564"
+					(page "8")
+				)
+			)
+		)
+	)
+	(text "TX detect and override"
+		(exclude_from_sim no)
+		(at 217.17 132.08 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left bottom)
+		)
+		(uuid "95073a1c-8953-51b4-be55-1dbdec68ea1a")
+	)
+	(sheet
+		(at 309.88 115.57)
+		(size 80.01 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "84fe3ff6-2eb4-5a37-b7f3-839abd7d8a1d")
+		(property "Sheetname" "rf_switch"
+			(at 309.88 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "rf_switch.kicad_sch"
+			(at 309.88 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "rig-iq-rev07"
+				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564"
+					(page "9")
+				)
+			)
+		)
+	)
+	(text "PE42540 SP4T, RF3 clamp, RX ANT"
+		(exclude_from_sim no)
+		(at 312.42 132.08 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left bottom)
+		)
+		(uuid "ee968eaa-dd06-5289-9b4c-2c6f75f4f7d4")
+	)
+	(sheet
+		(at 25.4 165.1)
+		(size 80.01 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "a47146c6-74e5-5f30-8ca5-3d617c8bd63d")
+		(property "Sheetname" "lna"
+			(at 25.4 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "lna.kicad_sch"
+			(at 25.4 196.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "rig-iq-rev07"
+				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564"
+					(page "10")
+				)
+			)
+		)
+	)
+	(text "LNA with bypass (option, plan L8)"
+		(exclude_from_sim no)
+		(at 27.94 181.61 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left bottom)
+		)
+		(uuid "79519af9-e9b3-56b3-91fc-cf6f69618847")
+	)
+	(sheet
+		(at 119.38 165.1)
+		(size 80.01 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "8a3504d3-8179-5952-9b02-500b849b361a")
+		(property "Sheetname" "output"
+			(at 119.38 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "output.kicad_sch"
+			(at 119.38 196.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "rig-iq-rev07"
+				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564"
+					(page "11")
+				)
+			)
+		)
+	)
+	(text "SDR select, fail-safe"
+		(exclude_from_sim no)
+		(at 121.92 181.61 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left bottom)
+		)
+		(uuid "bce831f9-5f35-5c8c-9cd3-a9462db50be9")
+	)
+	(sheet
+		(at 214.63 165.1)
+		(size 80.01 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "1a946fe9-fe6c-54a5-81e6-60bd0800b930")
+		(property "Sheetname" "lite_header"
+			(at 214.63 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "lite_header.kicad_sch"
+			(at 214.63 196.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "rig-iq-rev07"
+				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564"
+					(page "12")
+				)
+			)
+		)
+	)
+	(text "Lite daughterboard header"
+		(exclude_from_sim no)
+		(at 217.17 181.61 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left bottom)
+		)
+		(uuid "4520a01f-acd2-5deb-ace1-8bb8557809bf")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)
