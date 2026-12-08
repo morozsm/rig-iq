@@ -1,5 +1,5 @@
 ** Drc report for rig-iq-rev07.kicad_pcb **
-** Created on 2026-12-08T06:46:42 **
+** Created on 2026-12-08T10:31:50 **
 ** Report includes: Errors, Warnings, Exclusions **
 
 ** Found 7 DRC violations **

@@ -8,7 +8,9 @@ import uuid
 import gen_rev07_sch as G
 import pcb07_layout as L
 import pcb07_model as M
+import pcb07_refs as REFS
 import pcb07_route as R
+import pcb07_tp as TP
 import rev07_design as D
 import stackup as STACKUP
 
@@ -51,7 +53,7 @@ def _modern(node):
     return out
 
 
-def footprint_node(b, comp):
+def footprint_node(b, comp, silk_ref=None):
     tree = copy.deepcopy(comp.fp.tree)
     if str(tree[0]) == 'module':
         tree = _modern(tree)
@@ -79,7 +81,14 @@ def footprint_node(b, comp):
               ['effects', ['font', ['size', '0.8', '0.8'], ['thickness', '0.12']]]]
         return p
 
-    out.append(prop('Reference', comp.ref, 'F.Fab', -1.5, False))
+    ref = prop('Reference', comp.ref, 'F.Fab', -1.5, False)
+    if silk_ref:                    # designator on the silkscreen: position local to the footprint, angle absolute
+        x, y, size, angle, _ = silk_ref
+        lx, ly = M.rot(x - comp.x, y - comp.y, -comp.angle)
+        ref = ['property', Q('Reference'), Q(comp.ref), ['at', n(lx), n(ly), n(angle)], ['layer', Q('F.SilkS')],
+               uid('prop', comp.ref, 'Reference'),
+               ['effects', ['font', ['size', n(size), n(size)], ['thickness', n(REFS.STROKE)]]]]
+    out.append(ref)
     out.append(prop('Value', comp.value, 'F.Fab', 1.5, True))
     if part is not None:
         for name, value in b.fields.get(comp.ref, {}).items():
@@ -159,15 +168,34 @@ def write_board(b):
             ['general', ['thickness', '1.6'], ['legacy_teardrops', 'no']], ['paper', Q('A4')], layers,
             ['setup', ['pad_to_mask_clearance', '0'], ['allow_soldermask_bridges_in_footprints', 'no'],
              ['aux_axis_origin', n(OX), n(OY + b.H)]]]
+    silk_refs, tp_labels, pin1, summary = REFS.place(b)
+    for name, got, total, missing, led in summary:
+        print(f'silk designators, {name}: {got}/{total}' + (f'; with leader: {", ".join(led)}' if led else '')
+              + (f'; not on silk: {", ".join(missing)}' if missing else ''))
     for ref in sorted(b.comps):
-        tree.append(footprint_node(b, b.comps[ref]))
+        tree.append(footprint_node(b, b.comps[ref], silk_refs.get(ref)))
+    for ref, (*_, leader) in sorted(silk_refs.items()):
+        if leader:
+            tree.append(['gr_line', xy('start', leader[0]), xy('end', leader[1]),
+                         ['stroke', ['width', n(REFS.STROKE)], ['type', 'solid']], ['layer', Q('F.SilkS')],
+                         uid('leader', ref)])
+    for ref, x, y, r in pin1:
+        tree.append(['gr_circle', xy('center', (x, y)), xy('end', (x + r, y)),
+                     ['stroke', ['width', '0'], ['type', 'solid']], ['fill', 'yes'], ['layer', Q('F.SilkS')],
+                     uid('pin1', ref)])
     tree.append(gr_rect((0, 0, b.W, b.H), 'Edge.Cuts', 'solid', 'outline'))
     tree.append(gr_rect(DAUGHTER, 'Dwgs.User', 'dash', 'daughter'))
     tree.append(board_text('Lite daughterboard outline, about 11 mm above the board',
                            (DAUGHTER[0] + DAUGHTER[2]) / 2, DAUGHTER[1] + 1.5, 'Dwgs.User'))
     for text, x, y in L.TEXTS:
         tree.append(board_text(text, x, y))
-    for i, (net, layer, width, p0, p1) in enumerate(b.tracks):
+    for ref, net, text, x, y, size, angle in tp_labels:
+        tree.append(['gr_text', Q(text), ['at', n(x + OX), n(y + OY), n(angle)], ['layer', Q('F.SilkS')],
+                     uid('tplabel', ref),
+                     ['effects', ['font', ['size', n(size), n(size)], ['thickness', n(TP.STROKE)]]]])
+        print(f'TP label {ref}: {text:8s} net {net:10s} pad ({b.comps[ref].x:g}, {b.comps[ref].y:g})  '
+              f'text ({x:g}, {y:g}) {size:g} mm {angle} deg')
+    for i,(net, layer, width, p0, p1) in enumerate(b.tracks):
         tree.append(['segment', xy('start', p0), xy('end', p1), ['width', n(width)],
                      ['layer', Q(M.LAYER_NAME[layer])], ['net', Q(b.full[net])], uid('seg', i)])
     for i, (net, x, y) in enumerate(b.vias):
