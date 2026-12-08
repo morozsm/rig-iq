@@ -121,7 +121,9 @@ def write_board(b):
         tree.append(['segment', K.xy('start', p0), K.xy('end', p1), ['width', n(width)],
                      ['layer', Q(M.LAYER_NAME[layer])], ['net', Q(b.full[net])], K.uid('seg', i)])
     for i, (net, x, y) in enumerate(b.vias):
-        tree.append(['via', K.xy('at', (x, y)), ['size', n(R.VIA_D)], ['drill', n(R.VIA_DRILL)],
+        small = (x, y) in L.SMALL_VIAS
+        tree.append(['via', K.xy('at', (x, y)), ['size', n(0.45 if small else R.VIA_D)],
+                     ['drill', n(0.2 if small else R.VIA_DRILL)],
                      ['layers', Q('F.Cu'), Q('B.Cu')], ['net', Q(b.full[net])], K.uid('via', i)])
     whole = [(0.3, 0.3), (b.W - 0.3, 0.3), (b.W - 0.3, b.H - 0.3), (0.3, b.H - 0.3)]
     for layer, name in (('F.Cu', 'GND top'), ('In1.Cu', 'GND plane L2'), ('In2.Cu', 'GND L3'), ('B.Cu', 'GND bottom')):

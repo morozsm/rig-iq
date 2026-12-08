@@ -98,12 +98,19 @@ def place_auto(b):
     for x, y in L.HOLES.values():
         for side in 'FB':
             boxes[side].append((x - L.HOLE_KEEP, y - L.HOLE_KEEP, x + L.HOLE_KEEP, y + L.HOLE_KEEP))
+    escape = {'F': [], 'B': []}
+    for ref, grow in L.ESCAPE.items():
+        c = b.comps[ref]
+        x0, y0, x1, y1 = c.crtyd()
+        for side in 'FB':                              # the escape vias go through the board
+            escape[side].append((x0 - grow, y0 - grow, x1 + grow, y1 + grow))
     failed = []
     for anchor, refs, side in L.AUTO:
         for ref in refs:
             p = b.parts[ref]
             probe = LM.make_comp(ref, p, 0, 0, 0, side)
             local = {a: LM.make_comp(ref, p, 0, 0, a, side).crtyd(0.02) for a in (0, 90, 180, 270)}
+            tight = ref in L.TIGHT
             wanted = []
             for pad in probe.fp.pads:
                 net = b.net_of(ref, pad.num)
@@ -126,6 +133,14 @@ def place_auto(b):
                             if bb[0] < 0.35 or bb[1] < 0.35 or bb[2] > b.W - 0.35 or bb[3] > b.H - 0.35:
                                 continue
                             if any(M.overlap(bb, o) for o in boxes[side]):
+                                continue
+                            if not tight:                    # leave routing channels between parts
+                                wide = (bb[0] - L.GAP, bb[1] - L.GAP, bb[2] + L.GAP, bb[3] + L.GAP)
+                                if any(M.overlap(wide, o) for o in boxes[side]):
+                                    continue
+                            if any(M.overlap(bb, o) for o in escape[side]):
+                                continue
+                            if side == 'F' and M.overlap(bb, L.NO_AUTO):
                                 continue
                             rect = ([(bb[0] + 0.15, bb[1] + 0.15), (bb[2] - 0.15, bb[1] + 0.15),
                                      (bb[2] - 0.15, bb[3] - 0.15), (bb[0] + 0.15, bb[3] - 0.15)], 0.0)
@@ -221,6 +236,49 @@ def hop_ground_vias(b):
                     print('   near', it.net, it.kind, it.owner, it.num, M.bbox(it.shape))
             preview(b)
             raise SystemExit(f'no room for a ground via beside ({x}, {y})')
+
+
+def qfn_escape(b):
+    """dog-bone vias outside the 0.5 mm pitch ADC packages for every routed signal pin: a straight stub out of the
+    pad, then (if needed) a 45 degree jog to a free via position"""
+    count, missed = 0, []
+    for ref in ('U5', 'U6'):
+        u = b.comps[ref]
+        layer = M.B if u.side == 'B' else M.F
+        for pad in sorted((p for p in u.fp.pads if p.type == 'smd'), key=lambda p: (int(p.num) % 2 if p.num else 0)):
+            net = b.net_of(ref, pad.num) if pad.num else ''
+            if not net or net == 'GND' or net.startswith(('unconnected', 'AIN')):
+                continue
+            if sum(1 for it in b.items() if it.net == net and it.kind == 'pad') < 2:
+                continue
+            x, y = u.pos(pad.num)
+            dx, dy = x - u.x, y - u.y
+            out = (math.copysign(1, dx), 0.0) if abs(dx) > abs(dy) else (0.0, math.copysign(1, dy))
+            across = (-out[1], out[0])
+            first = (0.85, 1.45) if int(pad.num) % 2 else (1.45, 0.85)
+            cands = [(d, 0.0) for d in first + (1.1, 1.6, 1.85, 2.1, 2.4)]
+            cands += [(d, lat) for d in (1.2, 1.5, 1.8, 2.2, 2.6) for lat in (0.25, -0.25, 0.5, -0.5, 0.75, -0.75)]
+            for d, lat in cands:
+                end = (round(x + out[0] * d + across[0] * lat, 3), round(y + out[1] * d + across[1] * lat, 3))
+                knee_d = d - abs(lat)
+                knee = (round(x + out[0] * knee_d, 3), round(y + out[1] * knee_d, 3))
+                path = [(round(x, 3), round(y, 3)), knee, end] if lat else [(round(x, 3), round(y, 3)), end]
+                if any(math.hypot(end[0] - ox, end[1] - oy) < 0.55 for _, ox, oy in b.vias) or \
+                        b.near_rf(end[0], end[1], L.RF_KEEP + 0.225):
+                    continue
+                if not b.free(([end], 0.225), M.ALL, net, smd_gap=0.1):
+                    continue
+                if not all(b.free(([p, q], 0.1), frozenset([layer]), net) for p, q in zip(path, path[1:])):
+                    continue
+                L.SMALL_VIAS.add(end)
+                for p, q in zip(path, path[1:]):
+                    b.add_track(net, layer, 0.2, p, q)
+                b.add_via(net, *end)
+                count += 1
+                break
+            else:
+                missed.append(f'{ref}.{pad.num} {net}')
+    print(f'ADC escape: {count} dog-bone vias, none for: {", ".join(missed)}')
 
 
 def fanout(b):
@@ -390,6 +448,7 @@ def build(route=True):
     preview(b)
     (LM.OUT / 'hand-check.txt').write_text('\n'.join(bad) + '\n')
     hop_ground_vias(b)
+    qfn_escape(b)
     left = fanout(b)
     print(f'fan-out: {len(b.vias)} vias, {len(left)} pads left: ' + ', '.join(f'{i.owner}.{i.num}' for i in left))
     fences(b)

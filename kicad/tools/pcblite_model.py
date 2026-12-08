@@ -107,6 +107,8 @@ def _kernel():
 
 
 R._ASTAR = _kernel()
+R.PITCH = 0.1                       # finer than the main board: 0.5 mm pitch ADCs, parts on both sides
+R.VIA_D, R.VIA_DRILL = 0.5, 0.25    # JLC 4-layer; annular ring 0.125 mm
 M.PRJ = PRJ
 GEN.L = L
 GEN.HV, GEN.VU, GEN.VU_THRU = set(), set(), set()
