@@ -70,6 +70,7 @@ estimates at 100 pcs until a real BOM with LCSC part numbers exists.
 | L16 | LNA fitted on every main-board variant (not only Lite), so the Switch → Lite upgrade works by adding the daughterboard only; also helps external SDRs on VHF/UHF. Found by the business case (`docs/business/`) | coordinator, 2026-12-07 |
 | L17 | Whole-band view is a wish, not a requirement: Lite shows ≈±107 kHz (≈214 kHz screen) around the operating frequency; no LO stepping/stitching. Coverage: Lite shows 160/60/30/17/12 m whole, 40 m ≈70 %, 20 m ≈60 %, 15 m ≈50 %, 80 m ≈40 %; Lite-Wide (≈1 MHz screen) shows every HF band whole except 10 m (lower 1 MHz) and 6 m (lower 1 MHz). Lite-Wide stays a later SKU | Sergey, 2026-12-07 |
 | L18 | Band-overview mode by LO stepping + stitching: post-launch software feature (firmware + RigStation), no hardware change. Notes: 15–20 ms per window, overlap ~1/3 to cut the DC spike and filter roll-off, per-window I/Q calibration, re-check the ÷4 counter phase after each step, overview only while not operating (missed short signals, less integration per window). Effort: firmware days, RigStation 1–2 weeks | Sergey, 2026-12-07 |
+| L19 | No SWR meter in rig-iq: modern CAT radios report SWR measured at the same point; RigStation reads it over CAT for monitoring, alarms and the 6 m heating foldback (warn / ask the radio to reduce power). The DNP REV-detector footprint stays on the rev 0.7 prototype only; remove it from the production board unless a reason appears. Supersedes the SWR part of L12 | Sergey, 2026-12-08 |
 
 ## Phases
 
