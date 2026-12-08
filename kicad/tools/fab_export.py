@@ -83,7 +83,64 @@ def gerbers_rev07():
     print("gerbers in", gdir)
 
 
+def gerbers_lite():
+    """Lite daughterboard: one board, one set of copper / mask / silk / drill, and one paste layer pair per assembly
+    variant (paste only on the pads of parts that variant fits). BOM and CPL come from pcblite_gen.py."""
+    import tempfile
+    import gen_rev07_sch as G
+    import pcblite_model as LM
+
+    pcb = str(LM.PRJ / "rig-iq-lite.kicad_pcb")
+    check_finish(pcb)
+    text = open(pcb).read()
+    if "(filled_polygon" not in text:
+        raise SystemExit("zones are not filled: run pcblite_kicad.sh first")
+    cli = shutil.which("kicad-cli") or "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
+    fab = str(LM.PRJ / "fab")
+    parts, _, _ = LM.read_netlist()
+    with tempfile.TemporaryDirectory() as tmp:
+        common = os.path.join(tmp, "common")
+        os.makedirs(common)
+        run(cli, "pcb", "export", "gerbers", "--output", common + "/",
+            "--layers", "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts",
+            "--subtract-soldermask", pcb)
+        run(cli, "pcb", "export", "drill", "--output", common + "/", "--format", "excellon",
+            "--excellon-separate-th", "--generate-map", "--map-format", "gerberx2", pcb)
+        for variant in LM.VARIANTS:
+            tree = G.parse(text)
+            for fp in G.kids(tree, "footprint"):
+                ref = next(str(p[2]) for p in G.kids(fp, "property") if str(p[1]) == "Reference")
+                if ref in parts and LM.fitted(parts[ref], variant):
+                    continue
+                for pad in list(G.kids(fp, "pad")):
+                    layers = G.kid(pad, "layers")
+                    layers[1:] = [v for v in layers[1:] if "Paste" not in str(v)]
+                    if len(layers) == 1:
+                        fp.remove(pad)
+            # the copy keeps the name, so that the Gerber files keep it too
+            vdir = os.path.join(tmp, variant)
+            os.makedirs(vdir)
+            copy = os.path.join(vdir, "rig-iq-lite.kicad_pcb")
+            open(copy, "w").write(G.dump(tree) + "\n")
+            out = os.path.join(vdir, "paste")
+            os.makedirs(out)
+            run(cli, "pcb", "export", "gerbers", "--output", out + "/", "--layers", "F.Paste,B.Paste", copy)
+            gdir = os.path.join(fab, "gerbers-" + variant)
+            shutil.rmtree(gdir, ignore_errors=True)
+            shutil.copytree(common, gdir)
+            for f in os.listdir(out):
+                if not f.endswith(".gbrjob"):
+                    shutil.copy(os.path.join(out, f), gdir)
+            with zipfile.ZipFile(os.path.join(fab, f"rig-iq-lite-{variant}-gerbers.zip"), "w",
+                                 zipfile.ZIP_DEFLATED) as z:
+                for f in sorted(os.listdir(gdir)):
+                    z.write(os.path.join(gdir, f), f)
+            print("gerbers in", gdir)
+
+
 def main():
+    if "lite" in sys.argv[1:]:
+        return gerbers_lite()
     if "rev07" in sys.argv[1:]:
         return gerbers_rev07()
     check_finish(PCB)  # before the old fab/ is removed

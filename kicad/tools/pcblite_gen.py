@@ -227,6 +227,23 @@ def fanout(b):
     pads = [it for it in list(b.items()) if it.kind == 'pad' and it.net == 'GND' and len(it.layers) == 1]
     # exposed pads already carry thermal vias
     pads = [it for it in pads if not (it.owner == 'U5' and it.num == '49') and not (it.owner == 'U6' and it.num == '17')]
+    # ground pins of the two ADCs go straight inward to the exposed pad
+    for ref, ep in (('U5', '49'), ('U6', '17')):
+        u = b.comps[ref]
+        half = next(it for it in b.items() if it.owner == ref and it.num == ep and len(it.layers) == 1)
+        x0, y0, x1, y1 = M.bbox(half.shape)
+        for it in [i for i in pads if i.owner == ref]:
+            c = u.pos(it.num)
+            end = (round(min(max(c[0], x0 + 0.2), x1 - 0.2), 3), round(min(max(c[1], y0 + 0.2), y1 - 0.2), 3))
+            if abs(c[0] - u.x) > abs(c[1] - u.y):
+                end = (end[0], round(c[1], 3))
+            else:
+                end = (round(c[0], 3), end[1])
+            layer = next(iter(it.layers))
+            start = (round(c[0], 3), round(c[1], 3))
+            if x0 < end[0] < x1 and y0 < end[1] < y1 and b.free(([start, end], 0.1), it.layers, 'GND'):
+                b.add_track('GND', layer, 0.2, start, end)
+                pads.remove(it)
     first = ('U2', 'U1', 'U15', 'U10', 'U8', 'U9', 'U12', 'U13', 'D301', 'J2')
     shunt = {r for r in b.parts if r.startswith('C4')}
     pads.sort(key=lambda it: (it.owner not in first, it.owner not in shunt, not it.owner.startswith('U')))
