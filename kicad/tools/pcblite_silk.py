@@ -32,7 +32,7 @@ CLASSES = [  # name, reference pattern, required on silk
 ]
 # board texts on the bottom silk: (text, x, y, size)
 TEXTS_B = [('rig-iq Lite RX: fit J1 on this side', 30.0, 20.0, 1.0), ('J1 pin 1', 15.0, 22.5, 0.8),
-           ('J2 = LITE_RF   draft B', 30.0, 16.0, 1.0)]
+           ('J2 = LITE_RF   draft C', 30.0, 16.0, 1.0)]
 # labels whose free slot is narrower than the search grid: ref -> (x, y, size, angle). Checked like all others.
 TP_FIXED = {'TP501': (56.4, 10.1, 0.8, 90)}          # between the U2 outline and the QSD_IN line
 LOST = []             # test points without a label (must stay empty: the writer stops)

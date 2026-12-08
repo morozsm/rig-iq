@@ -1,21 +1,71 @@
-"""Finisher for the nets the main router leaves open: queue-based rip-up and reroute.
+"""Finisher for the nets the main router leaves open: negotiated congestion.
 
-The main router (pcb07_gen.autoroute) only keeps a change when it does not open more nets than before. This pass
-starts from its result and lets one open net push others out of the way: route it across foreign router tracks at a
-price, rip those up, queue them, and make the contested cells dearer each time. It stops by itself (no new best for
-STALL steps, or MAX_STEPS), keeps the best state and returns the nets still open.
+Open nets may cross routed ones at a price; whatever overlaps is routed again, at a rising price and history cost,
+until nothing does (negotiate). Draft C replaced the earlier one-victim rip-up queue, which did not converge on the
+dense Lite-Wide section. Returns the nets still open.
 """
+import math
 import sys
+import time
 
 import pcb07_gen as GEN
 import pcb07_model as M
 import pcb07_route as R
 import pcblite_layout as L
 
-STALL = 1500
-MAX_STEPS = 6000
+MAX_ROUNDS = 80
+MAX_TIME = 3000          # s
+HIST = 0.8
 SPACE = 0.127           # JLC 4-layer minimum; the finisher may use it, the main router keeps 0.15
 VIA, DRILL = 0.45, 0.2  # likewise the smaller via
+
+
+_slow_cells = R.cells_near
+
+
+def cells_near(shape, grow, nx, ny):
+    """as R.cells_near; tracks and vias row by row instead of point by point (a capsule is convex)"""
+    pts, r = shape
+    if len(pts) > 2:
+        return _slow_cells(shape, grow, nx, ny)
+    (ax, ay), (bx, by) = pts[0], pts[-1]
+    lim = grow + r - 1e-6
+    if lim <= 0:
+        return []
+    pitch = R.PITCH
+    dx, dy = bx - ax, by - ay
+    length = math.hypot(dx, dy)
+    ux, uy = (dx / length, dy / length) if length else (1.0, 0.0)
+    out = []
+    for j in range(max(0, int(math.ceil((min(ay, by) - lim) / pitch))),
+                   min(ny - 1, int((max(ay, by) + lim) / pitch)) + 1):
+        y = j * pitch
+        lo, hi = 1e9, -1e9
+        for px, py in ((ax, ay), (bx, by)):
+            h = lim * lim - (y - py) * (y - py)
+            if h > 0:
+                h = math.sqrt(h)
+                lo, hi = min(lo, px - h), max(hi, px + h)
+        if length:
+            s0, s1 = -1e9, 1e9
+            # |across| < lim and 0 <= along <= length, both linear in x (measured from ax)
+            for k, c, a, b in ((uy, -(y - ay) * ux, -lim, lim), (ux, (y - ay) * uy, 0.0, length)):
+                if abs(k) < 1e-12:
+                    if not a <= c <= b:
+                        s0, s1 = 1.0, 0.0
+                else:
+                    e, f = sorted(((a - c) / k, (b - c) / k))
+                    s0, s1 = max(s0, e), min(s1, f)
+            if s0 <= s1:
+                lo, hi = min(lo, ax + s0), max(hi, ax + s1)
+        if lo <= hi:
+            i0, i1 = max(0, int(math.ceil(lo / pitch))), min(nx - 1, int(math.floor(hi / pitch)))
+            if i0 <= i1:
+                out.extend(range(j * nx + i0, j * nx + i1 + 1))
+    return out
+
+
+R.cells_near = cells_near
 
 
 def clearance(a, b):
@@ -26,6 +76,54 @@ def grid_clearance(item, kind):
     if item.net in L.RF_NETS:
         return 0.45 if item.kind != 'pad' else 0.258
     return SPACE + 0.006
+
+
+def negotiate(queue, live, gr, connect, crossed, rip, is_open):
+    """Negotiated congestion: open nets may cross other routed nets at a price; every net that is crossed or crosses
+    is routed again, the price and the history cost of contested cells rising, until nothing overlaps."""
+    start = time.time()
+
+    def conflicts():
+        bad = {}
+        for n in list(live):
+            for other, hit in crossed(n, live[n][0]).items():
+                bad.setdefault(other, []).extend(hit)
+        return bad
+
+    price, todo, best = 8.0, list(queue), None
+    for round_ in range(1, MAX_ROUNDS + 1):
+        for n in todo:
+            rip(n)
+            connect(n, price)
+        bad = conflicts()
+        opened = [n for n in sorted(set(queue) | set(live)) if is_open(n)]
+        names = sorted(set(bad) | set(opened))
+        score = (len(names), len(opened))
+        print(f'negotiate round {round_}: {len(bad)} nets in conflict, {len(opened)} open, price {price:.1f}, '
+              f'{time.time() - start:.0f} s: {", ".join(names[:24])}', flush=True)
+        if best is None or score < best[0]:
+            best = (score, {n: v[0] for n, v in live.items()})
+        if not names:
+            return
+        if time.time() - start > MAX_TIME:
+            break
+        for hit in bad.values():
+            for cell in {c for a in hit for c in R.cells_near(a.shape, 0.12, gr.nx, gr.ny)}:
+                gr.hist[cell] = min(gr.hist[cell] + HIST, 40.0)
+        todo = sorted(names, key=lambda n: (n not in L.W_NODES, (round_ * 7 + sum(map(ord, n))) % 11, n))
+        price = min(price * 1.35, 60.0)
+    # not clean: the best round, with the nets that overlap taken out and routed again without crossing
+    for n in list(live):
+        rip(n)
+    for n, items in best[1].items():
+        live[n] = (items, gr.stamp(items))
+    while True:
+        bad = conflicts()
+        if not bad:
+            break
+        worst = max(bad, key=lambda n: (n not in L.W_NODES, len(bad[n])))
+        rip(worst)
+        connect(worst, None)
 
 
 def finish(b, n_tracks, n_vias):
@@ -104,10 +202,10 @@ def finish(b, n_tracks, n_vias):
             for c in R.cells_near(([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 0.0), width / 2 + 0.005, gr.nx, gr.ny):
                 deny3[c] = shadow[c] = gated[c] = 1
         for gate_net, below in ((True, gated), (False, shadow)):
-            deny_for[gate_net, False, width] = [None, below, deny3]
-            quiet, closed3 = bytearray(below), bytearray(deny3)      # digital lines: neither L3 nor L4 in the box
-            for c in R.cells_near(adc_box, width / 2 + 0.3, gr.nx, gr.ny):
+            quiet, closed3 = bytearray(below), bytearray(deny3)      # M3: L3 under the AD7380 inputs stays solid
+            for c in R.cells_near(adc_box, width / 2 + 0.2, gr.nx, gr.ny):   # ground; digital lines also stay off L4
                 quiet[c] = closed3[c] = 1
+            deny_for[gate_net, False, width] = [None, below, closed3]
             deny_for[gate_net, True, width] = [None, quiet, closed3]
     for p0, p1, w, layer in b.rf_lines:
         gr.block(([p0, p1], 0.0), w / 2 + L.RF_KEEP + R.VIA_D / 2, ('v',))
@@ -176,8 +274,45 @@ def finish(b, n_tracks, n_vias):
         return len([g for g in groups if any(i.kind == 'pad' for i in g)]) > 1 if net != 'GND' else False
 
     confined = {}
+    halo = {}                      # (id(item), grow) -> cells: M3, digital lines and filter nodes stay apart on L3 / L4
+    low = frozenset([M.B, M.I2])
 
-    def deny_of(net, width):
+    def foes(net, price=None):
+        """what `net` has to stay away from. A filter node searching at a price may push routed digital lines aside"""
+        if net in L.W_NODES:
+            others = L.DIGITAL_NETS
+        elif net in L.DIGITAL_NETS:
+            others = L.W_NODES
+        else:
+            return []
+        soft = price is not None and net in L.W_NODES
+        return [it for o in others if o in base for it in base[o] + (live[o][0] if o in live and not soft else [])
+                if it.layers & low]
+
+    def halo_of(items, grow):
+        out = set()
+        for it in items:
+            k = (it.shape[1], tuple(it.shape[0]), grow)
+            if k not in halo:
+                halo[k] = R.cells_near(it.shape, grow, gr.nx, gr.ny)
+            out.update(halo[k])
+        return out
+
+    def deny_of(net, width, price=None):
+        base_deny = window_of(net, width)
+        other = foes(net, price)
+        if not other:
+            return base_deny
+        cells = halo_of(other, 0.5 + width / 2 + 0.01)
+        out = [base_deny[0]]
+        for d in base_deny[1:]:
+            d = bytearray(d)
+            for c in cells:
+                d[c] = 1
+            out.append(d)
+        return out
+
+    def window_of(net, width):
         base_deny = deny_for[net in L.GATE_NETS, net in L.DIGITAL_NETS, width]
         if net not in L.CONFINE:
             return base_deny
@@ -201,10 +336,21 @@ def finish(b, n_tracks, n_vias):
         order = (want, 0.2, 0.15) if want != 0.2 else (0.2, 0.15)
         if net in L.WIDE_ONLY_WIDTH:
             order = (want,)
+        shut = []                                     # via cells closed for this net only
+        for c in halo_of(foes(net, price), 0.5 + VIA / 2 + 0.01):
+            for l in R.LAYERS:
+                g = gr.fixed[(('v', VIA), l)]
+                shut.append((g, c, g[c]))
+                g[c] = -1
+        fewest, stuck = 1 << 30, 0
         for _ in range(60):
             groups = [g for g in GEN.groups_of(b, net, base[net] + made) if any(i.kind == 'pad' for i in g)]
             if len(groups) < 2:
                 done = True
+                break
+            stuck = stuck + 1 if len(groups) >= fewest else 0         # paths that join nothing: give up early
+            fewest = min(fewest, len(groups))
+            if stuck >= 3:
                 break
             src_group = min(groups, key=len)
             new = []
@@ -215,13 +361,15 @@ def finish(b, n_tracks, n_vias):
                     if g is not src_group:
                         tgt.update(cells_of(g, width, nid))
                 path = R.search(gr, nid, width, src, tgt, penalty=price,
-                                deny=deny_of(net, width)) if src and tgt else None
+                                deny=deny_of(net, width, price)) if src and tgt else None
                 new = R.path_to_items(gr, path, width, net) if path else []
                 if new:
                     break
             if not new:
                 break
             made += new
+        for g, c, old in reversed(shut):
+            g[c] = old
         live[net] = (made, gr.stamp(made))
         return done
 
@@ -231,10 +379,13 @@ def finish(b, n_tracks, n_vias):
         for other, (items, _) in live.items():
             if other == net:
                 continue
-            need = GEN.clearance_nets(net, other) - 1e-6
+            need = GEN.clearance_nets(net, other) - 0.002             # as the model check
+            apart = net in L.W_NODES and other in L.DIGITAL_NETS
             hit = [o for o in items if any(
                 a.layers & o.layers and M.overlap(M.bbox(a.shape, 0.2), M.bbox(o.shape)) and
-                M.shape_dist(a.shape, o.shape) < need for a in mine)]
+                M.shape_dist(a.shape, o.shape) < need for a in mine) or apart and o.layers & low and any(
+                a.layers & low and M.overlap(M.bbox(a.shape, 0.55), M.bbox(o.shape)) and
+                M.shape_dist(a.shape, o.shape) < 0.5 for a in mine)]
             if hit:
                 out[other] = hit
         return out
@@ -266,41 +417,7 @@ def finish(b, n_tracks, n_vias):
             print('diag', n, 'reachable' if ok else 'BLOCKED', '' if ok else sorted((g for g in left if g), key=len)[:-1],
                   flush=True)
         raise SystemExit('diagnostic run, nothing written')
-    best, best_state, since = len(queue), {n: v[0] for n, v in live.items()}, 0
-    tries = {}
-    for step in range(1, MAX_STEPS + 1):
-        if not queue or since > STALL:
-            break
-        net = queue.pop(0)
-        tries[net] = tries.get(net, 0) + 1
-        since += 1
-        if tries[net] % 7 == 0:
-            rip(net)                    # start this net over now and then
-        if not connect(net, None):
-            # allowed to cross others at a price that rises with every attempt
-            price = min(3.0 * 1.3 ** tries[net], 80.0)
-            before = {id(o) for o in live[net][0]} if net in live else set()
-            ok = connect(net, price)
-            new = [o for o in live[net][0] if id(o) not in before]
-            for v, hit in crossed(net, new).items():
-                for a in hit:
-                    for c in R.cells_near(a.shape, 0.15, gr.nx, gr.ny):
-                        gr.hist[c] = min(gr.hist[c] + 0.25, 25.0)
-                cut(v, hit)
-                if v not in queue:
-                    queue.append(v)             # at the back: at the front, two victims can starve all others
-            if not ok:
-                queue.append(net)
-        if len(queue) < best:
-            best, since = len(queue), 0
-            best_state = {n: v[0] for n, v in live.items()}
-        if step % 100 == 0:
-            print(f'finisher step {step}: {len(queue)} queued, best {best}: {", ".join(queue)}', flush=True)
-    if len(queue) > best:
-        for n in list(live):
-            rip(n)
-        for n, items in best_state.items():
-            live[n] = (items, gr.stamp(items))
+    negotiate(queue, live, gr, connect, crossed, rip, is_open)
     left = [n for n in sorted(base) if n != 'GND' and not n.startswith(('~', 'unconnected')) and is_open(n)]
     R.VIA_D, R.PITCH = old_via, old_pitch
     for items, _ in live.values():

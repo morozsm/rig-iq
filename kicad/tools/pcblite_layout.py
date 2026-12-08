@@ -166,11 +166,37 @@ MOVES = {
     'TP804': (27.35, 46.0, 0, 'B'),
 }
 FIXED.update(MOVES)
+# draft C (M3): the whole Lite-Wide filter and ADC input network re-placed as one chain above U6.
+# Stage 1 (U17 = I, U19 = Q) at the top, stage 2 (U18, U20) below it, then the 33 ohm / C network at the AD7380.
+WIDE_C = {
+    'C801': (38.45, 27.7, 270, 'B'), 'C802': (41.65, 26.3, 0, 'B'), 'C803': (32.25, 42.45, 180, 'B'),
+    'C804': (38.05, 37.85, 270, 'B'), 'C805': (40.1, 34.75, 270, 'B'), 'C811': (42.4, 24.05, 270, 'B'),
+    'C812': (46.55, 23.55, 0, 'B'), 'C813': (33.45, 44.0, 180, 'B'), 'C814': (44.8, 36.8, 180, 'B'),
+    'C815': (50.95, 32.9, 0, 'B'), 'C821': (32.45, 25.3, 180, 'B'), 'C822': (32.3, 28.1, 270, 'B'),
+    'C823': (31.35, 46.25, 90, 'B'), 'C824': (29.0, 35.75, 180, 'B'), 'C825': (33.65, 37.15, 0, 'B'),
+    'C831': (23.15, 31.7, 0, 'B'), 'C832': (22.75, 29.85, 270, 'B'), 'C833': (24.95, 45.05, 180, 'B'),
+    'C834': (19.95, 41.2, 0, 'B'), 'C835': (22.35, 43.7, 270, 'B'), 'C841': (32.7, 45.8, 270, 'B'),
+    'C842': (30.2, 46.25, 270, 'B'), 'C851': (52.2, 28.95, 0, 'B'), 'C852': (51.7, 31.1, 0, 'B'),
+    'C853': (47.55, 37.65, 270, 'B'), 'C854': (49.55, 37.3, 270, 'B'), 'C855': (23.95, 24.0, 180, 'B'),
+    'C856': (20.05, 24.4, 180, 'B'), 'C857': (22.65, 37.35, 90, 'B'), 'C858': (19.9, 38.2, 180, 'B'),
+    'R801': (37.85, 25.25, 270, 'B'), 'R802': (39.8, 26.6, 90, 'B'), 'R803': (34.4, 40.1, 180, 'B'),
+    'R804': (39.8, 28.6, 270, 'B'), 'R805': (38.8, 35.15, 90, 'B'), 'R811': (40.6, 23.65, 0, 'B'),
+    'R812': (44.2, 23.45, 0, 'B'), 'R813': (37.75, 40.7, 180, 'B'), 'R814': (49.25, 31.15, 270, 'B'),
+    'R815': (49.2, 33.4, 90, 'B'), 'R821': (32.8, 23.7, 0, 'B'), 'R822': (33.5, 27.15, 270, 'B'),
+    'R823': (30.25, 44.4, 270, 'B'), 'R824': (29.25, 32.0, 270, 'B'), 'R825': (31.85, 36.7, 270, 'B'),
+    'R831': (20.0, 30.45, 270, 'B'), 'R832': (21.4, 30.3, 90, 'B'), 'R833': (26.75, 44.6, 270, 'B'),
+    'R834': (20.75, 34.9, 270, 'B'), 'R835': (19.95, 42.9, 0, 'B'), 'TP801': (32.45, 40.55, 0, 'B'),
+    'TP802': (35.2, 42.0, 90, 'B'), 'TP803': (28.45, 45.9, 90, 'B'), 'TP804': (25.2, 46.95, 0, 'B'),
+    'U17': (46.65, 27.25, 0, 'B'), 'U18': (44.65, 33.15, 0, 'B'), 'U19': (27.3, 27.55, 180, 'B'),
+    'U20': (27.25, 40.55, 180, 'B'),
+}
+FIXED.update(WIDE_C)
+FIXED['C844'] = (34.27, 50.8, 270, 'B')                    # REFIO within 1.5 mm of pin 11
+WIDE_PLACED = set(WIDE_C) | {'C843', 'C844', 'C845', 'C846', 'C847', 'C848'}
 
-AUTO = [((34.4, 45.2), ['TP801'], 'B'),
-        # parts that made room for the fixes
+AUTO = [# parts that made room for the fixes
         ((40.5, 36.2), ['C704'], 'F'), ((38.5, 36.2), ['C703'], 'F'), ((47.5, 24.5), ['C644'], 'F')]
-for _r in ('TP801', 'C703', 'C704', 'C644'):
+for _r in ('C703', 'C704', 'C644'):
     del FIXED[_r]
 
 
@@ -335,28 +361,21 @@ def routes(pos):
         ('AK_VDD18', 'F', 0.2, [('U5', '19'), (34.9, 46.75), (34.6, 47.05), ('C714', '1')]),
         ('VREFH', 'F', 0.2, [('C709', '1'), (43.05, 41.96)]),
     ]
-    # AD7380 inputs (bottom side): pin -> series resistor
-    for pin, res, turn in (('5', 'R833', 47.9), ('6', 'R823', 47.55), ('7', 'R813', 47.2), ('8', 'R803', 47.9)):
-        px, py = pos('U6', pin)
-        rx, ry = pos(res, '2')
-        r.append((f'W_{ {"5": "BN", "6": "BP", "7": "AN", "8": "AP"}[pin] }', 'B', 0.2,
-                  [('U6', pin), (px, turn), (rx, 46.85), (res, '2')]))
     r += [(net, 'F', 0.2, [('U5', pin), (x, U5_LEFT_Y[pin])]) for pin, net, x in U5_LEFT]
     # M3: AD7380 reference / regulator / supply pins straight to their capacitors, no vias
     r += [('AD_REGCAP', 'B', 0.2, [('U6', '3'), ('C845', '1')]),
           ('3V3_ADC', 'B', 0.2, [('U6', '4'), (29.4, 48.85), (29.1, 48.55), ('C847', '1')]),
           ('3V3_ADC', 'B', 0.2, [('U6', '2'), (29.4, 49.85), (29.1, 50.15), ('C848', '1')]),
           ('AD_REFCAP', 'B', 0.2, [('U6', '9'), (33.5, 48.85), (34.05, 48.3), ('C843', '1')]),
-          ('AD_REFIO', 'B', 0.2, [('U6', '11'), (33.5, 49.85), (34.25, 50.6), ('C844', '1')]),
+          ('AD_REFIO', 'B', 0.2, [('U6', '11'), (34.1, 49.85), ('C844', '1')]),
           ('ADC_CS', 'B', 0.2, [('U6', '12'), (33.3, 50.35), (33.3, 51.1)])]
-    # C822 made room for TP803: its short link to R822 by hand
-    r += [('Net-(U19A-+)', 'B', 0.2, [('R822', '2'), (33.74, 39.4), (34.13, 39.01), ('C822', '1')])]
+    # M3: the 68 pF on W_BP shares the ground via of the one on W_AN (no room for its own beside X2)
+    r += [('GND', 'B', 0.3, [('C823', '2'), (31.63, 44.774)])]
     # N1: decoupling straight from the pin to its capacitor
     r += [('GND', 'F', 0.3, [('C501', '2'), (48.47, 9.625)]), ('GND', 'F', 0.3, [('C908', '2'), (28.1, 26.6)])]
     r += [('3V3_LO', 'F', 0.35, [('U10', '16'), ('C909', '1')]),
           ('3V3_LO', 'F', 0.25, [('U7', '7'), (22.6, 31.5), (22.23, 31.9), ('C304', '1')]),
-          ('VCC25', 'F', 0.35, [('U9', '5'), ('C908', '1')]),
-          ('VOPA', 'B', 0.35, [('U18', '8'), ('C853', '1')])]
+          ('VCC25', 'F', 0.35, [('U9', '5'), ('C908', '1')])]
     return r
 
 
@@ -376,20 +395,22 @@ HOP_VIAS = [(14.35, 17.5), (14.35, IN_RUN), (14.95, 7.4), (14.95, OUT_RUN)]
 # ------------------------------------------------------------------ keep-outs of the review fixes
 H3_KEEP_B = 3.2                 # N5: no L4 copper but ground pour under the standoff of H3
 # M3: under the AD7380 input network no digital line on L3 or L4 (the review's SPI / I2S coupling)
-ADC_IN_BOX = (25.5, 40.0, 33.9, 47.45)
+ADC_IN_BOX = (25.0, 41.0, 34.4, 48.0)
 DIGITAL_NETS = {'ADC_CLK', 'ADC_D0', 'ADC_D1', 'ADC_CS', 'AD_SDOA', 'AD_SDOB', 'I2C_SCL', 'I2C_SDA', 'AK_BICK',
                 'AK_LRCK', 'AK_SDTO', 'AK_MCLK', 'XO24_OUT', 'AK_TESTO', 'OVF'}
+# M3: the Lite-Wide filter and ADC input nodes; no digital line within 0.5 mm of them on L3 / L4
+W_NODES = {'W_AP', 'W_AN', 'W_BP', 'W_BN'} | {f'W{s}_P{n}' for s in (2, 3) for n in range(4)}
+W_NODES |= {f'Net-(C8{d}{k}-Pad1)' for d in range(4) for k in (1, 4)}
+W_NODES |= {f'Net-(U{u}{c}-+)' for u in (17, 18, 19, 20) for c in 'AB'}
 # ADC pins with a hand-routed capacitor: no automatic escape via
 ESCAPE_SKIP = {('U6', '2'), ('U6', '3'), ('U6', '4'), ('U6', '9'), ('U6', '11'), ('U5', '3'), ('U5', '19')}
 ESCAPE_SKIP |= {('U5', p) for p, _, _ in U5_LEFT} | {('U6', '12')}
-# first-draft router copper of these nets is thrown away and routed again (it was long, or ends at moved pads).
-# Everything else of the first draft stays unless it collides with a fix.
+# draft B only: first-draft router copper thrown away (unused once output/route-cache.json is final)
 REROUTE = {'3V3_QSD', 'W3_P2', 'W_BN', 'Net-(C804-Pad1)', 'AD_REGCAP', 'AD_REFCAP', 'AD_REFIO'}
 WIDE_ONLY_WIDTH = {'3V3_QSD'}   # M1: never narrowed below the PWR class width
-# M3: these nets may only be routed inside their own neighbourhood (x0, y0, x1, y1), ripping up others if need be
-CONFINE = {'W_AP': (20.0, 39.0, 36.0, 51.0), 'W3_P3': (24.0, 22.0, 37.0, 47.0)}
-FIRST = ['3V3_QSD', 'VREF_Q', 'P0', 'P1', 'P2', 'P3', 'LEG_P0', 'LEG_P1', 'LEG_P2', 'LEG_P3', 'AIN2P', 'AIN2N',
-         'W_AP', 'W_AN', 'W_BP', 'W_BN', 'W3_P2', 'W3_P1', 'W3_P3', 'W3_P0']
+CONFINE = {}                    # net -> window it must be routed in; pcblite_wide.py fills it
+FIRST = ['3V3_QSD', 'VREF_Q', 'W_AP', 'W_AN', 'W_BP', 'W_BN', 'W3_P2', 'W3_P1', 'W3_P3', 'W3_P0', 'W2_P0', 'W2_P1',
+         'W2_P2', 'W2_P3'] + sorted(n for n in W_NODES if n.startswith('Net-')) + ['VOPA', '3V3_ADC']
 
 # ------------------------------------------------------------------ shield can fence (centre line of the solder strip)
 FENCE = [(6.9, 0.75), (52.2, 0.75), (52.2, 5.0), (58.35, 5.0), (58.35, 22.3), (46.65, 22.3), (46.65, 39.3),

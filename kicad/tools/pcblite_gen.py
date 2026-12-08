@@ -591,6 +591,28 @@ def check(b):
     return clear, court, unconnected
 
 
+def replay(b, old):
+    """draft C on: output/route-cache.json holds all copper of the board (pcblite_wide.py). Nothing is routed."""
+    index = M.Index()
+    for it in b.items():
+        if it.kind == 'pad':
+            index.add(it)
+    b.index = index
+    b.tracks, b.vias = [], []
+    L.SMALL_VIAS.clear()
+    L.SMALL_VIAS.update(tuple(v) for v in old['small'])
+    for net, layer, width, p0, p1 in old['tracks']:
+        b.add_track(net, layer, width, tuple(p0), tuple(p1))
+    for net, x, y in old['vias']:
+        b.add_via(net, x, y)
+    b.failures = []
+    GEN.clearance_nets = pcblite_finish.clearance              # the rules this copper was routed to
+    b.shield_pads, b.shield_cover = shield(b)
+    print(f'replayed {len(b.tracks)} track segments, {len(b.vias)} vias; shield strip {len(b.shield_pads)} pads, '
+          f'{100 * b.shield_cover:.0f} % of the perimeter')
+    return b
+
+
 def build(route=True):
     b = LM.Board()
     t = time.time()
@@ -603,6 +625,9 @@ def build(route=True):
         print('  hand route:', line)
     preview(b)
     (LM.OUT / 'hand-check.txt').write_text('\n'.join(bad) + '\n')
+    old = json.loads((LM.OUT / 'route-cache.json').read_text())
+    if route and old.get('final'):
+        return replay(b, old)
     hop_ground_vias(b)
     qfn_escape(b)
     left = fanout(b)

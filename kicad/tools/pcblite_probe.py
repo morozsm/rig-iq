@@ -11,6 +11,7 @@ import collections
 import heapq
 import math
 
+import shapely.ops
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
@@ -90,13 +91,21 @@ def path_length(pads, segs, vias, net, a, b):
                 hit = tap(i, e, r + re - 0.01)
                 if hit:
                     link(key(e, layer), key(hit[0], layer), hit[1])
+    for i, ((a0, a1), _) in enumerate(s for s, _ in mine):    # two segments that cross or overlap in the middle
+        for j in range(i + 1, len(mine)):
+            if mine[i][1] == mine[j][1] and M.shape_dist(mine[i][0], mine[j][0]) <= 0:
+                (b0, b1) = mine[j][0][0]
+                p, q = shapely.ops.nearest_points(LineString([a0, a1]), LineString([b0, b1]))
+                hit_i, hit_j = tap(i, (p.x, p.y), 0.01), tap(j, (q.x, q.y), 0.01)
+                if hit_i and hit_j:
+                    link(key(hit_i[0], mine[i][1]), key(hit_j[0], mine[j][1]), p.distance(q))
     for x, y, r, _, n in vias:
         if n != net:
             continue
         for l in (M.F, M.I2, M.B):
             link((x, y, 'via'), key((x, y), l), 0.0, 0)
         for i, (_, layer) in enumerate(mine):
-            hit = tap(i, (x, y), r)
+            hit = tap(i, (x, y), r + mine[i][0][1] - 0.02)     # touching copper joins
             if hit:
                 link(key(hit[0], layer), key((x, y), layer), hit[1])
     for shape, layers, n, ref, num in pads:

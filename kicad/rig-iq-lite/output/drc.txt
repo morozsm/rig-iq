@@ -1,16 +1,16 @@
 ** Drc report for rig-iq-lite.kicad_pcb **
-** Created on 2026-12-08T14:00:56 **
+** Created on 2026-12-08T16:38:51 **
 ** Report includes: Errors, Warnings, Exclusions **
 
 ** Found 2 DRC violations **
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; warning
     @(100.0000 mm, 100.0000 mm): Rectangle on Edge.Cuts
-    @(105.9800 mm, 124.3200 mm): Segment of J1 on B.Silkscreen
+    @(111.2800 mm, 126.9700 mm): Segment of J1 on B.Silkscreen
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; warning
     @(100.0000 mm, 100.0000 mm): Rectangle on Edge.Cuts
-    @(111.2800 mm, 126.9700 mm): Segment of J1 on B.Silkscreen
+    @(105.9800 mm, 124.3200 mm): Segment of J1 on B.Silkscreen
 
 ** Found 0 unconnected pads **
 
