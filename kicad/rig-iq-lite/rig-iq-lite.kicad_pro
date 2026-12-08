@@ -62,9 +62,9 @@
       {
         "name": "Default",
         "track_width": 0.2,
-        "clearance": 0.15,
-        "via_diameter": 0.6,
-        "via_drill": 0.3,
+        "clearance": 0.127,
+        "via_diameter": 0.5,
+        "via_drill": 0.25,
         "diff_pair_width": 0.2,
         "diff_pair_gap": 0.15,
         "microvia_diameter": 0.3,
@@ -80,8 +80,8 @@
         "name": "RF",
         "track_width": 0.34,
         "clearance": 0.2,
-        "via_diameter": 0.6,
-        "via_drill": 0.3,
+        "via_diameter": 0.5,
+        "via_drill": 0.25,
         "diff_pair_width": 0.2,
         "diff_pair_gap": 0.15,
         "microvia_diameter": 0.3,
@@ -96,9 +96,9 @@
       {
         "name": "PWR",
         "track_width": 0.35,
-        "clearance": 0.15,
-        "via_diameter": 0.6,
-        "via_drill": 0.3,
+        "clearance": 0.127,
+        "via_diameter": 0.5,
+        "via_drill": 0.25,
         "diff_pair_width": 0.2,
         "diff_pair_gap": 0.15,
         "microvia_diameter": 0.3,
@@ -297,7 +297,7 @@
         "min_via_annular_width": 0.12,
         "min_hole_to_hole": 0.25,
         "min_hole_clearance": 0.25,
-        "min_copper_edge_clearance": 0.3
+        "min_copper_edge_clearance": 0.2
       }
     }
   }

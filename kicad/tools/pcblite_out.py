@@ -84,6 +84,20 @@ def shield_node(b):
     return node
 
 
+def write_library(node):
+    """the shield fence as a project footprint library, so that DRC can compare it"""
+    lib = LM.PRJ / 'footprints' / 'rig-iq-lite.pretty'
+    lib.mkdir(parents=True, exist_ok=True)
+    body = [c for c in node[2:] if not (isinstance(c, list) and str(c[0]) in ('at', 'uuid'))]
+    body = [[x for x in c if not (isinstance(x, list) and str(x[0]) in ('uuid', 'net'))] if isinstance(c, list) else c
+            for c in body]
+    mod = ['footprint', Q('ShieldFence_Lite'), ['version', '20260206'], ['generator', Q('pcblite_gen')]] + body
+    (lib / 'ShieldFence_Lite.kicad_mod').write_text(G.dump(mod) + '\n')
+    (LM.PRJ / 'fp-lib-table').write_text(
+        '(fp_lib_table\n  (version 7)\n  (lib (name "rig-iq-lite")(type "KiCad")'
+        '(uri "${KIPRJMOD}/footprints/rig-iq-lite.pretty")(options "")(descr ""))\n)\n')
+
+
 def footprint(b, comp):
     node = K.footprint_node(b, comp)
     if comp.side == 'B':
@@ -111,12 +125,13 @@ def write_board(b):
              ['aux_axis_origin', n(K.OX), n(K.OY + b.H)]]]
     for ref in sorted(b.comps):
         tree.append(footprint(b, b.comps[ref]))
-    tree.append(shield_node(b))
+    node = shield_node(b)
+    tree.append(node)
+    write_library(node)
     tree.append(K.gr_rect((0, 0, b.W, b.H), 'Edge.Cuts', 'solid', 'outline'))
-    tree.append(board_text('rig-iq Lite RX  draft A', 30.0, 53.9))
-    tree.append(board_text('J2 LITE_RF', 3.4, 6.9, size=0.6))
     tree.append(board_text('rig-iq Lite RX: fit J1 on this side', 30.0, 20.0, 'B.SilkS', 1.0))
-    tree.append(board_text('J1 pin 1', 15.0, 25.7, 'B.SilkS', 0.8))
+    tree.append(board_text('J1 pin 1', 15.0, 22.5, 'B.SilkS', 0.8))
+    tree.append(board_text('J2 = LITE_RF   draft A', 30.0, 16.0, 'B.SilkS', 1.0))
     for i, (net, layer, width, p0, p1) in enumerate(b.tracks):
         tree.append(['segment', K.xy('start', p0), K.xy('end', p1), ['width', n(width)],
                      ['layer', Q(M.LAYER_NAME[layer])], ['net', Q(b.full[net])], K.uid('seg', i)])
@@ -135,7 +150,7 @@ def write_board(b):
     STACKUP.check_finish(path)
 
 
-NETCLASS = {'Default': (0.2, 0.15), 'RF': (0.34, 0.2), 'PWR': (0.35, 0.15)}
+NETCLASS = {'Default': (0.2, 0.127), 'RF': (0.34, 0.2), 'PWR': (0.35, 0.127)}
 
 
 def write_project(b):
@@ -159,9 +174,11 @@ def write_project(b):
     # JLC 4-layer: track / space 0.127 mm, via 0.45 / 0.2, hole to hole 0.25
     rules.update({'min_clearance': 0.127, 'min_track_width': 0.15, 'min_via_diameter': 0.45,
                   'min_through_hole_diameter': 0.2, 'min_via_annular_width': 0.12, 'min_hole_to_hole': 0.25,
-                  'min_hole_clearance': 0.25, 'min_copper_edge_clearance': 0.3})
+                  'min_hole_clearance': 0.25,
+                  # JLC routed outline: 0.2 mm. J1 pins 23 / 24 sit 0.21 mm from the edge: both the pin and the
+                  # edge are fixed by the main board
+                  'min_copper_edge_clearance': 0.2})
     path.write_text(json.dumps(pro, indent=2) + '\n')
-    rf = ' || '.join("A.NetName == '%s'" % b.full[x] for x in sorted(L.RF_NETS) if x in b.full and '{' not in x)
     dru = [
         '(version 1)',
         '(rule "50 ohm RF to pour 0.4 mm"',
@@ -171,8 +188,11 @@ def write_project(b):
         '(rule "Through-hole ground pins also on the inner planes"',
         '\t(condition "A.Type == \'Pad\' && A.Parent == \'J1\'")',
         '\t(constraint min_resolved_spokes 1))',
+        '',
+        '(rule "ADC thermal vias connect solid"',
+        '\t(condition "A.Type == \'Pad\' && (A.Parent == \'U5\' || A.Parent == \'U6\')")',
+        '\t(constraint zone_connection solid))',
     ]
-    del rf
     (LM.PRJ / f'{LM.NAME}.kicad_dru').write_text('\n'.join(dru) + '\n')
 
 

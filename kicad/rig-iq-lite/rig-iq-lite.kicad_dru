@@ -6,3 +6,7 @@
 (rule "Through-hole ground pins also on the inner planes"
 	(condition "A.Type == 'Pad' && A.Parent == 'J1'")
 	(constraint min_resolved_spokes 1))
+
+(rule "ADC thermal vias connect solid"
+	(condition "A.Type == 'Pad' && (A.Parent == 'U5' || A.Parent == 'U6')")
+	(constraint zone_connection solid))

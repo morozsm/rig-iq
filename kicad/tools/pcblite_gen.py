@@ -15,9 +15,26 @@ import time
 import pcblite_model as LM
 import pcblite_layout as L
 import pcblite_finish
+import pcblite_trim
 import pcb07_model as M
 import pcb07_gen as GEN
 import pcb07_route as R
+
+
+def add_comp(self, comp):
+    """as LM.Board.add_comp, but a footprint on the bottom also carries its far-side pads to the top (the copper
+    square behind the AD7380 thermal vias)"""
+    LM_ADD(self, comp)
+    if comp.side == 'B':
+        for p in comp.fp.pads:
+            if p.type == 'smd' and p.copper and M.F not in p.layers:
+                for it in self.index.items:
+                    if it.owner == comp.ref and it.num == p.num and it.shape == comp.pad_shape(p):
+                        it.layers = frozenset([M.F])
+
+
+LM_ADD = LM.Board.add_comp
+LM.Board.add_comp = add_comp
 
 
 def box_of(comp, margin=0.0):
@@ -393,6 +410,30 @@ def shield(b):
     return pads, covered / total
 
 
+def shield_vias(b, pads, pitch=1.4):
+    """ground vias along both sides of every shield pad (the can's return, and no top-pour island without one)"""
+    count, bare = 0, []
+    off = L.FENCE_W / 2 + R.VIA_D / 2 + 0.1
+    for x, y, length, horizontal in pads:
+        here = 0
+        for side in (off, -off):
+            t, last = -length / 2 + 0.3, -9.0
+            while t <= length / 2 - 0.3:
+                vx, vy = (x + t, y + side) if horizontal else (x + side, y + t)
+                vx, vy = round(vx, 3), round(vy, 3)
+                if t - last >= pitch and b.via_free('GND', vx, vy, smd_gap=0.08) and \
+                        b.free(([(vx, vy)], R.VIA_D / 2), M.ALL, 'GND') and \
+                        not any(M.inside(vx, vy, k) for k in b.keepouts):
+                    b.add_via('GND', vx, vy)
+                    last = t
+                    here += 1
+                t += 0.1
+        count += here
+        if not here:
+            bare.append((x, y))
+    print(f'shield: {count} ground vias beside the pads, pads without one: {bare}')
+
+
 def check(b):
     clear, court, unconnected = [], [], []
     seen = set()
@@ -474,13 +515,13 @@ def build(route=True):
             b.failures = autoroute(b, left)
             cache.write_text(json.dumps({'key': key, 'tracks': b.tracks[n_tracks:], 'vias': b.vias[n_vias:],
                                          'failures': b.failures}))
-        if b.failures:
-            ground = [f for f in b.failures if f.startswith('plane GND')]
-            b.failures = ground + pcblite_finish.finish(b, n_tracks, n_vias)
-        GEN.prune_unused(b)
+        ground = [f for f in b.failures if f.startswith('plane GND')]
+        b.failures = ground + pcblite_finish.finish(b, n_tracks, n_vias)
+        pcblite_trim.trim(b, n_tracks, n_vias, keep=L.RF_NETS)
         stitching(b)
         print(f'after stitching: {len(b.vias)} vias, {len(b.tracks)} track segments')
     b.shield_pads, b.shield_cover = shield(b)
+    shield_vias(b, b.shield_pads)
     print(f'shield strip: {len(b.shield_pads)} pads, {100 * b.shield_cover:.0f} % of the perimeter')
     return b
 

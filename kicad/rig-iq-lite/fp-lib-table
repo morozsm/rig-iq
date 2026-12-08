@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "rig-iq-lite")(type "KiCad")(uri "${KIPRJMOD}/footprints/rig-iq-lite.pretty")(options "")(descr ""))
+)

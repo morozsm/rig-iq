@@ -5,19 +5,33 @@ starts from its result and lets one open net push others out of the way: route i
 price, rip those up, queue them, and make the contested cells dearer each time. It stops by itself (no new best for
 STALL steps, or MAX_STEPS), keeps the best state and returns the nets still open.
 """
-import math
-
 import pcb07_gen as GEN
 import pcb07_model as M
 import pcb07_route as R
 import pcblite_layout as L
 
-STALL = 600
-MAX_STEPS = 4000
+STALL = 1500
+MAX_STEPS = 6000
+SPACE = 0.127           # JLC 4-layer minimum; the finisher may use it, the main router keeps 0.15
+VIA, DRILL = 0.45, 0.2  # likewise the smaller via
+
+
+def clearance(a, b):
+    return 0.2 if a in L.RF_NETS or b in L.RF_NETS else SPACE
+
+
+def grid_clearance(item, kind):
+    if item.net in L.RF_NETS:
+        return 0.45 if item.kind != 'pad' else 0.258
+    return SPACE + 0.006
 
 
 def finish(b, n_tracks, n_vias):
     """b.tracks[n_tracks:] / b.vias[n_vias:] are the router's work and may be ripped up"""
+    old_via, old_pitch = R.VIA_D, R.PITCH
+    R.PITCH = 0.05
+    R.VIA_D = VIA
+    GEN.clearance_nets = clearance
     routed_t, routed_v = b.tracks[n_tracks:], b.vias[n_vias:]
     del b.tracks[n_tracks:], b.vias[n_vias:]
     fixed_ids = {id(it) for it in b.items() if it.kind == 'pad'}
@@ -45,7 +59,7 @@ def finish(b, n_tracks, n_vias):
     routed_v = [v for v in routed_v if v[0] != 'GND']
 
     widths = (0.15, 0.2, 0.35)
-    gr = R.Grids(b.W, b.H, widths, GEN.net_clearance_for_grid)
+    gr = R.Grids(b.W, b.H, widths, grid_clearance)
     ids = {}
     for it in b.items():
         ids.setdefault(it.net, len(ids) + 1)
@@ -59,7 +73,7 @@ def finish(b, n_tracks, n_vias):
         gr.block((poly, 0.0), 0.32, ('v',))
         gr.block((poly, 0.0), 0.2, ('t',), layers=(M.F,))
     for _, x, y in b.vias:
-        gr.block(([(x, y)], 0.0), 0.66, ('v',))
+        gr.block(([(x, y)], 0.0), 0.56, ('v',))
     for it in b.items():
         if it.kind == 'pad':
             gr.block(it.shape, R.VIA_D / 2 + 0.08, ('v',))
@@ -97,12 +111,29 @@ def finish(b, n_tracks, n_vias):
         for net, layer, width, p0, p1 in tracks:
             out.setdefault(net, []).append(M.Item(([tuple(p0), tuple(p1)], width / 2), [layer], net, 'track'))
         for net, x, y in vias:
-            out.setdefault(net, []).append(M.Item(([(x, y)], R.VIA_D / 2), M.ALL, net, 'via'))
+            out.setdefault(net, []).append(M.Item(([(x, y)], old_via / 2), M.ALL, net, 'via'))
         return out
 
+    # router copper that is too close to a pad is taken out here and reconnected below
+    pads = M.Index()
+    for it in b.items():
+        if it.kind == 'pad':
+            pads.add(it)
+
+    def clean(it):
+        return all(o.net == it.net or not (o.layers & it.layers) or
+                   M.shape_dist(it.shape, o.shape) >= clearance(it.net, o.net) - 1e-6
+                   for o in pads.near(M.bbox(it.shape, 0.3)))
+
     live = {}                       # net -> (items, undo)
+    keep_big = {}                   # vias of the main router keep their size
+    for net, x, y in routed_v:
+        keep_big.setdefault(net, set()).add((x, y))
     for net, items in items_of(routed_t, routed_v).items():
-        live[net] = (items, gr.stamp(items))
+        ok = [it for it in items if clean(it)]
+        if len(ok) < len(items):
+            print(f'finisher: removed {len(items) - len(ok)} item(s) of {net} too close to a pad')
+        live[net] = (ok, gr.stamp(ok))
 
     def cells_of(items, width, nid):
         out = []
@@ -161,15 +192,27 @@ def finish(b, n_tracks, n_vias):
         live[net] = (made, gr.stamp(made))
         return done
 
-    def crossed(net):
-        out = []
-        mine = live[net][0]
+    def crossed(net, mine):
+        """{other net: its items that violate clearance with `mine`}"""
+        out = {}
         for other, (items, _) in live.items():
-            if other != net and any(a.layers & o.layers and M.overlap(M.bbox(a.shape, 0.2), M.bbox(o.shape)) and
-                                    M.shape_dist(a.shape, o.shape) < GEN.clearance_nets(net, other) - 1e-6
-                                    for a in mine for o in items):
-                out.append(other)
+            if other == net:
+                continue
+            need = GEN.clearance_nets(net, other) - 1e-6
+            hit = [o for o in items if any(
+                a.layers & o.layers and M.overlap(M.bbox(a.shape, 0.2), M.bbox(o.shape)) and
+                M.shape_dist(a.shape, o.shape) < need for a in mine)]
+            if hit:
+                out[other] = hit
         return out
+
+    def cut(net, hit):
+        """remove only these items of a net; what is left stays and is reconnected later"""
+        items, undo = live.pop(net)
+        gr.unstamp(undo)
+        gone = {id(o) for o in hit}
+        rest = [o for o in items if id(o) not in gone]
+        live[net] = (rest, gr.stamp(rest))
 
     def rip(net):
         if net in live:
@@ -185,22 +228,22 @@ def finish(b, n_tracks, n_vias):
         net = queue.pop(0)
         tries[net] = tries.get(net, 0) + 1
         since += 1
+        if tries[net] % 7 == 0:
+            rip(net)                    # start this net over now and then
         if not connect(net, None):
-            # again from nothing, allowed to cross others at a price that rises with every attempt
-            rip(net)
-            price = min(2.0 * 1.35 ** tries[net], 60.0)
+            # allowed to cross others at a price that rises with every attempt
+            price = min(3.0 * 1.3 ** tries[net], 80.0)
+            before = {id(o) for o in live[net][0]} if net in live else set()
             ok = connect(net, price)
-            victims = crossed(net)
-            for v in victims:
-                for a in live[v][0]:
+            new = [o for o in live[net][0] if id(o) not in before]
+            for v, hit in crossed(net, new).items():
+                for a in hit:
                     for c in R.cells_near(a.shape, 0.15, gr.nx, gr.ny):
-                        gr.hist[c] = min(gr.hist[c] + 0.15, 25.0)
-                rip(v)
-                if v in queue:
-                    queue.remove(v)
-                queue.insert(0 if len(victims) < 3 else len(queue), v)
+                        gr.hist[c] = min(gr.hist[c] + 0.25, 25.0)
+                cut(v, hit)
+                if v not in queue:
+                    queue.insert(0, v)
             if not ok:
-                rip(net)
                 queue.append(net)
         if len(queue) < best:
             best, since = len(queue), 0
@@ -213,14 +256,15 @@ def finish(b, n_tracks, n_vias):
         for n, items in best_state.items():
             live[n] = (items, gr.stamp(items))
     left = [n for n in sorted(base) if n != 'GND' and not n.startswith(('~', 'unconnected')) and is_open(n)]
+    R.VIA_D, R.PITCH = old_via, old_pitch
     for items, _ in live.values():
         for it in items:
             if it.kind == 'via':
+                if it.net not in keep_big or it.shape[0][0] not in keep_big[it.net]:
+                    L.SMALL_VIAS.add(it.shape[0][0])
                 b.add_via(it.net, *it.shape[0][0])
             else:
                 b.add_track(it.net, next(iter(it.layers)), it.shape[1] * 2, it.shape[0][0], it.shape[0][1])
     print(f'finisher: {len(left)} open after: {", ".join(left)}', flush=True)
     return left
 
-
-_ = math
