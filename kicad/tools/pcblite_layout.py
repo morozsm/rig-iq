@@ -5,11 +5,14 @@ docs/spec/lite-header-pinout.md (main board J1101 pin 1 at (39.4, 61.5) = (9.9, 
 Signal flow: J2 -> pad -> LPF bank (left to right) -> mixer (top right) -> baseband (down the right side)
 -> ADC (bottom) -> J1 (left). The module also carries the names pcb07_gen expects of a layout module.
 """
+from pcblite_placed import PLACED
+
 W, H = 59.0, 54.7
 PIN1 = (9.9, 25.7)
 HOLES = {'H1': (3.5, 2.7), 'H2': (55.5, 2.7), 'H3': (55.5, 44.2)}      # = H1101 / H1102 / H1103
 HOLE_KEEP = 2.75                                                        # M2.5 screw head and standoff
 FIDUCIALS = [(1.6, 52.9), (57.4, 52.9), (1.6, 26.5)]
+FIDUCIALS_B = [(1.6, 52.9), (57.4, 52.9), (1.6, 26.5)]                 # second side of Lite-Wide (N6)
 W_TRACK = 0.34                                                          # 50 ohm over L2
 
 # ------------------------------------------------------------------ nets
@@ -25,7 +28,11 @@ POWER_NETS = {'+5V_L', '3V3A', '3V3_QSD', '3V3_LO', '3V3_ADC', 'AVDD_A', 'VOPA',
               'BOOST_SW'}
 
 # ------------------------------------------------------------------ names pcb07_gen expects
-SMALL_VIAS = set()
+# U5 pins 20 to 24 beside C714: (pin, net, via x), staggered by hand (the automatic escape boxes three of them in)
+U5_LEFT = (('20', 'ADC_PDN', 35.45), ('21', 'AK_PW0', 35.8), ('22', 'AK_PW1', 35.45), ('23', 'AK_PW2', 34.7),
+           ('24', 'AK_MSN', 35.45))
+U5_LEFT_Y = {'20': 47.25, '21': 47.75, '22': 48.25, '23': 48.75, '24': 49.25}
+SMALL_VIAS = {(x, U5_LEFT_Y[p]) for p, _, x in U5_LEFT} | {(33.3, 51.1)}
 CPL_X0, CPL_X1, CPL_YM, CPL_YT = -60.0, -59.0, -60.0, -60.0             # the main board's coupler: none here
 Y_VU = 1000.0
 V33_POLYS = []
@@ -134,55 +141,37 @@ for _name, (_x, _yb, _yt, _ls, _cs, _side) in COLUMNS.items():
     if _name == 'LPF2':
         FIXED['C425'] = (round(_x + CAP_X, 3), round((_ya + _yc) / 2, 3), 90)
 
-# ------------------------------------------------------------------ auto placement: (anchor, refs, side)
-AUTO = [
-    # test points on the sampling nodes first, next to their lines
-    ((57.5, 22.0), ['TP502'], 'F'), ((55.2, 23.5), ['TP503'], 'F'), ((49.5, 21.0), ['TP504'], 'F'),
-    ((51.6, 24.3), ['TP505'], 'F'),
-    # decoupling first, at the pins
-    ((12.0, 7.8), ['C302'], 'F'), ((45.0, 7.8), ['C303'], 'F'), ((50.0, 9.3), ['C501'], 'F'),
-    ((22.0, 28.6), ['C901', 'C903', 'C902', 'C904'], 'F'), ((38.5, 27.2), ['C909'], 'F'),
-    ((17.5, 26.8), ['C304'], 'F'), ((32.5, 28.6), ['C907'], 'F'), ((27.3, 34.2), ['C908'], 'F'),
-    ((29.0, 39.0), ['C216', 'C215'], 'F'),
-    ((39.6, 41.0), ['C707', 'C708'], 'F'), ((38.0, 39.0), ['C709', 'R726'], 'F'), ((34.8, 45.2), ['C711', 'C712'], 'F'),
-    ((34.8, 46.9), ['C714', 'C713'], 'F'), ((51.0, 50.5), ['C710'], 'F'),
-    ((46.0, 43.0), ['C702', 'C701'], 'F'), ((40.0, 39.0), ['C704', 'C703'], 'F'),
-    ((34.8, 43.0), ['R727'], 'F'), ((31.6, 47.5), ['C715'], 'F'),
-    # AK5552 straps, each group beside its pins
-    ((34.8, 49.5), ['R711', 'R712', 'R713', 'R714'], 'F'),
-    ((45.2, 49.0), ['R723', 'R715', 'R716', 'R717', 'R718', 'R724'], 'F'),
-    
-    ((47.0, 29.0), ['C642'], 'F'), ((53.0, 24.0), ['C644'], 'F'),
-    # power
-    ((12.5, 45.0), ['C207', 'R201'], 'F'), ((18.5, 47.5), ['C208', 'C209', 'C210'], 'F'),
-    ((14.0, 51.5), ['R202', 'R203'], 'F'), ((24.5, 50.5), ['C211', 'FB204'], 'F'), ((27.0, 48.0), ['C212', 'C213'], 'F'),
-    ((27.0, 52.0), ['R204'], 'F'), ((20.0, 29.0), ['C214'], 'B'), ((13.0, 29.0), ['FB201', 'C201', 'C202'], 'F'),
-    ((13.0, 34.0), ['FB202', 'C203', 'C204'], 'F'), ((24.0, 45.0), ['FB203', 'C205', 'C206'], 'F'),
-    ((44.5, 36.5), ['R207', 'R208', 'C219', 'C220', 'R211', 'R213'], 'F'),
-    ((54.0, 23.8), ['C218', 'R205', 'R206'], 'F'), ((44.0, 27.0), ['C217'], 'F'),
-    # LO options, mux control, header
-    ((19.5, 35.5), ['C905', 'C906', 'R907'], 'F'), ((18.0, 27.8), ['R906'], 'F'),
-    ((20.0, 39.0), ['R306', 'R307'], 'F'),
-    ((12.5, 40.0), ['R101', 'R102', 'R103', 'R104', 'R105', 'C910'], 'F'), ((4.0, 51.0), ['R725'], 'F'), ((4.0, 42.0), ['R841'], 'F'),
-    # Lite-Wide, bottom side: AD7380 and its network
-    ((29.0, 49.0), ['C848', 'C846', 'C847', 'C844', 'C845', 'C843'], 'B'),
-    ((34.0, 53.0), ['R842', 'R843'], 'B'),
-    ((27.0, 44.5), ['C833', 'C823', 'C813', 'C803', 'C842', 'C841'], 'B'),
-    # Lite-Wide, bottom side: filter passives around their op-amps
-    ((51.0, 30.0), ['R801', 'R802', 'C801', 'C802', 'R811', 'R812', 'C811', 'C812', 'C851', 'C852'], 'B'),
-    ((33.5, 30.5), ['R804', 'R805', 'C804', 'C805', 'R814', 'R815', 'C814', 'C815', 'C853', 'C854'], 'B'),
-    ((34.5, 40.0), ['R821', 'R822', 'C821', 'C822', 'R831', 'R832', 'C831', 'C832', 'C855', 'C856'], 'B'),
-    ((23.5, 41.0), ['R824', 'R825', 'C824', 'C825', 'R834', 'R835', 'C834', 'C835', 'C857', 'C858'], 'B'),
-    ((15.0, 50.0), ['R209', 'R210', 'C221', 'C222', 'R212', 'R214'], 'B'),
-    # test points last (top side, always accessible)
-    ((47.0, 37.0), ['TP601', 'TP602'], 'F'), ((53.0, 48.5), ['TP603', 'TP604'], 'F'),
-        
-    ((52.5, 44.0), ['TP701', 'TP702'], 'B'), ((41.0, 39.0), ['TP709', 'TP710'], 'B'), 
-    ((3.5, 47.0), ['TP711'], 'F'), ((41.0, 52.5), ['TP705', 'TP706'], 'B'),
-    ((19.0, 52.5), ['TP201'], 'F'), ((20.0, 40.0), ['TP202'], 'F'), ((20.0, 26.5), ['TP203'], 'F'),
-    ((4.0, 47.0), ['TP101'], 'F'), ((4.0, 33.0), ['TP102'], 'F'), ((3.5, 33.0), ['TP103'], 'F'), ((8.0, 4.5), ['TP104'], 'F'),
-    ((17.0, 51.0), ['TP801', 'TP802', 'TP803', 'TP804'], 'B'),
-]
+# ------------------------------------------------------------------ placement
+# The first draft placed most parts automatically; those positions are now frozen in pcblite_placed.py.
+FIXED = {**PLACED, **FIXED}
+# review fixes (docs/reviews/2026-12-08-lite-layout-review.md): ref -> new position
+MOVES = {
+    # M1: the mixer's own 100 nF at its VCC pins
+    'C501': (49.3, 10.4, 90),
+    # M2: VREF_Q bypass under the sampling capacitors, bulk 10 uF where it was
+    'C218': (53.4, 23.45, 270), 'C217': (44.55, 21.3, 180), 'TP504': (51.4, 23.75, 0),
+    # M3: AD7380 reference, regulator and supply capacitors at their pins
+    'C843': (34.0, 47.0, 90, 'B'), 'C844': (34.25, 51.4, 270, 'B'), 'C845': (27.8, 49.35, 180, 'B'),
+    'C847': (27.8, 47.85, 180, 'B'), 'C848': (27.75, 51.05, 180, 'B'), 'C846': (25.5, 49.75, 90, 'B'),
+    # N1: decoupling at the pins
+    'C909': (35.8, 34.4, 0), 'C908': (28.1, 28.62, 90),
+    'C709': (42.05, 41.48, 90), 'C706': (42.5, 38.2, 270), 'TP902': (43.2, 34.8, 0),
+    'C714': (33.85, 47.05, 180),
+    'TP906': (35.85, 36.5, 0),
+    'C304': (23.0, 33.5, 0), 'C904': (19.8, 33.9, 180), 'R904': (23.0, 35.2, 270),
+    'C853': (29.75, 26.0, 180, 'B'),
+    # M3: AD7380 test points at their nets (they ended 14 to 20 mm away: long stubs on ADC inputs)
+    'C833': (27.0, 43.95, 90, 'B'), 'TP802': (25.3, 46.5, 0, 'B'), 'TP803': (31.72, 40.0, 0, 'B'),
+    'C822': (33.65, 38.75, PLACED['C822'][2], 'B'),
+    'TP804': (27.35, 46.0, 0, 'B'),
+}
+FIXED.update(MOVES)
+
+AUTO = [((34.4, 45.2), ['TP801'], 'B'),
+        # parts that made room for the fixes
+        ((40.5, 36.2), ['C704'], 'F'), ((38.5, 36.2), ['C703'], 'F'), ((47.5, 24.5), ['C644'], 'F')]
+for _r in ('TP801', 'C703', 'C704', 'C644'):
+    del FIXED[_r]
 
 
 GAP_B = 0.45                   # the bottom side has room
@@ -216,7 +205,7 @@ _BUS = (('U1', '6', 'LPF1', 'IN'), ('U1', '10', 'LPF1', 'OUT'), ('U1', '5', 'LPF
         ('U15', '10', 'LPF0', 'OUT'))
 IN_RUN, OUT_RUN = 23.6, 1.8
 # S1 gets a hairpin of this depth so that both LO select lines are equally long
-S_HAIRPIN = 3.45
+S_HAIRPIN = 3.65
 
 
 def routes(pos):
@@ -259,21 +248,24 @@ def routes(pos):
         ('QSD_IN', 'F', t, [(57.6, 17.6), ('R502', '1')]),
     ]
     s0x, s1x, d = 44.15, 44.55, S_HAIRPIN
+    # the two long runs beside the mixer: S1 stays 1.2 mm (centres) from sampling node P3 (N2)
+    s0v, s1v = 47.95, 48.9
     y4 = pos('R908', '2')[1]
     r += [
         # LO: U10 -> 0 ohm selectors -> mixer select pins
         ('LO_Y1', 'F', 0.2, [('U10', '4'), ('R908', '1')]),
         ('LO_Y2', 'F', 0.2, [('U10', '7'), ('R909', '1')]),
-        ('LO_S0', 'F', 0.2, [('R909', '2'), (s0x, pos('R909', '2')[1]), (s0x, 25.1), (48.9, 25.1), (48.9, 9.2),
-                             (51.825, 9.2), ('U2', '14')]),
+        ('LO_S0', 'F', 0.2, [('R909', '2'), (s0x, pos('R909', '2')[1]), (s0x, 25.1), (s0v, 25.1), (s0v, 8.9),
+                             (51.5, 8.9), (51.825, 9.225), ('U2', '14')]),
         ('LO_S0', 'F', 0.2, [('R909', '2'), ('R911', '2')]),
         ('LO_S1', 'F', 0.2, [('R908', '2'), (s1x, y4), (s1x, y4 + d), (s1x + 0.31, y4 + d), (s1x + 0.31, 26.0),
-                             (49.75, 26.0), (49.75, 17.9), (51.175, 17.9), ('U2', '2')]),
+                             (s1v, 26.0), (s1v, 17.9), (51.175, 17.9), ('U2', '2')]),
         ('LO_S1', 'F', 0.2, [('R908', '2'), ('R910', '2')]),
         # Si5351 -> series resistors -> divider clocks
         ('SI_CLK0', 'F', 0.2, [('U7', '10'), (24.5, pos('U7', '10')[1]), ('R901', '1')]),
         ('SI_CLK0', 'F', 0.2, [(24.5, pos('U7', '10')[1]), (24.5, 28.3), ('R902', '1')]),
-        ('LO4F', 'F', 0.2, [('R901', '2'), (29.05, 29.4), (29.05, pos('U8', '1')[1]), ('U8', '1')]),
+        ('LO4F', 'F', 0.2, [('R901', '2'), (27.15, 29.4), (27.15, 25.9), (29.05, 25.9), (29.05, 29.4),
+                            (29.05, pos('U8', '1')[1]), ('U8', '1')]),
         ('LO4F', 'F', 0.2, [(29.05, 29.4), (32.3, 29.4), (32.3, pos('U8', '5')[1]), ('U8', '5')]),
         # quadrature to the select mux, both on L4 with two vias each
         ('Q1', 'F', 0.2, [('U8', '6'), ('U8', '7'), (34.45, pos('U8', '7')[1])]),
@@ -294,17 +286,29 @@ def routes(pos):
                                ('P1', '5', 'C503', [(53.125, 18.6)]),
                                ('P0', '6', 'C502', [(53.775, 18.1), (55.8, 18.75)])):
         r.append((net, 'F', 0.25, [('U2', pad)] + via + [(cap, '1')]))
-    # sampling capacitor -> coupling capacitor of each leg. B sections from above on L1; the two A sections
-    # cross each other, so one goes on L3 and one on L4, with two vias each
+    # M2: the returns of the four sampling capacitors and C218 are one wide L1 island, no vias in any of them
+    r += [('VREF_Q', 'F', 0.9, [('C505', '2'), ('C504', '2'), (53.4, 21.25), ('C503', '2'), ('C502', '2')]),
+          ('VREF_Q', 'F', 0.9, [(53.4, 21.25), ('C218', '1')])]
+    # M1: the mixer's supply. C501 pad -> both VCC pins; fed straight from C303 on L4 (outside the mixer box)
+    r += [('3V3_QSD', 'F', 0.35, [('C501', '1'), ('U2', '16'), ('U2', '15')]),
+          ('3V3_QSD', 'F', 0.35, [('C501', '1'), (49.3, 12.55)]),
+          ('3V3_QSD', 'B', 0.35, [(49.3, 12.55), (48.5, 12.55), (43.5, 7.55), (42.3, 7.55)]),
+          ('3V3_QSD', 'F', 0.35, [(42.3, 7.55), ('C303', '1')])]
+    # sampling capacitor -> coupling capacitor of each leg. P1 and P2 drop through a via above their capacitor,
+    # so that nothing crosses the VREF_Q island; the two A sections cross each other (one on L3, one on L4)
     r += [
-        ('P3', 'F', 0.2, [('C505', '1'), (50.27, 20.4), (50.27, 26.15), (49.87, 26.55), (47.5, 26.55), (47.05, 27.0), ('C611', '1')]),
-        ('P1', 'F', 0.2, [('C503', '1'), (53.4, 20.5), (53.4, 26.0), (54.0, 26.6), ('C631', '1')]),
-        ('P2', 'F', 0.2, [('C504', '1'), (51.75, 20.6), (51.75, 22.4)]),
-        ('P2', 'B', 0.2, [(51.75, 22.4), (52.55, 23.2), (57.9, 23.2), (58.4, 23.7), (58.4, 42.2)]),
+        ('P3', 'F', 0.2, [('C505', '1'), (50.55, 19.7), (50.2, 20.05), (50.2, 26.9), (49.9, 27.2), (47.4, 27.2),
+                          ('C611', '1')]),
+        ('P1', 'F', 0.2, [('C503', '1'), (53.15, 18.75)]),
+        ('P1', 'I', 0.2, [(53.15, 18.75), (53.15, 19.5), (54.6, 20.95), (54.6, 23.75)]),
+        ('P1', 'F', 0.2, [(54.6, 23.75), (54.6, 26.0), (54.0, 26.6), ('C631', '1')]),
+        ('P2', 'F', 0.2, [('C504', '1'), (52.45, 18.75)]),
+        ('P2', 'B', 0.2, [(52.45, 18.75), (52.45, 22.7), (52.95, 23.2), (57.9, 23.2), (58.4, 23.7),
+                          (58.4, 42.2)]),
         ('P2', 'F', 0.2, [(58.4, 42.2), ('C621', '1')]),
         ('P0', 'F', 0.2, [('C502', '1'), (56.7, 20.6), (56.7, 22.4)]),
-        ('P0', 'I', 0.2, [(56.7, 22.4), (52.2, 26.9), (52.2, 40.45)]),
-        ('P0', 'F', 0.2, [(52.2, 40.45), ('C601', '1')]),
+        ('P0', 'I', 0.2, [(56.7, 22.4), (52.2, 26.9), (52.2, 40.35)]),
+        ('P0', 'F', 0.2, [(52.2, 40.35), ('C601', '1')]),
         # op-amp outputs to the ADC series resistors: I on L1, Q on L4 (it has to cross P0 on L3)
         ('LEG_P0', 'F', 0.2, [('U3', '1'), ('C603', '2'), ('R603', '2'), (46.55, 40.1), (46.55, 42.1)]),
         ('LEG_P0', 'B', 0.2, [(46.55, 42.1), (47.25, 42.8), (49.2, 42.8), (51.85, 45.45), (51.85, 45.85)]),
@@ -316,13 +320,20 @@ def routes(pos):
         ('LEG_P2', 'B', 0.2, [(53.4, 39.55), (47.2, 39.55), (46.2, 38.55)]),
         ('LEG_P2', 'F', 0.2, [(46.2, 38.55), ('R703', '1')]),
         ('LEG_P1', 'F', 0.2, [('U4', '7'), (55.065, 33.9), (55.7, 34.6)]),
-        ('LEG_P1', 'B', 0.2, [(55.7, 34.6), (55.7, 40.8), (55.2, 41.3), (46.4, 41.3), (46.0, 41.45)]),
+        # y = 40.87: stays outside the 3.2 mm circle of H3 (N5)
+        ('LEG_P1', 'B', 0.2, [(55.7, 34.6), (55.7, 40.37), (55.2, 40.87), (46.4, 40.87), (46.0, 41.27),
+                              (46.0, 41.45)]),
         ('LEG_P1', 'F', 0.2, [(46.0, 41.45), ('R704', '1')]),
         # ADC inputs
         ('AIN1P', 'F', 0.2, [('R701', '2'), ('C705', '1'), (46.6, 45.85), (45.0, 44.25), ('U5', '47')]),
         ('AIN1N', 'F', 0.2, [('R702', '2'), ('C705', '2'), (46.4, 42.95), (45.6, 43.75), ('U5', '48')]),
-        ('AIN2P', 'F', 0.2, [('R703', '2'), ('C706', '1'), (41.6, 38.55), (40.75, 39.4), ('U5', '5')]),
-        ('AIN2N', 'F', 0.2, [('R704', '2'), ('C706', '2'), (41.6, 41.45), (41.25, 41.8), ('U5', '4')]),
+        ('AIN2P', 'F', 0.2, [('R703', '2'), ('C706', '1'), (41.0, 38.0), (41.0, 39.2), (40.75, 39.45), ('U5', '5')]),
+        ('AIN2N', 'F', 0.2, [('R704', '2'), ('C706', '2'), (41.6, 39.7), (41.25, 40.05), ('U5', '4')]),
+        # N1: VREF 100 nF at pin 3
+        ('VREFH', 'F', 0.2, [('U5', '3'), (41.75, 42.4), ('C709', '1')]),
+        # N1: internal regulator capacitor at pin 19
+        ('AK_VDD18', 'F', 0.2, [('U5', '19'), (34.9, 46.75), (34.6, 47.05), ('C714', '1')]),
+        ('VREFH', 'F', 0.2, [('C709', '1'), (43.05, 41.96)]),
     ]
     # AD7380 inputs (bottom side): pin -> series resistor
     for pin, res, turn in (('5', 'R833', 47.9), ('6', 'R823', 47.55), ('7', 'R813', 47.2), ('8', 'R803', 47.9)):
@@ -330,19 +341,55 @@ def routes(pos):
         rx, ry = pos(res, '2')
         r.append((f'W_{ {"5": "BN", "6": "BP", "7": "AN", "8": "AP"}[pin] }', 'B', 0.2,
                   [('U6', pin), (px, turn), (rx, 46.85), (res, '2')]))
+    r += [(net, 'F', 0.2, [('U5', pin), (x, U5_LEFT_Y[pin])]) for pin, net, x in U5_LEFT]
+    # M3: AD7380 reference / regulator / supply pins straight to their capacitors, no vias
+    r += [('AD_REGCAP', 'B', 0.2, [('U6', '3'), ('C845', '1')]),
+          ('3V3_ADC', 'B', 0.2, [('U6', '4'), (29.4, 48.85), (29.1, 48.55), ('C847', '1')]),
+          ('3V3_ADC', 'B', 0.2, [('U6', '2'), (29.4, 49.85), (29.1, 50.15), ('C848', '1')]),
+          ('AD_REFCAP', 'B', 0.2, [('U6', '9'), (33.5, 48.85), (34.05, 48.3), ('C843', '1')]),
+          ('AD_REFIO', 'B', 0.2, [('U6', '11'), (33.5, 49.85), (34.25, 50.6), ('C844', '1')]),
+          ('ADC_CS', 'B', 0.2, [('U6', '12'), (33.3, 50.35), (33.3, 51.1)])]
+    # C822 made room for TP803: its short link to R822 by hand
+    r += [('Net-(U19A-+)', 'B', 0.2, [('R822', '2'), (33.74, 39.4), (34.13, 39.01), ('C822', '1')])]
+    # N1: decoupling straight from the pin to its capacitor
+    r += [('GND', 'F', 0.3, [('C501', '2'), (48.47, 9.625)]), ('GND', 'F', 0.3, [('C908', '2'), (28.1, 26.6)])]
+    r += [('3V3_LO', 'F', 0.35, [('U10', '16'), ('C909', '1')]),
+          ('3V3_LO', 'F', 0.25, [('U7', '7'), (22.6, 31.5), (22.23, 31.9), ('C304', '1')]),
+          ('VCC25', 'F', 0.35, [('U9', '5'), ('C908', '1')]),
+          ('VOPA', 'B', 0.35, [('U18', '8'), ('C853', '1')])]
     return r
 
 
 SIGNAL_VIAS = [
     ('LPF_IN', 14.35, 17.5), ('LPF_IN', 14.35, IN_RUN), ('LPF_OUT', 14.95, 7.4), ('LPF_OUT', 14.95, OUT_RUN),
-    ('P2', 51.75, 22.4), ('P2', 58.4, 42.2), ('P0', 56.7, 22.4), ('P0', 52.2, 40.45),
+    ('P2', 52.45, 18.75), ('P2', 58.4, 42.2), ('P0', 56.7, 22.4), ('P0', 52.2, 40.35),
+    ('VREFH', 43.05, 41.96), ('GND', 48.47, 9.625), ('GND', 28.1, 26.6), ('P1', 53.15, 18.75), ('P1', 54.6, 23.75), ('3V3_QSD', 49.3, 12.55), ('3V3_QSD', 42.3, 7.55),
     ('LEG_P2', 53.4, 39.55), ('LEG_P2', 46.2, 38.55), ('LEG_P1', 55.7, 34.6), ('LEG_P0', 46.55, 42.1), ('LEG_P0', 51.85, 45.85),
     ('LEG_P3', 48.75, 35.4), ('LEG_P3', 51.9, 42.95), ('LEG_P1', 46.0, 41.45),
 ]
+SIGNAL_VIAS += [(net, x, U5_LEFT_Y[pin]) for pin, net, x in U5_LEFT] + [('ADC_CS', 33.3, 51.1)]
 # vias whose position depends on pad positions: (net, x, ref, pad) -> y taken from the pad
 PAD_VIAS = [('Q1', 34.45, 'U8', '7'), ('Q1', 39.9, 'U10', '2'), ('Q2', 31.25, 'U8', '3'), ('Q2', 39.9, 'U10', '5')]
 # ground vias that must exist beside the two L4 hops
 HOP_VIAS = [(14.35, 17.5), (14.35, IN_RUN), (14.95, 7.4), (14.95, OUT_RUN)]
+
+# ------------------------------------------------------------------ keep-outs of the review fixes
+H3_KEEP_B = 3.2                 # N5: no L4 copper but ground pour under the standoff of H3
+# M3: under the AD7380 input network no digital line on L3 or L4 (the review's SPI / I2S coupling)
+ADC_IN_BOX = (25.5, 40.0, 33.9, 47.45)
+DIGITAL_NETS = {'ADC_CLK', 'ADC_D0', 'ADC_D1', 'ADC_CS', 'AD_SDOA', 'AD_SDOB', 'I2C_SCL', 'I2C_SDA', 'AK_BICK',
+                'AK_LRCK', 'AK_SDTO', 'AK_MCLK', 'XO24_OUT', 'AK_TESTO', 'OVF'}
+# ADC pins with a hand-routed capacitor: no automatic escape via
+ESCAPE_SKIP = {('U6', '2'), ('U6', '3'), ('U6', '4'), ('U6', '9'), ('U6', '11'), ('U5', '3'), ('U5', '19')}
+ESCAPE_SKIP |= {('U5', p) for p, _, _ in U5_LEFT} | {('U6', '12')}
+# first-draft router copper of these nets is thrown away and routed again (it was long, or ends at moved pads).
+# Everything else of the first draft stays unless it collides with a fix.
+REROUTE = {'3V3_QSD', 'W3_P2', 'W_BN', 'Net-(C804-Pad1)', 'AD_REGCAP', 'AD_REFCAP', 'AD_REFIO'}
+WIDE_ONLY_WIDTH = {'3V3_QSD'}   # M1: never narrowed below the PWR class width
+# M3: these nets may only be routed inside their own neighbourhood (x0, y0, x1, y1), ripping up others if need be
+CONFINE = {'W_AP': (20.0, 39.0, 36.0, 51.0), 'W3_P3': (24.0, 22.0, 37.0, 47.0)}
+FIRST = ['3V3_QSD', 'VREF_Q', 'P0', 'P1', 'P2', 'P3', 'LEG_P0', 'LEG_P1', 'LEG_P2', 'LEG_P3', 'AIN2P', 'AIN2N',
+         'W_AP', 'W_AN', 'W_BP', 'W_BN', 'W3_P2', 'W3_P1', 'W3_P3', 'W3_P0']
 
 # ------------------------------------------------------------------ shield can fence (centre line of the solder strip)
 FENCE = [(6.9, 0.75), (52.2, 0.75), (52.2, 5.0), (58.35, 5.0), (58.35, 22.3), (46.65, 22.3), (46.65, 39.3),

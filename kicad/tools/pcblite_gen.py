@@ -6,9 +6,9 @@ Placement, hand routes (RF, LO, I/Q), ground fan-out, autorouting of the rest, s
 Zones are written unfilled: KiCad fills them and runs the real DRC (pcblite_kicad.sh). Once the board is edited by
 hand in KiCad, stop using this script: it overwrites the board.
 """
-import hashlib
 import json
 import math
+import re
 import sys
 import time
 
@@ -69,6 +69,11 @@ def place_fixed(b):
         c = M.Comp(f'FID{i}', 'Fiducial:Fiducial_1mm_Mask2mm', 'fiducial', x, y, 0)
         b.comps[c.ref] = c
         b.index.add(M.Item(c.pad_shape(c.fp.pads[0]), c.fp.pads[0].layers, f'~FID{i}', 'pad', c.ref, '1'))
+        b.keepouts.append([(x - 1.0, y - 1.0), (x + 1.0, y - 1.0), (x + 1.0, y + 1.0), (x - 1.0, y + 1.0)])
+    for i, (x, y) in enumerate(L.FIDUCIALS_B, len(L.FIDUCIALS) + 1):
+        c = LM.BComp(f'FID{i}', 'Fiducial:Fiducial_1mm_Mask2mm', 'fiducial', x, y, 0)
+        b.comps[c.ref] = c
+        b.index.add(M.Item(c.pad_shape(c.fp.pads[0]), frozenset([M.B]), f'~FID{i}', 'pad', c.ref, '1'))
         b.keepouts.append([(x - 1.0, y - 1.0), (x + 1.0, y - 1.0), (x + 1.0, y + 1.0), (x - 1.0, y + 1.0)])
 
 
@@ -268,7 +273,7 @@ def qfn_escape(b):
             net = b.net_of(ref, pad.num) if pad.num else ''
             if not net or net == 'GND' or net.startswith(('unconnected', 'AIN')):
                 continue
-            if sum(1 for it in b.items() if it.net == net and it.kind == 'pad') < 2:
+            if sum(1 for it in b.items() if it.net == net and it.kind == 'pad') < 2 or (ref, pad.num) in L.ESCAPE_SKIP:
                 continue
             x, y = u.pos(pad.num)
             dx, dy = x - u.x, y - u.y
@@ -327,7 +332,8 @@ def fanout(b):
     left = []
     for it in pads:
         n, w = (1, 0.3)
-        if it.owner in shunt or it.owner in ('J2', 'D301', 'R301', 'R304', 'L201', 'C207', 'C208', 'C209', 'C210'):
+        if it.owner in shunt or it.owner in ('J2', 'D301', 'R301', 'R304', 'L201', 'C207', 'C208', 'C209', 'C210',
+                                             'C218'):
             n, w = 2, 0.4
         bb = M.bbox(it.shape)
         w = min(w, max(0.2, min(bb[2] - bb[0], bb[3] - bb[1])))
@@ -354,8 +360,114 @@ def fences(b):
             GEN.via_row(b, 'GND', (p0[0] - uy * off, p0[1] + ux * off), (p1[0] - uy * off, p1[1] + ux * off), 2.2, 0.4)
 
 
-def autoroute(b, left):
-    return GEN.autoroute(b, left)
+def in_keep(shape, layers, net):
+    """is this copper inside one of the keep-outs of the review fixes?"""
+    if M.B in layers and M.shape_dist(shape, ([L.HOLES['H3']], L.H3_KEEP_B)) < 0:
+        return True
+    x0, y0, x1, y1 = L.ADC_IN_BOX
+    box = ([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 0.0)
+    if len(layers) == 1 and net in L.DIGITAL_NETS and (M.I2 in layers or M.B in layers):
+        return M.shape_dist(shape, box) < 0
+    return False
+
+
+def save_base(b, ground):
+    """freeze the routing just made: the next run starts from it and has nothing left to reconnect"""
+    tracks = [t for t in b.tracks if t[0] != 'GND'] + ground[0]
+    vias = [v for v in b.vias if v[0] != 'GND'] + ground[1]
+    small = sorted((x, y) for _, x, y in vias if (x, y) in L.SMALL_VIAS)
+    (LM.OUT / 'route-cache.json').write_text(json.dumps(
+        {'fresh': True, 'tracks': tracks, 'vias': vias, 'small': small}, separators=(',', ':')))
+
+
+def base_route(b):
+    """The frozen routing (output/route-cache.json), minus every item that collides with a pad, hand route, fan-out
+    via or keep-out, and, for a base from before the review fixes, minus the nets in L.REROUTE. The finisher
+    reconnects what is missing. -> the base's own ground copper, to be frozen again"""
+    old = json.loads((LM.OUT / 'route-cache.json').read_text())
+    L.SMALL_VIAS.update(tuple(v) for v in old.get('small', []))
+    present = {('t', n, (l, w, p0, p1)) for n, l, w, p0, p1 in b.tracks} | {('v', n, (x, y)) for n, x, y in b.vias}
+    ground = ([], [])                                    # the ground copper actually taken
+    items = [('t', net, (layer, width, tuple(p0), tuple(p1))) for net, layer, width, p0, p1 in old['tracks']]
+    items += [('v', net, (x, y)) for net, x, y in old['vias']]
+    items.sort(key=lambda it: it[1] == 'GND')           # signals first: old ground stubs give way, not they
+    taken = dropped = 0
+    for kind, net, data in items:
+        if net in L.REROUTE and not old.get('fresh'):    # a base made for the present placement is kept whole
+            continue
+        if (kind, net, data) in present:
+            continue
+        if kind == 't':
+            layer, width, p0, p1 = data
+            shape, layers = ([p0, p1], width / 2), frozenset([layer])
+        else:
+            shape, layers = ([data], 0.225 if data in L.SMALL_VIAS else R.VIA_D / 2), M.ALL
+        # a frozen result of an earlier run passed all checks: only a real clearance violation drops an item of it
+        strict = not old.get('fresh')
+        bad = in_keep(shape, layers, net)
+        for it in b.index.near(M.bbox(shape, 0.5)):
+            if bad or not (it.layers & layers):
+                continue
+            d = M.shape_dist(shape, it.shape)
+            if it.net != net:
+                bad = d < pcblite_finish.clearance(net, it.net) - 0.002
+            elif strict and kind == 'v' and it.kind == 'pad':
+                bad = d < 0.05                      # no via in or against a pad
+            elif strict and kind == 'v' and it.kind == 'via':
+                bad = 0.001 < math.dist(data, it.shape[0][0]) < 0.55
+        if strict:
+            bad = bad or any(M.shape_dist(shape, ([h], r)) < 0.25 for h, r in b.holes)
+            if kind == 'v' or M.F in layers:
+                bad = bad or any(M.shape_dist(shape, (k, 0.0)) < 0.05 for k in b.keepouts)
+            if M.B in layers and kind == 't':
+                bad = bad or any(M.shape_dist(shape, ([p], 1.1)) < 0 for p in L.FIDUCIALS_B)
+        if bad:
+            dropped += 1
+            continue
+        taken += 1
+        if net == 'GND':
+            ground[0 if kind == 't' else 1].append((net, *data))
+        if kind == 't':
+            b.add_track(net, layer, width, p0, p1)
+        else:
+            b.add_via(net, *data)
+    print(f'base route: {taken} items taken, {dropped} dropped as colliding')
+    return ground
+
+
+def ground_via_near(b, x, y, dmin, dmax):
+    for k in range(int((dmax - dmin) / 0.1) + 1):
+        d = dmin + 0.1 * k
+        for a in range(0, 360, 10):
+            vx = round(x + d * math.cos(math.radians(a)), 3)
+            vy = round(y + d * math.sin(math.radians(a)), 3)
+            if b.via_free('GND', vx, vy, smd_gap=0.1) and not any(M.inside(vx, vy, k_) for k_ in b.keepouts) \
+                    and not in_keep(([(vx, vy)], R.VIA_D / 2), M.ALL, 'GND'):
+                b.add_via('GND', vx, vy)
+                return True
+    return False
+
+
+def return_vias(b, reach=1.5):
+    """N3: a ground via beside every via of a digital line, and N4: beside every filter inductor"""
+    ground = lambda x, y, r: any(n == 'GND' and math.hypot(x - vx, y - vy) < r for n, vx, vy in b.vias)
+    added, bare = 0, []
+    for net, x, y in list(b.vias):
+        if net in L.DIGITAL_NETS and not ground(x, y, reach):
+            if ground_via_near(b, x, y, 0.65, reach):
+                added += 1
+            else:
+                bare.append(f'{net} ({x}, {y})')
+    print(f'return vias at digital vias: {added} added, no room at: {", ".join(bare) or "none"}')
+    added, bare = 0, []
+    for ref in sorted(r for r in b.comps if re.fullmatch(r'L4\d\d', r)):
+        c = b.comps[ref]
+        if not ground(c.x, c.y, 2.0):
+            if ground_via_near(b, c.x, c.y, 1.0, 2.2):
+                added += 1
+            else:
+                bare.append(ref)
+    print(f'ground vias at LPF inductors: {added} added, none within reach of: {", ".join(bare) or "none"}')
 
 
 def stitching(b, pitch=2.2):
@@ -500,25 +612,11 @@ def build(route=True):
     b.failures = []
     if route:
         n_tracks, n_vias = len(b.tracks), len(b.vias)
-        key = hashlib.sha256(repr((b.tracks, b.vias, sorted((r, c.x, c.y, c.angle, c.side) for r, c in b.comps.items()),
-                                   [(LM.TOOLS / f).read_text() for f in ('pcb07_gen.py', 'pcb07_route.py',
-                                    'pcblite_layout.py', 'pcblite_model.py', 'pcb07_astar.c')])).encode()).hexdigest()
-        cache = LM.OUT / 'route-cache.json'
-        old = json.loads(cache.read_text()) if cache.exists() else {}
-        if old.get('key') == key:
-            for net, layer, width, p0, p1 in old['tracks']:
-                b.add_track(net, layer, width, tuple(p0), tuple(p1))
-            for net, x, y in old['vias']:
-                b.add_via(net, x, y)
-            b.failures = old['failures']
-            print('routing taken from the cache')
-        else:
-            b.failures = autoroute(b, left)
-            cache.write_text(json.dumps({'key': key, 'tracks': b.tracks[n_tracks:], 'vias': b.vias[n_vias:],
-                                         'failures': b.failures}))
-        ground = [f for f in b.failures if f.startswith('plane GND')]
-        b.failures = ground + pcblite_finish.finish(b, n_tracks, n_vias)
-        pcblite_trim.trim(b, n_tracks, n_vias, keep=L.RF_NETS)
+        ground = base_route(b)
+        b.failures = pcblite_finish.finish(b, n_tracks, n_vias)
+        pcblite_trim.trim(b, n_tracks, n_vias, keep=L.RF_NETS | {'VREF_Q', '3V3_QSD'})
+        save_base(b, ground)
+        return_vias(b)
         stitching(b)
         print(f'after stitching: {len(b.vias)} vias, {len(b.tracks)} track segments')
     b.shield_pads, b.shield_cover = shield(b)

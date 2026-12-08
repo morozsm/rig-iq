@@ -5,6 +5,8 @@ starts from its result and lets one open net push others out of the way: route i
 price, rip those up, queue them, and make the contested cells dearer each time. It stops by itself (no new best for
 STALL steps, or MAX_STEPS), keeps the best state and returns the nets still open.
 """
+import sys
+
 import pcb07_gen as GEN
 import pcb07_model as M
 import pcb07_route as R
@@ -72,6 +74,14 @@ def finish(b, n_tracks, n_vias):
     for poly in b.keepouts:
         gr.block((poly, 0.0), 0.32, ('v',))
         gr.block((poly, 0.0), 0.2, ('t',), layers=(M.F,))
+    # review fixes: L4 under the H3 standoff (N5) and under the bottom fiducials, L3 under the AD7380 inputs (M3)
+    h3 = L.HOLES['H3']
+    gr.block(([h3], 0.0), L.H3_KEEP_B + 0.11, ('t',), layers=(M.B,))
+    gr.block(([h3], 0.0), L.H3_KEEP_B + VIA / 2, ('v',))
+    for p in L.FIDUCIALS_B:
+        gr.block(([p], 0.0), 1.2, ('t',), layers=(M.B,))
+    x0, y0, x1, y1 = L.ADC_IN_BOX
+    adc_box = ([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 0.0)
     for _, x, y in b.vias:
         gr.block(([(x, y)], 0.0), 0.56, ('v',))
     for it in b.items():
@@ -93,8 +103,12 @@ def finish(b, n_tracks, n_vias):
         for x0, y0, x1, y1 in b.launch_boxes():
             for c in R.cells_near(([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 0.0), width / 2 + 0.005, gr.nx, gr.ny):
                 deny3[c] = shadow[c] = gated[c] = 1
-        deny_for[True, width] = [None, gated, deny3]
-        deny_for[False, width] = [None, shadow, deny3]
+        for gate_net, below in ((True, gated), (False, shadow)):
+            deny_for[gate_net, False, width] = [None, below, deny3]
+            quiet, closed3 = bytearray(below), bytearray(deny3)      # digital lines: neither L3 nor L4 in the box
+            for c in R.cells_near(adc_box, width / 2 + 0.3, gr.nx, gr.ny):
+                quiet[c] = closed3[c] = 1
+            deny_for[gate_net, True, width] = [None, quiet, closed3]
     for p0, p1, w, layer in b.rf_lines:
         gr.block(([p0, p1], 0.0), w / 2 + L.RF_KEEP + R.VIA_D / 2, ('v',))
     for x0, y0, x1, y1 in b.launch_boxes():
@@ -111,7 +125,8 @@ def finish(b, n_tracks, n_vias):
         for net, layer, width, p0, p1 in tracks:
             out.setdefault(net, []).append(M.Item(([tuple(p0), tuple(p1)], width / 2), [layer], net, 'track'))
         for net, x, y in vias:
-            out.setdefault(net, []).append(M.Item(([(x, y)], old_via / 2), M.ALL, net, 'via'))
+            r = VIA / 2 if (x, y) in L.SMALL_VIAS else old_via / 2
+            out.setdefault(net, []).append(M.Item(([(x, y)], r), M.ALL, net, 'via'))
         return out
 
     # router copper that is too close to a pad is taken out here and reconnected below
@@ -122,7 +137,7 @@ def finish(b, n_tracks, n_vias):
 
     def clean(it):
         return all(o.net == it.net or not (o.layers & it.layers) or
-                   M.shape_dist(it.shape, o.shape) >= clearance(it.net, o.net) - 1e-6
+                   M.shape_dist(it.shape, o.shape) >= clearance(it.net, o.net) - 0.002       # as the model check
                    for o in pads.near(M.bbox(it.shape, 0.3)))
 
     live = {}                       # net -> (items, undo)
@@ -160,6 +175,21 @@ def finish(b, n_tracks, n_vias):
         groups = GEN.groups_of(b, net, mine)
         return len([g for g in groups if any(i.kind == 'pad' for i in g)]) > 1 if net != 'GND' else False
 
+    confined = {}
+
+    def deny_of(net, width):
+        base_deny = deny_for[net in L.GATE_NETS, net in L.DIGITAL_NETS, width]
+        if net not in L.CONFINE:
+            return base_deny
+        if (net, width) not in confined:
+            x0, y0, x1, y1 = L.CONFINE[net]
+            inside = bytearray(gr.n)
+            for c in R.cells_near(([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 0.0), 0.001, gr.nx, gr.ny):
+                inside[c] = 1
+            confined[net, width] = [bytearray(0 if inside[c] and not (d and d[c]) else 1 for c in range(gr.n))
+                                    for d in base_deny]
+        return confined[net, width]
+
     def connect(net, price):
         """add copper to the net's present routing until it is one piece -> complete?"""
         nid = ids[net]
@@ -168,6 +198,9 @@ def finish(b, n_tracks, n_vias):
             gr.unstamp(live.pop(net)[1])
         want = 0.35 if net in L.POWER_NETS else 0.2
         done = False
+        order = (want, 0.2, 0.15) if want != 0.2 else (0.2, 0.15)
+        if net in L.WIDE_ONLY_WIDTH:
+            order = (want,)
         for _ in range(60):
             groups = [g for g in GEN.groups_of(b, net, base[net] + made) if any(i.kind == 'pad' for i in g)]
             if len(groups) < 2:
@@ -175,14 +208,14 @@ def finish(b, n_tracks, n_vias):
                 break
             src_group = min(groups, key=len)
             new = []
-            for width in ((want, 0.2, 0.15) if want != 0.2 else (0.2, 0.15)):
+            for width in order:
                 src = cells_of(src_group, width, nid)
                 tgt = set()
                 for g in groups:
                     if g is not src_group:
                         tgt.update(cells_of(g, width, nid))
                 path = R.search(gr, nid, width, src, tgt, penalty=price,
-                                deny=deny_for[net in L.GATE_NETS, width]) if src and tgt else None
+                                deny=deny_of(net, width)) if src and tgt else None
                 new = R.path_to_items(gr, path, width, net) if path else []
                 if new:
                     break
@@ -220,6 +253,19 @@ def finish(b, n_tracks, n_vias):
 
     queue = [n for n in sorted(base) if n != 'GND' and not n.startswith(('~', 'unconnected')) and is_open(n)]
     print(f'finisher: {len(queue)} open: {", ".join(queue)}', flush=True)
+    # first every open net once without disturbing anything, the sensitive ones first (shortest paths for them).
+    # Without this pass the rip-up loop below keeps working on its victims and never reaches the end of the queue.
+    queue.sort(key=lambda n: (L.FIRST.index(n) if n in L.FIRST else len(L.FIRST), len(base[n]), n))
+    queue = [n for n in queue if not connect(n, None)]
+    print(f'finisher: {len(queue)} open after the direct pass: {", ".join(queue)}', flush=True)
+    if '--diag' in sys.argv:             # which open nets are blocked by copper that cannot be ripped up?
+        for n in queue:
+            ok = connect(n, 1.0)
+            groups = GEN.groups_of(b, n, base[n] + live[n][0])
+            left = [[f'{i.owner}.{i.num}' for i in g if i.kind == 'pad'] for g in groups]
+            print('diag', n, 'reachable' if ok else 'BLOCKED', '' if ok else sorted((g for g in left if g), key=len)[:-1],
+                  flush=True)
+        raise SystemExit('diagnostic run, nothing written')
     best, best_state, since = len(queue), {n: v[0] for n, v in live.items()}, 0
     tries = {}
     for step in range(1, MAX_STEPS + 1):
@@ -242,14 +288,14 @@ def finish(b, n_tracks, n_vias):
                         gr.hist[c] = min(gr.hist[c] + 0.25, 25.0)
                 cut(v, hit)
                 if v not in queue:
-                    queue.insert(0, v)
+                    queue.append(v)             # at the back: at the front, two victims can starve all others
             if not ok:
                 queue.append(net)
         if len(queue) < best:
             best, since = len(queue), 0
             best_state = {n: v[0] for n, v in live.items()}
-        if step % 200 == 0:
-            print(f'finisher step {step}: {len(queue)} queued, best {best}', flush=True)
+        if step % 100 == 0:
+            print(f'finisher step {step}: {len(queue)} queued, best {best}: {", ".join(queue)}', flush=True)
     if len(queue) > best:
         for n in list(live):
             rip(n)

@@ -139,6 +139,104 @@ def path_length(pads, segs, vias, net, a, b):
     return None, None
 
 
+def review(pads, segs, vias, fill):
+    """the numbers behind the findings of docs/reviews/2026-12-08-lite-layout-review.md"""
+    def path(label, net, a, b):
+        d, nv = path_length(pads, segs, vias, net, a, b)
+        say('  %-34s %s' % (label, 'NOT FOUND' if d is None else '%5.1f mm, %d vias' % (d, nv)))
+
+    def copper(net):
+        mine = [(s, l) for s, l, n in segs if n == net]
+        return (sum(math.dist(*s[0]) for s, _ in mine), sum(1 for v in vias if v[4] == net),
+                min((2 * s[1] for s, _ in mine), default=0.0))
+
+    say('\nREVIEW M1  mixer supply')
+    for label, a, b in (('C501.1 -> U2.16', ('C501', '1'), ('U2', '16')), ('C501.1 -> U2.15', ('C501', '1'), ('U2', '15')),
+                        ('C303.1 -> C501.1', ('C303', '1'), ('C501', '1'))):
+        path(label, '3V3_QSD', a, b)
+    say('  3V3_QSD: %.1f mm, %d vias, narrowest %.2f mm' % copper('3V3_QSD'))
+
+    say('\nREVIEW M2  VREF_Q returns (sampling capacitor pad -> C218)')
+    for cap in ('C502', 'C503', 'C504', 'C505'):
+        path(f'{cap}.2 -> C218.1', 'VREF_Q', (cap, '2'), ('C218', '1'))
+
+    say('\nREVIEW M3  Lite-Wide')
+    path('W3_P2  U20.1 -> R823.1', 'W3_P2', ('U20', '1'), ('R823', '1'))
+    path('W_BN   C833.1 -> TP804', 'W_BN', ('C833', '1'), ('TP804', '1'))
+    path('Net-(C804-Pad1) R804.2 -> C804.1', 'Net-(C804-Pad1)', ('R804', '2'), ('C804', '1'))
+    path('AD_REFIO  U6.11 -> C844', 'AD_REFIO', ('U6', '11'), ('C844', '1'))
+    path('AD_REGCAP U6.3 -> C845', 'AD_REGCAP', ('U6', '3'), ('C845', '1'))
+    wide = sorted({n for _, _, n in segs if n.startswith('W') or (n.startswith('Net-(C8'))})
+    for net in wide:
+        say('  %-18s copper %6.1f mm, %2d vias' % ((net,) + copper(net)[:2]))
+    inputs = [(LineString(s[0]).buffer(s[1]), l, n) for s, l, n in segs if n in ('W_AP', 'W_AN', 'W_BP', 'W_BN')]
+    under, beside = collections.defaultdict(float), collections.defaultdict(float)
+    for s, layer, net in segs:
+        if net not in L.DIGITAL_NETS:
+            continue
+        line = LineString(s[0])
+        for g, lg, n in inputs:
+            if lg == M.B and layer == M.I2:
+                under[net, n] += line.intersection(g.buffer(s[1])).length
+            elif lg == layer:
+                beside[net, n] += line.intersection(g.buffer(s[1] + 1.0)).length
+    say('  digital on L3 directly over an ADC input on L4: %s'
+        % (', '.join(f'{a} / {b} {v:.1f} mm' for (a, b), v in sorted(under.items()) if v > 0.05) or 'none'))
+    say('  digital on the same layer within 1 mm of an ADC input: %s'
+        % (', '.join(f'{a} / {b} {v:.1f} mm' for (a, b), v in sorted(beside.items()) if v > 0.05) or 'none'))
+
+    say('\nREVIEW N1  decoupling, pin -> capacitor')
+    for net, pin, cap in (('3V3_LO', ('U10', '16'), 'C909'), ('VCC25', ('U9', '5'), 'C908'),
+                          ('VREFH', ('U5', '3'), 'C709'), ('AK_VDD18', ('U5', '19'), 'C714'),
+                          ('AK_VDD18', ('U5', '19'), 'C713'), ('3V3_LO', ('U7', '7'), 'C304'),
+                          ('VOPA', ('U18', '8'), 'C853')):
+        path('%s.%s -> %s' % (*pin, cap), net, pin, (cap, '1'))
+
+    say('\nREVIEW N2  LO_S1 against sampling node P3 (same layer)')
+    gaps, length = [], 0.0
+    p3 = [(LineString(s[0]), s[1], l) for s, l, n in segs if n == 'P3']
+    for s, layer, net in segs:
+        if net != 'LO_S1':
+            continue
+        line = LineString(s[0])
+        near = [g.buffer(1.0 + r + s[1]) for g, r, l in p3 if l == layer]
+        gaps += [line.distance(g) - r - s[1] for g, r, l in p3 if l == layer]
+        if near:
+            length += line.intersection(unary_union(near)).length
+    say('  smallest gap %.2f mm (at the neighbouring U2 pins), %.1f mm of LO_S1 within 1 mm' % (min(gaps), length))
+
+    say('\nREVIEW N3  L2 voids around the AK5552 (merged antipads)')
+    for label, area in (('below U5', box(35.5, 49.5, 44.5, 54.0)), ('left of U5', box(33.5, 43.0, 36.6, 50.0)),
+                        ('under U6', box(27.0, 47.0, 33.5, 53.5))):
+        holes = area.difference(fill[('In1.Cu', 'GND')])
+        parts = sorted((g.area for g in getattr(holes, 'geoms', [holes])), reverse=True)
+        big = max(getattr(holes, 'geoms', [holes]), key=lambda g: g.area)
+        x0, y0, x1, y1 = big.bounds
+        say('  %-11s %4.1f %% void, largest %.2f mm2 (%.1f x %.1f mm)'
+            % (label, 100 * holes.area / area.area, parts[0], x1 - x0, y1 - y0))
+
+    say('\nREVIEW N4  filter inductors without a ground via within 2 mm of the centre')
+    centres = {}
+    for s, _, _, ref, num in pads:
+        if ref.startswith('L4'):
+            centres.setdefault(ref, []).append((sum(p[0] for p in s[0]) / len(s[0]),
+                                                sum(p[1] for p in s[0]) / len(s[0])))
+    bare = []
+    for ref, pts in sorted(centres.items()):
+        cx, cy = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
+        if not any(n == 'GND' and math.hypot(x - cx, y - cy) <= 2.0 for x, y, _, _, n in vias):
+            bare.append(ref)
+    say('  %d of %d: %s' % (len(bare), len(centres), ', '.join(bare) or 'none'))
+
+    say('\nREVIEW N5  L4 copper other than ground within %.1f mm of the H3 centre' % L.H3_KEEP_B)
+    at = Point(L.HOLES['H3'])
+    found = [f'{n} track' for s, l, n in segs if l == M.B and n != 'GND' and geom(s).distance(at) < L.H3_KEEP_B]
+    found += [f'{n} via' for x, y, r, _, n in vias if n != 'GND' and Point(x, y).distance(at) - r < L.H3_KEEP_B]
+    found += [f'pad {r}.{num}' for s, layers, n, r, num in pads if M.B in layers and n != 'GND' and r != 'H3'
+              and geom(s).distance(at) < L.H3_KEEP_B]
+    say('  %s' % (', '.join(sorted(set(found))) or 'none'))
+
+
 def main():
     tree, pads, segs, vias, holes, fill = load()
     inside_board = box(0.3, 0.3, L.W - 0.3, L.H - 0.3)
@@ -287,6 +385,7 @@ def main():
 
     say('\nJ1 pin 1 %s, pin 2 %s, pin 23 %s (expected (9.9, 25.7), (7.36, 25.7), (9.9, 53.64))' % tuple(
         centre(k) for k in ('1', '2', '23')))
+    review(pads, segs, vias, fill)
     (LM.OUT / 'probe.txt').write_text('\n'.join(OUT) + '\n')
     print('\n'.join(OUT))
 

@@ -10,6 +10,7 @@ import pcb07_model as M
 import pcb07_route as R
 import pcblite_model as LM
 import pcblite_layout as L
+import pcblite_silk as SILK
 import stackup as STACKUP
 
 Q, n = G.q, K.n
@@ -98,13 +99,27 @@ def write_library(node):
         '(uri "${KIPRJMOD}/footprints/rig-iq-lite.pretty")(options "")(descr ""))\n)\n')
 
 
-def footprint(b, comp):
+def silk_text_effects(size, side):
+    effects = ['effects', ['font', ['size', n(size), n(size)], ['thickness', n(SILK.STROKE)]]]
+    if side == 'B':
+        effects.append(['justify', 'mirror'])
+    return effects
+
+
+def footprint(b, comp, silk_ref=None):
     node = K.footprint_node(b, comp)
     if comp.side == 'B':
         node = mirror(node)
         for c in node[1:]:
             if isinstance(c, list) and str(c[0]) == 'layer':
                 c[1] = Q('B.Cu')
+    if silk_ref:                 # designator on the silkscreen: position local to the footprint, angle absolute
+        x, y, size, angle, side = silk_ref
+        lx, ly = M.rot(x - comp.x, y - comp.y, -comp.angle)
+        for k, c in enumerate(node):
+            if isinstance(c, list) and str(c[0]) == 'property' and str(c[1]).strip('"') == 'Reference':
+                node[k] = ['property', c[1], c[2], ['at', n(lx), n(ly), n(angle)], ['layer', Q(side + '.SilkS')],
+                           K.uid('prop', comp.ref, 'Reference'), silk_text_effects(size, side)]
     return node
 
 
@@ -123,15 +138,35 @@ def write_board(b):
             ['general', ['thickness', '1.6'], ['legacy_teardrops', 'no']], ['paper', Q('A4')], layers,
             ['setup', ['pad_to_mask_clearance', '0'], ['allow_soldermask_bridges_in_footprints', 'no'],
              ['aux_axis_origin', n(K.OX), n(K.OY + b.H)]]]
+    refs, tp_labels, leaders, dots, summary = SILK.place(b)
+    lines = [f'{name}: {got}/{total} on silk' + (f'; not on silk: {", ".join(missing)}' if missing else '')
+             for name, got, total, missing in summary]
+    lines.append(f'test point labels: {len(tp_labels)}')
+    lines += [f'  {ref}  {text}  side {side}  ({x:g}, {y:g})  {size:g} mm  {angle} deg'
+              for ref, text, x, y, size, angle, side in tp_labels]
+    lines.append('leader lines: ' + ', '.join(sorted(r for r, _, _ in leaders)))
+    lines.append('added pin-1 dots: ' + (', '.join(d[0] for d in dots) or 'none'))
+    (LM.OUT / 'silk.txt').write_text('\n'.join(lines) + '\n')
+    print('\n'.join(x for x in lines if not x.startswith('  ')))
     for ref in sorted(b.comps):
-        tree.append(footprint(b, b.comps[ref]))
+        tree.append(footprint(b, b.comps[ref], refs.get(ref)))
+    for ref, (p0, p1), side in leaders:
+        tree.append(['gr_line', K.xy('start', p0), K.xy('end', p1),
+                     ['stroke', ['width', n(SILK.STROKE)], ['type', 'solid']], ['layer', Q(side + '.SilkS')],
+                     K.uid('leader', ref)])
+    for ref, x, y, r, side in dots:
+        tree.append(['gr_circle', K.xy('center', (x, y)), K.xy('end', (x + r, y)),
+                     ['stroke', ['width', '0'], ['type', 'solid']], ['fill', 'yes'], ['layer', Q(side + '.SilkS')],
+                     K.uid('pin1', ref)])
+    for ref, text, x, y, size, angle, side in tp_labels:
+        tree.append(['gr_text', Q(text), ['at', n(x + K.OX), n(y + K.OY), n(angle)], ['layer', Q(side + '.SilkS')],
+                     K.uid('tplabel', ref), silk_text_effects(size, side)])
     node = shield_node(b)
     tree.append(node)
     write_library(node)
     tree.append(K.gr_rect((0, 0, b.W, b.H), 'Edge.Cuts', 'solid', 'outline'))
-    tree.append(board_text('rig-iq Lite RX: fit J1 on this side', 30.0, 20.0, 'B.SilkS', 1.0))
-    tree.append(board_text('J1 pin 1', 15.0, 22.5, 'B.SilkS', 0.8))
-    tree.append(board_text('J2 = LITE_RF   draft A', 30.0, 16.0, 'B.SilkS', 1.0))
+    for text, x, y, size in SILK.TEXTS_B:
+        tree.append(board_text(text, x, y, 'B.SilkS', size))
     for i, (net, layer, width, p0, p1) in enumerate(b.tracks):
         tree.append(['segment', K.xy('start', p0), K.xy('end', p1), ['width', n(width)],
                      ['layer', Q(M.LAYER_NAME[layer])], ['net', Q(b.full[net])], K.uid('seg', i)])
@@ -142,7 +177,8 @@ def write_board(b):
                      ['layers', Q('F.Cu'), Q('B.Cu')], ['net', Q(b.full[net])], K.uid('via', i)])
     whole = [(0.3, 0.3), (b.W - 0.3, 0.3), (b.W - 0.3, b.H - 0.3), (0.3, b.H - 0.3)]
     for layer, name in (('F.Cu', 'GND top'), ('In1.Cu', 'GND plane L2'), ('In2.Cu', 'GND L3'), ('B.Cu', 'GND bottom')):
-        tree.append(K.zone(b.full['GND'], layer, whole, 0, name, 0.25))
+        # N3: smaller antipads on L2, so that the web between neighbouring vias survives (no merged slots)
+        tree.append(K.zone(b.full['GND'], layer, whole, 0, name, 0.18 if layer == 'In1.Cu' else 0.25))
     text = G.dump(tree) + '\n'
     m = re.search(r'\(setup\b', text)
     path = LM.PRJ / f'{LM.NAME}.kicad_pcb'
