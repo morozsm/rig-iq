@@ -197,19 +197,56 @@ def write_footprints():
     (pretty / 'MiniCircuits_WW107.kicad_mod').write_text(mod(
         'MiniCircuits_WW107', 'Mini-Circuits Micro-X WW107 (ERA-3SM+), land pattern from case drawing WW107 rev H',
         body))
-    # coupled line: two traces w 0.337, gap 0.40, 50 mm; pads at both ends, net-tie groups
-    w, gap, length = 0.337, 0.40, 50.0
-    y1, y3 = -(gap + w) / 2, (gap + w) / 2
+    # VU coupler (sim/vu/RESULTS.md 1): two lines w 0.337, gap 0.35, parallel length 41.2 mm. Each line is two
+    # custom pads meeting in the middle (net tie), so the copper carries nets and the mask stays closed.
+    # Through line (pads 1, 2) at +y, tap line (pads 3, 4) at -y; pad positions = ends of the parallel run.
+    w, gap, length = 0.337, 0.35, 41.2
+    y = (gap + w) / 2
     body = ''
-    for y in (y1, y3):
-        body += ('\t(fp_line (start %.4f %.4f) (end %.4f %.4f) (stroke (width %.4f) (type solid)) (layer "F.Cu"))\n'
-                 % (-length / 2, y, length / 2, y, w))
-    for num, x, y in (('1', -length / 2, y1), ('2', length / 2, y1), ('3', -length / 2, y3), ('4', length / 2, y3)):
-        body += pad(num, x, y, w, w, '"F.Cu"')
-    (pretty / 'CoupledLine_VU_50mm_w0.337_g0.40.kicad_mod').write_text(mod(
-        'CoupledLine_VU_50mm_w0.337_g0.40',
-        'VHF/UHF backward-wave coupler, JLC 4-layer L1 over L2. Soldermask over copper. Ref plan P3.',
+    for num, x, yy, d in (('1', -length / 2, y, 1), ('2', length / 2, y, -1),
+                          ('3', -length / 2, -y, 1), ('4', length / 2, -y, -1)):
+        pts = ' '.join('(xy %.4f %.4f)' % p for p in ((0, -w / 2), (d * length / 2, -w / 2),
+                                                      (d * length / 2, w / 2), (0, w / 2)))
+        body += ('\t(pad "%s" smd custom (at %.4f %.4f) (size 0.2 0.2) (layers "F.Cu")\n'
+                 '\t\t(options (clearance outline) (anchor circle))\n'
+                 '\t\t(primitives (gr_poly (pts %s) (width 0) (fill yes))))\n') % (num, x, yy, pts)
+    (pretty / 'CoupledLine_VU_41mm_w0.337_g0.35.kicad_mod').write_text(mod(
+        'CoupledLine_VU_41mm_w0.337_g0.35',
+        'VHF/UHF backward-wave coupler, JLC04161H-7628 L1 over solid L2, soldermask over copper. sim/vu.',
         body, 'exclude_from_pos_files exclude_from_bom allow_missing_courtyard', '\t(net_tie_pad_groups "1, 2" "3, 4")\n'))
+    # 0402 bridge capacitor lying across the two coupled lines: the pads are the trace itself (no stubs).
+    body = (pad(1, 0, y, 0.5, w) + pad(2, 0, -y, 0.5, w) +
+            '\t(fp_rect (start -0.25 -0.5) (end 0.25 0.5) (stroke (width 0.05) (type solid)) (fill no) (layer "F.Fab"))\n'
+            '\t(fp_rect (start -0.33 -0.75) (end 0.33 0.75) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))\n')
+    (pretty / 'C_0402_CoupledBridge.kicad_mod').write_text(mod(
+        'C_0402_CoupledBridge', '0402 C0G across the coupled lines (centre pitch 0.687 mm), pads no wider than the line', body))
+    # same bridge site without a paste aperture, for the values that are never fitted
+    (pretty / 'C_0402_CoupledBridge_NoPaste.kicad_mod').write_text(mod(
+        'C_0402_CoupledBridge_NoPaste', 'Unfitted bridge-capacitor site: copper and mask, no paste',
+        body.replace(' "F.Paste"', '')))
+    # 1206 0 ohm selector. Pad 1 is square and is SHARED with a second selector turned by 90 degrees (only one of
+    # the two is ever fitted), so the courtyard starts beyond the shared pad.
+    body = (pad(1, -1.4625, 0, 1.75, 1.75) + pad(2, 1.4625, 0, 1.125, 1.75) +
+            '\t(fp_rect (start -1.6 -0.8) (end 1.6 0.8) (stroke (width 0.05) (type solid)) (fill no) (layer "F.Fab"))\n'
+            '\t(fp_rect (start -0.31 -1.12) (end 2.28 1.12) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))\n')
+    (pretty / 'R_1206_Selector.kicad_mod').write_text(mod(
+        'R_1206_Selector', '1206 link selector on a through line; pad 1 shared with the alternative selector', body))
+    # 0402 that shares its pads with a larger part it replaces (never both fitted): no courtyard
+    body = (pad(1, -0.51, 0, 0.54, 0.64) + pad(2, 0.51, 0, 0.54, 0.64) +
+            '\t(fp_rect (start -0.5 -0.25) (end 0.5 0.25) (stroke (width 0.05) (type solid)) (fill no) (layer "F.Fab"))\n')
+    (pretty / 'R_0402_SharedPad.kicad_mod').write_text(mod(
+        'R_0402_SharedPad', '0402 on shared pads (stub-free option or bleed on a launch pad), no courtyard',
+        body, 'smd allow_missing_courtyard'))
+    # two stacked FT50 cores standing on edge (T302): rig-iq single-core footprint widened
+    src = (pretty / 'Toroid_FT50_Standing_1T_NT.kicad_mod').read_text()
+    for a, b in (('"Toroid_FT50_Standing_1T_NT"', '"Toroid_FT50x2_Standing_1T_NT"'),
+                 ('(start -2.6 -6.6) (end 2.6 6.6)', '(start -5.0 -6.6) (end 5.0 6.6)'),
+                 ('(at -6 -4.5)', '(at -7.5 -4.5)'), ('(at -3.2 8.6)', '(at -5.8 8.6)'),
+                 ('(at 3.2 8.6)', '(at 5.8 8.6)'), ('FT50 (12.7 x 7.15 x 4.8 mm) or FT37 toroid',
+                                                    'Two stacked FT50 cores (9.6 mm deep)')):
+        assert a in src, a
+        src = src.replace(a, b)
+    (pretty / 'Toroid_FT50x2_Standing_1T_NT.kicad_mod').write_text(src)
 
 
 # ------------------------------------------------------------------ library access
@@ -622,7 +659,11 @@ def write_project():
     out['meta'] = {'filename': NAME + '.kicad_pro', 'version': 3}
     out['schematic'] = {'variants': [{'name': n, 'description': v[2]} for n, v in D.VARIANTS.items()]}
     out['libraries'] = {'pinned_footprint_libs': [], 'pinned_symbol_libs': []}
-    (PRJ / (NAME + '.kicad_pro')).write_text(json.dumps(out, indent=2) + '\n')
+    path = PRJ / (NAME + '.kicad_pro')
+    if path.exists():       # keep the layout's net classes and design rules
+        old = json.loads(path.read_text())
+        out.update({k: old[k] for k in ('board', 'net_settings') if k in old})
+    path.write_text(json.dumps(out, indent=2) + '\n')
 
 
 # ------------------------------------------------------------------ verification

@@ -17,6 +17,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import xml.etree.ElementTree as ET
 import zipfile
 
@@ -57,7 +58,34 @@ def run(*args):
     subprocess.run(args, check=True, capture_output=True)
 
 
+def gerbers_rev07():
+    """rev 0.7 (4 layers): Gerbers + drill only, into kicad/rig-iq-rev07/fab/. The BOM and CPL there come from
+    pcb07_gen.py per variant. The board must have been zone-filled and DRC-checked first (pcb07_kicad.sh)."""
+    prj = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "rig-iq-rev07"))
+    pcb = os.path.join(prj, "rig-iq-rev07.kicad_pcb")
+    check_finish(pcb)
+    if "(filled_polygon" not in open(pcb).read():
+        raise SystemExit("zones are not filled: Gerbers would have no ground planes (run pcb07_kicad.sh)")
+    gdir = os.path.join(prj, "fab", "gerbers")
+    shutil.rmtree(gdir, ignore_errors=True)
+    os.makedirs(gdir)
+    run("kicad-cli", "pcb", "export", "gerbers", "--output", gdir + "/",
+        "--layers", "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,"
+                    "F.Mask,B.Mask,Edge.Cuts",
+        "--subtract-soldermask", pcb)
+    run("kicad-cli", "pcb", "export", "drill", "--output", gdir + "/",
+        "--format", "excellon", "--excellon-separate-th", "--generate-map",
+        "--map-format", "gerberx2", pcb)
+    with zipfile.ZipFile(os.path.join(prj, "fab", "rig-iq-rev07-gerbers.zip"), "w",
+                         zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(os.listdir(gdir)):
+            z.write(os.path.join(gdir, f), f)
+    print("gerbers in", gdir)
+
+
 def main():
+    if "rev07" in sys.argv[1:]:
+        return gerbers_rev07()
     check_finish(PCB)  # before the old fab/ is removed
     if os.path.isdir(FAB):
         shutil.rmtree(FAB)

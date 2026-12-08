@@ -697,7 +697,7 @@
 	)
 	(symbol
 		(lib_id "Connector:Conn_Coaxial")
-		(at 35.56 27.94 0)
+		(at 36.83 27.94 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -705,7 +705,7 @@
 		(dnp no)
 		(uuid "9e4cf493-8453-54cf-9bfe-0ff7bd0ec872")
 		(property "Reference" "J301"
-			(at 35.56 25.4 0)
+			(at 36.83 25.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -713,7 +713,7 @@
 			)
 		)
 		(property "Value" "ANT_HF"
-			(at 35.56 30.48 0)
+			(at 36.83 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -721,7 +721,7 @@
 			)
 		)
 		(property "Footprint" "rig-iq:SMA_BWSMA-KE-P001_EdgeLaunch"
-			(at 35.56 27.94 0)
+			(at 36.83 27.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -730,7 +730,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 35.56 27.94 0)
+			(at 36.83 27.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -739,7 +739,7 @@
 			)
 		)
 		(property "MPN" "BWSMA-KE-P001"
-			(at 35.56 27.94 0)
+			(at 36.83 27.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -748,7 +748,7 @@
 			)
 		)
 		(property "LCSC" "C496550"
-			(at 35.56 27.94 0)
+			(at 36.83 27.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -757,7 +757,7 @@
 			)
 		)
 		(property "SpecRef" "J_ANT_HF"
-			(at 35.56 27.94 0)
+			(at 36.83 27.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -766,7 +766,7 @@
 			)
 		)
 		(property "Variants" "HF,D4"
-			(at 35.56 27.94 0)
+			(at 36.83 27.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -775,7 +775,7 @@
 			)
 		)
 		(property "Option" ""
-			(at 35.56 27.94 0)
+			(at 36.83 27.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -784,7 +784,7 @@
 			)
 		)
 		(property "Note" ""
-			(at 35.56 27.94 0)
+			(at 36.83 27.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -833,8 +833,8 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 27.94)
-			(xy 27.94 27.94)
+			(xy 31.75 27.94)
+			(xy 29.21 27.94)
 		)
 		(stroke
 			(width 0)
@@ -842,9 +842,9 @@
 		)
 		(uuid "a69fa1a6-0aa7-529c-b42c-6e93a32c2265")
 	)
-	(global_label "ANT_HF"
+	(global_label "ANT_HF_J"
 		(shape passive)
-		(at 27.94 27.94 180)
+		(at 29.21 27.94 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -856,8 +856,8 @@
 	)
 	(wire
 		(pts
-			(xy 35.56 33.02)
-			(xy 35.56 35.56)
+			(xy 36.83 33.02)
+			(xy 36.83 35.56)
 		)
 		(stroke
 			(width 0)
@@ -867,7 +867,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 35.56 35.56 0)
+		(at 36.83 35.56 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -875,7 +875,7 @@
 		(dnp no)
 		(uuid "8be25b58-3122-58f1-a94a-740d9d940e8a")
 		(property "Reference" "#PWR092"
-			(at 35.56 35.56 0)
+			(at 36.83 35.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -884,7 +884,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 35.56 40.64 0)
+			(at 36.83 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -893,7 +893,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 35.56 35.56 0)
+			(at 36.83 35.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -915,7 +915,7 @@
 	)
 	(symbol
 		(lib_id "Connector:Conn_Coaxial")
-		(at 64.77 27.94 0)
+		(at 67.31 27.94 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -923,7 +923,7 @@
 		(dnp no)
 		(uuid "e632fbc0-9679-5633-b9ff-533d6a95c73f")
 		(property "Reference" "J302"
-			(at 64.77 25.4 0)
+			(at 67.31 25.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -931,7 +931,7 @@
 			)
 		)
 		(property "Value" "RADIO_HF"
-			(at 64.77 30.48 0)
+			(at 67.31 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -939,7 +939,7 @@
 			)
 		)
 		(property "Footprint" "rig-iq:SMA_BWSMA-KE-P001_EdgeLaunch"
-			(at 64.77 27.94 0)
+			(at 67.31 27.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -948,7 +948,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 64.77 27.94 0)
+			(at 67.31 27.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -957,7 +957,7 @@
 			)
 		)
 		(property "MPN" "BWSMA-KE-P001"
-			(at 64.77 27.94 0)
+			(at 67.31 27.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -966,7 +966,7 @@
 			)
 		)
 		(property "LCSC" "C496550"
-			(at 64.77 27.94 0)
+			(at 67.31 27.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -975,7 +975,7 @@
 			)
 		)
 		(property "SpecRef" "J_RADIO_HF"
-			(at 64.77 27.94 0)
+			(at 67.31 27.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -984,7 +984,7 @@
 			)
 		)
 		(property "Variants" "HF,D4,D1"
-			(at 64.77 27.94 0)
+			(at 67.31 27.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -993,7 +993,7 @@
 			)
 		)
 		(property "Option" ""
-			(at 64.77 27.94 0)
+			(at 67.31 27.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1002,7 +1002,7 @@
 			)
 		)
 		(property "Note" "D1: this is \"RADIO\""
-			(at 64.77 27.94 0)
+			(at 67.31 27.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1039,8 +1039,8 @@
 	)
 	(wire
 		(pts
+			(xy 62.23 27.94)
 			(xy 59.69 27.94)
-			(xy 57.15 27.94)
 		)
 		(stroke
 			(width 0)
@@ -1049,7 +1049,7 @@
 		(uuid "03e960c6-ca43-5ec8-82c0-20a1bb7a0170")
 	)
 	(label "RADIO_HF"
-		(at 57.15 27.94 180)
+		(at 59.69 27.94 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1060,8 +1060,8 @@
 	)
 	(wire
 		(pts
-			(xy 64.77 33.02)
-			(xy 64.77 35.56)
+			(xy 67.31 33.02)
+			(xy 67.31 35.56)
 		)
 		(stroke
 			(width 0)
@@ -1071,7 +1071,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 64.77 35.56 0)
+		(at 67.31 35.56 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -1079,7 +1079,7 @@
 		(dnp no)
 		(uuid "04487b5e-de12-5250-9030-af7dedf93b6f")
 		(property "Reference" "#PWR093"
-			(at 64.77 35.56 0)
+			(at 67.31 35.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1088,7 +1088,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 64.77 40.64 0)
+			(at 67.31 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1097,7 +1097,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 64.77 35.56 0)
+			(at 67.31 35.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1119,7 +1119,7 @@
 	)
 	(symbol
 		(lib_id "rig-iq:Toroid_1T_NT")
-		(at 99.06 30.48 0)
+		(at 101.6 30.48 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -1127,7 +1127,7 @@
 		(dnp no)
 		(uuid "bdeae249-2c68-5a14-a7e4-a6f610ed3fe8")
 		(property "Reference" "T301"
-			(at 99.06 22.86 0)
+			(at 101.6 22.86 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1135,7 +1135,7 @@
 			)
 		)
 		(property "Value" "FT50-43 1:10 (I)"
-			(at 99.06 40.64 0)
+			(at 101.6 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1143,7 +1143,7 @@
 			)
 		)
 		(property "Footprint" "rig-iq:Toroid_FT50_Standing_1T_NT"
-			(at 99.06 30.48 0)
+			(at 101.6 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1152,7 +1152,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 99.06 30.48 0)
+			(at 101.6 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1161,7 +1161,7 @@
 			)
 		)
 		(property "MPN" "FT50-43, N=10 (hand wound)"
-			(at 99.06 30.48 0)
+			(at 101.6 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1170,7 +1170,7 @@
 			)
 		)
 		(property "LCSC" "n/a"
-			(at 99.06 30.48 0)
+			(at 101.6 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1179,7 +1179,7 @@
 			)
 		)
 		(property "SpecRef" "T1"
-			(at 99.06 30.48 0)
+			(at 101.6 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1188,7 +1188,7 @@
 			)
 		)
 		(property "Variants" "HF,D4,D1"
-			(at 99.06 30.48 0)
+			(at 101.6 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1197,7 +1197,7 @@
 			)
 		)
 		(property "Option" ""
-			(at 99.06 30.48 0)
+			(at 101.6 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1206,7 +1206,7 @@
 			)
 		)
 		(property "Note" "single core as rev 0.6; see docs/winding-guide-ru.md"
-			(at 99.06 30.48 0)
+			(at 101.6 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1252,8 +1252,8 @@
 	)
 	(wire
 		(pts
+			(xy 93.98 27.94)
 			(xy 91.44 27.94)
-			(xy 88.9 27.94)
 		)
 		(stroke
 			(width 0)
@@ -1262,7 +1262,7 @@
 		(uuid "17e5503f-43d9-5146-9b36-5085620e39e5")
 	)
 	(label "RADIO_HF"
-		(at 88.9 27.94 180)
+		(at 91.44 27.94 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1273,8 +1273,8 @@
 	)
 	(wire
 		(pts
+			(xy 93.98 33.02)
 			(xy 91.44 33.02)
-			(xy 88.9 33.02)
 		)
 		(stroke
 			(width 0)
@@ -1284,7 +1284,7 @@
 	)
 	(global_label "ANT_HF"
 		(shape passive)
-		(at 88.9 33.02 180)
+		(at 91.44 33.02 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1296,8 +1296,8 @@
 	)
 	(wire
 		(pts
-			(xy 106.68 27.94)
 			(xy 109.22 27.94)
+			(xy 111.76 27.94)
 		)
 		(stroke
 			(width 0)
@@ -1307,7 +1307,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 109.22 27.94 90)
+		(at 111.76 27.94 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -1315,7 +1315,7 @@
 		(dnp no)
 		(uuid "213a5dc1-f1c2-57bb-9f54-15a621e4b06d")
 		(property "Reference" "#PWR094"
-			(at 109.22 27.94 0)
+			(at 111.76 27.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1324,7 +1324,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 113.03 27.94 90)
+			(at 115.57 27.94 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1333,7 +1333,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 109.22 27.94 0)
+			(at 111.76 27.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1355,8 +1355,8 @@
 	)
 	(wire
 		(pts
-			(xy 106.68 33.02)
 			(xy 109.22 33.02)
+			(xy 111.76 33.02)
 		)
 		(stroke
 			(width 0)
@@ -1366,7 +1366,7 @@
 	)
 	(global_label "TAP_HF"
 		(shape passive)
-		(at 109.22 33.02 0)
+		(at 111.76 33.02 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1378,8 +1378,8 @@
 	)
 	(wire
 		(pts
-			(xy 99.06 38.1)
-			(xy 99.06 40.64)
+			(xy 101.6 38.1)
+			(xy 101.6 40.64)
 		)
 		(stroke
 			(width 0)
@@ -1389,7 +1389,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 99.06 40.64 0)
+		(at 101.6 40.64 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -1397,7 +1397,7 @@
 		(dnp no)
 		(uuid "2bc6775f-6857-5c65-8ff2-745ae0758042")
 		(property "Reference" "#PWR095"
-			(at 99.06 40.64 0)
+			(at 101.6 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1406,7 +1406,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 99.06 45.72 0)
+			(at 101.6 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1415,7 +1415,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 99.06 40.64 0)
+			(at 101.6 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1437,7 +1437,7 @@
 	)
 	(symbol
 		(lib_id "rig-iq:Toroid_1T_NT")
-		(at 144.78 30.48 0)
+		(at 147.32 30.48 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -1445,7 +1445,7 @@
 		(dnp no)
 		(uuid "fa5aaa72-e5a5-573d-b4ba-d599057e0138")
 		(property "Reference" "T302"
-			(at 144.78 22.86 0)
+			(at 147.32 22.86 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1453,15 +1453,15 @@
 			)
 		)
 		(property "Value" "FT50-43x2 1:10 (V)"
-			(at 144.78 40.64 0)
+			(at 147.32 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "rig-iq:Toroid_FT50_Standing_1T_NT"
-			(at 144.78 30.48 0)
+		(property "Footprint" "rig-iq:Toroid_FT50x2_Standing_1T_NT"
+			(at 147.32 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1470,7 +1470,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 144.78 30.48 0)
+			(at 147.32 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1479,7 +1479,7 @@
 			)
 		)
 		(property "MPN" "FT50-43 x2 stacked, N=10 (hand wound)"
-			(at 144.78 30.48 0)
+			(at 147.32 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1488,7 +1488,7 @@
 			)
 		)
 		(property "LCSC" "n/a"
-			(at 144.78 30.48 0)
+			(at 147.32 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1497,7 +1497,7 @@
 			)
 		)
 		(property "SpecRef" "T2"
-			(at 144.78 30.48 0)
+			(at 147.32 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1506,7 +1506,7 @@
 			)
 		)
 		(property "Variants" "HF,D4,D1"
-			(at 144.78 30.48 0)
+			(at 147.32 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1515,7 +1515,7 @@
 			)
 		)
 		(property "Option" ""
-			(at 144.78 30.48 0)
+			(at 147.32 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1523,8 +1523,8 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "two stacked cores (thermal finding). LAYOUT: footprint is for one core, widen it"
-			(at 144.78 30.48 0)
+		(property "Note" "two stacked cores (thermal finding)"
+			(at 147.32 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1570,8 +1570,8 @@
 	)
 	(wire
 		(pts
+			(xy 139.7 27.94)
 			(xy 137.16 27.94)
-			(xy 134.62 27.94)
 		)
 		(stroke
 			(width 0)
@@ -1581,7 +1581,7 @@
 	)
 	(global_label "TAP_HF"
 		(shape passive)
-		(at 134.62 27.94 180)
+		(at 137.16 27.94 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1593,8 +1593,8 @@
 	)
 	(wire
 		(pts
+			(xy 139.7 33.02)
 			(xy 137.16 33.02)
-			(xy 134.62 33.02)
 		)
 		(stroke
 			(width 0)
@@ -1604,7 +1604,7 @@
 	)
 	(global_label "FWD_HF"
 		(shape passive)
-		(at 134.62 33.02 180)
+		(at 137.16 33.02 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1616,8 +1616,8 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 27.94)
 			(xy 154.94 27.94)
+			(xy 157.48 27.94)
 		)
 		(stroke
 			(width 0)
@@ -1626,7 +1626,7 @@
 		(uuid "a4172f6a-d585-56b0-bbf3-620f77db3155")
 	)
 	(label "RADIO_HF"
-		(at 154.94 27.94 0)
+		(at 157.48 27.94 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1637,8 +1637,8 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 33.02)
 			(xy 154.94 33.02)
+			(xy 157.48 33.02)
 		)
 		(stroke
 			(width 0)
@@ -1648,7 +1648,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 154.94 33.02 90)
+		(at 157.48 33.02 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -1656,7 +1656,7 @@
 		(dnp no)
 		(uuid "ad7d2657-256e-5d1b-95c2-a5fde01e1053")
 		(property "Reference" "#PWR096"
-			(at 154.94 33.02 0)
+			(at 157.48 33.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1665,7 +1665,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 158.75 33.02 90)
+			(at 161.29 33.02 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1674,7 +1674,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 154.94 33.02 0)
+			(at 157.48 33.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1696,8 +1696,8 @@
 	)
 	(wire
 		(pts
-			(xy 144.78 38.1)
-			(xy 144.78 40.64)
+			(xy 147.32 38.1)
+			(xy 147.32 40.64)
 		)
 		(stroke
 			(width 0)
@@ -1707,7 +1707,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 144.78 40.64 0)
+		(at 147.32 40.64 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -1715,7 +1715,7 @@
 		(dnp no)
 		(uuid "640093c6-7051-5e10-9bda-f5b66a7c5c61")
 		(property "Reference" "#PWR097"
-			(at 144.78 40.64 0)
+			(at 147.32 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1724,7 +1724,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 144.78 45.72 0)
+			(at 147.32 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1733,7 +1733,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 144.78 40.64 0)
+			(at 147.32 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)

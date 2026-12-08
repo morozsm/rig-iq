@@ -1,8 +1,8 @@
 (export
 	(version "E")
 	(design
-		(source "/Users/moroz/Projects/rig-iq-wt-main/kicad/rig-iq-rev07/rig-iq-rev07.kicad_sch")
-		(date "2026-12-07T19:54:57")
+		(source "/Users/moroz/Projects/rig-iq-wt-layout/kicad/rig-iq-rev07/rig-iq-rev07.kicad_sch")
+		(date "2026-12-08T06:08:24")
 		(tool "Eeschema 10.0.6")
 		(sheet
 			(number "1")
@@ -1333,7 +1333,8 @@
 				(field
 					(name "Variants") "HF,VU,D4,D1")
 				(field
-					(name "Option") "LNA/Lite+Wide")
+					(name "Option")
+				)
 				(field
 					(name "Note")
 				)
@@ -1369,7 +1370,7 @@
 			)
 			(property
 				(name "Option")
-				(value "LNA/Lite+Wide")
+				(value "")
 			)
 			(property
 				(name "Note")
@@ -1382,67 +1383,6 @@
 			(property
 				(name "Sheetfile")
 				(value "power.kicad_sch")
-			)
-			(property
-				(name "dnp")
-			)
-			(variants
-				(variant
-					(name "D1-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D1-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
 			)
 			(property
 				(name "ki_keywords")
@@ -1485,7 +1425,8 @@
 				(field
 					(name "Variants") "HF,VU,D4,D1")
 				(field
-					(name "Option") "LNA/Lite+Wide")
+					(name "Option")
+				)
 				(field
 					(name "Note")
 				)
@@ -1521,7 +1462,7 @@
 			)
 			(property
 				(name "Option")
-				(value "LNA/Lite+Wide")
+				(value "")
 			)
 			(property
 				(name "Note")
@@ -1534,67 +1475,6 @@
 			(property
 				(name "Sheetfile")
 				(value "power.kicad_sch")
-			)
-			(property
-				(name "dnp")
-			)
-			(variants
-				(variant
-					(name "D1-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D1-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
 			)
 			(property
 				(name "ki_keywords")
@@ -1942,7 +1822,8 @@
 				(field
 					(name "Variants") "HF,VU,D4,D1")
 				(field
-					(name "Option") "LNA/Lite+Wide")
+					(name "Option")
+				)
 				(field
 					(name "Note") "gate-source: keeps Q101 off at plug-in")
 				(field
@@ -1977,7 +1858,7 @@
 			)
 			(property
 				(name "Option")
-				(value "LNA/Lite+Wide")
+				(value "")
 			)
 			(property
 				(name "Note")
@@ -1990,67 +1871,6 @@
 			(property
 				(name "Sheetfile")
 				(value "power.kicad_sch")
-			)
-			(property
-				(name "dnp")
-			)
-			(variants
-				(variant
-					(name "D1-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D1-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
 			)
 			(property
 				(name "ki_keywords")
@@ -2094,7 +1914,8 @@
 				(field
 					(name "Variants") "HF,VU,D4,D1")
 				(field
-					(name "Option") "LNA/Lite+Wide")
+					(name "Option")
+				)
 				(field
 					(name "Note") "gate-drain: sets the output slew rate")
 				(field
@@ -2129,7 +1950,7 @@
 			)
 			(property
 				(name "Option")
-				(value "LNA/Lite+Wide")
+				(value "")
 			)
 			(property
 				(name "Note")
@@ -2142,67 +1963,6 @@
 			(property
 				(name "Sheetfile")
 				(value "power.kicad_sch")
-			)
-			(property
-				(name "dnp")
-			)
-			(variants
-				(variant
-					(name "D1-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D1-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
 			)
 			(property
 				(name "ki_keywords")
@@ -2623,7 +2383,8 @@
 				(field
 					(name "Variants") "HF,VU,D4,D1")
 				(field
-					(name "Option") "LNA/Lite+Wide")
+					(name "Option")
+				)
 				(field
 					(name "Note")
 				)
@@ -2659,7 +2420,7 @@
 			)
 			(property
 				(name "Option")
-				(value "LNA/Lite+Wide")
+				(value "")
 			)
 			(property
 				(name "Note")
@@ -2672,67 +2433,6 @@
 			(property
 				(name "Sheetfile")
 				(value "power.kicad_sch")
-			)
-			(property
-				(name "dnp")
-			)
-			(variants
-				(variant
-					(name "D1-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D1-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
 			)
 			(property
 				(name "ki_keywords")
@@ -3065,7 +2765,8 @@
 				(field
 					(name "Variants") "HF,VU,D4,D1")
 				(field
-					(name "Option") "LNA/Lite+Wide")
+					(name "Option")
+				)
 				(field
 					(name "Note")
 				)
@@ -3101,7 +2802,7 @@
 			)
 			(property
 				(name "Option")
-				(value "LNA/Lite+Wide")
+				(value "")
 			)
 			(property
 				(name "Note")
@@ -3114,67 +2815,6 @@
 			(property
 				(name "Sheetfile")
 				(value "power.kicad_sch")
-			)
-			(property
-				(name "dnp")
-			)
-			(variants
-				(variant
-					(name "D1-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D1-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
 			)
 			(property
 				(name "ki_keywords")
@@ -3405,7 +3045,8 @@
 				(field
 					(name "Variants") "HF,VU,D4,D1")
 				(field
-					(name "Option") "LNA/Lite+Wide")
+					(name "Option")
+				)
 				(field
 					(name "Note")
 				)
@@ -3441,7 +3082,7 @@
 			)
 			(property
 				(name "Option")
-				(value "LNA/Lite+Wide")
+				(value "")
 			)
 			(property
 				(name "Note")
@@ -3454,67 +3095,6 @@
 			(property
 				(name "Sheetfile")
 				(value "power.kicad_sch")
-			)
-			(property
-				(name "dnp")
-			)
-			(variants
-				(variant
-					(name "D1-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D1-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
 			)
 			(property
 				(name "ki_keywords")
@@ -3558,7 +3138,8 @@
 				(field
 					(name "Variants") "HF,VU,D4,D1")
 				(field
-					(name "Option") "LNA/Lite+Wide")
+					(name "Option")
+				)
 				(field
 					(name "Note")
 				)
@@ -3594,7 +3175,7 @@
 			)
 			(property
 				(name "Option")
-				(value "LNA/Lite+Wide")
+				(value "")
 			)
 			(property
 				(name "Note")
@@ -3607,67 +3188,6 @@
 			(property
 				(name "Sheetfile")
 				(value "power.kicad_sch")
-			)
-			(property
-				(name "dnp")
-			)
-			(variants
-				(variant
-					(name "D1-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D1-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
 			)
 			(property
 				(name "ki_keywords")
@@ -7961,9 +7481,9 @@
 			(footprint "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm")
 			(fields
 				(field
-					(name "MPN") "TBD (3225, CL 12 pF)")
+					(name "MPN") "X32258MOB4SI (YXC, CL 12 pF, ESR 180 ohm)")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C2682775")
 				(field
 					(name "SpecRef") "Y1")
 				(field
@@ -7990,11 +7510,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD (3225, CL 12 pF)")
+				(value "X32258MOB4SI (YXC, CL 12 pF, ESR 180 ohm)")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C2682775")
 			)
 			(property
 				(name "SpecRef")
@@ -9001,7 +8521,7 @@
 		(comp
 			(ref "T302")
 			(value "FT50-43x2 1:10 (V)")
-			(footprint "rig-iq:Toroid_FT50_Standing_1T_NT")
+			(footprint "rig-iq:Toroid_FT50x2_Standing_1T_NT")
 			(fields
 				(field
 					(name "MPN") "FT50-43 x2 stacked, N=10 (hand wound)")
@@ -9015,9 +8535,9 @@
 					(name "Option")
 				)
 				(field
-					(name "Note") "two stacked cores (thermal finding). LAYOUT: footprint is for one core, widen it")
+					(name "Note") "two stacked cores (thermal finding)")
 				(field
-					(name "Footprint") "rig-iq:Toroid_FT50_Standing_1T_NT")
+					(name "Footprint") "rig-iq:Toroid_FT50x2_Standing_1T_NT")
 				(field
 					(name "Datasheet")
 				)
@@ -9052,7 +8572,7 @@
 			)
 			(property
 				(name "Note")
-				(value "two stacked cores (thermal finding). LAYOUT: footprint is for one core, widen it")
+				(value "two stacked cores (thermal finding)")
 			)
 			(property
 				(name "Sheetname")
@@ -9116,7 +8636,7 @@
 		(comp
 			(ref "C401")
 			(value "0.1pF 200V")
-			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(footprint "rig-iq:C_0402_CoupledBridge_NoPaste")
 			(fields
 				(field
 					(name "MPN") "TBD (Murata GJM1555C2E series)")
@@ -9132,7 +8652,7 @@
 					(name "Note")
 				)
 				(field
-					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+					(name "Footprint") "rig-iq:C_0402_CoupledBridge_NoPaste")
 				(field
 					(name "Datasheet")
 				)
@@ -9210,7 +8730,7 @@
 		(comp
 			(ref "C402")
 			(value "0.2pF 200V")
-			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(footprint "rig-iq:C_0402_CoupledBridge")
 			(fields
 				(field
 					(name "MPN") "GJM1555C2ER20WB01 (verify)")
@@ -9227,7 +8747,7 @@
 					(name "Note")
 				)
 				(field
-					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+					(name "Footprint") "rig-iq:C_0402_CoupledBridge")
 				(field
 					(name "Datasheet")
 				)
@@ -9325,7 +8845,7 @@
 		(comp
 			(ref "C403")
 			(value "0.3pF 200V")
-			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(footprint "rig-iq:C_0402_CoupledBridge_NoPaste")
 			(fields
 				(field
 					(name "MPN") "TBD (Murata GJM1555C2E series)")
@@ -9341,7 +8861,7 @@
 					(name "Note")
 				)
 				(field
-					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+					(name "Footprint") "rig-iq:C_0402_CoupledBridge_NoPaste")
 				(field
 					(name "Datasheet")
 				)
@@ -9419,7 +8939,7 @@
 		(comp
 			(ref "C404")
 			(value "0.1pF 200V")
-			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(footprint "rig-iq:C_0402_CoupledBridge_NoPaste")
 			(fields
 				(field
 					(name "MPN") "TBD (Murata GJM1555C2E series)")
@@ -9435,7 +8955,7 @@
 					(name "Note")
 				)
 				(field
-					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+					(name "Footprint") "rig-iq:C_0402_CoupledBridge_NoPaste")
 				(field
 					(name "Datasheet")
 				)
@@ -9513,7 +9033,7 @@
 		(comp
 			(ref "C405")
 			(value "0.2pF 200V")
-			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(footprint "rig-iq:C_0402_CoupledBridge")
 			(fields
 				(field
 					(name "MPN") "GJM1555C2ER20WB01 (verify)")
@@ -9530,7 +9050,7 @@
 					(name "Note")
 				)
 				(field
-					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+					(name "Footprint") "rig-iq:C_0402_CoupledBridge")
 				(field
 					(name "Datasheet")
 				)
@@ -9628,7 +9148,7 @@
 		(comp
 			(ref "C406")
 			(value "0.3pF 200V")
-			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(footprint "rig-iq:C_0402_CoupledBridge_NoPaste")
 			(fields
 				(field
 					(name "MPN") "TBD (Murata GJM1555C2E series)")
@@ -9644,7 +9164,7 @@
 					(name "Note")
 				)
 				(field
-					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+					(name "Footprint") "rig-iq:C_0402_CoupledBridge_NoPaste")
 				(field
 					(name "Datasheet")
 				)
@@ -10160,23 +9680,23 @@
 		(comp
 			(ref "R306")
 			(value "0R")
-			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(footprint "rig-iq:R_1206_Selector")
 			(fields
 				(field
-					(name "MPN") "TBD (0R 1206 jumper, >=2 A)")
+					(name "MPN") "HoLLR1206-1W-0R-1% (Milliohm metal alloy, 1 W)")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C2988666")
 				(field
-					(name "SpecRef") "R_LINK")
+					(name "SpecRef") "R_LINK_A")
 				(field
 					(name "Variants") "D1")
 				(field
 					(name "Option")
 				)
 				(field
-					(name "Note") "carries full TX current in D1")
+					(name "Note") "carries full TX current; pad 1 shared with the other selector: fit only one of the two")
 				(field
-					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+					(name "Footprint") "rig-iq:R_1206_Selector")
 				(field
 					(name "Datasheet")
 				)
@@ -10191,15 +9711,15 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD (0R 1206 jumper, >=2 A)")
+				(value "HoLLR1206-1W-0R-1% (Milliohm metal alloy, 1 W)")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C2988666")
 			)
 			(property
 				(name "SpecRef")
-				(value "R_LINK")
+				(value "R_LINK_A")
 			)
 			(property
 				(name "Variants")
@@ -10211,7 +9731,7 @@
 			)
 			(property
 				(name "Note")
-				(value "carries full TX current in D1")
+				(value "carries full TX current; pad 1 shared with the other selector: fit only one of the two")
 			)
 			(property
 				(name "Sheetname")
@@ -10260,6 +9780,393 @@
 				(tstamps "/bd4dffa4-5722-5899-a794-1850a68a8ebd/")
 			)
 			(tstamps "1c76cc89-80b8-58e0-ba29-f5dd0515cfb1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R307")
+			(value "0R")
+			(footprint "rig-iq:R_1206_Selector")
+			(fields
+				(field
+					(name "MPN") "HoLLR1206-1W-0R-1% (Milliohm metal alloy, 1 W)")
+				(field
+					(name "LCSC") "C2988666")
+				(field
+					(name "SpecRef") "R_SEL_ANT_HF")
+				(field
+					(name "Variants") "HF,D4")
+				(field
+					(name "Option")
+				)
+				(field
+					(name "Note") "carries full TX current; pad 1 shared with the other selector: fit only one of the two")
+				(field
+					(name "Footprint") "rig-iq:R_1206_Selector")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "HoLLR1206-1W-0R-1% (Milliohm metal alloy, 1 W)")
+			)
+			(property
+				(name "LCSC")
+				(value "C2988666")
+			)
+			(property
+				(name "SpecRef")
+				(value "R_SEL_ANT_HF")
+			)
+			(property
+				(name "Variants")
+				(value "HF,D4")
+			)
+			(property
+				(name "Option")
+				(value "")
+			)
+			(property
+				(name "Note")
+				(value "carries full TX current; pad 1 shared with the other selector: fit only one of the two")
+			)
+			(property
+				(name "Sheetname")
+				(value "vu_strip")
+			)
+			(property
+				(name "Sheetfile")
+				(value "vu_strip.kicad_sch")
+			)
+			(variants
+				(variant
+					(name "D1")
+					(property
+						(name "dnp")
+						(value "1")
+					)
+				)
+				(variant
+					(name "D1-Lite")
+					(property
+						(name "dnp")
+						(value "1")
+					)
+				)
+				(variant
+					(name "D1-Wide")
+					(property
+						(name "dnp")
+						(value "1")
+					)
+				)
+				(variant
+					(name "VU")
+					(property
+						(name "dnp")
+						(value "1")
+					)
+				)
+				(variant
+					(name "VU-Lite")
+					(property
+						(name "dnp")
+						(value "1")
+					)
+				)
+				(variant
+					(name "VU-Wide")
+					(property
+						(name "dnp")
+						(value "1")
+					)
+				)
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/vu_strip/")
+				(tstamps "/bd4dffa4-5722-5899-a794-1850a68a8ebd/")
+			)
+			(tstamps "a4099c9d-7bb4-5957-86c4-411fd2b8f6ca")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R308")
+			(value "0R")
+			(footprint "rig-iq:R_1206_Selector")
+			(fields
+				(field
+					(name "MPN") "HoLLR1206-1W-0R-1% (Milliohm metal alloy, 1 W)")
+				(field
+					(name "LCSC") "C2988666")
+				(field
+					(name "SpecRef") "R_LINK_B")
+				(field
+					(name "Variants") "D1")
+				(field
+					(name "Option")
+				)
+				(field
+					(name "Note") "carries full TX current; pad 1 shared with the other selector: fit only one of the two")
+				(field
+					(name "Footprint") "rig-iq:R_1206_Selector")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "HoLLR1206-1W-0R-1% (Milliohm metal alloy, 1 W)")
+			)
+			(property
+				(name "LCSC")
+				(value "C2988666")
+			)
+			(property
+				(name "SpecRef")
+				(value "R_LINK_B")
+			)
+			(property
+				(name "Variants")
+				(value "D1")
+			)
+			(property
+				(name "Option")
+				(value "")
+			)
+			(property
+				(name "Note")
+				(value "carries full TX current; pad 1 shared with the other selector: fit only one of the two")
+			)
+			(property
+				(name "Sheetname")
+				(value "vu_strip")
+			)
+			(property
+				(name "Sheetfile")
+				(value "vu_strip.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(variants
+				(variant
+					(name "D1")
+					(property
+						(name "dnp")
+						(value "0")
+					)
+				)
+				(variant
+					(name "D1-Lite")
+					(property
+						(name "dnp")
+						(value "0")
+					)
+				)
+				(variant
+					(name "D1-Wide")
+					(property
+						(name "dnp")
+						(value "0")
+					)
+				)
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/vu_strip/")
+				(tstamps "/bd4dffa4-5722-5899-a794-1850a68a8ebd/")
+			)
+			(tstamps "c7aff2a2-6ae2-5d10-8975-5ec3f892cd4d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R309")
+			(value "0R")
+			(footprint "rig-iq:R_1206_Selector")
+			(fields
+				(field
+					(name "MPN") "HoLLR1206-1W-0R-1% (Milliohm metal alloy, 1 W)")
+				(field
+					(name "LCSC") "C2988666")
+				(field
+					(name "SpecRef") "R_SEL_RADIO_VU")
+				(field
+					(name "Variants") "VU,D4")
+				(field
+					(name "Option")
+				)
+				(field
+					(name "Note") "carries full TX current; pad 1 shared with the other selector: fit only one of the two")
+				(field
+					(name "Footprint") "rig-iq:R_1206_Selector")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "HoLLR1206-1W-0R-1% (Milliohm metal alloy, 1 W)")
+			)
+			(property
+				(name "LCSC")
+				(value "C2988666")
+			)
+			(property
+				(name "SpecRef")
+				(value "R_SEL_RADIO_VU")
+			)
+			(property
+				(name "Variants")
+				(value "VU,D4")
+			)
+			(property
+				(name "Option")
+				(value "")
+			)
+			(property
+				(name "Note")
+				(value "carries full TX current; pad 1 shared with the other selector: fit only one of the two")
+			)
+			(property
+				(name "Sheetname")
+				(value "vu_strip")
+			)
+			(property
+				(name "Sheetfile")
+				(value "vu_strip.kicad_sch")
+			)
+			(variants
+				(variant
+					(name "D1")
+					(property
+						(name "dnp")
+						(value "1")
+					)
+				)
+				(variant
+					(name "D1-Lite")
+					(property
+						(name "dnp")
+						(value "1")
+					)
+				)
+				(variant
+					(name "D1-Wide")
+					(property
+						(name "dnp")
+						(value "1")
+					)
+				)
+				(variant
+					(name "HF")
+					(property
+						(name "dnp")
+						(value "1")
+					)
+				)
+				(variant
+					(name "HF-Lite")
+					(property
+						(name "dnp")
+						(value "1")
+					)
+				)
+				(variant
+					(name "HF-Wide")
+					(property
+						(name "dnp")
+						(value "1")
+					)
+				)
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/vu_strip/")
+				(tstamps "/bd4dffa4-5722-5899-a794-1850a68a8ebd/")
+			)
+			(tstamps "d8625c4b-0a0c-56d1-acd9-e99443e3de9f")
 			(units
 				(unit
 					(name "A")
@@ -10391,8 +10298,8 @@
 		)
 		(comp
 			(ref "TL401")
-			(value "VU coupler 50mm")
-			(footprint "rig-iq:CoupledLine_VU_50mm_w0.337_g0.40")
+			(value "VU coupler 41mm")
+			(footprint "rig-iq:CoupledLine_VU_41mm_w0.337_g0.35")
 			(fields
 				(field
 					(name "MPN") "PCB copper")
@@ -10409,7 +10316,7 @@
 					(name "Note")
 				)
 				(field
-					(name "Footprint") "rig-iq:CoupledLine_VU_50mm_w0.337_g0.40")
+					(name "Footprint") "rig-iq:CoupledLine_VU_41mm_w0.337_g0.35")
 				(field
 					(name "Datasheet")
 				)
@@ -12033,7 +11940,7 @@
 		(comp
 			(ref "R501")
 			(value "0R")
-			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(footprint "rig-iq:R_0402_SharedPad")
 			(fields
 				(field
 					(name "MPN") "0402WGF0000TCE")
@@ -12050,7 +11957,7 @@
 					(name "Note")
 				)
 				(field
-					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+					(name "Footprint") "rig-iq:R_0402_SharedPad")
 				(field
 					(name "Datasheet")
 				)
@@ -12151,7 +12058,7 @@
 		(comp
 			(ref "R502")
 			(value "0R")
-			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(footprint "rig-iq:R_0402_SharedPad")
 			(fields
 				(field
 					(name "MPN") "0402WGF0000TCE")
@@ -12168,7 +12075,7 @@
 					(name "Note")
 				)
 				(field
-					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+					(name "Footprint") "rig-iq:R_0402_SharedPad")
 				(field
 					(name "Datasheet")
 				)
@@ -16778,6 +16685,100 @@
 				(tstamps "/2aaf40f8-9d4c-59ac-9f37-e14523b8b71c/")
 			)
 			(tstamps "098acefa-7f20-5561-a60d-3802ef195b06")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C708")
+			(value "100pF C0G")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "MPN") "0402CG101J500NT")
+				(field
+					(name "LCSC") "C1546")
+				(field
+					(name "SpecRef")
+				)
+				(field
+					(name "Variants") "HF,VU,D4,D1")
+				(field
+					(name "Option") "PTT")
+				(field
+					(name "Note") "RF bypass at J701")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "0402CG101J500NT")
+			)
+			(property
+				(name "LCSC")
+				(value "C1546")
+			)
+			(property
+				(name "SpecRef")
+				(value "")
+			)
+			(property
+				(name "Variants")
+				(value "HF,VU,D4,D1")
+			)
+			(property
+				(name "Option")
+				(value "PTT")
+			)
+			(property
+				(name "Note")
+				(value "RF bypass at J701")
+			)
+			(property
+				(name "Sheetname")
+				(value "override")
+			)
+			(property
+				(name "Sheetfile")
+				(value "override.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/override/")
+				(tstamps "/2aaf40f8-9d4c-59ac-9f37-e14523b8b71c/")
+			)
+			(tstamps "242114c4-4def-50ff-86f3-e3ab255fa999")
 			(units
 				(unit
 					(name "A")
@@ -21654,7 +21655,7 @@
 		(comp
 			(ref "R803")
 			(value "0R")
-			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(footprint "rig-iq:R_0402_SharedPad")
 			(fields
 				(field
 					(name "MPN") "0402WGF0000TCE")
@@ -21669,7 +21670,7 @@
 				(field
 					(name "Note") "fit INSTEAD of C803")
 				(field
-					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+					(name "Footprint") "rig-iq:R_0402_SharedPad")
 				(field
 					(name "Datasheet")
 				)
@@ -21747,12 +21748,12 @@
 		(comp
 			(ref "R804")
 			(value "100k")
-			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(footprint "rig-iq:R_0402_SharedPad")
 			(fields
 				(field
-					(name "MPN") "generic 100k 0603")
+					(name "MPN") "0402WGF1003TCE")
 				(field
-					(name "LCSC") "C25803")
+					(name "LCSC") "C25741")
 				(field
 					(name "SpecRef")
 				)
@@ -21762,9 +21763,9 @@
 					(name "Option")
 				)
 				(field
-					(name "Note") "static bleed, antenna side")
+					(name "Note") "static bleed, antenna side; on the SMA launch pad")
 				(field
-					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+					(name "Footprint") "rig-iq:R_0402_SharedPad")
 				(field
 					(name "Datasheet")
 				)
@@ -21779,11 +21780,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "generic 100k 0603")
+				(value "0402WGF1003TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "C25803")
+				(value "C25741")
 			)
 			(property
 				(name "SpecRef")
@@ -21799,7 +21800,7 @@
 			)
 			(property
 				(name "Note")
-				(value "static bleed, antenna side")
+				(value "static bleed, antenna side; on the SMA launch pad")
 			)
 			(property
 				(name "Sheetname")
@@ -22211,7 +22212,8 @@
 				(field
 					(name "Variants") "HF,VU,D4,D1")
 				(field
-					(name "Option") "LNA/Lite+Wide")
+					(name "Option")
+				)
 				(field
 					(name "Note")
 				)
@@ -22247,7 +22249,7 @@
 			)
 			(property
 				(name "Option")
-				(value "LNA/Lite+Wide")
+				(value "")
 			)
 			(property
 				(name "Note")
@@ -22260,67 +22262,6 @@
 			(property
 				(name "Sheetfile")
 				(value "lna.kicad_sch")
-			)
-			(property
-				(name "dnp")
-			)
-			(variants
-				(variant
-					(name "D1-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D1-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
 			)
 			(property
 				(name "ki_keywords")
@@ -22363,7 +22304,8 @@
 				(field
 					(name "Variants") "HF,VU,D4,D1")
 				(field
-					(name "Option") "LNA/Lite+Wide")
+					(name "Option")
+				)
 				(field
 					(name "Note")
 				)
@@ -22399,7 +22341,7 @@
 			)
 			(property
 				(name "Option")
-				(value "LNA/Lite+Wide")
+				(value "")
 			)
 			(property
 				(name "Note")
@@ -22412,67 +22354,6 @@
 			(property
 				(name "Sheetfile")
 				(value "lna.kicad_sch")
-			)
-			(property
-				(name "dnp")
-			)
-			(variants
-				(variant
-					(name "D1-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D1-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
 			)
 			(property
 				(name "ki_keywords")
@@ -22515,7 +22396,8 @@
 				(field
 					(name "Variants") "HF,VU,D4,D1")
 				(field
-					(name "Option") "LNA/Lite+Wide")
+					(name "Option")
+				)
 				(field
 					(name "Note")
 				)
@@ -22551,7 +22433,7 @@
 			)
 			(property
 				(name "Option")
-				(value "LNA/Lite+Wide")
+				(value "")
 			)
 			(property
 				(name "Note")
@@ -22564,67 +22446,6 @@
 			(property
 				(name "Sheetfile")
 				(value "lna.kicad_sch")
-			)
-			(property
-				(name "dnp")
-			)
-			(variants
-				(variant
-					(name "D1-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D1-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
 			)
 			(property
 				(name "ki_keywords")
@@ -22668,7 +22489,8 @@
 				(field
 					(name "Variants") "HF,VU,D4,D1")
 				(field
-					(name "Option") "LNA/Lite+Wide")
+					(name "Option")
+				)
 				(field
 					(name "Note")
 				)
@@ -22704,7 +22526,7 @@
 			)
 			(property
 				(name "Option")
-				(value "LNA/Lite+Wide")
+				(value "")
 			)
 			(property
 				(name "Note")
@@ -22717,67 +22539,6 @@
 			(property
 				(name "Sheetfile")
 				(value "lna.kicad_sch")
-			)
-			(property
-				(name "dnp")
-			)
-			(variants
-				(variant
-					(name "D1-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D1-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
 			)
 			(property
 				(name "ki_keywords")
@@ -22821,7 +22582,8 @@
 				(field
 					(name "Variants") "HF,VU,D4,D1")
 				(field
-					(name "Option") "LNA/Lite+Wide")
+					(name "Option")
+				)
 				(field
 					(name "Note")
 				)
@@ -22857,7 +22619,7 @@
 			)
 			(property
 				(name "Option")
-				(value "LNA/Lite+Wide")
+				(value "")
 			)
 			(property
 				(name "Note")
@@ -22870,67 +22632,6 @@
 			(property
 				(name "Sheetfile")
 				(value "lna.kicad_sch")
-			)
-			(property
-				(name "dnp")
-			)
-			(variants
-				(variant
-					(name "D1-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D1-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
 			)
 			(property
 				(name "ki_keywords")
@@ -22974,7 +22675,8 @@
 				(field
 					(name "Variants") "HF,VU,D4,D1")
 				(field
-					(name "Option") "LNA/Lite+Wide")
+					(name "Option")
+				)
 				(field
 					(name "Note")
 				)
@@ -23010,7 +22712,7 @@
 			)
 			(property
 				(name "Option")
-				(value "LNA/Lite+Wide")
+				(value "")
 			)
 			(property
 				(name "Note")
@@ -23023,67 +22725,6 @@
 			(property
 				(name "Sheetfile")
 				(value "lna.kicad_sch")
-			)
-			(property
-				(name "dnp")
-			)
-			(variants
-				(variant
-					(name "D1-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D1-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
 			)
 			(property
 				(name "ki_keywords")
@@ -23126,7 +22767,8 @@
 				(field
 					(name "Variants") "HF,VU,D4,D1")
 				(field
-					(name "Option") "LNA/Lite+Wide")
+					(name "Option")
+				)
 				(field
 					(name "Note")
 				)
@@ -23162,7 +22804,7 @@
 			)
 			(property
 				(name "Option")
-				(value "LNA/Lite+Wide")
+				(value "")
 			)
 			(property
 				(name "Note")
@@ -23175,67 +22817,6 @@
 			(property
 				(name "Sheetfile")
 				(value "lna.kicad_sch")
-			)
-			(property
-				(name "dnp")
-			)
-			(variants
-				(variant
-					(name "D1-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D1-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
 			)
 			(property
 				(name "ki_keywords")
@@ -23278,7 +22859,8 @@
 				(field
 					(name "Variants") "HF,VU,D4,D1")
 				(field
-					(name "Option") "LNA/Lite+Wide")
+					(name "Option")
+				)
 				(field
 					(name "Note")
 				)
@@ -23314,7 +22896,7 @@
 			)
 			(property
 				(name "Option")
-				(value "LNA/Lite+Wide")
+				(value "")
 			)
 			(property
 				(name "Note")
@@ -23327,67 +22909,6 @@
 			(property
 				(name "Sheetfile")
 				(value "lna.kicad_sch")
-			)
-			(property
-				(name "dnp")
-			)
-			(variants
-				(variant
-					(name "D1-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D1-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
 			)
 			(property
 				(name "ki_keywords")
@@ -23430,7 +22951,8 @@
 				(field
 					(name "Variants") "HF,VU,D4,D1")
 				(field
-					(name "Option") "LNA/Lite+Wide")
+					(name "Option")
+				)
 				(field
 					(name "Note")
 				)
@@ -23466,7 +22988,7 @@
 			)
 			(property
 				(name "Option")
-				(value "LNA/Lite+Wide")
+				(value "")
 			)
 			(property
 				(name "Note")
@@ -23479,67 +23001,6 @@
 			(property
 				(name "Sheetfile")
 				(value "lna.kicad_sch")
-			)
-			(property
-				(name "dnp")
-			)
-			(variants
-				(variant
-					(name "D1-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D1-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
 			)
 			(property
 				(name "ki_keywords")
@@ -23586,7 +23047,8 @@
 				(field
 					(name "Variants") "HF,VU,D4,D1")
 				(field
-					(name "Option") "LNA/Lite+Wide")
+					(name "Option")
+				)
 				(field
 					(name "Note")
 				)
@@ -23622,7 +23084,7 @@
 			)
 			(property
 				(name "Option")
-				(value "LNA/Lite+Wide")
+				(value "")
 			)
 			(property
 				(name "Note")
@@ -23635,67 +23097,6 @@
 			(property
 				(name "Sheetfile")
 				(value "lna.kicad_sch")
-			)
-			(property
-				(name "dnp")
-			)
-			(variants
-				(variant
-					(name "D1-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D1-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
 			)
 			(property
 				(name "ki_keywords")
@@ -23728,155 +23129,6 @@
 			)
 		)
 		(comp
-			(ref "R901")
-			(value "0R")
-			(footprint "Resistor_SMD:R_0402_1005Metric")
-			(fields
-				(field
-					(name "MPN") "0402WGF0000TCE")
-				(field
-					(name "LCSC") "C17168")
-				(field
-					(name "SpecRef") "R_NOLNA")
-				(field
-					(name "Variants") "HF,VU,D4,D1")
-				(field
-					(name "Option") "no-LNA/Switch")
-				(field
-					(name "Note")
-				)
-				(field
-					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "MPN")
-				(value "0402WGF0000TCE")
-			)
-			(property
-				(name "LCSC")
-				(value "C17168")
-			)
-			(property
-				(name "SpecRef")
-				(value "R_NOLNA")
-			)
-			(property
-				(name "Variants")
-				(value "HF,VU,D4,D1")
-			)
-			(property
-				(name "Option")
-				(value "no-LNA/Switch")
-			)
-			(property
-				(name "Note")
-				(value "")
-			)
-			(property
-				(name "Sheetname")
-				(value "lna")
-			)
-			(property
-				(name "Sheetfile")
-				(value "lna.kicad_sch")
-			)
-			(variants
-				(variant
-					(name "D1-Lite")
-					(property
-						(name "dnp")
-						(value "1")
-					)
-				)
-				(variant
-					(name "D1-Wide")
-					(property
-						(name "dnp")
-						(value "1")
-					)
-				)
-				(variant
-					(name "D4-Lite")
-					(property
-						(name "dnp")
-						(value "1")
-					)
-				)
-				(variant
-					(name "D4-Wide")
-					(property
-						(name "dnp")
-						(value "1")
-					)
-				)
-				(variant
-					(name "HF-Lite")
-					(property
-						(name "dnp")
-						(value "1")
-					)
-				)
-				(variant
-					(name "HF-Wide")
-					(property
-						(name "dnp")
-						(value "1")
-					)
-				)
-				(variant
-					(name "VU-Lite")
-					(property
-						(name "dnp")
-						(value "1")
-					)
-				)
-				(variant
-					(name "VU-Wide")
-					(property
-						(name "dnp")
-						(value "1")
-					)
-				)
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/lna/")
-				(tstamps "/a47146c6-74e5-5f30-8ca5-3d617c8bd63d/")
-			)
-			(tstamps "9d694155-5ba5-5911-ab4e-06601522827a")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
 			(ref "R902")
 			(value "100k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
@@ -23891,7 +23143,8 @@
 				(field
 					(name "Variants") "HF,VU,D4,D1")
 				(field
-					(name "Option") "LNA/Lite+Wide")
+					(name "Option")
+				)
 				(field
 					(name "Note")
 				)
@@ -23927,7 +23180,7 @@
 			)
 			(property
 				(name "Option")
-				(value "LNA/Lite+Wide")
+				(value "")
 			)
 			(property
 				(name "Note")
@@ -23940,67 +23193,6 @@
 			(property
 				(name "Sheetfile")
 				(value "lna.kicad_sch")
-			)
-			(property
-				(name "dnp")
-			)
-			(variants
-				(variant
-					(name "D1-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D1-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
 			)
 			(property
 				(name "ki_keywords")
@@ -24044,7 +23236,8 @@
 				(field
 					(name "Variants") "HF,VU,D4,D1")
 				(field
-					(name "Option") "LNA/Lite+Wide")
+					(name "Option")
+				)
 				(field
 					(name "Note")
 				)
@@ -24080,7 +23273,7 @@
 			)
 			(property
 				(name "Option")
-				(value "LNA/Lite+Wide")
+				(value "")
 			)
 			(property
 				(name "Note")
@@ -24093,67 +23286,6 @@
 			(property
 				(name "Sheetfile")
 				(value "lna.kicad_sch")
-			)
-			(property
-				(name "dnp")
-			)
-			(variants
-				(variant
-					(name "D1-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D1-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
 			)
 			(property
 				(name "ki_keywords")
@@ -24197,7 +23329,8 @@
 				(field
 					(name "Variants") "HF,VU,D4,D1")
 				(field
-					(name "Option") "LNA/Lite+Wide")
+					(name "Option")
+				)
 				(field
 					(name "Note")
 				)
@@ -24233,7 +23366,7 @@
 			)
 			(property
 				(name "Option")
-				(value "LNA/Lite+Wide")
+				(value "")
 			)
 			(property
 				(name "Note")
@@ -24246,67 +23379,6 @@
 			(property
 				(name "Sheetfile")
 				(value "lna.kicad_sch")
-			)
-			(property
-				(name "dnp")
-			)
-			(variants
-				(variant
-					(name "D1-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D1-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
 			)
 			(property
 				(name "ki_keywords")
@@ -24349,7 +23421,8 @@
 				(field
 					(name "Variants") "HF,VU,D4,D1")
 				(field
-					(name "Option") "LNA/Lite+Wide")
+					(name "Option")
+				)
 				(field
 					(name "Note")
 				)
@@ -24385,7 +23458,7 @@
 			)
 			(property
 				(name "Option")
-				(value "LNA/Lite+Wide")
+				(value "")
 			)
 			(property
 				(name "Note")
@@ -24398,67 +23471,6 @@
 			(property
 				(name "Sheetfile")
 				(value "lna.kicad_sch")
-			)
-			(property
-				(name "dnp")
-			)
-			(variants
-				(variant
-					(name "D1-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D1-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
 			)
 			(property
 				(name "ki_keywords")
@@ -24502,7 +23514,8 @@
 				(field
 					(name "Variants") "HF,VU,D4,D1")
 				(field
-					(name "Option") "LNA/Lite+Wide")
+					(name "Option")
+				)
 				(field
 					(name "Note")
 				)
@@ -24538,7 +23551,7 @@
 			)
 			(property
 				(name "Option")
-				(value "LNA/Lite+Wide")
+				(value "")
 			)
 			(property
 				(name "Note")
@@ -24551,67 +23564,6 @@
 			(property
 				(name "Sheetfile")
 				(value "lna.kicad_sch")
-			)
-			(property
-				(name "dnp")
-			)
-			(variants
-				(variant
-					(name "D1-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D1-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
 			)
 			(property
 				(name "ki_keywords")
@@ -24655,7 +23607,8 @@
 				(field
 					(name "Variants") "HF,VU,D4,D1")
 				(field
-					(name "Option") "LNA/Lite+Wide")
+					(name "Option")
+				)
 				(field
 					(name "Note")
 				)
@@ -24691,7 +23644,7 @@
 			)
 			(property
 				(name "Option")
-				(value "LNA/Lite+Wide")
+				(value "")
 			)
 			(property
 				(name "Note")
@@ -24704,67 +23657,6 @@
 			(property
 				(name "Sheetfile")
 				(value "lna.kicad_sch")
-			)
-			(property
-				(name "dnp")
-			)
-			(variants
-				(variant
-					(name "D1-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D1-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
 			)
 			(property
 				(name "ki_keywords")
@@ -24807,7 +23699,8 @@
 				(field
 					(name "Variants") "HF,VU,D4,D1")
 				(field
-					(name "Option") "LNA/Lite+Wide")
+					(name "Option")
+				)
 				(field
 					(name "Note")
 				)
@@ -24843,7 +23736,7 @@
 			)
 			(property
 				(name "Option")
-				(value "LNA/Lite+Wide")
+				(value "")
 			)
 			(property
 				(name "Note")
@@ -24856,67 +23749,6 @@
 			(property
 				(name "Sheetfile")
 				(value "lna.kicad_sch")
-			)
-			(property
-				(name "dnp")
-			)
-			(variants
-				(variant
-					(name "D1-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D1-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
 			)
 			(sheetpath
 				(names "/lna/")
@@ -24963,7 +23795,8 @@
 				(field
 					(name "Variants") "HF,VU,D4,D1")
 				(field
-					(name "Option") "LNA/Lite+Wide")
+					(name "Option")
+				)
 				(field
 					(name "Note")
 				)
@@ -24999,7 +23832,7 @@
 			)
 			(property
 				(name "Option")
-				(value "LNA/Lite+Wide")
+				(value "")
 			)
 			(property
 				(name "Note")
@@ -25012,67 +23845,6 @@
 			(property
 				(name "Sheetfile")
 				(value "lna.kicad_sch")
-			)
-			(property
-				(name "dnp")
-			)
-			(variants
-				(variant
-					(name "D1-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D1-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
 			)
 			(sheetpath
 				(names "/lna/")
@@ -25119,7 +23891,8 @@
 				(field
 					(name "Variants") "HF,VU,D4,D1")
 				(field
-					(name "Option") "LNA/Lite+Wide")
+					(name "Option")
+				)
 				(field
 					(name "Note") "Micro-X WW107, not SOT-89")
 				(field
@@ -25154,7 +23927,7 @@
 			)
 			(property
 				(name "Option")
-				(value "LNA/Lite+Wide")
+				(value "")
 			)
 			(property
 				(name "Note")
@@ -25167,67 +23940,6 @@
 			(property
 				(name "Sheetfile")
 				(value "lna.kicad_sch")
-			)
-			(property
-				(name "dnp")
-			)
-			(variants
-				(variant
-					(name "D1-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D1-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
 			)
 			(sheetpath
 				(names "/lna/")
@@ -25269,7 +23981,8 @@
 				(field
 					(name "Variants") "HF,VU,D4,D1")
 				(field
-					(name "Option") "LNA/Lite+Wide")
+					(name "Option")
+				)
 				(field
 					(name "Note")
 				)
@@ -25305,7 +24018,7 @@
 			)
 			(property
 				(name "Option")
-				(value "LNA/Lite+Wide")
+				(value "")
 			)
 			(property
 				(name "Note")
@@ -25318,67 +24031,6 @@
 			(property
 				(name "Sheetfile")
 				(value "output.kicad_sch")
-			)
-			(property
-				(name "dnp")
-			)
-			(variants
-				(variant
-					(name "D1-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D1-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
 			)
 			(property
 				(name "ki_keywords")
@@ -26296,9 +24948,9 @@
 			(footprint "Relay_SMD:Relay_DPDT_Omron_G6K-2F-Y")
 			(fields
 				(field
-					(name "MPN") "G6K-2F-Y DC5")
+					(name "MPN") "G6K-2F-Y-TR DC5")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C47190")
 				(field
 					(name "SpecRef") "K1")
 				(field
@@ -26325,11 +24977,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "G6K-2F-Y DC5")
+				(value "G6K-2F-Y-TR DC5")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C47190")
 			)
 			(property
 				(name "SpecRef")
@@ -26510,7 +25162,8 @@
 				(field
 					(name "Variants") "HF,VU,D4,D1")
 				(field
-					(name "Option") "LNA/Lite+Wide")
+					(name "Option")
+				)
 				(field
 					(name "Note")
 				)
@@ -26546,7 +25199,7 @@
 			)
 			(property
 				(name "Option")
-				(value "LNA/Lite+Wide")
+				(value "")
 			)
 			(property
 				(name "Note")
@@ -26559,67 +25212,6 @@
 			(property
 				(name "Sheetfile")
 				(value "output.kicad_sch")
-			)
-			(property
-				(name "dnp")
-			)
-			(variants
-				(variant
-					(name "D1-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D1-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
 			)
 			(property
 				(name "ki_keywords")
@@ -26663,7 +25255,8 @@
 				(field
 					(name "Variants") "HF,VU,D4,D1")
 				(field
-					(name "Option") "LNA/Lite+Wide")
+					(name "Option")
+				)
 				(field
 					(name "Note") "blank MCU = SDR port")
 				(field
@@ -26698,7 +25291,7 @@
 			)
 			(property
 				(name "Option")
-				(value "LNA/Lite+Wide")
+				(value "")
 			)
 			(property
 				(name "Note")
@@ -26713,67 +25306,6 @@
 				(value "output.kicad_sch")
 			)
 			(property
-				(name "dnp")
-			)
-			(variants
-				(variant
-					(name "D1-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D1-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-			)
-			(property
 				(name "ki_keywords")
 				(value "R res resistor")
 			)
@@ -26786,248 +25318,6 @@
 				(tstamps "/8a3504d3-8179-5952-9b02-500b849b361a/")
 			)
 			(tstamps "28d334e6-5105-589c-a1a1-e007d67a1972")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R1003")
-			(value "0R")
-			(footprint "Resistor_SMD:R_0402_1005Metric")
-			(fields
-				(field
-					(name "MPN") "0402WGF0000TCE")
-				(field
-					(name "LCSC") "C17168")
-				(field
-					(name "SpecRef") "A1 0R (SDR)")
-				(field
-					(name "Variants") "HF,VU,D4,D1")
-				(field
-					(name "Option") "no-LNA/Switch")
-				(field
-					(name "Note")
-				)
-				(field
-					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "MPN")
-				(value "0402WGF0000TCE")
-			)
-			(property
-				(name "LCSC")
-				(value "C17168")
-			)
-			(property
-				(name "SpecRef")
-				(value "A1 0R (SDR)")
-			)
-			(property
-				(name "Variants")
-				(value "HF,VU,D4,D1")
-			)
-			(property
-				(name "Option")
-				(value "no-LNA/Switch")
-			)
-			(property
-				(name "Note")
-				(value "")
-			)
-			(property
-				(name "Sheetname")
-				(value "output")
-			)
-			(property
-				(name "Sheetfile")
-				(value "output.kicad_sch")
-			)
-			(variants
-				(variant
-					(name "D1-Lite")
-					(property
-						(name "dnp")
-						(value "1")
-					)
-				)
-				(variant
-					(name "D1-Wide")
-					(property
-						(name "dnp")
-						(value "1")
-					)
-				)
-				(variant
-					(name "D4-Lite")
-					(property
-						(name "dnp")
-						(value "1")
-					)
-				)
-				(variant
-					(name "D4-Wide")
-					(property
-						(name "dnp")
-						(value "1")
-					)
-				)
-				(variant
-					(name "HF-Lite")
-					(property
-						(name "dnp")
-						(value "1")
-					)
-				)
-				(variant
-					(name "HF-Wide")
-					(property
-						(name "dnp")
-						(value "1")
-					)
-				)
-				(variant
-					(name "VU-Lite")
-					(property
-						(name "dnp")
-						(value "1")
-					)
-				)
-				(variant
-					(name "VU-Wide")
-					(property
-						(name "dnp")
-						(value "1")
-					)
-				)
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/output/")
-				(tstamps "/8a3504d3-8179-5952-9b02-500b849b361a/")
-			)
-			(tstamps "33bfdf33-6420-5408-bc82-de3a1a7a017a")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R1004")
-			(value "0R")
-			(footprint "Resistor_SMD:R_0402_1005Metric")
-			(fields
-				(field
-					(name "MPN") "0402WGF0000TCE")
-				(field
-					(name "LCSC") "C17168")
-				(field
-					(name "SpecRef") "A1 0R (Lite)")
-				(field
-					(name "Variants") "none")
-				(field
-					(name "Option") "DNP/bench")
-				(field
-					(name "Note") "prototype alternative to U1001: fit R1004 and remove R1003")
-				(field
-					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "MPN")
-				(value "0402WGF0000TCE")
-			)
-			(property
-				(name "LCSC")
-				(value "C17168")
-			)
-			(property
-				(name "SpecRef")
-				(value "A1 0R (Lite)")
-			)
-			(property
-				(name "Variants")
-				(value "none")
-			)
-			(property
-				(name "Option")
-				(value "DNP/bench")
-			)
-			(property
-				(name "Note")
-				(value "prototype alternative to U1001: fit R1004 and remove R1003")
-			)
-			(property
-				(name "Sheetname")
-				(value "output")
-			)
-			(property
-				(name "Sheetfile")
-				(value "output.kicad_sch")
-			)
-			(property
-				(name "dnp")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/output/")
-				(tstamps "/8a3504d3-8179-5952-9b02-500b849b361a/")
-			)
-			(tstamps "7293c117-2136-5456-97d0-de74c8969ced")
 			(units
 				(unit
 					(name "A")
@@ -27503,12 +25793,12 @@
 		(comp
 			(ref "R1011")
 			(value "100k")
-			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(footprint "rig-iq:R_0402_SharedPad")
 			(fields
 				(field
-					(name "MPN") "generic 100k 0603")
+					(name "MPN") "0402WGF1003TCE")
 				(field
-					(name "LCSC") "C25803")
+					(name "LCSC") "C25741")
 				(field
 					(name "SpecRef")
 				)
@@ -27518,9 +25808,9 @@
 					(name "Option")
 				)
 				(field
-					(name "Note") "static bleed at the SMA")
+					(name "Note") "static bleed at the SMA; on the SMA launch pad")
 				(field
-					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+					(name "Footprint") "rig-iq:R_0402_SharedPad")
 				(field
 					(name "Datasheet")
 				)
@@ -27535,11 +25825,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "generic 100k 0603")
+				(value "0402WGF1003TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "C25803")
+				(value "C25741")
 			)
 			(property
 				(name "SpecRef")
@@ -27555,7 +25845,7 @@
 			)
 			(property
 				(name "Note")
-				(value "static bleed at the SMA")
+				(value "static bleed at the SMA; on the SMA launch pad")
 			)
 			(property
 				(name "Sheetname")
@@ -27790,7 +26080,8 @@
 				(field
 					(name "Variants") "HF,VU,D4,D1")
 				(field
-					(name "Option") "LNA/Lite+Wide")
+					(name "Option")
+				)
 				(field
 					(name "Note")
 				)
@@ -27826,7 +26117,7 @@
 			)
 			(property
 				(name "Option")
-				(value "LNA/Lite+Wide")
+				(value "")
 			)
 			(property
 				(name "Note")
@@ -27839,67 +26130,6 @@
 			(property
 				(name "Sheetfile")
 				(value "output.kicad_sch")
-			)
-			(property
-				(name "dnp")
-			)
-			(variants
-				(variant
-					(name "D1-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D1-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "D4-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "HF-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Lite")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
-				(variant
-					(name "VU-Wide")
-					(property
-						(name "dnp")
-						(value "0")
-					)
-				)
 			)
 			(sheetpath
 				(names "/output/")
@@ -29650,11 +27880,11 @@
 		)
 		(variant
 			(name "D1-Lite")
-			(description "Dual, one-jack (RADIO-HF-link-VU-ANT), LNA + Lite header (AK5552)")
+			(description "Dual, one-jack (RADIO-HF-link-VU-ANT), Lite header (AK5552)")
 		)
 		(variant
 			(name "D1-Wide")
-			(description "Dual, one-jack (RADIO-HF-link-VU-ANT), LNA + Lite header, Lite-Wide (AD7380)")
+			(description "Dual, one-jack (RADIO-HF-link-VU-ANT), Lite header, Lite-Wide (AD7380)")
 		)
 		(variant
 			(name "D4")
@@ -29662,11 +27892,11 @@
 		)
 		(variant
 			(name "D4-Lite")
-			(description "Dual, four RF connectors, LNA + Lite header (AK5552)")
+			(description "Dual, four RF connectors, Lite header (AK5552)")
 		)
 		(variant
 			(name "D4-Wide")
-			(description "Dual, four RF connectors, LNA + Lite header, Lite-Wide (AD7380)")
+			(description "Dual, four RF connectors, Lite header, Lite-Wide (AD7380)")
 		)
 		(variant
 			(name "HF")
@@ -29674,11 +27904,11 @@
 		)
 		(variant
 			(name "HF-Lite")
-			(description "HF strip only, LNA + Lite header (AK5552)")
+			(description "HF strip only, Lite header (AK5552)")
 		)
 		(variant
 			(name "HF-Wide")
-			(description "HF strip only, LNA + Lite header, Lite-Wide (AD7380)")
+			(description "HF strip only, Lite header, Lite-Wide (AD7380)")
 		)
 		(variant
 			(name "VU")
@@ -29686,11 +27916,11 @@
 		)
 		(variant
 			(name "VU-Lite")
-			(description "VHF/UHF strip only, LNA + Lite header (AK5552)")
+			(description "VHF/UHF strip only, Lite header (AK5552)")
 		)
 		(variant
 			(name "VU-Wide")
-			(description "VHF/UHF strip only, LNA + Lite header, Lite-Wide (AD7380)")
+			(description "VHF/UHF strip only, Lite header, Lite-Wide (AD7380)")
 		)
 	)
 	(libparts
@@ -31944,7 +30174,7 @@
 		(net
 			(code "1")
 			(name "+5V")
-			(class "Default")
+			(class "PWR")
 			(node
 				(ref "C101")
 				(pin "1")
@@ -32042,7 +30272,7 @@
 		(net
 			(code "2")
 			(name "+5V_L")
-			(class "Default")
+			(class "PWR")
 			(node
 				(ref "C1101")
 				(pin "1")
@@ -32079,7 +30309,7 @@
 		(net
 			(code "3")
 			(name "+5V_RF")
-			(class "Default")
+			(class "PWR")
 			(node
 				(ref "C109")
 				(pin "1")
@@ -32370,7 +30600,7 @@
 		(net
 			(code "15")
 			(name "/diplexer/FM_N")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C506")
 				(pin "1")
@@ -32386,7 +30616,7 @@
 		(net
 			(code "16")
 			(name "/diplexer/HP_C")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C503")
 				(pin "2")
@@ -32407,7 +30637,7 @@
 		(net
 			(code "17")
 			(name "/diplexer/HP_D")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C504")
 				(pin "2")
@@ -32428,7 +30658,7 @@
 		(net
 			(code "18")
 			(name "/diplexer/LP_A")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C501")
 				(pin "1")
@@ -32450,7 +30680,7 @@
 		(net
 			(code "19")
 			(name "/diplexer/LP_B")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C502")
 				(pin "1")
@@ -32472,7 +30702,7 @@
 		(net
 			(code "20")
 			(name "/hf_strip/RADIO_HF")
-			(class "Default")
+			(class "HV")
 			(node
 				(ref "J302")
 				(pin "1")
@@ -32569,7 +30799,7 @@
 		(net
 			(code "24")
 			(name "/lna/BYP_LINE")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "U901")
 				(pin "3")
@@ -32586,7 +30816,7 @@
 		(net
 			(code "25")
 			(name "/lna/LNA_BIAS")
-			(class "Default")
+			(class "PWR")
 			(node
 				(ref "L901")
 				(pin "1")
@@ -32602,7 +30832,7 @@
 		(net
 			(code "26")
 			(name "/lna/LNA_CHOKE")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "L901")
 				(pin "2")
@@ -32640,7 +30870,7 @@
 		(net
 			(code "28")
 			(name "/lna/LNA_IN")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C902")
 				(pin "2")
@@ -32656,7 +30886,7 @@
 		(net
 			(code "29")
 			(name "/lna/LNA_OUT")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C903")
 				(pin "1")
@@ -32678,7 +30908,7 @@
 		(net
 			(code "30")
 			(name "/lna/LNA_VCC")
-			(class "Default")
+			(class "PWR")
 			(node
 				(ref "C905")
 				(pin "1")
@@ -32721,7 +30951,7 @@
 		(net
 			(code "32")
 			(name "/lna/SWA_LNA")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C902")
 				(pin "1")
@@ -32737,7 +30967,7 @@
 		(net
 			(code "33")
 			(name "/lna/SWB_LNA")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C903")
 				(pin "2")
@@ -33106,7 +31336,7 @@
 		(net
 			(code "52")
 			(name "/mcu/USB_DM_MCU")
-			(class "Default")
+			(class "USB")
 			(node
 				(ref "R206")
 				(pin "2")
@@ -33122,7 +31352,7 @@
 		(net
 			(code "53")
 			(name "/mcu/USB_DP_MCU")
-			(class "Default")
+			(class "USB")
 			(node
 				(ref "R205")
 				(pin "2")
@@ -33138,7 +31368,7 @@
 		(net
 			(code "54")
 			(name "/mcu/VDDA")
-			(class "Default")
+			(class "PWR")
 			(node
 				(ref "C210")
 				(pin "1")
@@ -33164,7 +31394,7 @@
 		(net
 			(code "55")
 			(name "/output/FS_NODE")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C1003")
 				(pin "1")
@@ -33213,16 +31443,11 @@
 		(net
 			(code "56")
 			(name "/output/LITE_RF")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "J1002")
 				(pin "1")
 				(pinfunction "In_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R1004")
-				(pin "2")
 				(pintype "passive")
 			)
 			(node
@@ -33235,7 +31460,7 @@
 		(net
 			(code "57")
 			(name "/output/RLY_COIL")
-			(class "Default")
+			(class "PWR")
 			(node
 				(ref "D1002")
 				(pin "2")
@@ -33294,12 +31519,7 @@
 		(net
 			(code "59")
 			(name "/output/RXOUT_SDR")
-			(class "Default")
-			(node
-				(ref "R1003")
-				(pin "2")
-				(pintype "passive")
-			)
+			(class "RF")
 			(node
 				(ref "R1005")
 				(pin "1")
@@ -33320,7 +31540,7 @@
 		(net
 			(code "60")
 			(name "/output/SDR_OUT")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C1003")
 				(pin "2")
@@ -33551,6 +31771,11 @@
 			(name "/override/PTT_IN")
 			(class "Default")
 			(node
+				(ref "C708")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
 				(ref "J701")
 				(pin "1")
 				(pinfunction "Pin_1_1")
@@ -33717,7 +31942,7 @@
 		(net
 			(code "76")
 			(name "/power/+5V_SW")
-			(class "Default")
+			(class "PWR")
 			(node
 				(ref "C114")
 				(pin "2")
@@ -33806,7 +32031,7 @@
 		(net
 			(code "80")
 			(name "/power/VBUS")
-			(class "Default")
+			(class "PWR")
 			(node
 				(ref "F101")
 				(pin "1")
@@ -33840,7 +32065,7 @@
 		(net
 			(code "81")
 			(name "/power/VBUS_F")
-			(class "Default")
+			(class "PWR")
 			(node
 				(ref "D101")
 				(pin "1")
@@ -33861,7 +32086,7 @@
 		(net
 			(code "82")
 			(name "/rf_switch/ISO50_1")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "R801")
 				(pin "1")
@@ -33877,7 +32102,7 @@
 		(net
 			(code "83")
 			(name "/rf_switch/ISO50_4")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "R802")
 				(pin "1")
@@ -33893,7 +32118,7 @@
 		(net
 			(code "84")
 			(name "/rf_switch/RXANT_IN")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C803")
 				(pin "1")
@@ -33919,7 +32144,7 @@
 		(net
 			(code "85")
 			(name "/rf_switch/RXANT_SW")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C803")
 				(pin "2")
@@ -33969,7 +32194,7 @@
 		(net
 			(code "86")
 			(name "/vu_strip/ANT_VU")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C401")
 				(pin "1")
@@ -34001,7 +32226,7 @@
 		(net
 			(code "87")
 			(name "/vu_strip/COUPON")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "J403")
 				(pin "1")
@@ -34017,8 +32242,23 @@
 		)
 		(net
 			(code "88")
+			(name "/vu_strip/LINK_HF")
+			(class "HV")
+			(node
+				(ref "R306")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R308")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "89")
 			(name "/vu_strip/RADIO_VU")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C404")
 				(pin "1")
@@ -34035,14 +32275,13 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "J402")
+				(ref "R308")
 				(pin "1")
-				(pinfunction "In_1")
 				(pintype "passive")
 			)
 			(node
-				(ref "R306")
-				(pin "2")
+				(ref "R309")
+				(pin "1")
 				(pintype "passive")
 			)
 			(node
@@ -34053,9 +32292,25 @@
 			)
 		)
 		(net
-			(code "89")
+			(code "90")
+			(name "/vu_strip/RADIO_VU_J")
+			(class "RF")
+			(node
+				(ref "J402")
+				(pin "1")
+				(pinfunction "In_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R309")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "91")
 			(name "3V3A")
-			(class "Default")
+			(class "PWR")
 			(node
 				(ref "C107")
 				(pin "1")
@@ -34102,9 +32357,9 @@
 			)
 		)
 		(net
-			(code "90")
+			(code "92")
 			(name "3V3D")
-			(class "Default")
+			(class "PWR")
 			(node
 				(ref "C1001")
 				(pin "1")
@@ -34384,7 +32639,7 @@
 			)
 		)
 		(net
-			(code "91")
+			(code "93")
 			(name "ADC_CLK_M")
 			(class "Default")
 			(node
@@ -34400,7 +32655,7 @@
 			)
 		)
 		(net
-			(code "92")
+			(code "94")
 			(name "ADC_CLK_S2")
 			(class "Default")
 			(node
@@ -34416,7 +32671,7 @@
 			)
 		)
 		(net
-			(code "93")
+			(code "95")
 			(name "ADC_CLK_S3")
 			(class "Default")
 			(node
@@ -34432,7 +32687,7 @@
 			)
 		)
 		(net
-			(code "94")
+			(code "96")
 			(name "ADC_CS")
 			(class "Default")
 			(node
@@ -34449,7 +32704,7 @@
 			)
 		)
 		(net
-			(code "95")
+			(code "97")
 			(name "ADC_D0_A")
 			(class "Default")
 			(node
@@ -34465,7 +32720,7 @@
 			)
 		)
 		(net
-			(code "96")
+			(code "98")
 			(name "ADC_D0_W")
 			(class "Default")
 			(node
@@ -34481,7 +32736,7 @@
 			)
 		)
 		(net
-			(code "97")
+			(code "99")
 			(name "ADC_D1")
 			(class "Default")
 			(node
@@ -34498,7 +32753,7 @@
 			)
 		)
 		(net
-			(code "98")
+			(code "100")
 			(name "ADC_PDN")
 			(class "Default")
 			(node
@@ -34515,17 +32770,16 @@
 			)
 		)
 		(net
-			(code "99")
+			(code "101")
 			(name "ANT_HF")
-			(class "Default")
+			(class "HV")
 			(node
-				(ref "J301")
+				(ref "R306")
 				(pin "1")
-				(pinfunction "In_1")
 				(pintype "passive")
 			)
 			(node
-				(ref "R306")
+				(ref "R307")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -34537,7 +32791,23 @@
 			)
 		)
 		(net
-			(code "100")
+			(code "102")
+			(name "ANT_HF_J")
+			(class "HV")
+			(node
+				(ref "J301")
+				(pin "1")
+				(pinfunction "In_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R307")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "103")
 			(name "BYP_SEL")
 			(class "Default")
 			(node
@@ -34553,7 +32823,7 @@
 			)
 		)
 		(net
-			(code "101")
+			(code "104")
 			(name "CAL_EN")
 			(class "Default")
 			(node
@@ -34570,7 +32840,7 @@
 			)
 		)
 		(net
-			(code "102")
+			(code "105")
 			(name "CMP_HF_MON")
 			(class "Default")
 			(node
@@ -34586,7 +32856,7 @@
 			)
 		)
 		(net
-			(code "103")
+			(code "106")
 			(name "CMP_N_MCU")
 			(class "Default")
 			(node
@@ -34602,7 +32872,7 @@
 			)
 		)
 		(net
-			(code "104")
+			(code "107")
 			(name "CMP_VU_MON")
 			(class "Default")
 			(node
@@ -34618,7 +32888,7 @@
 			)
 		)
 		(net
-			(code "105")
+			(code "108")
 			(name "CTL1")
 			(class "Default")
 			(node
@@ -34645,7 +32915,7 @@
 			)
 		)
 		(net
-			(code "106")
+			(code "109")
 			(name "CTL1_MCU")
 			(class "Default")
 			(node
@@ -34661,7 +32931,7 @@
 			)
 		)
 		(net
-			(code "107")
+			(code "110")
 			(name "CTL2")
 			(class "Default")
 			(node
@@ -34688,7 +32958,7 @@
 			)
 		)
 		(net
-			(code "108")
+			(code "111")
 			(name "CTL2_MCU")
 			(class "Default")
 			(node
@@ -34704,7 +32974,7 @@
 			)
 		)
 		(net
-			(code "109")
+			(code "112")
 			(name "FWD_HF")
 			(class "Default")
 			(node
@@ -34740,7 +33010,7 @@
 			)
 		)
 		(net
-			(code "110")
+			(code "113")
 			(name "FWD_HF_ADC")
 			(class "Default")
 			(node
@@ -34761,9 +33031,9 @@
 			)
 		)
 		(net
-			(code "111")
+			(code "114")
 			(name "FWD_VU")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C404")
 				(pin "2")
@@ -34797,7 +33067,7 @@
 			)
 		)
 		(net
-			(code "112")
+			(code "115")
 			(name "FWD_VU_ADC")
 			(class "Default")
 			(node
@@ -34818,7 +33088,7 @@
 			)
 		)
 		(net
-			(code "113")
+			(code "116")
 			(name "GND")
 			(class "Default")
 			(node
@@ -35043,6 +33313,11 @@
 			)
 			(node
 				(ref "C707")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C708")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -35891,7 +34166,7 @@
 			)
 		)
 		(net
-			(code "114")
+			(code "117")
 			(name "I2C_SCL")
 			(class "Default")
 			(node
@@ -35913,7 +34188,7 @@
 			)
 		)
 		(net
-			(code "115")
+			(code "118")
 			(name "I2C_SDA")
 			(class "Default")
 			(node
@@ -35935,7 +34210,7 @@
 			)
 		)
 		(net
-			(code "116")
+			(code "119")
 			(name "LITE_ID")
 			(class "Default")
 			(node
@@ -35957,7 +34232,7 @@
 			)
 		)
 		(net
-			(code "117")
+			(code "120")
 			(name "LNA_EN")
 			(class "Default")
 			(node
@@ -35978,7 +34253,7 @@
 			)
 		)
 		(net
-			(code "118")
+			(code "121")
 			(name "LO_DIRECT")
 			(class "Default")
 			(node
@@ -35995,7 +34270,7 @@
 			)
 		)
 		(net
-			(code "119")
+			(code "122")
 			(name "LPF_S0")
 			(class "Default")
 			(node
@@ -36012,7 +34287,7 @@
 			)
 		)
 		(net
-			(code "120")
+			(code "123")
 			(name "LPF_S1")
 			(class "Default")
 			(node
@@ -36029,7 +34304,7 @@
 			)
 		)
 		(net
-			(code "121")
+			(code "124")
 			(name "LPF_S2")
 			(class "Default")
 			(node
@@ -36045,7 +34320,7 @@
 			)
 		)
 		(net
-			(code "122")
+			(code "125")
 			(name "OUT_HF")
 			(class "Default")
 			(node
@@ -36094,7 +34369,7 @@
 			)
 		)
 		(net
-			(code "123")
+			(code "126")
 			(name "OUT_VU")
 			(class "Default")
 			(node
@@ -36143,7 +34418,7 @@
 			)
 		)
 		(net
-			(code "124")
+			(code "127")
 			(name "PTT_RAW")
 			(class "Default")
 			(node
@@ -36159,7 +34434,7 @@
 			)
 		)
 		(net
-			(code "125")
+			(code "128")
 			(name "REV_HF_ADC")
 			(class "Default")
 			(node
@@ -36180,9 +34455,9 @@
 			)
 		)
 		(net
-			(code "126")
+			(code "129")
 			(name "RF3_IN")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C505")
 				(pin "2")
@@ -36248,7 +34523,7 @@
 			)
 		)
 		(net
-			(code "127")
+			(code "130")
 			(name "RLY_CLOSE")
 			(class "Default")
 			(node
@@ -36264,24 +34539,9 @@
 			)
 		)
 		(net
-			(code "128")
+			(code "131")
 			(name "RXOUT")
-			(class "Default")
-			(node
-				(ref "R1003")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R1004")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R901")
-				(pin "2")
-				(pintype "passive")
-			)
+			(class "RF")
 			(node
 				(ref "TP1001")
 				(pin "1")
@@ -36302,14 +34562,9 @@
 			)
 		)
 		(net
-			(code "129")
+			(code "132")
 			(name "RXOUT_RAW")
-			(class "Default")
-			(node
-				(ref "R901")
-				(pin "1")
-				(pintype "passive")
-			)
+			(class "RF")
 			(node
 				(ref "U801")
 				(pin "13")
@@ -36324,7 +34579,7 @@
 			)
 		)
 		(net
-			(code "130")
+			(code "133")
 			(name "SEL_LITE")
 			(class "Default")
 			(node
@@ -36340,9 +34595,9 @@
 			)
 		)
 		(net
-			(code "131")
+			(code "134")
 			(name "TAP_HF")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "L501")
 				(pin "1")
@@ -36378,9 +34633,9 @@
 			)
 		)
 		(net
-			(code "132")
+			(code "135")
 			(name "TAP_VU")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C401")
 				(pin "2")
@@ -36414,9 +34669,9 @@
 			)
 		)
 		(net
-			(code "133")
+			(code "136")
 			(name "USB_DM")
-			(class "Default")
+			(class "USB")
 			(node
 				(ref "D102")
 				(pin "3")
@@ -36448,9 +34703,9 @@
 			)
 		)
 		(net
-			(code "134")
+			(code "137")
 			(name "USB_DP")
-			(class "Default")
+			(class "USB")
 			(node
 				(ref "D102")
 				(pin "1")
@@ -36482,7 +34737,7 @@
 			)
 		)
 		(net
-			(code "135")
+			(code "138")
 			(name "unconnected-(J101-SBU1-PadA8)")
 			(class "Default")
 			(node
@@ -36493,7 +34748,7 @@
 			)
 		)
 		(net
-			(code "136")
+			(code "139")
 			(name "unconnected-(J101-SBU2-PadB8)")
 			(class "Default")
 			(node
@@ -36504,7 +34759,7 @@
 			)
 		)
 		(net
-			(code "137")
+			(code "140")
 			(name "unconnected-(K1001-Pad4)")
 			(class "Default")
 			(node
@@ -36514,7 +34769,7 @@
 			)
 		)
 		(net
-			(code "138")
+			(code "141")
 			(name "unconnected-(K1001-Pad5)")
 			(class "Default")
 			(node
@@ -36524,7 +34779,7 @@
 			)
 		)
 		(net
-			(code "139")
+			(code "142")
 			(name "unconnected-(U101-NC-Pad4)")
 			(class "Default")
 			(node
@@ -36535,7 +34790,7 @@
 			)
 		)
 		(net
-			(code "140")
+			(code "143")
 			(name "unconnected-(U102-NC-Pad4)")
 			(class "Default")
 			(node
@@ -36546,7 +34801,7 @@
 			)
 		)
 		(net
-			(code "141")
+			(code "144")
 			(name "unconnected-(U201-PA11-Pad44)")
 			(class "Default")
 			(node
@@ -36557,7 +34812,7 @@
 			)
 		)
 		(net
-			(code "142")
+			(code "145")
 			(name "unconnected-(U201-PA12-Pad45)")
 			(class "Default")
 			(node
@@ -36568,7 +34823,7 @@
 			)
 		)
 		(net
-			(code "143")
+			(code "146")
 			(name "unconnected-(U201-PB4-Pad56)")
 			(class "Default")
 			(node
@@ -36579,7 +34834,7 @@
 			)
 		)
 		(net
-			(code "144")
+			(code "147")
 			(name "unconnected-(U201-PB9-Pad62)")
 			(class "Default")
 			(node
@@ -36590,7 +34845,7 @@
 			)
 		)
 		(net
-			(code "145")
+			(code "148")
 			(name "unconnected-(U201-PC13-Pad2)")
 			(class "Default")
 			(node
@@ -36601,7 +34856,7 @@
 			)
 		)
 		(net
-			(code "146")
+			(code "149")
 			(name "unconnected-(U201-PC14-Pad3)")
 			(class "Default")
 			(node
@@ -36612,7 +34867,7 @@
 			)
 		)
 		(net
-			(code "147")
+			(code "150")
 			(name "unconnected-(U201-PC15-Pad4)")
 			(class "Default")
 			(node

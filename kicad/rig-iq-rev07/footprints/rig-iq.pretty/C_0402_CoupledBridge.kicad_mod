@@ -1,0 +1,13 @@
+(footprint "C_0402_CoupledBridge"
+	(version 20241229)
+	(generator "gen_rev07_sch")
+	(layer "F.Cu")
+	(descr "0402 C0G across the coupled lines (centre pitch 0.687 mm), pads no wider than the line")
+	(property "Reference" "REF**" (at 0 -4 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
+	(property "Value" "C_0402_CoupledBridge" (at 0 4 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
+	(attr smd)
+	(pad "1" smd rect (at 0.0000 0.3435) (size 0.5000 0.3370) (layers "F.Cu" "F.Mask" "F.Paste"))
+	(pad "2" smd rect (at 0.0000 -0.3435) (size 0.5000 0.3370) (layers "F.Cu" "F.Mask" "F.Paste"))
+	(fp_rect (start -0.25 -0.5) (end 0.25 0.5) (stroke (width 0.05) (type solid)) (fill no) (layer "F.Fab"))
+	(fp_rect (start -0.33 -0.75) (end 0.33 0.75) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))
+)

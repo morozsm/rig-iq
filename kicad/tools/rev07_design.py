@@ -14,17 +14,17 @@ DUAL = ('D4', 'D1')
 # (no variant selected) equals D4.
 RF_TEXT = {'HF': 'HF strip only', 'VU': 'VHF/UHF strip only', 'D4': 'Dual, four RF connectors',
            'D1': 'Dual, one-jack (RADIO-HF-link-VU-ANT)'}
-TIER_TEXT = {'switch': ('', 'Switch tier'), 'lite': ('-Lite', 'LNA + Lite header (AK5552)'),
-             'wide': ('-Wide', 'LNA + Lite header, Lite-Wide (AD7380)')}
+TIER_TEXT = {'switch': ('', 'Switch tier'), 'lite': ('-Lite', 'Lite header (AK5552)'),
+             'wide': ('-Wide', 'Lite header, Lite-Wide (AD7380)')}
 VARIANTS = {
     rf + suffix: (rf, tier, '%s, %s' % (RF_TEXT[rf], text) + (' (= base)' if rf + suffix == 'D4' else ''))
     for tier, (suffix, text) in TIER_TEXT.items() for rf in RF_ALL
 }
 BASE_VARIANT = 'D4'
 
-# tier tags:  all    - fitted in every tier
-#             switch - fitted only without the Lite/LNA option
-#             lite   - LNA / Lite option (Lite and Lite-Wide)
+# tier tags:  all    - fitted in every tier (since layout fix round 1 this includes the LNA and its bypass)
+#             switch - fitted only without the Lite option (unused at present)
+#             lite   - Lite option (Lite and Lite-Wide)
 #             ak     - Lite (AK5552) only
 #             wide   - Lite-Wide (AD7380) only
 #             ptt    - optional PTT/SEND input (never in a stock variant)
@@ -131,6 +131,13 @@ def SMA(ref, value, net, **kw):
                 mpn='BWSMA-KE-P001', lcsc='C496550', **kw)
 
 
+def LINK(ref, a, b, **kw):
+    """0 ohm selector on a 100 W line. Pad 1 is the common pad: two selectors share it (never both fitted)."""
+    return Part(ref, 'Device:R', '0R', 'rig-iq:R_1206_Selector', {'1': a, '2': b},
+                mpn='HoLLR1206-1W-0R-1% (Milliohm metal alloy, 1 W)', lcsc='C2988666',
+                note='carries full TX current; pad 1 shared with the other selector: fit only one of the two', **kw)
+
+
 CONSIGN = 'CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)'
 
 
@@ -207,19 +214,19 @@ power = Sheet('power', 'Power and USB', [
         C('C107', '2.2uF 10V', '3V3A', size='0603', spec='C_OUT_A'),
         C('C108', '100nF', '3V3A'),
     ]),
-    ('Soft-start switch for the Lite / LNA 5 V branches (USB inrush)', [
+    ('Soft-start switch for the LNA / Lite 5 V branches (USB inrush)', [
         Part('Q101', 'Transistor_FET:AO3401A', 'AO3401A', FP_SOT23,
-             {'1': 'SS_G', '2': '+5V', '3': '+5V_SW'}, mpn='AO3401A', lcsc='C15127', tier='lite'),
-        R('R103', '100k', 'SS_G', 'GND', tier='lite'),
-        R('R104', '1M', '+5V', 'SS_G', tier='lite'),
-        C('C113', '100nF', '+5V', 'SS_G', tier='lite', note='gate-source: keeps Q101 off at plug-in'),
-        C('C114', '10nF', 'SS_G', '+5V_SW', tier='lite', note='gate-drain: sets the output slew rate'),
+             {'1': 'SS_G', '2': '+5V', '3': '+5V_SW'}, mpn='AO3401A', lcsc='C15127'),
+        R('R103', '100k', 'SS_G', 'GND'),
+        R('R104', '1M', '+5V', 'SS_G'),
+        C('C113', '100nF', '+5V', 'SS_G', note='gate-source: keeps Q101 off at plug-in'),
+        C('C114', '10nF', 'SS_G', '+5V_SW', note='gate-drain: sets the output slew rate'),
     ]),
     ('Filtered 5 V branches', [
         Part('FB102', 'Device:FerriteBead', '600R@100MHz', FP_L0603, {'1': '+5V_SW', '2': '+5V_RF'},
-             mpn='BLM18KG601SN1D', lcsc='C85833', spec='FB2 (RF)', tier='lite'),
-        C('C109', '10uF 10V', '+5V_RF', size='0805', spec='C_5V', tier='lite'),
-        C('C110', '100nF', '+5V_RF', spec='C_5V', tier='lite'),
+             mpn='BLM18KG601SN1D', lcsc='C85833', spec='FB2 (RF)'),
+        C('C109', '10uF 10V', '+5V_RF', size='0805', spec='C_5V'),
+        C('C110', '100nF', '+5V_RF', spec='C_5V'),
         Part('FB103', 'Device:FerriteBead', '600R@100MHz', FP_L0603, {'1': '+5V_SW', '2': '+5V_L'},
              mpn='BLM18KG601SN1D', lcsc='C85833', spec='FB2 (Lite)', tier='lite'),
         C('C111', '10uF 10V', '+5V_L', size='0805', spec='C_5V', tier='lite'),
@@ -265,7 +272,7 @@ mcu = Sheet('mcu', 'MCU CH32V305RBT6', [
     ]),
     ('Clock, reset, boot, SWD', [
         Part('Y201', 'Device:Crystal_GND24', '8MHz 12pF 20ppm', 'Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm',
-             {'1': 'OSC_IN', '3': 'OSC_OUT', '2': 'GND', '4': 'GND'}, mpn='TBD (3225, CL 12 pF)', spec='Y1'),
+             {'1': 'OSC_IN', '3': 'OSC_OUT', '2': 'GND', '4': 'GND'}, mpn='X32258MOB4SI (YXC, CL 12 pF, ESR 180 ohm)', lcsc='C2682775', spec='Y1'),
         C('C201', '15pF C0G', 'OSC_IN', spec='C_Y1'),
         C('C202', '15pF C0G', 'OSC_OUT', spec='C_Y2'),
         R('R202', '10k', '3V3D', 'NRST', spec='R_NRST'),
@@ -306,16 +313,16 @@ mcu = Sheet('mcu', 'MCU CH32V305RBT6', [
 # ---------------------------------------------------------------- 3 HF strip
 hf = Sheet('hf_strip', 'HF strip (tandem match, rev 0.6)', [
     ('Through line ANT_HF - RADIO_HF (never switched)', [
-        SMA('J301', 'ANT_HF', 'ANT_HF', rf=('HF', 'D4'), spec='J_ANT_HF'),
+        SMA('J301', 'ANT_HF', 'ANT_HF_J', rf=('HF', 'D4'), spec='J_ANT_HF'),
         SMA('J302', 'RADIO_HF', 'RADIO_HF', rf=HF, spec='J_RADIO_HF', note='D1: this is "RADIO"'),
         Part('T301', 'rig-iq:Toroid_1T_NT', 'FT50-43 1:10 (I)', 'rig-iq:Toroid_FT50_Standing_1T_NT',
              {'1': 'RADIO_HF', '2': 'ANT_HF', '3': 'GND', '4': 'TAP_HF', '5': 'GND'},
              mpn='FT50-43, N=10 (hand wound)', lcsc='n/a', spec='T1', rf=HF,
              note='single core as rev 0.6; see docs/winding-guide-ru.md'),
-        Part('T302', 'rig-iq:Toroid_1T_NT', 'FT50-43x2 1:10 (V)', 'rig-iq:Toroid_FT50_Standing_1T_NT',
+        Part('T302', 'rig-iq:Toroid_1T_NT', 'FT50-43x2 1:10 (V)', 'rig-iq:Toroid_FT50x2_Standing_1T_NT',
              {'1': 'TAP_HF', '2': 'FWD_HF', '3': 'RADIO_HF', '4': 'GND', '5': 'GND'},
              mpn='FT50-43 x2 stacked, N=10 (hand wound)', lcsc='n/a', spec='T2', rf=HF,
-             note='two stacked cores (thermal finding). LAYOUT: footprint is for one core, widen it'),
+             note='two stacked cores (thermal finding)'),
     ]),
     ('FWD port 50 ohm termination (4 x 200 ohm) and TAP bleed', [
         R('R%d' % n, '200R 1W', 'FWD_HF', 'GND', size='2512', lcsc='C25474', mpn='25121WJ0201T4E', rf=HF)
@@ -328,14 +335,18 @@ hf = Sheet('hf_strip', 'HF strip (tandem match, rev 0.6)', [
 
 # ---------------------------------------------------------------- 4 VU strip
 vu = Sheet('vu_strip', 'VHF/UHF strip (coupled microstrip)', [
-    ('Coupler: w 0.337 mm, gap 0.40 mm, 50 mm (copper on every board)', [
+    ('Coupler: w 0.337 mm, gap 0.35 mm, 41.2 mm (copper on every board)', [
         SMA('J401', 'ANT_VU', 'ANT_VU', rf=VU, spec='J_ANT_VU', note='D1: this is "ANT"'),
-        Part('TL401', 'rig-iq07:CoupledLine', 'VU coupler 50mm', 'rig-iq:CoupledLine_VU_50mm_w0.337_g0.40',
+        Part('TL401', 'rig-iq07:CoupledLine', 'VU coupler 41mm', 'rig-iq:CoupledLine_VU_41mm_w0.337_g0.35',
              {'1': 'ANT_VU', '2': 'RADIO_VU', '3': 'TAP_VU', '4': 'FWD_VU'},
              mpn='PCB copper', lcsc='n/a', spec='coupler', bom=False),
-        SMA('J402', 'RADIO_VU', 'RADIO_VU', rf=('VU', 'D4'), spec='J_RADIO_VU'),
-        R('R306', '0R', 'ANT_HF', 'RADIO_VU', size='1206', rf=('D1',), spec='R_LINK',
-          mpn='TBD (0R 1206 jumper, >=2 A)', note='carries full TX current in D1'),
+        SMA('J402', 'RADIO_VU', 'RADIO_VU_J', rf=('VU', 'D4'), spec='J_RADIO_VU'),
+    ]),
+    ('Link selectors: fit R307 + R309 (own jacks) OR R306 + R308 (D1 link), never both at one end', [
+        LINK('R307', 'ANT_HF', 'ANT_HF_J', rf=('HF', 'D4'), spec='R_SEL_ANT_HF'),
+        LINK('R306', 'ANT_HF', 'LINK_HF', rf=('D1',), spec='R_LINK_A'),
+        LINK('R308', 'RADIO_VU', 'LINK_HF', rf=('D1',), spec='R_LINK_B'),
+        LINK('R309', 'RADIO_VU', 'RADIO_VU_J', rf=('VU', 'D4'), spec='R_SEL_RADIO_VU'),
     ]),
     ('Bridge capacitors, ANT end (fit one, default 0.2 pF)', [
         C('C401', '0.1pF 200V', 'ANT_VU', 'TAP_VU', spec='C_BR1A', mpn='TBD (Murata GJM1555C2E series)', tier='never'),
@@ -508,6 +519,7 @@ ovr = Sheet('override', 'TX detect and override', [
     ('PTT / SEND input (optional; R715 pull-up is ALWAYS fitted)', [
         Part('J701', 'Connector_Generic:Conn_01x02', 'PTT', 'Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical',
              {'1': 'PTT_IN', '2': 'GND'}, spec='J_PTT', tier='ptt', mpn='generic 1x2 2.54'),
+        C('C708', '100pF C0G', 'PTT_IN', tier='ptt', note='RF bypass at J701'),
         R('R716', '1k', 'PTT_IN', 'PTT_N', size='0603', tier='ptt', note='PTT_N 0.73 V max at SEND = 0.7 V'),
         R('R715', '100k', '3V3D', 'PTT_N', spec='R_PU_PTT', note='AND input must not float'),
         Part('D703', 'Diode:BAT54S', 'BAT54S', FP_SOT23, {'1': 'GND', '2': '3V3D', '3': 'PTT_N'},
@@ -536,7 +548,7 @@ sw = Sheet('rf_switch', 'PE42540 SP4T, RF3 clamp, RX ANT', [
     ]),
     ('RX ANT (DC blocked by C803; R803 is the DNP alternative)', [
         SMA('J801', 'RXANT', 'RXANT_IN', spec='J_RXANT'),
-        R('R804', '100k', 'RXANT_IN', 'GND', size='0603', note='static bleed, antenna side'),
+        R('R804', '100k', 'RXANT_IN', 'GND', note='static bleed, antenna side; on the SMA launch pad'),
         C('C803', '100nF C0G 50V', 'RXANT_IN', 'RXANT_SW', size='0603', spec='C_DB2', lcsc='TBD',
           mpn='TBD (100nF C0G 50V; 0603 availability not confirmed)'),
         R('R803', '0R', 'RXANT_IN', 'RXANT_SW', spec='R_RXA', tier='never', note='fit INSTEAD of C803'),
@@ -546,50 +558,44 @@ sw = Sheet('rf_switch', 'PE42540 SP4T, RF3 clamp, RX ANT', [
 
 # ---------------------------------------------------------------- 9 LNA
 lna = Sheet('lna', 'LNA with bypass (option, plan L8)', [
-    ('Switch product: straight link (DNP when the LNA is fitted)', [
-        R('R901', '0R', 'RXOUT_RAW', 'RXOUT', tier='switch', spec='R_NOLNA'),
-    ]),
     ('RF path: BYP_SEL low = bypass (RF2), high = LNA (RF1)', [
-        PE4239('U901', 'RXOUT_RAW', 'SWA_LNA', 'BYP_LINE', 'SW_CTL', tier='lite', spec='SW_A'),
-        C('C901', '100nF', '3V3D', tier='lite'),
-        C('C902', '1nF C0G', 'SWA_LNA', 'LNA_IN', tier='lite', spec='C_LNA_IN'),
+        PE4239('U901', 'RXOUT_RAW', 'SWA_LNA', 'BYP_LINE', 'SW_CTL', spec='SW_A'),
+        C('C901', '100nF', '3V3D'),
+        C('C902', '1nF C0G', 'SWA_LNA', 'LNA_IN', spec='C_LNA_IN'),
         Part('U903', 'rig-iq07:ERA-3SM', 'ERA-3SM+', 'rig-iq:MiniCircuits_WW107',
              {'1': 'LNA_IN', '3': 'LNA_OUT', '2': 'GND', '4': 'GND'}, mpn='ERA-3SM+', lcsc='C879835',
-             spec='U_LNA', tier='lite', note='Micro-X WW107, not SOT-89'),
-        C('C903', '1nF C0G', 'LNA_OUT', 'SWB_LNA', tier='lite', spec='C_LNA_OUT'),
-        PE4239('U902', 'RXOUT', 'SWB_LNA', 'BYP_LINE', 'SW_CTL', tier='lite', spec='SW_B'),
-        C('C904', '100nF', '3V3D', tier='lite'),
+             spec='U_LNA', note='Micro-X WW107, not SOT-89'),
+        C('C903', '1nF C0G', 'LNA_OUT', 'SWB_LNA', spec='C_LNA_OUT'),
+        PE4239('U902', 'RXOUT', 'SWB_LNA', 'BYP_LINE', 'SW_CTL', spec='SW_B'),
+        C('C904', '100nF', '3V3D'),
     ]),
     ('Bias: 5 V, 47 ohm, high-side switch', [
         Part('Q901', 'Transistor_FET:AO3401A', 'AO3401A', FP_SOT23,
-             {'1': 'QLNA_G', '2': '+5V_RF', '3': 'LNA_VCC'}, mpn='AO3401A', lcsc='C15127', spec='Q_LNA', tier='lite'),
-        R('R902', '100k', '+5V_RF', 'QLNA_G', tier='lite'),
+             {'1': 'QLNA_G', '2': '+5V_RF', '3': 'LNA_VCC'}, mpn='AO3401A', lcsc='C15127', spec='Q_LNA'),
+        R('R902', '100k', '+5V_RF', 'QLNA_G'),
         Part('Q902', 'Transistor_FET:2N7002', '2N7002', FP_SOT23,
-             {'1': 'LNA_EN_G', '2': 'GND', '3': 'QLNA_G'}, mpn='2N7002', lcsc='C8545', tier='lite'),
-        R('R903', '1k', 'LNA_EN', 'LNA_EN_G', tier='lite'),
-        R('R904', '100k', 'LNA_EN_G', 'GND', tier='lite'),
-        R('R905', '47R 0.25W', 'LNA_VCC', 'LNA_BIAS', size='0805', tier='lite', spec='R_LNA'),
-        C('C905', '100nF', 'LNA_VCC', tier='lite'),
-        L('L901', '1uH', 'LNA_BIAS', 'LNA_CHOKE', tier='lite', spec='L_LNA'),
-        L('L902', '100nH', 'LNA_CHOKE', 'LNA_OUT', tier='lite', spec='L_LNA'),
+             {'1': 'LNA_EN_G', '2': 'GND', '3': 'QLNA_G'}, mpn='2N7002', lcsc='C8545'),
+        R('R903', '1k', 'LNA_EN', 'LNA_EN_G'),
+        R('R904', '100k', 'LNA_EN_G', 'GND'),
+        R('R905', '47R 0.25W', 'LNA_VCC', 'LNA_BIAS', size='0805', spec='R_LNA'),
+        C('C905', '100nF', 'LNA_VCC'),
+        L('L901', '1uH', 'LNA_BIAS', 'LNA_CHOKE', spec='L_LNA'),
+        L('L902', '100nH', 'LNA_CHOKE', 'LNA_OUT', spec='L_LNA'),
     ]),
     ('Switch control (blank MCU = bypass)', [
-        R('R906', '1k', 'BYP_SEL', 'SW_CTL', tier='lite'),
-        R('R907', '100k', 'SW_CTL', 'GND', tier='lite'),
-        C('C906', '100pF C0G', 'SW_CTL', tier='lite'),
+        R('R906', '1k', 'BYP_SEL', 'SW_CTL'),
+        R('R907', '100k', 'SW_CTL', 'GND'),
+        C('C906', '100pF C0G', 'SW_CTL'),
     ]),
 ])
 
 # ---------------------------------------------------------------- 10 output
 out = Sheet('output', 'SDR select, fail-safe', [
-    ('Select: SPDT option, or 0 ohm for the prototype / Switch product', [
-        PE4239('U1001', 'RXOUT', 'LITE_RF', 'RXOUT_SDR', 'SEL_CTL', tier='lite', spec='A1 SPDT'),
-        C('C1001', '100nF', '3V3D', tier='lite'),
-        R('R1001', '1k', 'SEL_LITE', 'SEL_CTL', tier='lite'),
-        R('R1002', '100k', 'SEL_CTL', 'GND', tier='lite', note='blank MCU = SDR port'),
-        R('R1003', '0R', 'RXOUT', 'RXOUT_SDR', tier='switch', spec='A1 0R (SDR)'),
-        R('R1004', '0R', 'RXOUT', 'LITE_RF', tier='never', spec='A1 0R (Lite)',
-          note='prototype alternative to U1001: fit R1004 and remove R1003'),
+    ('Select: SPDT (blank MCU = SDR port; RF1 goes to the U.FL, fitted on Lite only)', [
+        PE4239('U1001', 'RXOUT', 'LITE_RF', 'RXOUT_SDR', 'SEL_CTL', spec='A1 SPDT'),
+        C('C1001', '100nF', '3V3D'),
+        R('R1001', '1k', 'SEL_LITE', 'SEL_CTL'),
+        R('R1002', '100k', 'SEL_CTL', 'GND', note='blank MCU = SDR port'),
         TP('TP1001', 'RXOUT', spec='TP11'),
         Part('J1002', 'Connector:Conn_Coaxial', 'LITE_RF U.FL', 'Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical',
              {'1': 'LITE_RF', '2': 'GND'}, mpn='U.FL-R-SMT-1(80)', lcsc='C88374', spec='J_LITE_RF', tier='lite'),
@@ -599,12 +605,12 @@ out = Sheet('output', 'SDR select, fail-safe', [
         R('R1006', '0R', 'RXOUT_SDR', 'FS_NODE', spec='R_FS'),
         Part('K1001', 'Relay:G6K-2', 'G6K-2F-Y DC5', 'Relay_SMD:Relay_DPDT_Omron_G6K-2F-Y',
              {'1': '+5V', '8': 'RLY_COIL', '3': 'FS_NODE', '6': 'FS_NODE', '2': 'GND', '7': 'GND',
-              '4': None, '5': None}, mpn='G6K-2F-Y DC5', spec='K1'),
+              '4': None, '5': None}, mpn='G6K-2F-Y-TR DC5', lcsc='C47190', spec='K1'),
     ] + BAT15x4(('D1001', 'D1003', 'D1004', 'D1005'), 'FS_NODE', spec='D_FS1+2') + [
         C('C1003', '100nF C0G 50V', 'FS_NODE', 'SDR_OUT', size='0603', spec='R_FS2', lcsc='TBD',
           mpn='TBD (100nF C0G 50V; 0603 availability not confirmed)',
           note='DC block against an SDR bias-T (R1007 position of the first draft)'),
-        R('R1011', '100k', 'SDR_OUT', 'GND', size='0603', note='static bleed at the SMA'),
+        R('R1011', '100k', 'SDR_OUT', 'GND', note='static bleed at the SMA; on the SMA launch pad'),
         SMA('J1001', 'SDR', 'SDR_OUT', spec='J_SDR'),
     ]),
     ('Relay drive: opens the shunt about 0.15 s after power-up', [
@@ -654,6 +660,19 @@ lite = Sheet('lite_header', 'Lite daughterboard header', [
     ]),
 ])
 
+for _p in (p for _, parts in vu.groups for p in parts):
+    if _p.ref in ('C401', 'C402', 'C403', 'C404', 'C405', 'C406'):
+        # sites that are never fitted get no paste aperture (copper and mask only)
+        _p.fp = 'rig-iq:C_0402_CoupledBridge' + ('_NoPaste' if _p.tier == 'never' else '')
+
+for _s in (dpx, sw):
+    for _p in (p for _, parts in _s.groups for p in parts):
+        if _p.ref in ('R501', 'R502', 'R803', 'R804'):
+            _p.fp = 'rig-iq:R_0402_SharedPad'
+for _p in (p for _, parts in out.groups for p in parts):
+    if _p.ref == 'R1011':
+        _p.fp = 'rig-iq:R_0402_SharedPad'
+
 SHEETS = [power, mcu, hf, vu, dpx, det, ovr, sw, lna, out, lite]
 
 ROOT_NOTES = [
@@ -661,5 +680,5 @@ ROOT_NOTES = [
     'Assembly variants (KiCad variants): HF, VU, D4 (= base), D1, each also -Lite and -Wide. Fields "Variants"/"Option".',
     'RF chain: strips -> diplexer -> RF3 -> PE42540 RFC -> LNA/bypass -> SDR/Lite select -> fail-safe -> J_SDR',
     'TX protection is hardware only: detectors -> comparators -> AND -> hold-off -> 74LVC2G08 forces CTL1/CTL2 low.',
-    'Report: kicad/rig-iq-rev07/SCHEMATIC-REPORT.md. No PCB layout in this revision.',
+    'Report: kicad/rig-iq-rev07/SCHEMATIC-REPORT.md. Layout: kicad/rig-iq-rev07/LAYOUT-REPORT.md.',
 ]

@@ -43,6 +43,22 @@ RF is not on this header: `LITE_RF` goes by U.FL (main `J1002`, daughterboard `J
 - `+5V_L` and the header are fitted only in the Lite assembly (main-board variant `D4-Lite`).
 - `3V3A` and `3V3D` come from 300 mA LDOs on the main board.
 
+## Positions from the main-board layout (rev 0.7 draft, layout fix round 1)
+
+J1101 moved next to the MCU: it is now near the **left** edge of the daughterboard, not near the middle.
+The daughterboard outline on the main board did not move.
+
+Seen from the top, relative to J1101 pin 1 (x right, y down, mm). Main-board coordinates: `LAYOUT-REPORT.md`.
+
+| Item | x | y |
+|---|---|---|
+| Pin 2 | -2.54 | 0 |
+| Pin 23 | 0 | 27.94 |
+| H1101 | -6.4 | -23.0 |
+| H1102 | 45.6 | -23.0 |
+| H1103 | 45.6 | 18.5 |
+| Daughterboard outline | -9.9 to 49.1 | -25.7 to 29.0 |
+
 ## LPF bank select with six branches
 
 Two select lines (`LPF_S0`, `LPF_S1`) address only four of the six branches. The daughterboard draft

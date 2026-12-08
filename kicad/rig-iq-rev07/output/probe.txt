@@ -1,0 +1,157 @@
+PLANES UNDER RF  (strip = trace width + 0.3 mm each side)
+  net            len mm  ref   ref missing mm2   L3 3V3D mm2  L3 void mm2   (L1 lines: ref L2)
+  ANT_HF           13.5  L2     2.495           0.000        2.495
+  ANT_HF_J         19.4  L2     0.000           0.000        0.000
+  ANT_VU           39.3  L2     0.000           0.000        0.000
+  BYP_LINE          2.1  L2     1.905           0.000        1.905
+  BYP_LINE          4.8  L3     1.905           0.000        1.905
+  COUPLED_MAIN     41.2  L2     0.000           0.000        0.000
+  COUPLED_TAP      41.2  L2     0.000           0.000        0.000
+  COUPON           36.3  L2     0.000           0.000        0.000
+  FM_N              1.2  L2     0.000           0.000        0.000
+  FS_NODE          18.4  L2     0.000           0.000        0.000
+  FWD_HF           28.3  L2     3.664           0.000        3.664
+  FWD_VU            5.3  L2     0.000           0.000        0.000
+  HP_C              2.6  L2     0.000           0.000        0.000
+  HP_D              2.2  L2     0.000           0.000        0.000
+  ISO50_1           2.7  L2     0.000           0.000        0.000
+  ISO50_4           2.9  L2     0.000           0.000        0.000
+  LINK_HF          85.4  L2     0.000           0.000        0.000
+  LITE_RF           3.6  L2     0.000           0.000        0.000
+  LNA_CHOKE         1.5  L2     0.000           0.000        0.000
+  LNA_IN            3.1  L2     0.000           0.000        0.000
+  LNA_OUT           4.3  L2     0.000           0.000        0.000
+  LP_A              4.7  L2     0.000           0.272        0.240
+  LP_B              3.6  L2     0.000           0.000        0.000
+  RADIO_HF         48.6  L2     4.564           0.000        4.564
+  RADIO_VU          6.3  L2     0.000           0.000        0.000
+  RADIO_VU_J        4.9  L2     0.000           0.000        0.000
+  RF3_IN           16.8  L2     0.000           0.000        0.000
+  RXANT_IN          4.0  L2     0.000           0.000        0.000
+  RXANT_SW         50.0  L2     0.000           0.000        0.000
+  RXOUT             5.3  L2     0.000           0.000        0.000
+  RXOUT_RAW        13.6  L2     0.000           0.000        0.000
+  RXOUT_SDR         2.7  L2     0.000           0.000        0.000
+  SDR_OUT           3.7  L2     0.000           0.000        0.000
+  SWA_LNA           2.9  L2     0.000           0.000        0.000
+  SWB_LNA           4.4  L2     0.052           0.000        0.052
+  TAP_HF           70.6  L2     3.420           0.000        3.420
+  TAP_VU           33.0  L2     0.000           0.000        0.000
+
+FOREIGN L3 / L4 TRACKS WITHIN 0.65 mm OF RF COPPER (edge to edge, in plan)
+  outside the declared gates, or on L3: 0
+  declared L4 crossings (gate, RF line: nets):
+    G1 TAP_HF upper      TAP_HF     3V3D, CMP_HF_N, LED_SPARE, LED_ST, OUT_HF, V_REF
+    G2 TAP_HF switch     ISO50_4    FWD_HF_ADC
+    G2 TAP_HF switch     TAP_HF     3V3D, CTL1, CTL2, FWD_HF_ADC
+    G3 TAP_VU            TAP_VU     3V3D, CMP_N_MCU, CMP_VU_MON, CTL1_MCU, CTL2_MCU, FWD_VU_ADC, REV_HF_ADC
+    G4 SDR chain east    RXOUT_RAW  3V3D, CMP_HF_MON, FWD_HF_ADC, PTT_RAW
+    G5 SDR chain relay   FS_NODE    +5V, +5V_RF, 3V3A, LED_SPARE, LNA_EN, RLY_COIL
+    G6 RXANT             RXANT_SW   3V3D, CMP_HF_MON, LED_SPARE, PTT_RAW
+  distinct nets crossing: 22; clock/data/I2C/USB/SWD/crystal among them: none
+
+NON-GND VIAS WITHIN 0.65 mm OF RF COPPER (via edge to trace edge)
+  count: 0
+
+L1 GROUND POUR, MINIMUM DISTANCE FROM THE TRACE EDGE (mm, excluding the SMA / selector pads)
+  ANT_HF         1.001
+  ANT_HF_J       1.001
+  ANT_VU         1.050
+  BYP_LINE       0.400
+  COUPLED_MAIN   1.053
+  COUPLED_TAP    1.050
+  COUPON         1.050
+  FM_N           0.465
+  FS_NODE        0.400
+  FWD_HF         0.400
+  FWD_VU         0.401
+  HP_C           0.400
+  HP_D           0.687
+  ISO50_1        0.400
+  ISO50_4        0.400
+  LINK_HF        1.000
+  LITE_RF        0.400
+  LNA_CHOKE      0.449
+  LNA_IN         0.401
+  LNA_OUT        0.400
+  LP_A           0.400
+  LP_B           0.400
+  RADIO_HF       1.000
+  RADIO_VU       1.050
+  RADIO_VU_J     1.068
+  RF3_IN         0.400
+  RXANT_IN       0.401
+  RXANT_SW       0.400
+  RXOUT          0.400
+  RXOUT_RAW      0.400
+  RXOUT_SDR      0.401
+  SDR_OUT        0.401
+  SWA_LNA        0.400
+  SWB_LNA        0.400
+  TAP_HF         0.400
+  TAP_VU         0.401
+  coupler, outside the tap line: min 1.050
+  coupler, outside the main line: min 1.055
+
+SMA LAUNCHES  (centre pad + 1.5 mm: foreign L3 / L4 copper, signal vias; L3 ground under the pad)
+  J301   tracks 0   vias 0   L3 ground 100.0 %  
+  J302   tracks 0   vias 0   L3 ground 100.0 %  
+  J401   tracks 0   vias 0   L3 ground 100.0 %  
+  J402   tracks 0   vias 0   L3 ground 100.0 %  
+  J403   tracks 0   vias 0   L3 ground 100.0 %  
+  J404   tracks 0   vias 0   L3 ground 100.0 %  
+  J801   tracks 0   vias 0   L3 ground 100.0 %  
+  J1001  tracks 0   vias 0   L3 ground 100.0 %  
+
+SIGNAL VIAS WITHIN 0.65 mm OF AN RF PAD: 1
+  3V3D via (25.40, 57.70): 0.60 mm from TP1001.1 (RXOUT)
+
+FOREIGN L3 / L4 TRACKS DIRECTLY UNDER AN RF PAD, OUTSIDE THE GATES: 1
+  SW_CTL on B.Cu under U903.3 (LNA_OUT)
+
+FOREIGN L3 / L4 TRACKS WITHIN 0.65 mm OF A THROUGH-HOLE RF PAD: 2
+  3V3D on B.Cu: 0.32 mm from T301.4 (TAP_HF)
+  PTT_RAW on In2.Cu: 0.27 mm from T301.4 (TAP_HF)
+
+STUBS ON RF NETS: copper length from the live path to the farthest dead pad centre, mm
+  (live path = shortest copper between the FITTED terminals; fitted shunt parts count as terminals;
+   a net with fewer than two fitted terminals is disconnected and listed as isolated)
+  ANT_HF        0.00  R306.1 (HF)
+  ANT_HF_J      0.00  - 
+  ANT_VU        0.00  - 
+  BYP_LINE      0.00  - 
+  FM_N          0.00  - 
+  FS_NODE       0.00  - 
+  FWD_VU        0.00  - 
+  HP_C          0.00  - 
+  HP_D          0.00  - 
+  ISO50_1       0.00  - 
+  ISO50_4       0.00  - 
+  LINK_HF       0.00  - 
+  LITE_RF       0.00  - 
+  LNA_CHOKE     0.00  - 
+  LNA_IN        0.00  - 
+  LNA_OUT       0.00  - 
+  LP_A          0.00  - 
+  LP_B          0.00  - 
+  RADIO_HF      0.00  - 
+  RADIO_VU      0.00  - 
+  RADIO_VU_J    0.00  - 
+  RF3_IN        1.01  R501.2 (VU)
+  RXANT_IN      0.26  R803.1 (HF)
+  RXANT_SW      0.27  R803.2 (HF)
+  RXOUT         0.00  - 
+  RXOUT_RAW     0.00  - 
+  RXOUT_SDR     0.00  - 
+  SDR_OUT       0.00  - 
+  SWA_LNA       0.00  - 
+  SWB_LNA       0.00  - 
+  TAP_HF        0.24  L501.1 (HF)
+  TAP_VU        0.00  C503.1 (VU)
+
+USB HS LENGTHS, connector pad to MCU pad centre (copper, via the ESD pads and the 0 ohm), mm
+  DM from A7: 17.02
+  DM from B7: 13.69
+  DP from A6: 14.88
+  DP from B6: 13.94
+  mismatch plug side A (A6/A7): 2.14 mm; side B (B6/B7): 0.25 mm

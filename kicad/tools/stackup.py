@@ -23,6 +23,33 @@ STACKUP = """\t\t(stackup
 """ % COPPER_FINISH
 
 
+# 4-layer JLC04161H-7628, 1.6 mm (rev 0.7). Prepreg 7628 0.2104 mm er 4.4, core 1.065 mm er 4.6
+# (sim/vu/REVIEW-em3d-vs-qs.md section 2). Pick the stackup JLC04161H-7628 in the order form.
+def _dielectric(n, kind, t, er):
+    return ('\t\t\t(layer "dielectric %d" (type "%s") (thickness %s) (material "FR4") (epsilon_r %s) '
+            '(loss_tangent 0.0168))\n' % (n, kind, t, er))
+
+
+def _copper(name, t):
+    return '\t\t\t(layer "%s" (type "copper") (thickness %s))\n' % (name, t)
+
+
+STACKUP_4L = ('\t\t(stackup\n'
+              '\t\t\t(layer "F.SilkS" (type "Top Silk Screen"))\n'
+              '\t\t\t(layer "F.Paste" (type "Top Solder Paste"))\n'
+              '\t\t\t(layer "F.Mask" (type "Top Solder Mask") (thickness 0.01524))\n'
+              + _copper("F.Cu", 0.035) + _dielectric(1, "prepreg", 0.2104, 4.4)
+              + _copper("In1.Cu", 0.0152) + _dielectric(2, "core", 1.065, 4.6)
+              + _copper("In2.Cu", 0.0152) + _dielectric(3, "prepreg", 0.2104, 4.4)
+              + _copper("B.Cu", 0.035) +
+              '\t\t\t(layer "B.Mask" (type "Bottom Solder Mask") (thickness 0.01524))\n'
+              '\t\t\t(layer "B.Paste" (type "Bottom Solder Paste"))\n'
+              '\t\t\t(layer "B.SilkS" (type "Bottom Silk Screen"))\n'
+              '\t\t\t(copper_finish "' + COPPER_FINISH + '")\n'
+              '\t\t\t(dielectric_constraints yes)\n'
+              '\t\t)\n')
+
+
 def add_stackup(pcb_path):
     """Put the stackup with the copper finish into a saved .kicad_pcb, unless it already has one."""
     s = open(pcb_path).read()

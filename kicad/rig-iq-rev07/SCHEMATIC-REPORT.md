@@ -57,11 +57,12 @@ Each part also has `Variants` (RF configurations) and `Option` (tier) fields.
 | Diplexer (L501-L503, C501-C505, L504, L505) | X | X | F | F | all |
 | R501 `R_BYP_HF`, R608 `R_NC_VU` | F | X | X | X | all |
 | R502 `R_BYP_VU`, R607 `R_NC_HF` | X | F | X | X | all |
-| R306 `R_LINK` | X | X | X | F | all |
+| R306 + R308 (D1 link selectors) | X | X | X | F | all |
+| R307 (ANT_HF jack selector) / R309 (RADIO_VU jack selector) | F / X | X / F | F / F | X / X | all |
 | J301 ANT_HF / J302 RADIO_HF | F / F | X / X | F / F | X / F | all |
 | J401 ANT_VU / J402 RADIO_VU | X / X | F / F | F / F | F / X | all |
-| R901 `R_NOLNA`, R1003 (0 ohm to SDR) | | | | | Switch only |
-| LNA, U1001, J_LITE, U.FL, soft-start, FB102/103, R1103, R1107 | | | | | Lite and Wide |
+| LNA with bypass, U1001, 5 V soft-start, FB102 | F | F | F | F | all |
+| J_LITE, U.FL, FB103, R1103, R1107 | | | | | Lite and Wide |
 | R1102, R1105 (AK5552 clock and data legs) | | | | | Lite only |
 | R1104, R1106 (AD7380 clock and data legs) | | | | | Wide only |
 | PTT (J701, R716, D703), REV detector, FM notch, R_TIE, trim options | X | X | X | X | never |
@@ -72,8 +73,10 @@ Fitted parts (BOM parts; test points, jumpers and holes excluded):
 
 | | HF | VU | D4 | D1 |
 |---|---|---|---|---|
-| Switch | 140 | 135 | 158 | 157 |
-| Lite / Wide | 179 | 174 | 197 | 196 |
+| Switch | 170 | 165 | 189 | 187 |
+| Lite / Wide | 180 | 175 | 199 | 197 |
+
+(Updated by layout fix round 1, section 8.)
 
 ## 4. Deviations from the spec
 
@@ -142,9 +145,11 @@ API (JLC Basic parts where one exists). That confirms number-to-part-name, not c
 **Consign or source globally** (LCSC out of stock 2026-12-07): SMS7630-079LF C4468530, SMS7621-005LF
 C74287, BAT15-03W C5310874. A D4 board takes 2 + 2 + 12 of them.
 
-**LCSC still TBD:** 100 nF C0G DC blocks (C803, C1003), bridge capacitors, 1 uH choke, 8 MHz crystal,
-PE4239 (not found; PE4259-63 C470892 is the alternative), G6K-2F-Y (only the non-Y relay was found, which
-has a different footprint), 0 ohm 1206 `R_LINK` (current rating to be confirmed), PTT header, spare LED.
+**Added in layout fix round 2:** relay G6K-2F-Y-TR DC5 C47190, 8 MHz crystal C2682775 (ESR 180 ohm), 0 ohm
+selectors C2988666 (current rating not seen on a datasheet, see `LAYOUT-REPORT.md` section 9).
+
+**LCSC still TBD:** 100 nF C0G DC blocks (C803, C1003), bridge capacitors, 1 uH choke, PE4239 (not found;
+PE4259-63 C470892 is not specified below 10 MHz), PTT header, spare LED.
 
 Package widths: TLV9002 SOIC-8 **narrow** (3.9 mm); SN74LVC2G08 DCT (SM8, 2.95 x 2.8 mm); LDOs SOT-23-5;
 PE4239 SC-70-6; MCP6561 SC-70-5; PTC 1812.
@@ -210,3 +215,20 @@ coordinator decisions of 2026-12-07. `kicad/rig-iq/` and `mechanical/` are uncha
 | m9 generator, GUI | **Declined** for now: the repo generator is the planned workflow (plan phase 3). Changed pages checked in the PDF |
 | m10 clamp IMD | New diodes; bench item 11 |
 | Found in this round | F101: MF-MSMF050-2 is a 1812 part, footprint was 1206. Fixed |
+
+## 8. Layout fix round 1 (schematic changes)
+
+Source: `docs/reviews/2026-12-07-layout-review.md` and the coordinator decisions on it.
+
+| Change | Parts | Why |
+|---|---|---|
+| Link selectors at both ends | R307, R306, R308, R309 (`rig-iq:R_1206_Selector`); new nets `ANT_HF_J`, `LINK_HF`, `RADIO_VU_J` | No variant has an open stub on a through line. Pad 1 of each pair is shared: fit only one of the two |
+| LNA and bypass on every variant | LNA sheet, U1001 / C1001 / R1001 / R1002, Q101 soft-start, FB102, C109, C110 now tier `all` | Coordinator decision (plan L16) |
+| Removed R901, R1003, R1004 | | R901 shorts nothing useful once the LNA is always fitted; R1003 / R1004 left open pads on live RF nodes. **This drops the "0 ohm for the prototype" option of decision A1**; U1001 is fitted instead |
+| R501, R502, R803 on shared pads; R804, R1011 now 0402 on the SMA launch pad | `rig-iq:R_0402_SharedPad` | Stubs |
+| Unfitted bridge-cap sites without paste | C401, C403, C404, C406 | Layout review minor 1 |
+| C708 100 pF on `PTT_IN` (PTT option) | | Layout review minor 13 |
+
+Open after this round: the selectors need a **1206 0 ohm part rated 5 A or more** (C2988666 chosen in round 2,
+rating to be confirmed). In D4 two of them carry full TX current. With the LNA on every variant, PE4239 and the 1 uH choke (both without an LCSC number) are
+now needed on every board, and open question 3 (LNA input against the RF3 clamp) applies to every board.

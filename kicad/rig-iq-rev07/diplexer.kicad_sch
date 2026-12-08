@@ -2628,7 +2628,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "rig-iq:R_0402_SharedPad"
 			(at 34.29 106.68 0)
 			(effects
 				(font
@@ -2798,7 +2798,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "rig-iq:R_0402_SharedPad"
 			(at 72.39 106.68 0)
 			(effects
 				(font

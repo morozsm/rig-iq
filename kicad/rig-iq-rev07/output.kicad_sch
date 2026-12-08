@@ -2482,7 +2482,7 @@
 			)
 		)
 	)
-	(text "Select: SPDT option, or 0 ohm for the prototype / Switch product"
+	(text "Select: SPDT (blank MCU = SDR port; RF1 goes to the U.FL, fitted on Lite only)"
 		(exclude_from_sim no)
 		(at 16.51 16.51 0)
 		(effects
@@ -2492,7 +2492,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "8fc79048-e6ea-5875-b9f1-b800c6e41e5c")
+		(uuid "56203205-814b-5826-b793-84ee213aee57")
 	)
 	(text "Fail-safe: NC contacts short the SDR port when unpowered"
 		(exclude_from_sim no)
@@ -2558,7 +2558,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "1e272bc4-a41c-579e-835d-e002ebea84b7")
 		(property "Reference" "U1001"
 			(at 31.75 35.56 0)
@@ -2632,7 +2632,7 @@
 				(hide yes)
 			)
 		)
-		(property "Option" "LNA/Lite+Wide"
+		(property "Option" ""
 			(at 41.91 44.45 0)
 			(effects
 				(font
@@ -2673,38 +2673,6 @@
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/8a3504d3-8179-5952-9b02-500b849b361a"
 					(reference "U1001")
 					(unit 1)
-					(variant
-						(name "HF-Lite")
-						(dnp no)
-					)
-					(variant
-						(name "VU-Lite")
-						(dnp no)
-					)
-					(variant
-						(name "D4-Lite")
-						(dnp no)
-					)
-					(variant
-						(name "D1-Lite")
-						(dnp no)
-					)
-					(variant
-						(name "HF-Wide")
-						(dnp no)
-					)
-					(variant
-						(name "VU-Wide")
-						(dnp no)
-					)
-					(variant
-						(name "D4-Wide")
-						(dnp no)
-					)
-					(variant
-						(name "D1-Wide")
-						(dnp no)
-					)
 				)
 			)
 		)
@@ -2814,8 +2782,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "478ef6d1-707b-5a33-9564-fb1710cac167")
-		(property "Reference" "#PWR212"
+		(uuid "82e3c3cc-91fd-554b-a203-8509b65b0223")
+		(property "Reference" "#PWR213"
 			(at 41.91 34.29 0)
 			(effects
 				(font
@@ -2842,12 +2810,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "027122f6-2000-5424-8807-3c4c2e77dac0")
+			(uuid "05cae594-b5b5-58d9-bc94-f7a0fad8bcea")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/8a3504d3-8179-5952-9b02-500b849b361a"
-					(reference "#PWR212")
+					(reference "#PWR213")
 					(unit 1)
 				)
 			)
@@ -2872,8 +2840,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "82e3c3cc-91fd-554b-a203-8509b65b0223")
-		(property "Reference" "#PWR213"
+		(uuid "21f40fdf-511b-5ef1-8356-d6b29c3e17b6")
+		(property "Reference" "#PWR214"
 			(at 41.91 54.61 0)
 			(effects
 				(font
@@ -2901,12 +2869,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "05cae594-b5b5-58d9-bc94-f7a0fad8bcea")
+			(uuid "6a4cba49-a98f-5a68-856a-968416f2f272")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/8a3504d3-8179-5952-9b02-500b849b361a"
-					(reference "#PWR213")
+					(reference "#PWR214")
 					(unit 1)
 				)
 			)
@@ -2919,7 +2887,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "f87a0b2f-c1e6-5655-860c-60feabdda7ae")
 		(property "Reference" "C1001"
 			(at 77.47 35.56 0)
@@ -2993,7 +2961,7 @@
 				(hide yes)
 			)
 		)
-		(property "Option" "LNA/Lite+Wide"
+		(property "Option" ""
 			(at 74.93 36.83 0)
 			(effects
 				(font
@@ -3022,38 +2990,6 @@
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/8a3504d3-8179-5952-9b02-500b849b361a"
 					(reference "C1001")
 					(unit 1)
-					(variant
-						(name "HF-Lite")
-						(dnp no)
-					)
-					(variant
-						(name "VU-Lite")
-						(dnp no)
-					)
-					(variant
-						(name "D4-Lite")
-						(dnp no)
-					)
-					(variant
-						(name "D1-Lite")
-						(dnp no)
-					)
-					(variant
-						(name "HF-Wide")
-						(dnp no)
-					)
-					(variant
-						(name "VU-Wide")
-						(dnp no)
-					)
-					(variant
-						(name "D4-Wide")
-						(dnp no)
-					)
-					(variant
-						(name "D1-Wide")
-						(dnp no)
-					)
 				)
 			)
 		)
@@ -3077,8 +3013,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "21f40fdf-511b-5ef1-8356-d6b29c3e17b6")
-		(property "Reference" "#PWR214"
+		(uuid "262dde5b-7d08-59d1-88d3-89e4d365cd1e")
+		(property "Reference" "#PWR215"
 			(at 74.93 30.48 0)
 			(effects
 				(font
@@ -3105,12 +3041,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "6a4cba49-a98f-5a68-856a-968416f2f272")
+			(uuid "975da319-aa5c-593c-ab25-e7f98778f6bb")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/8a3504d3-8179-5952-9b02-500b849b361a"
-					(reference "#PWR214")
+					(reference "#PWR215")
 					(unit 1)
 				)
 			)
@@ -3135,8 +3071,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "262dde5b-7d08-59d1-88d3-89e4d365cd1e")
-		(property "Reference" "#PWR215"
+		(uuid "5cae9501-6fa1-535c-bfe7-c387d7bf5d91")
+		(property "Reference" "#PWR216"
 			(at 74.93 43.18 0)
 			(effects
 				(font
@@ -3164,12 +3100,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "975da319-aa5c-593c-ab25-e7f98778f6bb")
+			(uuid "621a05ff-63f0-5cba-843e-b988bf9b09c3")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/8a3504d3-8179-5952-9b02-500b849b361a"
-					(reference "#PWR215")
+					(reference "#PWR216")
 					(unit 1)
 				)
 			)
@@ -3182,7 +3118,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "b690a86d-22b5-54e2-a70d-50a789f111da")
 		(property "Reference" "R1001"
 			(at 110.49 25.4 90)
@@ -3254,7 +3190,7 @@
 				(hide yes)
 			)
 		)
-		(property "Option" "LNA/Lite+Wide"
+		(property "Option" ""
 			(at 110.49 27.94 0)
 			(effects
 				(font
@@ -3283,38 +3219,6 @@
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/8a3504d3-8179-5952-9b02-500b849b361a"
 					(reference "R1001")
 					(unit 1)
-					(variant
-						(name "HF-Lite")
-						(dnp no)
-					)
-					(variant
-						(name "VU-Lite")
-						(dnp no)
-					)
-					(variant
-						(name "D4-Lite")
-						(dnp no)
-					)
-					(variant
-						(name "D1-Lite")
-						(dnp no)
-					)
-					(variant
-						(name "HF-Wide")
-						(dnp no)
-					)
-					(variant
-						(name "VU-Wide")
-						(dnp no)
-					)
-					(variant
-						(name "D4-Wide")
-						(dnp no)
-					)
-					(variant
-						(name "D1-Wide")
-						(dnp no)
-					)
 				)
 			)
 		)
@@ -3370,7 +3274,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "28d334e6-5105-589c-a1a1-e007d67a1972")
 		(property "Reference" "R1002"
 			(at 137.16 39.37 0)
@@ -3444,7 +3348,7 @@
 				(hide yes)
 			)
 		)
-		(property "Option" "LNA/Lite+Wide"
+		(property "Option" ""
 			(at 134.62 40.64 0)
 			(effects
 				(font
@@ -3473,38 +3377,6 @@
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/8a3504d3-8179-5952-9b02-500b849b361a"
 					(reference "R1002")
 					(unit 1)
-					(variant
-						(name "HF-Lite")
-						(dnp no)
-					)
-					(variant
-						(name "VU-Lite")
-						(dnp no)
-					)
-					(variant
-						(name "D4-Lite")
-						(dnp no)
-					)
-					(variant
-						(name "D1-Lite")
-						(dnp no)
-					)
-					(variant
-						(name "HF-Wide")
-						(dnp no)
-					)
-					(variant
-						(name "VU-Wide")
-						(dnp no)
-					)
-					(variant
-						(name "D4-Wide")
-						(dnp no)
-					)
-					(variant
-						(name "D1-Wide")
-						(dnp no)
-					)
 				)
 			)
 		)
@@ -3549,8 +3421,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "5cae9501-6fa1-535c-bfe7-c387d7bf5d91")
-		(property "Reference" "#PWR216"
+		(uuid "3123a528-fd3e-5d4e-842d-e4bcb94a48ec")
+		(property "Reference" "#PWR217"
 			(at 134.62 46.99 0)
 			(effects
 				(font
@@ -3578,364 +3450,20 @@
 			)
 		)
 		(pin "1"
-			(uuid "621a05ff-63f0-5cba-843e-b988bf9b09c3")
+			(uuid "95f80d5a-86ca-52ec-8364-cc9e82b66ec6")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/8a3504d3-8179-5952-9b02-500b849b361a"
-					(reference "#PWR216")
+					(reference "#PWR217")
 					(unit 1)
 				)
 			)
 		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 165.1 27.94 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "33bfdf33-6420-5408-bc82-de3a1a7a017a")
-		(property "Reference" "R1003"
-			(at 165.1 25.4 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "0R"
-			(at 165.1 30.48 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 165.1 27.94 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 165.1 27.94 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "0402WGF0000TCE"
-			(at 165.1 27.94 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C17168"
-			(at 165.1 27.94 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "SpecRef" "A1 0R (SDR)"
-			(at 165.1 27.94 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Variants" "HF,VU,D4,D1"
-			(at 165.1 27.94 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Option" "no-LNA/Switch"
-			(at 165.1 27.94 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Note" ""
-			(at 165.1 27.94 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "7dc6a6fe-4472-5632-bb48-e560835ca983")
-		)
-		(pin "2"
-			(uuid "8a4338fb-d942-52b0-ba4a-a3a237b0c4b3")
-		)
-		(instances
-			(project "rig-iq-rev07"
-				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/8a3504d3-8179-5952-9b02-500b849b361a"
-					(reference "R1003")
-					(unit 1)
-					(variant
-						(name "HF-Lite")
-						(dnp yes)
-					)
-					(variant
-						(name "VU-Lite")
-						(dnp yes)
-					)
-					(variant
-						(name "D4-Lite")
-						(dnp yes)
-					)
-					(variant
-						(name "D1-Lite")
-						(dnp yes)
-					)
-					(variant
-						(name "HF-Wide")
-						(dnp yes)
-					)
-					(variant
-						(name "VU-Wide")
-						(dnp yes)
-					)
-					(variant
-						(name "D4-Wide")
-						(dnp yes)
-					)
-					(variant
-						(name "D1-Wide")
-						(dnp yes)
-					)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 161.29 27.94)
-			(xy 158.75 27.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bff213d5-db8e-563f-a2f3-a428982bdbbb")
-	)
-	(global_label "RXOUT"
-		(shape passive)
-		(at 158.75 27.94 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "dd2fadda-8d6a-54dc-ac6d-d408b8e48465")
-	)
-	(wire
-		(pts
-			(xy 168.91 27.94)
-			(xy 171.45 27.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "eac30a5a-97fd-5441-bfc9-b0b082af2049")
-	)
-	(label "RXOUT_SDR"
-		(at 171.45 27.94 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "b5a3d167-520f-57f2-86ec-3e01accf3ed7")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 207.01 27.94 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp yes)
-		(uuid "7293c117-2136-5456-97d0-de74c8969ced")
-		(property "Reference" "R1004"
-			(at 207.01 25.4 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "0R"
-			(at 207.01 30.48 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 207.01 27.94 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 207.01 27.94 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "0402WGF0000TCE"
-			(at 207.01 27.94 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C17168"
-			(at 207.01 27.94 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "SpecRef" "A1 0R (Lite)"
-			(at 207.01 27.94 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Variants" "none"
-			(at 207.01 27.94 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Option" "DNP/bench"
-			(at 207.01 27.94 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Note" "prototype alternative to U1001: fit R1004 and remove R1003"
-			(at 207.01 27.94 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "2bde9064-82e8-5d4b-9ac3-50b771b89ac4")
-		)
-		(pin "2"
-			(uuid "2ae030cf-2a84-5012-bb50-c62271c6d73d")
-		)
-		(instances
-			(project "rig-iq-rev07"
-				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/8a3504d3-8179-5952-9b02-500b849b361a"
-					(reference "R1004")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 203.2 27.94)
-			(xy 200.66 27.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0cc7a971-40a7-5b7b-abe1-08330d67f112")
-	)
-	(global_label "RXOUT"
-		(shape passive)
-		(at 200.66 27.94 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "626885a8-297f-500f-9686-ad9313b4e567")
-	)
-	(wire
-		(pts
-			(xy 210.82 27.94)
-			(xy 213.36 27.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "96d0fa3e-aa80-5438-9d5b-545c49bccb67")
-	)
-	(label "LITE_RF"
-		(at 213.36 27.94 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "7f29e104-9b6a-5454-ad91-1521c310331a")
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 234.95 29.21 0)
+		(at 154.94 29.21 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -3943,7 +3471,7 @@
 		(dnp no)
 		(uuid "ce137d88-d35a-5795-b764-09ef66d08afc")
 		(property "Reference" "TP1001"
-			(at 234.95 22.86 0)
+			(at 154.94 22.86 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3951,7 +3479,7 @@
 			)
 		)
 		(property "Value" "RXOUT"
-			(at 234.95 31.75 0)
+			(at 154.94 31.75 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3960,7 +3488,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 234.95 29.21 0)
+			(at 154.94 29.21 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3969,7 +3497,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 234.95 29.21 0)
+			(at 154.94 29.21 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3978,7 +3506,7 @@
 			)
 		)
 		(property "MPN" "n/a (pad)"
-			(at 234.95 29.21 0)
+			(at 154.94 29.21 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3987,7 +3515,7 @@
 			)
 		)
 		(property "LCSC" "n/a"
-			(at 234.95 29.21 0)
+			(at 154.94 29.21 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3996,7 +3524,7 @@
 			)
 		)
 		(property "SpecRef" "TP11"
-			(at 234.95 29.21 0)
+			(at 154.94 29.21 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4005,7 +3533,7 @@
 			)
 		)
 		(property "Variants" "HF,VU,D4,D1"
-			(at 234.95 29.21 0)
+			(at 154.94 29.21 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4014,7 +3542,7 @@
 			)
 		)
 		(property "Option" ""
-			(at 234.95 29.21 0)
+			(at 154.94 29.21 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4023,7 +3551,7 @@
 			)
 		)
 		(property "Note" ""
-			(at 234.95 29.21 0)
+			(at 154.94 29.21 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4045,8 +3573,8 @@
 	)
 	(wire
 		(pts
-			(xy 234.95 29.21)
-			(xy 234.95 31.75)
+			(xy 154.94 29.21)
+			(xy 154.94 31.75)
 		)
 		(stroke
 			(width 0)
@@ -4056,7 +3584,7 @@
 	)
 	(global_label "RXOUT"
 		(shape passive)
-		(at 234.95 31.75 270)
+		(at 154.94 31.75 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4068,7 +3596,7 @@
 	)
 	(symbol
 		(lib_id "Connector:Conn_Coaxial")
-		(at 262.89 27.94 0)
+		(at 182.88 27.94 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4076,7 +3604,7 @@
 		(dnp yes)
 		(uuid "bcc8deba-c0bd-5846-886f-59280979356a")
 		(property "Reference" "J1002"
-			(at 262.89 25.4 0)
+			(at 182.88 25.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4084,7 +3612,7 @@
 			)
 		)
 		(property "Value" "LITE_RF U.FL"
-			(at 262.89 30.48 0)
+			(at 182.88 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4092,7 +3620,7 @@
 			)
 		)
 		(property "Footprint" "Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical"
-			(at 262.89 27.94 0)
+			(at 182.88 27.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4101,7 +3629,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 262.89 27.94 0)
+			(at 182.88 27.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4110,7 +3638,7 @@
 			)
 		)
 		(property "MPN" "U.FL-R-SMT-1(80)"
-			(at 262.89 27.94 0)
+			(at 182.88 27.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4119,7 +3647,7 @@
 			)
 		)
 		(property "LCSC" "C88374"
-			(at 262.89 27.94 0)
+			(at 182.88 27.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4128,7 +3656,7 @@
 			)
 		)
 		(property "SpecRef" "J_LITE_RF"
-			(at 262.89 27.94 0)
+			(at 182.88 27.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4137,7 +3665,7 @@
 			)
 		)
 		(property "Variants" "HF,VU,D4,D1"
-			(at 262.89 27.94 0)
+			(at 182.88 27.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4146,7 +3674,7 @@
 			)
 		)
 		(property "Option" "LNA/Lite+Wide"
-			(at 262.89 27.94 0)
+			(at 182.88 27.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4155,7 +3683,7 @@
 			)
 		)
 		(property "Note" ""
-			(at 262.89 27.94 0)
+			(at 182.88 27.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4212,8 +3740,8 @@
 	)
 	(wire
 		(pts
-			(xy 257.81 27.94)
-			(xy 255.27 27.94)
+			(xy 177.8 27.94)
+			(xy 175.26 27.94)
 		)
 		(stroke
 			(width 0)
@@ -4222,7 +3750,7 @@
 		(uuid "8397e5ab-2f6e-51a7-8ae5-131bf5b02524")
 	)
 	(label "LITE_RF"
-		(at 255.27 27.94 180)
+		(at 175.26 27.94 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4233,8 +3761,8 @@
 	)
 	(wire
 		(pts
-			(xy 262.89 33.02)
-			(xy 262.89 35.56)
+			(xy 182.88 33.02)
+			(xy 182.88 35.56)
 		)
 		(stroke
 			(width 0)
@@ -4244,15 +3772,15 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 262.89 35.56 0)
+		(at 182.88 35.56 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "3123a528-fd3e-5d4e-842d-e4bcb94a48ec")
-		(property "Reference" "#PWR217"
-			(at 262.89 35.56 0)
+		(uuid "2139bbff-3804-5af2-8d66-59411672751b")
+		(property "Reference" "#PWR218"
+			(at 182.88 35.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4261,7 +3789,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 262.89 40.64 0)
+			(at 182.88 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4270,7 +3798,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 262.89 35.56 0)
+			(at 182.88 35.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4279,12 +3807,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "95f80d5a-86ca-52ec-8364-cc9e82b66ec6")
+			(uuid "35a3ab9a-0dfb-530f-9b8e-92f15e1e063c")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/8a3504d3-8179-5952-9b02-500b849b361a"
-					(reference "#PWR217")
+					(reference "#PWR218")
 					(unit 1)
 				)
 			)
@@ -4444,8 +3972,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "2139bbff-3804-5af2-8d66-59411672751b")
-		(property "Reference" "#PWR218"
+		(uuid "cc792715-a92c-50fd-9ba4-187476473e3b")
+		(property "Reference" "#PWR219"
 			(at 19.05 104.14 0)
 			(effects
 				(font
@@ -4473,12 +4001,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "35a3ab9a-0dfb-530f-9b8e-92f15e1e063c")
+			(uuid "ff342f0f-d133-5659-a6ae-f73616c5036b")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/8a3504d3-8179-5952-9b02-500b849b361a"
-					(reference "#PWR218")
+					(reference "#PWR219")
 					(unit 1)
 				)
 			)
@@ -4683,7 +4211,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "G6K-2F-Y DC5"
+		(property "MPN" "G6K-2F-Y-TR DC5"
 			(at 91.44 100.33 0)
 			(effects
 				(font
@@ -4692,7 +4220,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C47190"
 			(at 91.44 100.33 0)
 			(effects
 				(font
@@ -4789,8 +4317,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "cc792715-a92c-50fd-9ba4-187476473e3b")
-		(property "Reference" "#PWR219"
+		(uuid "2eed0325-1f42-575e-b1fe-261363b4103e")
+		(property "Reference" "#PWR220"
 			(at 81.28 90.17 0)
 			(effects
 				(font
@@ -4817,12 +4345,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "ff342f0f-d133-5659-a6ae-f73616c5036b")
+			(uuid "ffde1e95-3f0a-51b1-8f26-ab29fc8ca217")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/8a3504d3-8179-5952-9b02-500b849b361a"
-					(reference "#PWR219")
+					(reference "#PWR220")
 					(unit 1)
 				)
 			)
@@ -4847,8 +4375,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "2eed0325-1f42-575e-b1fe-261363b4103e")
-		(property "Reference" "#PWR220"
+		(uuid "788ad58f-25fe-594e-96b2-6c5825b5ad2f")
+		(property "Reference" "#PWR221"
 			(at 88.9 90.17 0)
 			(effects
 				(font
@@ -4876,12 +4404,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "ffde1e95-3f0a-51b1-8f26-ab29fc8ca217")
+			(uuid "16017caa-5c3f-561a-b25b-2c92634fa447")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/8a3504d3-8179-5952-9b02-500b849b361a"
-					(reference "#PWR220")
+					(reference "#PWR221")
 					(unit 1)
 				)
 			)
@@ -4956,8 +4484,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "788ad58f-25fe-594e-96b2-6c5825b5ad2f")
-		(property "Reference" "#PWR221"
+		(uuid "8baf6185-214f-54c6-b1c7-1e185dfc20bd")
+		(property "Reference" "#PWR222"
 			(at 99.06 90.17 0)
 			(effects
 				(font
@@ -4985,12 +4513,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "16017caa-5c3f-561a-b25b-2c92634fa447")
+			(uuid "1f464c16-af2a-5f4b-b623-375a8fbc8b2e")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/8a3504d3-8179-5952-9b02-500b849b361a"
-					(reference "#PWR221")
+					(reference "#PWR222")
 					(unit 1)
 				)
 			)
@@ -5169,8 +4697,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "8baf6185-214f-54c6-b1c7-1e185dfc20bd")
-		(property "Reference" "#PWR222"
+		(uuid "fc5056e2-bf19-5a23-85e5-6911a8dbb5d9")
+		(property "Reference" "#PWR223"
 			(at 137.16 82.55 0)
 			(effects
 				(font
@@ -5198,12 +4726,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "1f464c16-af2a-5f4b-b623-375a8fbc8b2e")
+			(uuid "e9d77c6e-b599-52be-8930-d792e59a4eba")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/8a3504d3-8179-5952-9b02-500b849b361a"
-					(reference "#PWR222")
+					(reference "#PWR223")
 					(unit 1)
 				)
 			)
@@ -5340,8 +4868,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "fc5056e2-bf19-5a23-85e5-6911a8dbb5d9")
-		(property "Reference" "#PWR223"
+		(uuid "878cbab0-d207-5dec-8873-4de89ab27860")
+		(property "Reference" "#PWR224"
 			(at 152.4 82.55 0)
 			(effects
 				(font
@@ -5369,12 +4897,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "e9d77c6e-b599-52be-8930-d792e59a4eba")
+			(uuid "17602d84-c3dd-5179-a82d-d8ba71af23be")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/8a3504d3-8179-5952-9b02-500b849b361a"
-					(reference "#PWR223")
+					(reference "#PWR224")
 					(unit 1)
 				)
 			)
@@ -5553,8 +5081,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "878cbab0-d207-5dec-8873-4de89ab27860")
-		(property "Reference" "#PWR224"
+		(uuid "f586e2a2-85a5-5138-b383-0d7d028e8fde")
+		(property "Reference" "#PWR225"
 			(at 207.01 82.55 0)
 			(effects
 				(font
@@ -5582,12 +5110,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "17602d84-c3dd-5179-a82d-d8ba71af23be")
+			(uuid "013036f1-845a-5703-aa7b-5e38b78510bb")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/8a3504d3-8179-5952-9b02-500b849b361a"
-					(reference "#PWR224")
+					(reference "#PWR225")
 					(unit 1)
 				)
 			)
@@ -5724,8 +5252,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "f586e2a2-85a5-5138-b383-0d7d028e8fde")
-		(property "Reference" "#PWR225"
+		(uuid "3f35d7c2-5e50-5c68-8837-03641c2d64a0")
+		(property "Reference" "#PWR226"
 			(at 222.25 82.55 0)
 			(effects
 				(font
@@ -5753,12 +5281,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "013036f1-845a-5703-aa7b-5e38b78510bb")
+			(uuid "052dd7dd-b15a-534a-a9ec-adf1f91da39a")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/8a3504d3-8179-5952-9b02-500b849b361a"
-					(reference "#PWR225")
+					(reference "#PWR226")
 					(unit 1)
 				)
 			)
@@ -5966,7 +5494,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "rig-iq:R_0402_SharedPad"
 			(at 294.64 95.25 0)
 			(effects
 				(font
@@ -5984,7 +5512,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "generic 100k 0603"
+		(property "MPN" "0402WGF1003TCE"
 			(at 294.64 95.25 0)
 			(effects
 				(font
@@ -5993,7 +5521,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25803"
+		(property "LCSC" "C25741"
 			(at 294.64 95.25 0)
 			(effects
 				(font
@@ -6029,7 +5557,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "static bleed at the SMA"
+		(property "Note" "static bleed at the SMA; on the SMA launch pad"
 			(at 294.64 95.25 0)
 			(effects
 				(font
@@ -6093,8 +5621,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "3f35d7c2-5e50-5c68-8837-03641c2d64a0")
-		(property "Reference" "#PWR226"
+		(uuid "c27f9a47-0d52-5d5a-8001-7183120f776b")
+		(property "Reference" "#PWR227"
 			(at 294.64 101.6 0)
 			(effects
 				(font
@@ -6122,12 +5650,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "052dd7dd-b15a-534a-a9ec-adf1f91da39a")
+			(uuid "77d9f878-3d2b-596c-a5be-49c5c4851731")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/8a3504d3-8179-5952-9b02-500b849b361a"
-					(reference "#PWR226")
+					(reference "#PWR227")
 					(unit 1)
 				)
 			)
@@ -6285,8 +5813,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "c27f9a47-0d52-5d5a-8001-7183120f776b")
-		(property "Reference" "#PWR227"
+		(uuid "958f134a-fad1-5274-aabf-ec0a6aa34447")
+		(property "Reference" "#PWR228"
 			(at 328.93 90.17 0)
 			(effects
 				(font
@@ -6314,12 +5842,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "77d9f878-3d2b-596c-a5be-49c5c4851731")
+			(uuid "f61527ea-debd-53d0-bfac-99b4daf724cb")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/8a3504d3-8179-5952-9b02-500b849b361a"
-					(reference "#PWR227")
+					(reference "#PWR228")
 					(unit 1)
 				)
 			)
@@ -6458,8 +5986,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "958f134a-fad1-5274-aabf-ec0a6aa34447")
-		(property "Reference" "#PWR228"
+		(uuid "b5e6d10c-c60e-5b77-852e-ac4bdf55bdc8")
+		(property "Reference" "#PWR229"
 			(at 19.05 148.59 0)
 			(effects
 				(font
@@ -6486,12 +6014,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f61527ea-debd-53d0-bfac-99b4daf724cb")
+			(uuid "f2297d7d-0736-5eb8-8bed-d8b38c2f07eb")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/8a3504d3-8179-5952-9b02-500b849b361a"
-					(reference "#PWR228")
+					(reference "#PWR229")
 					(unit 1)
 				)
 			)
@@ -6675,8 +6203,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "b5e6d10c-c60e-5b77-852e-ac4bdf55bdc8")
-		(property "Reference" "#PWR229"
+		(uuid "4205f1f3-a1d1-5078-89a6-7de876dcc67f")
+		(property "Reference" "#PWR230"
 			(at 57.15 171.45 0)
 			(effects
 				(font
@@ -6704,12 +6232,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f2297d7d-0736-5eb8-8bed-d8b38c2f07eb")
+			(uuid "2fb7cb13-376d-5f1d-aecd-f7af82efcefe")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/8a3504d3-8179-5952-9b02-500b849b361a"
-					(reference "#PWR229")
+					(reference "#PWR230")
 					(unit 1)
 				)
 			)
@@ -6869,8 +6397,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "4205f1f3-a1d1-5078-89a6-7de876dcc67f")
-		(property "Reference" "#PWR230"
+		(uuid "6866e26f-b421-5a02-8351-546763a1db29")
+		(property "Reference" "#PWR231"
 			(at 64.77 148.59 0)
 			(effects
 				(font
@@ -6897,12 +6425,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "2fb7cb13-376d-5f1d-aecd-f7af82efcefe")
+			(uuid "5e347fe4-0814-5296-bee9-0bd22e772a6c")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/8a3504d3-8179-5952-9b02-500b849b361a"
-					(reference "#PWR230")
+					(reference "#PWR231")
 					(unit 1)
 				)
 			)
@@ -7083,8 +6611,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "6866e26f-b421-5a02-8351-546763a1db29")
-		(property "Reference" "#PWR231"
+		(uuid "a798bceb-8cb5-5947-a2d0-2ec8dfd83edf")
+		(property "Reference" "#PWR232"
 			(at 82.55 162.56 0)
 			(effects
 				(font
@@ -7112,12 +6640,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "5e347fe4-0814-5296-bee9-0bd22e772a6c")
+			(uuid "008fdd87-7071-5fa1-8909-83cb89d388af")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/8a3504d3-8179-5952-9b02-500b849b361a"
-					(reference "#PWR231")
+					(reference "#PWR232")
 					(unit 1)
 				)
 			)
@@ -7277,8 +6805,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "a798bceb-8cb5-5947-a2d0-2ec8dfd83edf")
-		(property "Reference" "#PWR232"
+		(uuid "760ebe4c-1171-5030-9122-bc4329eb0e3a")
+		(property "Reference" "#PWR233"
 			(at 100.33 162.56 0)
 			(effects
 				(font
@@ -7306,12 +6834,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "008fdd87-7071-5fa1-8909-83cb89d388af")
+			(uuid "c15265f1-c98f-51e6-bac9-c9418636d19f")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/8a3504d3-8179-5952-9b02-500b849b361a"
-					(reference "#PWR232")
+					(reference "#PWR233")
 					(unit 1)
 				)
 			)

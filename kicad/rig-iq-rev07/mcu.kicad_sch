@@ -7356,7 +7356,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD (3225, CL 12 pF)"
+		(property "MPN" "X32258MOB4SI (YXC, CL 12 pF, ESR 180 ohm)"
 			(at 34.29 179.07 0)
 			(effects
 				(font
@@ -7365,7 +7365,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C2682775"
 			(at 34.29 179.07 0)
 			(effects
 				(font

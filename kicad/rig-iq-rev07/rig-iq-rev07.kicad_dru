@@ -1,0 +1,40 @@
+(version 1)
+# base: kicad/rig-iq/rig-iq.kicad_dru (rev 0.6). Later rules win.
+
+(rule "50 ohm RF to pour (IPC-2221 B4, 0.4 mm)"
+	(condition "A.NetClass == 'RF' && B.Type == 'Zone'")
+	(constraint clearance (min 0.4mm)))
+
+(rule "HF forward port to pour (0.4 mm like every other RF line)"
+	(condition "A.NetName == '*FWD_HF' && B.Type == 'Zone'")
+	(constraint clearance (min 0.4mm)))
+
+# 100 W voltages on the VU through line; the 0.35 mm coupler gap to TAP_VU / FWD_VU is the one exception
+(rule "VU through line to other copper"
+	(condition "(A.NetName == '/vu_strip/ANT_VU' || A.NetName == '/vu_strip/COUPON' || A.NetName == '/vu_strip/RADIO_VU' || A.NetName == '/vu_strip/RADIO_VU_J') && B.NetName != 'TAP_VU' && B.NetName != 'FWD_VU' && B.Type != 'Zone'")
+	(constraint clearance (min 0.4mm)))
+
+(rule "VU through line and coupon: no coplanar ground within 1.05 mm"
+	(condition "(A.NetName == '/vu_strip/ANT_VU' || A.NetName == '/vu_strip/COUPON' || A.NetName == '/vu_strip/RADIO_VU' || A.NetName == '/vu_strip/RADIO_VU_J') && B.Type == 'Zone'")
+	(constraint clearance (min 1.05mm)))
+
+(rule "HF through line clearance (about 300 V peak)"
+	(condition "A.NetClass == 'HV' && B.NetClass != 'HV'")
+	(constraint clearance (min 1.0mm)))
+
+(rule "Edge-launch SMA pads touch the board edge"
+	(condition "A.Type == 'Pad' && (A.Parent == 'J301' || A.Parent == 'J302' || A.Parent == 'J401' || A.Parent == 'J402' || A.Parent == 'J403' || A.Parent == 'J404' || A.Parent == 'J801' || A.Parent == 'J1001')")
+	(constraint edge_clearance (min 0mm)))
+
+(rule "PE42540 0.5 mm pitch LGA"
+	(condition "A.Type == 'Pad' && A.Parent == 'U801' && B.Type != 'Zone'")
+	(constraint clearance (min 0.127mm)))
+
+(rule "Solid GND connection: RF switch, USB shield, SMA, relay and LNA returns"
+	(condition "A.Type == 'Pad' && (A.Parent == 'U801' || A.Parent == 'J101' || A.Parent == 'K1001' || A.Parent == 'U903' || A.Parent == 'J301' || A.Parent == 'J302' || A.Parent == 'J401' || A.Parent == 'J402' || A.Parent == 'J403' || A.Parent == 'J404' || A.Parent == 'J801' || A.Parent == 'J1001') && A.NetName == 'GND'")
+	(constraint zone_connection solid))
+
+# THT ground pins (Lite header, SWD, USB shell) are also tied by the L2 and L3 planes: spokes on outer pours may be few
+(rule "Through-hole ground pins also on the inner planes"
+	(condition "A.Type == 'Pad' && (A.Parent == 'J1101' || A.Parent == 'J201' || A.Parent == 'J101')")
+	(constraint min_resolved_spokes 0))

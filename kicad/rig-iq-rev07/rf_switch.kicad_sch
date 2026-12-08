@@ -2157,8 +2157,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e00b9479-28b7-56c2-89c7-14a3f0f43e0f")
-		(property "Reference" "#PWR178"
+		(uuid "eba602d4-2ff4-5214-89cc-6f412409afc7")
+		(property "Reference" "#PWR179"
 			(at 44.45 34.29 0)
 			(effects
 				(font
@@ -2185,12 +2185,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "a50ae3e0-582c-51b3-b4c0-780ffaf5873e")
+			(uuid "2be7f305-f1d3-5e98-a9af-da5c96dd0b49")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/84fe3ff6-2eb4-5a37-b7f3-839abd7d8a1d"
-					(reference "#PWR178")
+					(reference "#PWR179")
 					(unit 1)
 				)
 			)
@@ -2215,8 +2215,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "eba602d4-2ff4-5214-89cc-6f412409afc7")
-		(property "Reference" "#PWR179"
+		(uuid "f3743ffb-999f-50e6-a5f4-e1ab30219608")
+		(property "Reference" "#PWR180"
 			(at 49.53 69.85 0)
 			(effects
 				(font
@@ -2244,12 +2244,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "2be7f305-f1d3-5e98-a9af-da5c96dd0b49")
+			(uuid "5c17bdc2-1fc8-514c-bb83-b3e94b14b05f")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/84fe3ff6-2eb4-5a37-b7f3-839abd7d8a1d"
-					(reference "#PWR179")
+					(reference "#PWR180")
 					(unit 1)
 				)
 			)
@@ -2274,8 +2274,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "f3743ffb-999f-50e6-a5f4-e1ab30219608")
-		(property "Reference" "#PWR180"
+		(uuid "2e0fbd3d-d122-54a7-96e4-6255f2d44c55")
+		(property "Reference" "#PWR181"
 			(at 44.45 69.85 0)
 			(effects
 				(font
@@ -2303,12 +2303,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "5c17bdc2-1fc8-514c-bb83-b3e94b14b05f")
+			(uuid "9d43ab92-bd93-5c10-ad87-27e36ca05efb")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/84fe3ff6-2eb4-5a37-b7f3-839abd7d8a1d"
-					(reference "#PWR180")
+					(reference "#PWR181")
 					(unit 1)
 				)
 			)
@@ -2447,8 +2447,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "2e0fbd3d-d122-54a7-96e4-6255f2d44c55")
-		(property "Reference" "#PWR181"
+		(uuid "b15c4bdf-e729-53e2-be17-2cdbb64d0639")
+		(property "Reference" "#PWR182"
 			(at 81.28 30.48 0)
 			(effects
 				(font
@@ -2475,12 +2475,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "9d43ab92-bd93-5c10-ad87-27e36ca05efb")
+			(uuid "1c51425e-eb5a-5934-a78d-d1c93ecc94ad")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/84fe3ff6-2eb4-5a37-b7f3-839abd7d8a1d"
-					(reference "#PWR181")
+					(reference "#PWR182")
 					(unit 1)
 				)
 			)
@@ -2505,8 +2505,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "b15c4bdf-e729-53e2-be17-2cdbb64d0639")
-		(property "Reference" "#PWR182"
+		(uuid "f1a36c14-a525-5310-a361-fcd655b427f5")
+		(property "Reference" "#PWR183"
 			(at 81.28 43.18 0)
 			(effects
 				(font
@@ -2534,12 +2534,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "1c51425e-eb5a-5934-a78d-d1c93ecc94ad")
+			(uuid "2c3e9cba-0e49-5ecc-9a49-af93895858f0")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/84fe3ff6-2eb4-5a37-b7f3-839abd7d8a1d"
-					(reference "#PWR182")
+					(reference "#PWR183")
 					(unit 1)
 				)
 			)
@@ -2678,8 +2678,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "f1a36c14-a525-5310-a361-fcd655b427f5")
-		(property "Reference" "#PWR183"
+		(uuid "6a9c40b6-acc0-51bd-98c1-596557530e29")
+		(property "Reference" "#PWR184"
 			(at 99.06 30.48 0)
 			(effects
 				(font
@@ -2706,12 +2706,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "2c3e9cba-0e49-5ecc-9a49-af93895858f0")
+			(uuid "a5251247-6687-50a1-82e0-efa60ac3b45a")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/84fe3ff6-2eb4-5a37-b7f3-839abd7d8a1d"
-					(reference "#PWR183")
+					(reference "#PWR184")
 					(unit 1)
 				)
 			)
@@ -2736,8 +2736,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "6a9c40b6-acc0-51bd-98c1-596557530e29")
-		(property "Reference" "#PWR184"
+		(uuid "ebacc082-34be-504a-bd1c-8a584301ca61")
+		(property "Reference" "#PWR185"
 			(at 99.06 43.18 0)
 			(effects
 				(font
@@ -2765,12 +2765,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "a5251247-6687-50a1-82e0-efa60ac3b45a")
+			(uuid "9f262b76-79d8-53e3-9e8c-f3efbefb0293")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/84fe3ff6-2eb4-5a37-b7f3-839abd7d8a1d"
-					(reference "#PWR184")
+					(reference "#PWR185")
 					(unit 1)
 				)
 			)
@@ -2930,8 +2930,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "ebacc082-34be-504a-bd1c-8a584301ca61")
-		(property "Reference" "#PWR185"
+		(uuid "586f81ba-3869-5230-b2fa-051351067639")
+		(property "Reference" "#PWR186"
 			(at 115.57 46.99 0)
 			(effects
 				(font
@@ -2959,12 +2959,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "9f262b76-79d8-53e3-9e8c-f3efbefb0293")
+			(uuid "5522a0c6-2a11-5ede-9863-a6ee7aa39809")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/84fe3ff6-2eb4-5a37-b7f3-839abd7d8a1d"
-					(reference "#PWR185")
+					(reference "#PWR186")
 					(unit 1)
 				)
 			)
@@ -3124,8 +3124,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "586f81ba-3869-5230-b2fa-051351067639")
-		(property "Reference" "#PWR186"
+		(uuid "3ee2bc29-6d9d-5b0c-a466-115e568408fa")
+		(property "Reference" "#PWR187"
 			(at 132.08 46.99 0)
 			(effects
 				(font
@@ -3153,12 +3153,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "5522a0c6-2a11-5ede-9863-a6ee7aa39809")
+			(uuid "10158208-98ca-5bca-8a89-c9cd906b0304")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/84fe3ff6-2eb4-5a37-b7f3-839abd7d8a1d"
-					(reference "#PWR186")
+					(reference "#PWR187")
 					(unit 1)
 				)
 			)
@@ -3318,8 +3318,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "3ee2bc29-6d9d-5b0c-a466-115e568408fa")
-		(property "Reference" "#PWR187"
+		(uuid "6693fa9e-453c-5d68-abc6-2772902dcbb8")
+		(property "Reference" "#PWR188"
 			(at 40.64 97.79 0)
 			(effects
 				(font
@@ -3347,12 +3347,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "10158208-98ca-5bca-8a89-c9cd906b0304")
+			(uuid "b151bbec-d5f5-5645-b80f-ba2d5b2ff64c")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/84fe3ff6-2eb4-5a37-b7f3-839abd7d8a1d"
-					(reference "#PWR187")
+					(reference "#PWR188")
 					(unit 1)
 				)
 			)
@@ -3489,8 +3489,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "6693fa9e-453c-5d68-abc6-2772902dcbb8")
-		(property "Reference" "#PWR188"
+		(uuid "b098754c-5633-5894-9368-6648d4205a14")
+		(property "Reference" "#PWR189"
 			(at 55.88 97.79 0)
 			(effects
 				(font
@@ -3518,12 +3518,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "b151bbec-d5f5-5645-b80f-ba2d5b2ff64c")
+			(uuid "93f3bc25-d23a-55fb-933f-27835d70a353")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/84fe3ff6-2eb4-5a37-b7f3-839abd7d8a1d"
-					(reference "#PWR188")
+					(reference "#PWR189")
 					(unit 1)
 				)
 			)
@@ -3706,8 +3706,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "b098754c-5633-5894-9368-6648d4205a14")
-		(property "Reference" "#PWR189"
+		(uuid "b1427821-8183-5ef7-8d62-bfb492c23d15")
+		(property "Reference" "#PWR190"
 			(at 107.95 97.79 0)
 			(effects
 				(font
@@ -3735,12 +3735,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "93f3bc25-d23a-55fb-933f-27835d70a353")
+			(uuid "6add8dd0-4dd8-59e8-8c20-4b299575bab2")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/84fe3ff6-2eb4-5a37-b7f3-839abd7d8a1d"
-					(reference "#PWR189")
+					(reference "#PWR190")
 					(unit 1)
 				)
 			)
@@ -3877,8 +3877,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "b1427821-8183-5ef7-8d62-bfb492c23d15")
-		(property "Reference" "#PWR190"
+		(uuid "117c58a0-8087-53fc-81fa-d992e9c4c090")
+		(property "Reference" "#PWR191"
 			(at 124.46 97.79 0)
 			(effects
 				(font
@@ -3906,12 +3906,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "6add8dd0-4dd8-59e8-8c20-4b299575bab2")
+			(uuid "379ae3dd-f9fe-5344-9ac9-301bc4a3f63f")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/84fe3ff6-2eb4-5a37-b7f3-839abd7d8a1d"
-					(reference "#PWR190")
+					(reference "#PWR191")
 					(unit 1)
 				)
 			)
@@ -4225,8 +4225,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "117c58a0-8087-53fc-81fa-d992e9c4c090")
-		(property "Reference" "#PWR191"
+		(uuid "73634b7e-b134-5169-a536-f9426d3e810b")
+		(property "Reference" "#PWR192"
 			(at 36.83 143.51 0)
 			(effects
 				(font
@@ -4254,12 +4254,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "379ae3dd-f9fe-5344-9ac9-301bc4a3f63f")
+			(uuid "0de8b416-8634-50e0-a2c2-00cc0133b63a")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/84fe3ff6-2eb4-5a37-b7f3-839abd7d8a1d"
-					(reference "#PWR191")
+					(reference "#PWR192")
 					(unit 1)
 				)
 			)
@@ -4292,7 +4292,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "rig-iq:R_0402_SharedPad"
 			(at 48.26 148.59 0)
 			(effects
 				(font
@@ -4310,7 +4310,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "generic 100k 0603"
+		(property "MPN" "0402WGF1003TCE"
 			(at 48.26 148.59 0)
 			(effects
 				(font
@@ -4319,7 +4319,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25803"
+		(property "LCSC" "C25741"
 			(at 48.26 148.59 0)
 			(effects
 				(font
@@ -4355,7 +4355,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "static bleed, antenna side"
+		(property "Note" "static bleed, antenna side; on the SMA launch pad"
 			(at 48.26 148.59 0)
 			(effects
 				(font
@@ -4419,8 +4419,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "73634b7e-b134-5169-a536-f9426d3e810b")
-		(property "Reference" "#PWR192"
+		(uuid "e49bdd7b-72b3-585b-ba81-30cce0f6e948")
+		(property "Reference" "#PWR193"
 			(at 48.26 154.94 0)
 			(effects
 				(font
@@ -4448,12 +4448,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "0de8b416-8634-50e0-a2c2-00cc0133b63a")
+			(uuid "a45b5708-1b82-5dc8-872c-a371f51f501f")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/84fe3ff6-2eb4-5a37-b7f3-839abd7d8a1d"
-					(reference "#PWR192")
+					(reference "#PWR193")
 					(unit 1)
 				)
 			)
@@ -4638,7 +4638,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "rig-iq:R_0402_SharedPad"
 			(at 124.46 135.89 0)
 			(effects
 				(font
@@ -4921,8 +4921,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e49bdd7b-72b3-585b-ba81-30cce0f6e948")
-		(property "Reference" "#PWR193"
+		(uuid "ee799307-8a87-5d09-a876-95c3309dc287")
+		(property "Reference" "#PWR194"
 			(at 149.86 154.94 0)
 			(effects
 				(font
@@ -4950,12 +4950,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "a45b5708-1b82-5dc8-872c-a371f51f501f")
+			(uuid "227a6218-db3f-5300-b6da-379d7e8f86d0")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/84fe3ff6-2eb4-5a37-b7f3-839abd7d8a1d"
-					(reference "#PWR193")
+					(reference "#PWR194")
 					(unit 1)
 				)
 			)
@@ -5113,8 +5113,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "ee799307-8a87-5d09-a876-95c3309dc287")
-		(property "Reference" "#PWR194"
+		(uuid "63199494-071d-50fe-99e5-49183648d758")
+		(property "Reference" "#PWR195"
 			(at 189.23 135.89 0)
 			(effects
 				(font
@@ -5142,12 +5142,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "227a6218-db3f-5300-b6da-379d7e8f86d0")
+			(uuid "2c408b28-3add-5d89-a035-2a0d17e38848")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/84fe3ff6-2eb4-5a37-b7f3-839abd7d8a1d"
-					(reference "#PWR194")
+					(reference "#PWR195")
 					(unit 1)
 				)
 			)
@@ -5284,8 +5284,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "63199494-071d-50fe-99e5-49183648d758")
-		(property "Reference" "#PWR195"
+		(uuid "7ce7d64f-2580-5ce1-9fba-441c89ef52ca")
+		(property "Reference" "#PWR196"
 			(at 205.74 135.89 0)
 			(effects
 				(font
@@ -5313,12 +5313,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "2c408b28-3add-5d89-a035-2a0d17e38848")
+			(uuid "560b93da-1a4d-5a22-978b-6ed76fb6bf35")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/84fe3ff6-2eb4-5a37-b7f3-839abd7d8a1d"
-					(reference "#PWR195")
+					(reference "#PWR196")
 					(unit 1)
 				)
 			)
@@ -5497,8 +5497,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "7ce7d64f-2580-5ce1-9fba-441c89ef52ca")
-		(property "Reference" "#PWR196"
+		(uuid "d5e6f47a-1892-5097-b02c-aafe1ac23cae")
+		(property "Reference" "#PWR197"
 			(at 261.62 135.89 0)
 			(effects
 				(font
@@ -5526,12 +5526,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "560b93da-1a4d-5a22-978b-6ed76fb6bf35")
+			(uuid "c26512ce-2b62-59f9-a286-f623d7d08589")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/84fe3ff6-2eb4-5a37-b7f3-839abd7d8a1d"
-					(reference "#PWR196")
+					(reference "#PWR197")
 					(unit 1)
 				)
 			)
@@ -5668,8 +5668,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "d5e6f47a-1892-5097-b02c-aafe1ac23cae")
-		(property "Reference" "#PWR197"
+		(uuid "bf247a66-b664-568f-bf47-b0cc01ca654a")
+		(property "Reference" "#PWR198"
 			(at 276.86 135.89 0)
 			(effects
 				(font
@@ -5697,12 +5697,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "c26512ce-2b62-59f9-a286-f623d7d08589")
+			(uuid "e7a52b9c-013f-5007-9647-41bfb3f5147b")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/84fe3ff6-2eb4-5a37-b7f3-839abd7d8a1d"
-					(reference "#PWR197")
+					(reference "#PWR198")
 					(unit 1)
 				)
 			)

@@ -23,40 +23,346 @@
       },
       {
         "name": "HF-Lite",
-        "description": "HF strip only, LNA + Lite header (AK5552)"
+        "description": "HF strip only, Lite header (AK5552)"
       },
       {
         "name": "VU-Lite",
-        "description": "VHF/UHF strip only, LNA + Lite header (AK5552)"
+        "description": "VHF/UHF strip only, Lite header (AK5552)"
       },
       {
         "name": "D4-Lite",
-        "description": "Dual, four RF connectors, LNA + Lite header (AK5552)"
+        "description": "Dual, four RF connectors, Lite header (AK5552)"
       },
       {
         "name": "D1-Lite",
-        "description": "Dual, one-jack (RADIO-HF-link-VU-ANT), LNA + Lite header (AK5552)"
+        "description": "Dual, one-jack (RADIO-HF-link-VU-ANT), Lite header (AK5552)"
       },
       {
         "name": "HF-Wide",
-        "description": "HF strip only, LNA + Lite header, Lite-Wide (AD7380)"
+        "description": "HF strip only, Lite header, Lite-Wide (AD7380)"
       },
       {
         "name": "VU-Wide",
-        "description": "VHF/UHF strip only, LNA + Lite header, Lite-Wide (AD7380)"
+        "description": "VHF/UHF strip only, Lite header, Lite-Wide (AD7380)"
       },
       {
         "name": "D4-Wide",
-        "description": "Dual, four RF connectors, LNA + Lite header, Lite-Wide (AD7380)"
+        "description": "Dual, four RF connectors, Lite header, Lite-Wide (AD7380)"
       },
       {
         "name": "D1-Wide",
-        "description": "Dual, one-jack (RADIO-HF-link-VU-ANT), LNA + Lite header, Lite-Wide (AD7380)"
+        "description": "Dual, one-jack (RADIO-HF-link-VU-ANT), Lite header, Lite-Wide (AD7380)"
       }
     ]
   },
   "libraries": {
     "pinned_footprint_libs": [],
     "pinned_symbol_libs": []
+  },
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_clearance": 0.127,
+        "min_track_width": 0.15,
+        "min_via_diameter": 0.45,
+        "min_through_hole_diameter": 0.2,
+        "min_via_annular_width": 0.12,
+        "min_hole_to_hole": 0.25,
+        "min_hole_clearance": 0.25,
+        "min_copper_edge_clearance": 0.3
+      }
+    }
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "track_width": 0.2,
+        "clearance": 0.15,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.15,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "priority": 2147483647,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)"
+      },
+      {
+        "name": "HV",
+        "track_width": 0.34,
+        "clearance": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.15,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "priority": 1,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)"
+      },
+      {
+        "name": "RF",
+        "track_width": 0.34,
+        "clearance": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.15,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "priority": 2,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)"
+      },
+      {
+        "name": "USB",
+        "track_width": 0.21,
+        "clearance": 0.15,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "diff_pair_width": 0.21,
+        "diff_pair_gap": 0.15,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "priority": 3,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)"
+      },
+      {
+        "name": "PWR",
+        "track_width": 0.35,
+        "clearance": 0.15,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.15,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "priority": 4,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)"
+      }
+    ],
+    "meta": {
+      "version": 4
+    },
+    "netclass_assignments": null,
+    "netclass_patterns": [
+      {
+        "netclass": "HV",
+        "pattern": "ANT_HF"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "ANT_HF_J"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "/vu_strip/LINK_HF"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "/hf_strip/RADIO_HF"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "/vu_strip/ANT_VU"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "/lna/BYP_LINE"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "/vu_strip/COUPON"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "/diplexer/FM_N"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "/output/FS_NODE"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "FWD_VU"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "/diplexer/HP_C"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "/diplexer/HP_D"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "/rf_switch/ISO50_1"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "/rf_switch/ISO50_4"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "/output/LITE_RF"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "/lna/LNA_CHOKE"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "/lna/LNA_IN"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "/lna/LNA_OUT"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "/diplexer/LP_A"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "/diplexer/LP_B"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "/vu_strip/RADIO_VU"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "/vu_strip/RADIO_VU_J"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "RF3_IN"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "/rf_switch/RXANT_IN"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "/rf_switch/RXANT_SW"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "RXOUT"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "RXOUT_RAW"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "/output/RXOUT_SDR"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "/output/SDR_OUT"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "/lna/SWA_LNA"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "/lna/SWB_LNA"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "TAP_HF"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "TAP_VU"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "USB_DP"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "USB_DM"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "/mcu/USB_DP_MCU"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "/mcu/USB_DM_MCU"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "+5V"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "+5V_L"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "+5V_RF"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "/power/+5V_SW"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "3V3A"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "3V3D"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "/lna/LNA_BIAS"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "/lna/LNA_VCC"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "/output/RLY_COIL"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "/power/VBUS"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "/power/VBUS_F"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "/mcu/VDDA"
+      }
+    ],
+    "net_colors": null
   }
 }

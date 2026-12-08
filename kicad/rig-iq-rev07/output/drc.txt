@@ -1,0 +1,46 @@
+** Drc report for rig-iq-rev07.kicad_pcb **
+** Created on 2026-12-08T06:46:42 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 7 DRC violations **
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(100.0000 mm, 100.0000 mm): Rectangle on Edge.Cuts
+    @(101.7000 mm, 170.3000 mm): Segment of J101 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(100.0000 mm, 100.0000 mm): Rectangle on Edge.Cuts
+    @(101.7000 mm, 179.7000 mm): Segment of J101 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(121.5900 mm, 135.8200 mm): Polygon of U701 on F.Silkscreen
+    @(121.8700 mm, 135.5964 mm): Segment of R705 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(105.6000 mm, 145.6000 mm): Segment of J801 on F.Silkscreen
+    @(105.4500 mm, 142.3500 mm): Pad 1 [/rf_switch/RXANT_IN] of R804 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(105.6000 mm, 145.6000 mm): Segment of J801 on F.Silkscreen
+    @(105.4500 mm, 143.3700 mm): Pad 2 [GND] of R804 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(105.6000 mm, 163.1000 mm): Segment of J1001 on F.Silkscreen
+    @(105.4500 mm, 159.8500 mm): Pad 1 [/output/SDR_OUT] of R1011 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(105.6000 mm, 163.1000 mm): Segment of J1001 on F.Silkscreen
+    @(105.4500 mm, 160.8700 mm): Pad 2 [GND] of R1011 on F.Cu
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

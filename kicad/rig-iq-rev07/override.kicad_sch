@@ -10813,32 +10813,34 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 60.96 295.91 90)
+		(lib_id "Device:C")
+		(at 45.72 307.34 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp yes)
-		(uuid "ac24a3c8-351b-524b-a238-e2a2f8ba3e5d")
-		(property "Reference" "R716"
-			(at 60.96 293.37 90)
+		(uuid "242114c4-4def-50ff-86f3-e3ab255fa999")
+		(property "Reference" "C708"
+			(at 48.26 306.07 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Value" "1k"
-			(at 60.96 298.45 90)
+		(property "Value" "100pF C0G"
+			(at 48.26 308.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 60.96 295.91 0)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 45.72 307.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10847,7 +10849,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 60.96 295.91 0)
+			(at 45.72 307.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10855,8 +10857,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "generic 1k 0603"
-			(at 60.96 295.91 0)
+		(property "MPN" "0402CG101J500NT"
+			(at 45.72 307.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10864,8 +10866,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C22548"
-			(at 60.96 295.91 0)
+		(property "LCSC" "C1546"
+			(at 45.72 307.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10874,7 +10876,7 @@
 			)
 		)
 		(property "SpecRef" ""
-			(at 60.96 295.91 0)
+			(at 45.72 307.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10883,7 +10885,7 @@
 			)
 		)
 		(property "Variants" "HF,VU,D4,D1"
-			(at 60.96 295.91 0)
+			(at 45.72 307.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10892,7 +10894,199 @@
 			)
 		)
 		(property "Option" "PTT"
-			(at 60.96 295.91 0)
+			(at 45.72 307.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Note" "RF bypass at J701"
+			(at 45.72 307.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "0c20d004-0ad3-5503-9b57-cb8d52d4c02e")
+		)
+		(pin "2"
+			(uuid "b19fe2f4-2f8b-57d4-a569-af3bde33e8a1")
+		)
+		(instances
+			(project "rig-iq-rev07"
+				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/2aaf40f8-9d4c-59ac-9f37-e14523b8b71c"
+					(reference "C708")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 45.72 303.53)
+			(xy 45.72 300.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "54394053-830e-5e5e-a58b-2513f727a55d")
+	)
+	(label "PTT_IN"
+		(at 45.72 300.99 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2a18b695-399b-53c6-a65e-70317d9da8dd")
+	)
+	(wire
+		(pts
+			(xy 45.72 311.15)
+			(xy 45.72 313.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cdf0f2a6-8696-515d-8e93-89a46f39e423")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 45.72 313.69 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2ebd9cce-3214-5e0a-a0fa-8735fa8a2cc3")
+		(property "Reference" "#PWR175"
+			(at 45.72 313.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 45.72 318.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 45.72 313.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "b193ddd2-8f87-5842-969c-2a5ab23ea069")
+		)
+		(instances
+			(project "rig-iq-rev07"
+				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/2aaf40f8-9d4c-59ac-9f37-e14523b8b71c"
+					(reference "#PWR175")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 82.55 295.91 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid "ac24a3c8-351b-524b-a238-e2a2f8ba3e5d")
+		(property "Reference" "R716"
+			(at 82.55 293.37 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 82.55 298.45 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 82.55 295.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 82.55 295.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "generic 1k 0603"
+			(at 82.55 295.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C22548"
+			(at 82.55 295.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "SpecRef" ""
+			(at 82.55 295.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Variants" "HF,VU,D4,D1"
+			(at 82.55 295.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Option" "PTT"
+			(at 82.55 295.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10901,7 +11095,7 @@
 			)
 		)
 		(property "Note" "PTT_N 0.73 V max at SEND = 0.7 V"
-			(at 60.96 295.91 0)
+			(at 82.55 295.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10926,8 +11120,8 @@
 	)
 	(wire
 		(pts
-			(xy 57.15 295.91)
-			(xy 54.61 295.91)
+			(xy 78.74 295.91)
+			(xy 76.2 295.91)
 		)
 		(stroke
 			(width 0)
@@ -10936,7 +11130,7 @@
 		(uuid "af77baa6-dbec-5987-8047-311c9f3223ea")
 	)
 	(label "PTT_IN"
-		(at 54.61 295.91 180)
+		(at 76.2 295.91 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10947,8 +11141,8 @@
 	)
 	(wire
 		(pts
-			(xy 64.77 295.91)
-			(xy 67.31 295.91)
+			(xy 86.36 295.91)
+			(xy 88.9 295.91)
 		)
 		(stroke
 			(width 0)
@@ -10957,7 +11151,7 @@
 		(uuid "c8eeaff5-5779-5d3f-9a2f-b711cc5af1d1")
 	)
 	(label "PTT_N"
-		(at 67.31 295.91 0)
+		(at 88.9 295.91 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10968,7 +11162,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 82.55 306.07 0)
+		(at 105.41 306.07 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -10976,7 +11170,7 @@
 		(dnp no)
 		(uuid "ad6fc380-d76b-52ca-9872-40f5779500f7")
 		(property "Reference" "R715"
-			(at 85.09 304.8 0)
+			(at 107.95 304.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10985,7 +11179,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 85.09 307.34 0)
+			(at 107.95 307.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10994,7 +11188,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 82.55 306.07 0)
+			(at 105.41 306.07 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11003,7 +11197,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 82.55 306.07 0)
+			(at 105.41 306.07 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11012,7 +11206,7 @@
 			)
 		)
 		(property "MPN" "0402WGF1003TCE"
-			(at 82.55 306.07 0)
+			(at 105.41 306.07 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11021,7 +11215,7 @@
 			)
 		)
 		(property "LCSC" "C25741"
-			(at 82.55 306.07 0)
+			(at 105.41 306.07 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11030,7 +11224,7 @@
 			)
 		)
 		(property "SpecRef" "R_PU_PTT"
-			(at 82.55 306.07 0)
+			(at 105.41 306.07 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11039,7 +11233,7 @@
 			)
 		)
 		(property "Variants" "HF,VU,D4,D1"
-			(at 82.55 306.07 0)
+			(at 105.41 306.07 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11048,7 +11242,7 @@
 			)
 		)
 		(property "Option" ""
-			(at 82.55 306.07 0)
+			(at 105.41 306.07 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11057,7 +11251,7 @@
 			)
 		)
 		(property "Note" "AND input must not float"
-			(at 82.55 306.07 0)
+			(at 105.41 306.07 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11082,8 +11276,8 @@
 	)
 	(wire
 		(pts
-			(xy 82.55 302.26)
-			(xy 82.55 299.72)
+			(xy 105.41 302.26)
+			(xy 105.41 299.72)
 		)
 		(stroke
 			(width 0)
@@ -11093,15 +11287,15 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 82.55 299.72 0)
+		(at 105.41 299.72 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "2ebd9cce-3214-5e0a-a0fa-8735fa8a2cc3")
-		(property "Reference" "#PWR175"
-			(at 82.55 299.72 0)
+		(uuid "467952d8-a3d9-5c67-8d06-8f75305a4560")
+		(property "Reference" "#PWR176"
+			(at 105.41 299.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11110,7 +11304,7 @@
 			)
 		)
 		(property "Value" "3V3D"
-			(at 82.55 294.64 0)
+			(at 105.41 294.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11118,7 +11312,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 82.55 299.72 0)
+			(at 105.41 299.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11127,12 +11321,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "b193ddd2-8f87-5842-969c-2a5ab23ea069")
+			(uuid "2ecc84f5-944c-5698-a9e8-e5ca79e7c5ef")
 		)
 		(instances
 			(project "rig-iq-rev07"
 				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/2aaf40f8-9d4c-59ac-9f37-e14523b8b71c"
-					(reference "#PWR175")
+					(reference "#PWR176")
 					(unit 1)
 				)
 			)
@@ -11140,8 +11334,8 @@
 	)
 	(wire
 		(pts
-			(xy 82.55 309.88)
-			(xy 82.55 312.42)
+			(xy 105.41 309.88)
+			(xy 105.41 312.42)
 		)
 		(stroke
 			(width 0)
@@ -11150,7 +11344,7 @@
 		(uuid "3cb1a570-fbb7-5668-8723-64d9be0a8568")
 	)
 	(label "PTT_N"
-		(at 82.55 312.42 270)
+		(at 105.41 312.42 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11161,7 +11355,7 @@
 	)
 	(symbol
 		(lib_id "Diode:BAT54S")
-		(at 113.03 295.91 0)
+		(at 134.62 295.91 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -11169,7 +11363,7 @@
 		(dnp yes)
 		(uuid "c2b6cedb-3e6b-51c0-b5fb-d0522f7d7bad")
 		(property "Reference" "D703"
-			(at 113.03 292.1 0)
+			(at 134.62 292.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11177,7 +11371,7 @@
 			)
 		)
 		(property "Value" "BAT54S"
-			(at 113.03 303.53 0)
+			(at 134.62 303.53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11185,7 +11379,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-			(at 113.03 295.91 0)
+			(at 134.62 295.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11194,7 +11388,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 113.03 295.91 0)
+			(at 134.62 295.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11203,7 +11397,7 @@
 			)
 		)
 		(property "MPN" "BAT54S,215"
-			(at 113.03 295.91 0)
+			(at 134.62 295.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11212,7 +11406,7 @@
 			)
 		)
 		(property "LCSC" "C47546"
-			(at 113.03 295.91 0)
+			(at 134.62 295.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11221,7 +11415,7 @@
 			)
 		)
 		(property "SpecRef" "PTT clamp"
-			(at 113.03 295.91 0)
+			(at 134.62 295.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11230,7 +11424,7 @@
 			)
 		)
 		(property "Variants" "HF,VU,D4,D1"
-			(at 113.03 295.91 0)
+			(at 134.62 295.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11239,7 +11433,7 @@
 			)
 		)
 		(property "Option" "PTT"
-			(at 113.03 295.91 0)
+			(at 134.62 295.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11248,7 +11442,7 @@
 			)
 		)
 		(property "Note" "series pair as rail clamp (spec said BAT54C, which cannot do it)"
-			(at 113.03 295.91 0)
+			(at 134.62 295.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11276,8 +11470,8 @@
 	)
 	(wire
 		(pts
-			(xy 105.41 295.91)
-			(xy 102.87 295.91)
+			(xy 127.0 295.91)
+			(xy 124.46 295.91)
 		)
 		(stroke
 			(width 0)
@@ -11287,15 +11481,15 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 102.87 295.91 270)
+		(at 124.46 295.91 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "467952d8-a3d9-5c67-8d06-8f75305a4560")
-		(property "Reference" "#PWR176"
-			(at 102.87 295.91 0)
+		(uuid "bfa7c199-6e6a-568e-a8d6-7500e3668c98")
+		(property "Reference" "#PWR177"
+			(at 124.46 295.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11304,7 +11498,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 99.06 295.91 90)
+			(at 120.65 295.91 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11313,65 +11507,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 102.87 295.91 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "2ecc84f5-944c-5698-a9e8-e5ca79e7c5ef")
-		)
-		(instances
-			(project "rig-iq-rev07"
-				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/2aaf40f8-9d4c-59ac-9f37-e14523b8b71c"
-					(reference "#PWR176")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 120.65 295.91)
-			(xy 123.19 295.91)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "59dda3a4-555d-557f-8db9-1f29fe1967dc")
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 123.19 295.91 270)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "bfa7c199-6e6a-568e-a8d6-7500e3668c98")
-		(property "Reference" "#PWR177"
-			(at 123.19 295.91 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "3V3D"
-			(at 127.0 295.91 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 123.19 295.91 0)
+			(at 124.46 295.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11393,8 +11529,66 @@
 	)
 	(wire
 		(pts
-			(xy 113.03 300.99)
-			(xy 113.03 303.53)
+			(xy 142.24 295.91)
+			(xy 144.78 295.91)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "59dda3a4-555d-557f-8db9-1f29fe1967dc")
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 144.78 295.91 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e00b9479-28b7-56c2-89c7-14a3f0f43e0f")
+		(property "Reference" "#PWR178"
+			(at 144.78 295.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "3V3D"
+			(at 148.59 295.91 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 144.78 295.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "a50ae3e0-582c-51b3-b4c0-780ffaf5873e")
+		)
+		(instances
+			(project "rig-iq-rev07"
+				(path "/370df99a-b3ba-53ae-a6e1-9fbf1c64c564/2aaf40f8-9d4c-59ac-9f37-e14523b8b71c"
+					(reference "#PWR178")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 134.62 300.99)
+			(xy 134.62 303.53)
 		)
 		(stroke
 			(width 0)
@@ -11403,7 +11597,7 @@
 		(uuid "5268ad56-f5ac-5a11-8f05-f6891e545834")
 	)
 	(label "PTT_N"
-		(at 113.03 303.53 270)
+		(at 134.62 303.53 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11414,7 +11608,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 152.4 295.91 90)
+		(at 173.99 295.91 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -11422,7 +11616,7 @@
 		(dnp no)
 		(uuid "ab13fca8-d555-5622-8ca9-df51cbd10e71")
 		(property "Reference" "R717"
-			(at 152.4 293.37 90)
+			(at 173.99 293.37 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11430,7 +11624,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 152.4 298.45 90)
+			(at 173.99 298.45 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11438,7 +11632,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 152.4 295.91 0)
+			(at 173.99 295.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11447,7 +11641,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 152.4 295.91 0)
+			(at 173.99 295.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11456,7 +11650,7 @@
 			)
 		)
 		(property "MPN" "generic 100k 0603"
-			(at 152.4 295.91 0)
+			(at 173.99 295.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11465,7 +11659,7 @@
 			)
 		)
 		(property "LCSC" "C25803"
-			(at 152.4 295.91 0)
+			(at 173.99 295.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11474,7 +11668,7 @@
 			)
 		)
 		(property "SpecRef" ""
-			(at 152.4 295.91 0)
+			(at 173.99 295.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11483,7 +11677,7 @@
 			)
 		)
 		(property "Variants" "HF,VU,D4,D1"
-			(at 152.4 295.91 0)
+			(at 173.99 295.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11492,7 +11686,7 @@
 			)
 		)
 		(property "Option" ""
-			(at 152.4 295.91 0)
+			(at 173.99 295.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11501,7 +11695,7 @@
 			)
 		)
 		(property "Note" "MCU monitor, cannot mask PTT"
-			(at 152.4 295.91 0)
+			(at 173.99 295.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11526,8 +11720,8 @@
 	)
 	(wire
 		(pts
-			(xy 148.59 295.91)
-			(xy 146.05 295.91)
+			(xy 170.18 295.91)
+			(xy 167.64 295.91)
 		)
 		(stroke
 			(width 0)
@@ -11536,7 +11730,7 @@
 		(uuid "d62c52b0-1cca-5a39-9ea6-300af96fee54")
 	)
 	(label "PTT_N"
-		(at 146.05 295.91 180)
+		(at 167.64 295.91 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11547,8 +11741,8 @@
 	)
 	(wire
 		(pts
-			(xy 156.21 295.91)
-			(xy 158.75 295.91)
+			(xy 177.8 295.91)
+			(xy 180.34 295.91)
 		)
 		(stroke
 			(width 0)
@@ -11558,7 +11752,7 @@
 	)
 	(global_label "PTT_RAW"
 		(shape passive)
-		(at 158.75 295.91 0)
+		(at 180.34 295.91 0)
 		(fields_autoplaced yes)
 		(effects
 			(font

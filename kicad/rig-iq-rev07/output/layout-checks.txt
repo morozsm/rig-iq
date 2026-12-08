@@ -1,0 +1,6 @@
+rig-iq rev 0.7 layout: generator checks (NOT KiCad DRC)
+
+clearance violations: 0
+courtyard overlaps: 0
+unconnected nets: 0
+router failures: 0
