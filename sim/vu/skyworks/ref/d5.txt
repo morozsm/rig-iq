@@ -1,0 +1,960 @@
+                                                                                                                  BAT62...
+
+
+Silicon Schottky Diode
+• Low barrier diode for detectors up to GHz
+ frequencies
+• Pb-free (RoHS compliant) package
+
+
+
+
+BAT62                                             BAT62-02W        BAT62-07W              BAT62-02L              BAT62-07L4
+                                                  BAT62-03W                               BAT62-02LS
+          "                       !                                     "         !                                    4   3
+
+
+                        ,            ,
+                                                                                                                  D1           D2
+                                                                            ,        ,
+                                                                                         1         2
+
+
+
+                                                                                                                     1   2
+
+
+
+BAT62-09s
+  $                           #           "
+
+
+                  ,                          ,
+
+
+
+
+                                         !
+
+
+
+
+ESD (Electrostatic discharge) sensitive device, observe handling precaution!
+Type                                                   Package      Configuration                       LS(nH)   Marking
+BAT62                                                  SOT143       anti-parallel pair                     2     62s
+BAT62-02L                                              TSLP-2-1     single, leadless                      0.4    L
+BAT62-02LS*                                            TSSLP-2-1    single, leadless                      0.2    U
+BAT62-02W                                              SCD80        single                                0.6    62
+BAT62-03W                                              SOD323       single                                1.8    white L
+BAT62-07L4                                             TSLP-4-4     parallel pair, leadless               0.4    62
+BAT62-07W                                              SOT343       parallel pair                         1.8    62s
+BAT62-09s                                              SOT363       parallel high, high isolation         1.6    69s
+* Preliminary Data
+
+
+
+
+                                                                                  1                              2011-06-15
+                                                                                                      BAT62...
+
+Maximum Ratings at TA = 25°C, unless otherwise specified
+Parameter                                                       Symbol                   Value              Unit
+Diode reverse voltage                                           VR                         40               V
+Forward current                                                 IF                         20               mA
+Total power dissipation                                         Ptot                                        mW
+BAT62, TS ≤ 85 °C                                                                         100
+BAT62-02L, -07L4, -03W, TS ≤ 108 °C                                                       100
+BAT62-02W, TS ≤ 109 °C                                                                    100
+BAT62-07W, TS ≤ 103 °C                                                                    100
+BAT62-09S, TS ≤ 105 °C                                                                    100
+Junction temperature                                            Tj                        150               °C
+Storage temperature                                             Tstg                   -55 ... 150
+
+Thermal Resistance
+Parameter                                                       Symbol                   Value              Unit
+Junction - soldering point1)                                    RthJS                                       K/W
+BAT62                                                                                    ≤ 650
+BAT62-02L, -07L4, -03W                                                                   ≤ 420
+BAT62-02W                                                                                ≤ 410
+BAT62-07W                                                                                ≤ 470
+BAT62-09S                                                                                ≤ tbd
+
+Electrical Characteristics at TA = 25°C, unless otherwise specified
+Parameter                                                      Symbol                    Values              Unit
+                                                                              min.         typ.      max.
+DC Characteristics
+Reverse current                                                IR                  -         -        10     µA
+VR = 40 V
+Forward voltage                                                VF                  -       0.58       1      V
+IF = 2 mA
+Forward voltage matching2)                                     ∆ VF                -         -        20     mV
+IF = 2 mA
+1For calculation of R
+                        thJA please refer to Application Note Thermal Resistance
+2∆V
+   F is the difference between lowest and highest VF in a multiple diode component.
+
+
+
+
+                                                           2                                         2011-06-15
+                                                                                 BAT62...
+
+Electrical Characteristics at T A = 25°C, unless otherwise specified
+Parameter                                         Symbol               Values          Unit
+                                                              min.      typ.    max.
+AC Characteristics
+Diode capacitance                                 CT            -       0.35    0.6    pF
+VR = 0 V, f = 1 MHz
+Differential resistance                           R0            -       225      -     kΩ
+VR = 0 V, f = 10 kHz
+
+
+
+
+                                              3                                 2011-06-15
+                                                                                                                         BAT62...
+
+
+Diode capacitance CT = ƒ (VR )                                       Reverse current IR = ƒ(VR )
+f = 1MHz                                                             TA = Parameter
+
+            BAT 62                                       EHD07062         10 3
+     1.0
+
+CT                                                                        uA
+     pF
+
+     0.8                                                                                                                  125°C
+                                                                          10 2
+
+
+
+
+                                                                     IR
+     0.6                                                                                                                  85°C
+
+                                                                          10 1
+
+
+     0.4
+
+
+                                                                          10 0                                            25°C
+     0.2
+
+
+
+     0.0                                                                  10 -1
+            0         10             20           30     V      40             0     5        10        15    20   25   30   V        40
+
+                                                         VR                                                                      VR
+
+
+
+Forward current IF = ƒ (VF)                                          Forward current IF = ƒ (TS )
+TA = Parameter                                                       BAT62
+
+
+     10 4                                                                   22
+                                                                          mA
+     uA                                    25°C   85°C
+                            -40°C
+                                                                            18
+                                                       125°C
+                                                                            16
+     10 3
+                                                                            14
+IF
+
+
+
+
+                                                                     IF
+
+
+
+
+                                                                            12
+
+                                                                            10
+
+                                                                               8
+     10 2
+
+                                                                               6
+
+                                                                               4
+
+                                                                               2
+
+     10 1                                                                      0
+         0      0.2   0.4      0.6   0.8     1    1.2    V     1.5              0   15   30        45    60   75   90 105 120 °C      150
+                                                         VF                                                                      TS
+
+
+                                                                     4                                                  2011-06-15
+                                                                                                            BAT62...
+
+
+Forward current IF = ƒ (TS )                                  Forward current IF = ƒ (TS )
+BAT62-02L, -07L4                                              BAT62-02W
+
+
+      22                                                            22
+     mA                                                            mA
+
+
+      18                                                            18
+
+      16                                                            16
+
+      14                                                            14
+IF
+
+
+
+
+                                                              IF
+      12                                                            12
+
+      10                                                            10
+
+          8                                                             8
+
+          6                                                             6
+
+          4                                                             4
+
+          2                                                             2
+
+          0                                                             0
+           0   15   30   45   60   75   90 105 120 °C   150              0   15   30   45   60   75   90 105 120 °C   150
+                                                   TS                                                            TS
+
+
+
+Forward current IF = ƒ (TS )                                  Forward current IF = ƒ (TS )
+BAT62-03W                                                     BAT62-07W
+
+
+      22                                                            22
+     mA                                                            mA
+
+
+      18                                                            18
+
+      16                                                            16
+
+      14                                                            14
+IF
+
+
+
+
+                                                              IF
+
+
+
+
+      12                                                            12
+
+      10                                                            10
+
+          8                                                             8
+
+          6                                                             6
+
+          4                                                             4
+
+          2                                                             2
+
+          0                                                             0
+           0   15   30   45   60   75   90 105 120 °C   150              0   15   30   45   60   75   90 105 120 °C   150
+                                                   TS                                                            TS
+
+
+                                                              5                                            2011-06-15
+                                                                                                                                           BAT62...
+
+
+Permissible Puls Load RthJS = ƒ (t p)                                       Permissible Pulse Load
+BAT62                                                                       IFmax / IFDC = ƒ (t p)
+                                                                            BAT62
+              3
+         10                                                                              10 1
+
+
+
+
+        K/W
+
+
+
+
+                                                                            IFmax/IFDC
+RthJS
+
+
+
+
+                                                                                                                  D=0
+                                                                                                                  0.005
+                                       D=0.5                                                                      0.01
+         10 2                                                                                                     0.02
+                                       0.2
+                                       0.1                                                                        0.05
+                                       0.05                                                                       0.1
+                                       0.02                                                                       0.2
+                                       0.01                                                                       0.5
+                                       0.005
+                                       0
+
+
+
+
+         10 1 -6        -5        -4           -3        -2             0
+                                                                                         10 0 -6        -5        -4        -3        -2               0
+            10     10        10          10         10        s    10                       10     10        10        10        10          s    10
+                                                              tp                                                                             tp
+
+
+
+Permissible Puls Load RthJS = ƒ (t p)                                       Permissible Pulse Load
+BAT62-02L, -07L4                                                            IFmax / IFDC = ƒ (t p)
+                                                                            BAT62-02L, -07L4
+         10 3                                                                            10 1
+
+
+
+
+        K/W
+                                                                            IFmax/IFDC
+RthJS
+
+
+
+
+                                                                                                                  D=0
+                                                                                                                  0.005
+                                       0.5                                                                        0.01
+                                                                                          -
+         10 2                          0.2                                                                        0.02
+                                       0.1                                                                        0.05
+                                       0.05                                                                       0.1
+                                       0.02                                                                       0.2
+                                       0.01                                                                       0.5
+                                       0.005
+                                       D=0
+
+
+
+
+         10 1 -6        -5        -4           -3        -2             0
+                                                                                         10 0 -6        -5        -4        -3        -2               0
+            10     10        10          10         10        s    10                       10     10        10        10        10          s    10
+                                                              tp                                                                             tp
+
+
+                                                                            6                                                         2011-06-15
+                                                                                                                                                                              BAT62...
+
+
+Permissible Puls Load RthJS = ƒ (t p)                                                         Permissible Pulse Load
+BAT62-02W                                                                                     IFmax / IFDC = ƒ (t p)
+                                                                                              BAT62-02W
+              3
+         10                                                                                                10 1
+
+
+
+
+        K/W
+
+
+
+
+                                                                                              IFmax/IFDC
+RthJS
+
+
+
+
+                                                                                                                                                         D=0
+                                                                                                                                                         0.005
+                                                                                                                                                         0.01
+                                                                                                            -                                            0.02
+         10 2                                                                                                                                            0.05
+                                                  0.5
+                                                                                                                                                         0.1
+                                                  0.2
+                                                                                                                                                         0.2
+                                                  0.1
+                                                                                                                                                         0.5
+                                                  0.05
+                                                  0.02
+                                                  0.01
+                                                  0.005
+                                                  D=0
+
+
+         10 1 -7        -6         -5             -4        -3             -2             0
+                                                                                                           10 0 -7        -6         -5             -4         -3             -2             0
+            10     10         10             10        10         10            s    10                       10     10         10             10         10         10            s    10
+                                                                                tp                                                                                                 tp
+
+
+
+Permissible Puls Load RthJS = ƒ (t p)                                                         Permissible Pulse Load
+BAT62-03W                                                                                     IFmax / IFDC = ƒ (t p)
+                                                                                              BAT62-03W
+         10 3                                                                                              10 1
+
+
+
+
+        K/W
+                                                                                              IFmax/IFDC
+RthJS
+
+
+
+
+                                              D=0.5
+         10 2
+                                              0.2                                                                                          D=0
+                                              0.1                                                                                          0.005
+                                              0.05                                                                                         0.01
+                                              0.02                                                                                         0.02
+                                              0.01                                                                                         0.05
+                                              0.005                                                                                        0.1
+                                              0                                                                                            0.2
+                                                                                                                                           0.5
+
+
+
+         10 1 -6         -5             -4             -3             -2                  0
+                                                                                                           10 0 -6         -5             -4              -3             -2                  0
+            10      10             10             10             10             s    10                       10      10             10             10              10             s    10
+                                                                                tp                                                                                                 tp
+
+
+                                                                                              7                                                                          2011-06-15
+                                                                                                                                                                 BAT62...
+
+
+Permissible Puls Load RthJS = ƒ (t p)                                                      Permissible Pulse Load
+BAT62-07W                                                                                  IFmax / IFDC = ƒ (t p)
+                                                                                           BAT62-07W
+              3
+         10                                                                                             10 1
+
+
+
+
+        K/W
+
+
+
+
+                                                                                           IFmax/IFDC
+                                                                                                                                                  D=0
+RthJS
+
+
+
+
+                                                                                                                                                  0.005
+                                                                                                                                                  0.01
+                                                                                                                                                  0.02
+                                                                                                         -                                        0.05
+         10 2
+                                                     0.5                                                                                          0.1
+                                                     0.2                                                                                          0.2
+                                                     0.1                                                                                          0.5
+                                                     0.05
+                                                     0.02
+                                                     0.01
+                                                     0.005
+                                                     D=0
+
+
+         10 1 -7        -6            -5        -4        -3        -2                 0
+                                                                                                        10 0 -7          -6        -5        -4        -3        -2             0
+            10     10         10           10        10        10            s    10                       10      10         10        10        10        10        s    10
+                                                                             tp                                                                                       tp
+
+
+
+Rectifier voltage Vout = ƒ (Vin)                                                           Testcircuit
+f = 900MHz
+RL = Parameter in kΩ
+         10 4
+        mV
+                                                                                                                    D.U.T
+              3
+         10
+
+                                                                                               VI                 R IN                   CL            R L V0
+                                                                                                                  50 Ω                  1nF
+         10 2
+VO
+
+
+
+
+         10 1
+
+
+
+         10 0
+
+                                                     1000
+         10 -1                                       500
+                                                     200
+                                                     100
+         10 -2                                       50
+                                                     20
+                                                     10
+         10 -3 0                  1                  2                   3             4
+             10              10                 10              10           mV 10
+                                                                             VI
+
+
+                                                                                           8                                                                 2011-06-15
+                                         Package SCD80                                                                                     BAT62...
+
+
+Package Outline
+
+                                                                                         0.2 M A
+                                                                                                   +0.05
+                                         0.8 ±0.1                                            0.13 -0.03
+                                                                                                                        A
+                                                2
+
+
+
+
+                                                                                                                  7˚ ±1.5˚
+                                                                               10˚MAX.
+                                                                   1.7 ±0.1
+
+
+
+
+                                                                                                           1.3 ±0.1
+                              Cathode           1
+
+
+
+
+                                                                                                                  0.2 ±0.05
+                              marking            0.3 ±0.05                                  0.7 ±0.1
+
+
+
+
+Foot Print                                                             0.35
+                                                          1.45
+
+
+
+
+                                                                   0.35
+
+
+
+
+Marking Layout (Example)
+
+                                                                                                       2005, June
+                                                                                                       Date code
+
+
+
+
+                                                                                                       BAR63-02W
+                                                                                                       Type code
+                                                                                                       Cathode marking
+                                                                                                       Laser marking
+
+
+Standard Packing
+Reel ø180 mm = 3.000 Pieces/Reel
+Reel ø180 mm = 8.000 Pieces/Reel (2 mm Pitch)
+Reel ø330 mm = 10.000 Pieces/Reel
+                              Standard                                        Reel with 2 mm Pitch
+                                4                                                          2                                  0.2
+                                         1.45
+
+
+                                                      8
+                                                2.5
+
+
+
+
+                    Cathode       0.4                            Cathode                                                            0.7
+                    marking       0.9                            marking
+
+
+
+                                                                     9                                                                    2011-06-15
+                                                                                                       BAT62...
+
+Date Code marking for discrete packages with
+one digit (SCD80, SC79, SC75 1) ) CES-Code
+Month 2 0 03          2 0 04    2005      2006       2 0 07    2008      2009   2010   2011   2012   2 0 13   2014
+    01        a         p          A         P         a        p         A      P      a      p       A       P
+    02        b         q          B         Q         b        q         B      Q      b      q       B       Q
+    03        c          r         C         R         c        r         C      R      c      r       C       R
+    04        d         s          D         S         d        s         D      S      d      s       D       S
+    05        e          t         E         T         e        t         E      T      e      t       E       T
+    06        f         u          F         U          f       u         F      U      f      u       F       U
+    07        g         v          G         V         g        v         G      V      g      v       G       V
+    08        h         x          H         X         h        x         H      X      h      x       H       X
+    09        j         y          J         Y          j       y         J      Y      j      y       J       Y
+    10        k         z          K         Z         k        z         K      Z      k      z       K       Z
+    11        l         2          L         4          l       2         L      4      l      2       L       4
+    12        n         3          N         5         n        3         N      5      n      3       N       5
+
+
+1) New Marking Layout for SC75, implemented at October 2005.
+
+
+
+
+.
+                                                                    10                               2011-06-15
+Package SOD323    BAT62...
+
+
+
+
+        11       2011-06-15
+                                       Package SOT143                                                                                                     BAT62...
+
+
+Package Outline
+
+
+
+
+                                                                                               0.15 MIN.
+                                          2.9 ±0.1                                                                    1 ±0.1
+                                                              B
+                                           1.9                                                                         0.1 MAX.
+
+                                           4           3
+
+
+
+
+                                                                                   2.4 ±0.15
+
+
+
+
+                                                                                                                                              1.3 ±0.1
+                                                                                                           10˚ MAX.
+
+
+
+
+                                                                                                                               10˚ MAX.
+                                               1       2
+                                 0.2                                                                                   0.08...0.1         A
+                                                                                                                                    5
+                              0.8 +0.1
+                                  -0.05
+                                                                                                           0...8˚
+                                                       0.4 +0.1
+                                                           -0.05
+                                                                       0.25 M B                       0.2 M A
+                                            1.7
+
+
+
+Foot Print
+
+                                                       0.8 1.2 0.8           0.9
+                                                                             1.1
+                                                                             0.9
+
+
+
+
+                                                       1.2             0.8
+                                                       0.8
+
+
+
+
+Marking Layout (Example)
+
+
+                                                                               Manufacturer
+                                                                    56
+
+
+
+
+                                               RF s                            2005, June
+                                                                               Date code (YM)
+
+
+                                      Pin 1                                    BFP181
+                                                                               Type code
+
+
+
+Standard Packing
+Reel ø180 mm = 3.000 Pieces/Reel
+Reel ø330 mm = 10.000 Pieces/Reel
+
+                                                   4                                0.2
+                                                                     8
+                                                                  2.6
+
+
+
+
+                              Pin 1                    3.15                                    1.15
+
+
+
+
+                                                                  12                                                                                     2011-06-15
+                                            Package SOT343                                                                                  BAT62...
+
+
+Package Outline
+                                                                                                                  0.9 ±0.1
+                                            2 ±0.2
+                                                                                                      0.1 MAX.
+                                            1.3
+                                                                                                           0.1
+                                                                                                                                      A
+                                        4                      3
+
+
+
+
+                                                                                                                               1.25 ±0.1
+                                                                                          2.1 ±0.1
+                                                                   0.15
+
+
+
+
+                                                                                                       0.1 MIN.
+                                        1                      2
+                          0.3 +0.1
+                              -0.05
+                                                                                                                        +0.1
+                                                                                                                  0.15 -0.05
+                           4x                                  0.6 +0.1
+                                                                   -0.05
+                                0.1 M                                                                   0.2 M A
+
+
+
+
+Foot Print
+
+                                                                   0.6
+                                                         0.8
+
+
+
+
+                                                                                        1.6
+
+
+
+
+                                                                           1.15
+                                                                                  0.9
+
+
+
+
+Marking Layout (Example)
+
+                                                                                                           Manufacturer
+
+
+                                                                                                           2005, June
+                                                                                                           Date code (YM)
+
+
+
+                                                                                                           BGA420
+                                                  Pin 1                                                    Type code
+
+
+
+
+Standard Packing
+Reel ø180 mm = 3.000 Pieces/Reel
+Reel ø330 mm = 10.000 Pieces/Reel
+
+                                                     4                                               0.2
+                                                                             8
+                                                                     2.3
+
+
+
+
+                          Pin 1                 2.15                                                       1.1
+
+
+
+
+                                                                                  13                                                       2011-06-15
+                                                Package SOT363                                                                         BAT62...
+
+
+Package Outline
+                                            2 ±0.2                                                           0.9 ±0.1
+                                               +0.1              6x
+                                           0.2 -0.05                                          0.1 MAX.
+                                                                      0.1 M
+                                                                                                  0.1
+                                                                                                                                A
+                                       6         5     4
+
+
+
+
+                                                                                                                          1.25 ±0.1
+                                                                                   2.1 ±0.1
+
+                                                                                              0.1 MIN.
+                                       1         2     3
+                            Pin 1
+                            marking    0.65 0.65                                                             0.15 +0.1
+                                                                                                                  -0.05
+
+
+                                                                                               0.2 M A
+
+
+
+
+Foot Print
+
+                                                                      0.3
+                                                       0.9 0.7
+
+
+
+
+                                                                                   1.6
+
+
+
+
+                                                            0.65
+                                                                               0.65
+
+
+
+
+Marking Layout (Example)
+Small variations in positioning of
+Date code, Type code and Manufacture are possible.
+
+
+                                                                                                         Manufacturer
+
+                                                                                                         2005, June
+                                                                                                         Date code (Year/Month)
+
+
+                                 Pin 1 marking                                                           BCR108S
+                                 Laser marking                                                           Type code
+
+Standard Packing
+Reel ø180 mm = 3.000 Pieces/Reel
+Reel ø330 mm = 10.000 Pieces/Reel
+For symmetric types no defined Pin 1 orientation in reel.
+                                                                  4                                        0.2
+                                                                                 8
+                                                                              2.3
+
+
+
+
+                                      Pin 1                2.15                                              1.1
+                                      marking
+
+
+                                                                              14                                                      2011-06-15
+Package TSLP-2-1    BAT62...
+
+
+
+
+        15         2011-06-15
+Package TSLP-4-4    BAT62...
+
+
+
+
+        16         2011-06-15
+Package TSSLP-2-1    BAT62...
+
+
+
+
+        17          2011-06-15
+                                                                                     BAT62...
+
+
+Edition 2009-11-16
+
+Published by
+Infineon Technologies AG
+81726 Munich, Germany
+
+ 2009 Infineon Technologies AG
+All Rights Reserved.
+
+
+Legal Disclaimer
+
+The information given in this document shall in no event be regarded as a guarantee
+of conditions or characteristics. With respect to any examples or hints given herein,
+any typical values stated herein and/or any information regarding the application of
+the device, Infineon Technologies hereby disclaims any and all warranties and
+liabilities of any kind, including without limitation, warranties of non-infringement of
+intellectual property rights of any third party.
+
+
+Information
+
+For further information on technology, delivery terms and conditions and prices,
+please contact the nearest Infineon Technologies Office (<www.infineon.com>).
+
+
+Warnings
+
+Due to technical requirements, components may contain dangerous substances.
+For information on the types in question, please contact the nearest Infineon
+Technologies Office.
+Infineon Technologies components may be used in life-support devices or systems
+only with the express written approval of Infineon Technologies, if a failure of such
+components can reasonably be expected to cause the failure of that life-support
+device or system or to affect the safety or effectiveness of that device or system.
+Life support devices or systems are intended to be implanted in the human body or
+to support and/or maintain and sustain and/or protect human life. If they fail, it is
+reasonable to assume that the health of the user or other persons may be
+endangered.
+
+
+
+
+                                                 18                                2011-06-15
+

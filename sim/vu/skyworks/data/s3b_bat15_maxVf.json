@@ -1,0 +1,44 @@
+{
+ "n1_1.8": {
+  "P_total_dBm": 16.429,
+  "Vpk": 1.992,
+  "Ipk_diode": 0.277,
+  "Pdiss_pair_W": 0.284,
+  "Iavg_diode": 0.086
+ },
+ "n1_144": {
+  "P_total_dBm": 16.684,
+  "Vpk": 2.08,
+  "Ipk_diode": 0.276,
+  "Pdiss_pair_W": 0.283,
+  "Iavg_diode": 0.086
+ },
+ "n1_450": {
+  "P_total_dBm": 18.251,
+  "Vpk": 2.766,
+  "Ipk_diode": 0.272,
+  "Pdiss_pair_W": 0.278,
+  "Iavg_diode": 0.086
+ },
+ "n2_1.8": {
+  "P_total_dBm": 12.969,
+  "Vpk": 1.292,
+  "Ipk_diode": 0.076,
+  "Pdiss_pair_W": 0.052,
+  "Iavg_diode": 0.024
+ },
+ "n2_144": {
+  "P_total_dBm": 13.139,
+  "Vpk": 1.341,
+  "Ipk_diode": 0.076,
+  "Pdiss_pair_W": 0.052,
+  "Iavg_diode": 0.024
+ },
+ "n2_450": {
+  "P_total_dBm": 14.455,
+  "Vpk": 1.777,
+  "Ipk_diode": 0.076,
+  "Pdiss_pair_W": 0.052,
+  "Iavg_diode": 0.024
+ }
+}

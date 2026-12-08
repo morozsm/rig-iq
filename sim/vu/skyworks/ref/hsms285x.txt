@@ -1,0 +1,948 @@
+HSMS-285x Series
+Surface Mount Zero Bias Schottky Detector Diodes
+
+Data Sheet
+
+
+
+Description                                                           Features
+Avago’s HSMS-285x family of zero bias Schottky detector               • Surface Mount SOT-23/SOT‑143 Packages
+­diodes has been designed and optim­ized for use in small             • Miniature SOT-323 and SOT‑363 Packages
+ signal (Pin <-20 dBm) applications at ­frequencies below
+                                                                      • High Detection Sensitivity:
+ 1.5 GHz. They are ideal for RF/ID and RF Tag ­applications               up to 50 mV/µW at 915 MHz
+ where primary (DC bias) power is not available.
+                                                                      • Low Flicker Noise:
+Important Note: For detector ­ applications with input                    -162 dBV/Hz at 100 Hz
+power ­levels greater than –20 dBm, use the HSMS-282x                 • Low FIT (Failure in Time) Rate*
+series at frequencies ­below 4.0 GHz, and the HSMS-286x
+series at frequencies above 4.0 GHz. The HSMS-285x                    • Tape and Reel Options Available
+­series IS NOT ­ RECOMMENDED for these higher power                   • Matched Diodes for Consistent Performance
+ level ­applications.                                                 • Better Thermal Conductivity for Higher Power
+Available in various package ­con­figurations, these detec-             Dissipation
+tor ­ diodes provide low cost solutions to a wide variety             • Lead-free
+of design problems. Avago’s manufacturing techniques
+­assure that when two diodes are mounted into a single                *   For more information see the Surface Mount Schottky Reliability
+ package, they are taken from ­adjacent sites on the wafer,               Data Sheet.
+ ­assuring the highest possible ­degree of match.                                                    Attention: Observe precautions for
+                                                                                                     handling electrostatic ­sensitive devices.
+Pin Connections and Package Marking                                                                  ESD Machine Model (Class A)
+                                                                                                     ESD Human Body Model (Class 0)
+       1                               6                                                             Refer to Avago Application Note A004R:
+                  PLx
+
+
+
+
+                                                                                                     Electrostatic Discharge Damage and Control.
+       2                               5
+
+
+       3                               4
+                                                                      SOT-363 Package Lead Code Identification (top view)
+Notes:
+                                                                               UNCONNECTED                      BRIDGE
+1. Package marking provides orientation and identification.                        TRIO                          QUAD
+2. See “Electrical Specifications” for appropriate package marking.              6       5       4          6       5       4
+
+
+SOT-23/SOT-143 Package Lead Code Identification (top view)
+                                                                                 1       2       3          1       2       3
+                                                                                             L                          P
+             SINGLE                    SERIES
+              3                         3
+                                                                      SOT-323 Package Lead Code Identification (top view)
+             1        2                1        2                                    SINGLE                 SERIES
+                 #0                        #2                                         3                      3
+
+                      UNCONNECTED
+                          PAIR
+                        3     4                                                      1           2         1            2
+                                                                                         B                      C
+
+
+                          1        2
+                              #5
+SOT-23/SOT-143 DC Electrical Specifications, TC = +25°C, Single Diode
+		                     			                                        Maximum                  Maximum                    
+   Part          Package			                                       Forward                   Reverse           Typical
+ Number          Marking Lead		                                    Voltage                 Leakage,         Capacitance
+  HSMS-           Code   Code Configuration                        VF (mV)                   IR (µA)          CT (pF)
+   2850     P0 0        Single             150         250      175                                             0.30
+   2852     P2 2    Series Pair [1,2]
+   2855     P5 5 Unconnected Pair[1,2]
+    Test				                           IF = 0.1 mA IF = 1.0 mA VR=2V                                    VR = –0.5 V to –1.0V
+ Conditions							                                                                                           f = 1 MHz
+
+Notes:
+1. ∆VF for diodes in pairs is 15.0 mV maximum at 1.0 mA.
+2. ∆CT for diodes in pairs is 0.05 pF maximum at –0.5V.
+
+
+
+
+SOT-323/SOT-363 DC Electrical Specifications, TC = +25°C, Single Diode
+					                                                             Maximum                  Maximum	  
+  Part Package			                                                 Forward                   Reverse    Typical
+Number Marking Lead		                                              Voltage                 Leakage,  Capacitance
+ HSMS-  Code   Code Configuration                                  VF (mV)                   IR (µA)   CT (pF)
+   285B     P0 B      Single          150         250      175.                                                0.30
+   285C     P2 C    Series Pair
+   285L     PL L Unconnected Trio
+   285P     PP P   Bridge Quad
+    Test				                      IF = 0.1 mA IF = 1.0 mA VR=2V                                         VR = 0.5 V to –1.0V
+ Conditions							                                                                                          f = 1 MHz
+
+Notes:
+1. ∆VF for diodes in pairs is 15.0 mV maximum at 1.0 mA.
+2. ∆CT for diodes in pairs is 0.05 pF maximum at –0.5V.
+
+
+
+
+RF Electrical Specifications, TC = +25°C, Single Diode
+    Part Number               Typical Tangential Sensitivity       Typical Voltage Sensitivity           Typical Video
+       HSMS-                    TSS (dBm) @ f = 915 MHz            g (mV/µW) @ f = 915 MHz             Resistance RV (KΩ)
+      2850               – 57                                                  40                             8.0
+      2852
+      2855
+      285B
+      285C		
+      285L
+      285P		
+       Test    Video Bandwidth = 2 MHz                               Power in = –40 dBm
+    Conditions         Zero Bias                                    RL = 100 KΩ, Zero Bias                 Zero Bias
+
+
+
+
+
+Absolute Maximum Ratings, TC = +25°C, Single Diode
+Symbol	  Parameter Unit                                      Absolute Maximum[1]                ESD WARNING:
+				                                                     SOT-23/143       SOT-323/363           Handling Precautions Should Be Taken
+    PIV            Peak Inverse Voltage         V            2.0                 2.0            To Avoid Static Discharge.
+       TJ          Junction Temperature        °C            150                150
+    TSTG           Storage Temperature         °C        -65 to 150          -65 to 150
+    TOP            Operating Temperature       °C        -65 to 150          -65 to 150
+    θ jc           Thermal Resistance[2]      °C/W           500                150
+Notes:
+1. Operation in excess of any one of these conditions may result in permanent damage to the
+   device.
+2. TC = +25°C, where TC is defined to be the temperature at the package pins where contact is
+   made to the circuit board.
+
+
+
+
+Equivalent Linear Circuit Model                                                             SPICE Parameters
+HSMS-285x chip                                                                                  Parameter      Units   HSMS-285x
+                                 Rj                                                                 BV     V              3.8
+                                                                                                   CJ0     pF            0.18
+              RS                                                                                   EG      eV            0.69
+                                                                                                   I BV    A             3 E -4
+                                                                                                    IS     A             3 E-6
+                                                                                                    N		                  1.06
+                                  Cj                                                                RS     Ω              25
+                                                                                                 PB (VJ)   V             0.35
+RS = series resistance (see Table of SPICE parameters)
+                                                                                                 PT (XTI)		                2
+C j = junction capacitance (see Table of SPICE parameters)                                          M		                   0.5
+            8.33 X 10-5 nT
+Rj =
+               Ib + Is
+where
+Ib = externally applied bias current in amps
+Is = saturation current (see table of SPICE parameters)
+T = temperature, °K
+n = ideality factor (see table of SPICE parameters)
+Note:
+To effectively model the packaged HSMS-285x product,
+please refer to Application Note AN1124.
+
+
+
+
+
+ Typical Parameters, Single Diode
+
+                            100                                                         10000                                                                     30
+                                                                                                       RL = 100 KΩ                                                         RL = 100 KΩ
+IF – FORWARD CURRENT (mA)
+
+
+
+
+                                                                                              1000
+                             10                                                                                         915 MHz                                   10
+
+
+
+
+                                                                           VOLTAGE OUT (mV)
+
+
+
+
+                                                                                                                                               VOLTAGE OUT (mV)
+                                                                                                                                                                                                915 MHz
+                                                                                               100
+                              1
+                                                                                                10
+
+                             0.1                                                                                                                                   1
+                                                                                                 1
+                                                                                                            DIODES TESTED IN FIXED-TUNED                                       DIODES TESTED IN FIXED-TUNED
+                                                                                                            FR4 MICROSTRIP CIRCUITS.                                           FR4 MICROSTRIP CIRCUITS.
+                            0.01                                                               0.1                                                                0.3
+                                   0 0.2 0.4 0.6 0.8 1.0 1.2 1.4 1.6 1.8                         -50      -40     -30      -20    -10      0                         -50                 -40              -30
+                                       VF – FORWARD VOLTAGE (V)                                                 POWER IN (dBm)                                                   POWER IN (dBm)
+
+                 Figure 1. Typical Forward Current                                            Figure 2. +25°C Output Voltage vs.                           Figure 3. +25°C Expanded Output
+                 vs. Forward Voltage.                                                         Input Power at Zero Bias.                                    Voltage vs. Input Power. See Figure 2.
+
+
+                             3.1
+                                               FREQUENCY = 2.45 GHz
+                             2.9
+                                                   PIN = -40 dBm
+                             2.7                   RL = 100 KΩ
+OUTPUT VOLTAGE (mV)
+
+
+
+
+                             2.5
+                             2.3
+                             2.1
+                             1.9
+                             1.7
+                             1.5
+                             1.3
+                                    MEASUREMENTS MADE USING A
+                             1.1 FR4 MICROSTRIP CIRCUIT.
+                             0.9
+                                 0 10 20 30 40 50 60 70 80 90 100
+                                           TEMPERATURE (°C)
+
+                   Figure 4. Output Voltage vs.
+                   Temperature.
+
+
+
+
+  
+                                                                 R j = 8.33 X 10 n T = RV– Rs
+                                                                                  -5
+
+Appli­cations Information                                       The HeightIof
+                                                                           S
+                                                                             +the
+                                                                               I b Schottky Barrier
+
+Introduction                                                    The current-voltage
+                                                                        0.026       character­istic of a Schottky barrier
+                                                                   = at room temperature
+                                                                diode         at 25°C     is described by the following
+                                                                         I +I
+Avago’s HSMS‑285x family of Schottky detector diodes            equation: S b
+has been developed specifically for low cost, high
+volume designs in small signal (Pin < -20 dBm) applica-                         V - IR
+tions at frequencies below 1.5 GHz. At higher frequen-          I = IS (exp   ( 0.026  ) - 1)
+                                                                                       S
+
+
+cies, the DC biased HSMS-286x family should be consid-
+ered.
+                                                                On a semi-log plot (as shown in the Avago catalog) the
+In large signal power or gain control applications              current    Rd – 0.026
+                                                                      RS = graph   will be a straight line with inverse slope
+                                                                                     If
+(Pin > ‑20 dBm), the HSMS-282x and HSMS-286x prod-              2.3 X 0.026 = 0.060     volts per cycle (until the effect of RS is
+ucts should be used. The HSMS-285x zero bias diode is           seen in a curve that droops at high current). All Schottky
+not designed for large signal designs.                          ­diode curves     have the same slope, but not necessar-
+                                                                         RV ≈ 26,000
+                                                                 ily the same  IS + Ib of current for a given voltage. This is
+                                                                                value
+Schottky Barrier Diode ­Characteristics                          deter­mined by    the saturation current, IS, and is related to
+Stripped of its package, a Schottky barrier diode chip           the barrier height of the diode.
+­consists of a metal-semiconductor barrier formed by de-        Through the choice of p-type or n‑type silicon, and the
+ position of a metal layer on a semiconductor. The most         selection of metal, one can tailor the characteristics of a
+ common of several ­different types, the passivated ­diode,     Schottky diode. ­Barrier height will be altered, and at the
+ is shown in Figure 5, along with its equivalent circuit.       same time CJ and RS will be changed. In general, very
+                                                                low ­ barrier height diodes (with high values of IS, suit-
+                                          RS
+                                                                able for zero bias applica­tions) are realized on ­­ p‑type
+                 METAL
+                                                                silicon. Such diodes suffer from higher values of RS than
+  PASSIVATION              PASSIVATION                          do the n‑type. Thus, p-type diodes are generally reserved
+  N-TYPE OR P-TYPE EPI   LAYER                                  for small signal detector applications (where very high
+                                                 Rj
+                 SCHOTTKY JUNCTION       Cj                     values of RV swamp out high RS) and n-type diodes are
+N-TYPE OR P-TYPE SILICON SUBSTRATE                              used for mixer applications (where high L.O. drive levels
+      CROSS-SECTION OF SCHOTTKY          EQUIVALENT
+                                                                keep RV low).
+          BARRIER DIODE CHIP               CIRCUIT
+                                                                Measuring Diode Parameters
+Figure 5. Schottky Diode Chip.
+                                                                The measurement of the five ­ elements which make up
+RS is the parasitic series ­resistance of the diode, the sum    the low frequency equivalent circuit for a pack­aged
+of the bondwire and leadframe ­resistance, the resistance       Schottky diode (see ­Figure 6) is a complex task. ­Various
+                   HSMS-285A/6A fig 9
+of the bulk layer of silicon, etc. RF ­ energy coupled into     techniques are used for each element. The task begins
+RS is lost as heat — it does not contribute to the rectified    with the elements of the diode chip itself.
+output of the diode. CJ is parasitic junction capaci­tance
+                                                                                           CP
+of the diode, controlled by the thickness of the epitaxial
+layer and the diameter of the Schottky contact. Rj is the
+junction ­resistance of the diode, a function of the total
+current flowing through it.                                           LP                         RV
+
+
+         R j = 8.33 X 10 n T = RV– Rs
+                         -5                                                      RS
+
+                  IS + Ib
+                                                                                                   Cj
+
+                  0.026
+            =               at 25°C
+                   I S + Ib                                     FOR THE HSMS-285x SERIES
+                                                                CP = 0.08 pF
+where                                                           LP = 2 nH
+   n = ideality factor V -(see
+                           IRS table of SPICE parameters)       Cj = 0.18 pF
+        I = IS (exp
+   T = temperature   (           )
+                         in °K - 1)
+                                                                RS = 25 Ω
+                       0.026                                    RV = 9 KΩ
+   IS = saturation current (see table of SPICE parameters)
+   Ib = externally applied bias current in amps                 Figure 6. Equivalent Circuit of a Schottky Diode.
+             RS = Rd – 0.026
+IS is a function     of diodeIf barrier height, and can range
+from picoamps for high barrier diodes to as much as 5
+µA for very low barrier diodes.
+                 RV ≈ 26,000
+                      IS + Ib
+          R j = 8.33 X 10 n T = RV– Rs
+                          -5
+
+                   IS + Ib
+           0.026
+     =               at 25°C
+            I S + Ib
+RS is perhaps       the easiest to ­measure accurately. The V-I                 Detector Circuits
+curve is measured for the diode under forward bias, and
+                                                                                When DC bias is available, Schottky diode detec-
+the slope ofVthe   - IRScurve is taken at some relatively high
+ I = IS (exp
+value    of current (such       (           )
+                           - 1)as 5 mA). This slope is converted                tor circuits can be used to create low cost RF and mi-
+                0.026                                                           crowave receivers with a sensitivity of -55 dBm to
+into a resistance Rd.
+                                                                                -57 dBm.[1] These circuits can take a variety of forms,
+                                                                                but in the most simple case they appear as shown in
+                      RS = Rd – 0.026                                           Figure 8. This is the basic ­detector circuit used with the
+                                  If
+                                                                                HSMS‑285x family of diodes.
+RV and CJ are very difficult to measure. Consider the
+                                                                                In the design of such detector ­circuits, the starting point is
+imped­ance26,000
+             of CJ = 0.16 pF when measured at 1 MHz — it
+        RV ≈                                                                    the equivalent circuit of the diode, as shown in Figure 6.
+is approximately
+             IS + Ib 1 MΩ. For a well designed zero bias
+Schottky, RV is in the range of 5 to 25 KΩ, and it shorts                       Of interest in the design of the video portion of the
+out the junction capacitance. Moving up to a higher fre-                        circuit is the diode’s video impedance — the other
+quency enables the measurement of the capaci­tance,                             four elements of the equiv­alent circuit disappear at all
+but it then shorts out the video ­resistance. The best mea-                     ­reasonable video frequencies. In general, the lower the
+surement technique is to mount the diode in series in a                          diode’s video impedance, the better the design.
+50 Ω microstrip test ­circuit and measure its insertion loss
+at low power levels (around -20 dBm) using an HP8753C
+                                                                                RF       Z-MATCH                       VIDEO
+­network analyzer. The resulting display will appear as                         IN       NETWORK                       OUT
+ shown in Figure 7.
+
+                      -10
+                                                          0.16 pF
+                                                   50 Ω
+                      -15
+                                                                50 Ω
+INSERTION LOSS (dB)
+
+
+
+
+                                                                                RF     8.33 X 10-5 n T = RVIDEO
+                                                                                       Z-MATCH
+                                                                                 R j = NETWORK               – Rs
+                      -20                                                       IN                        OUT
+                                                                                                           V
+                                                                                              IS + Ib
+                      -25
+                                                                                            0.026
+                                                                                Figure=8. Basic Detector ­
+                                                                                                     at 25°C
+                                50 Ω 9 KΩ
+                                                                                                          Circuits.
+                      -30                   50 Ω
+                                                                                             I S + Ib
+
+                      -35
+                                                                                The situation is somewhat more complicated in the
+                                                                                design of the  V -RF
+                                                                                                   IRS impedance matching net­work, which
+                      -40                                                       includes      (
+                                                                                 I = IS (exp the pack­age ­)
+                                                                                                         - 1) inductance and capacitance
+                            3    10           100                   1000 3000
+                                                                                (which can be 0.026
+                                                                                                  tuned out), the ­series resistance, the junc-
+                                      FREQUENCY (MHz)
+                                                                                tion ­capacitance and the video ­resistance. Of these five
+                                                                                elements of the      diode’s equiv­alent circuit, the four para-
+Figure 7. Measuring C J and RV.                                                       R = Rd – 0.026
+                                                                                sitics Sare constants
+                                                                                                    If and the video resistance is a ­function
+At frequencies below 10 MHz, the video resistance dom-
+            HSMS-285A/6A fig 10                                                 of the current flowing through the diode.
+inates the loss and can easily be calcu­lated from it. At
+frequencies above 300 MHz, the junction capacitance                                       RV ≈ 26,000
+sets the loss, which plots out as a straight line when                                          IS + Ib
+frequency is plotted on a log scale. Again, ­calculation is
+straightforward.                                                                where
+                                                                                 IS = diode saturation current in µA
+LP and CP are best measured on the HP8753C, with the                             Ib = bias current in µA
+diode ­terminating a 50 Ω line on the ­input port. The re-
+sulting tabulation of S11 can be put into a ­ microwave
+                                                                                Saturation current is a function of the diode’s design,[2] and
+linear analysis ­ program having the five element equiv-
+                                                                                it is a constant at a given tempera­ture. For the HSMS-285x
+alent circuit with RV, CJ and RS fixed. The optimizer can                       series, it is typically 3 to 5 µA at 25°C.
+then adjust the values of LP and CP ­until the ­calculated
+                                                                                Saturation current sets the detection sensitivity, video re-
+S11 matches the measured values. Note that extreme
+                                                                                sistance and input RF impedance of the zero bias Schottky
+care must be taken to ­ de‑embed the parasitics of the
+                                                                                detector diode. Since no external bias is used with the
+50 Ω test fixture.
+                                                                                HSMS-285x series, a single transfer curve at any given fre-
+                                                                                quency is obtained, as shown in Figure 2.
+
+                                                                                [1] Avago Application Note 923, Schottky Barrier Diode Video Detectors.
+
+
+
+
+
+The most difficult part of the ­design of a detector circuit
+is the input impedance matching ­ network. For very
+broadband ­detectors, a shunt 60 Ω resistor will give good
+input match, but at the expense of detection ­sensitivity.
+When maximum sensitivity is ­ required over a narrow
+band of frequencies, a reactive matching network
+is optimum. Such net­works can be realized in either
+lumped or distributed elements, depending upon fre-
+quency, size constraints and cost limitations, but certain
+general design ­ principals exist for all types.[3] ­ Design
+work begins with the RF impedance of the HSMS-285x
+                                                                                                FREQUENCY (GHz): 0.9-0.93
+­series, which is given in Figure 9.
+                                                                             Figure 11. Input Impedance.
+
+                                                                             The input   match, expressed
+                                                                                     HSMS-285A/6A fig 15  in terms of return loss, is
+                                                                             given in Figure 12.
+                             2         5                                                         0
+    0.2   0.6          1
+                                               1 GHz
+                                               2                                                 -5
+
+                                           3                                 RETURN LOSS (dB)
+
+                                       4                                                        -10
+
+                6             5
+                                                                                                -15
+Figure 9. RF Impedance of the HSMS‑285x Series at-40 dBm.
+
+915 MHz Detector Circuit                                                                        -20
+                                                                                                  0.9          0.915             0.93
+          HSMS-285A/6A fig 13
+                                                                                                         FREQUENCY (GHz)
+Figure 10 illustrates a simple ­ impedance matching
+network for a 915 MHz detector.                                              Figure 12. Input Return Loss.
+
+                                                                             As can be seen,  the band
+                                                                                         HSMS-285A/6A fig 16over which a good match is
+                65nH
+   RF                                              VIDEO                     achieved is more than adequate for 915 MHz RFID ap-
+INPUT                                              OUT
+                                                                             plications.
+                     WIDTH = 0.050"
+                     LENGTH = 0.065"
+                                           100 pF
+                                                                             Voltage Doublers
+                    WIDTH = 0.015"
+                    LENGTH = 0.600"                                          To this point, we have restricted our discus­sion to single
+                                                                             diode ­ detectors. A glance at Figure 8, however, will lead
+                TRANSMISSION LINE
+                DIMENSIONS ARE FOR                                           to the suggestion that the two types of single diode de-
+                MICROSTRIP ON
+                0.032" THICK FR-4.                                           tectors be combined into a two diode voltage doubler[4]
+                                                                             (known also as a full wave rectifier). Such a detector is
+Figure 10. 915 MHz Matching Network for the HSMS-285x Series at Zero Bias.
+                                                                             shown in Figure 13.
+A 65 nH inductor rotates the ­impedance of the diode to
+a point on the  Smith Chart
+              HSMS-285A/6A fig 14 where a shunt inductor can     RF IN
+                                                                            Z-MATCH
+                                                                                                                            VIDEO OUT
+                                                                           NETWORK
+pull it up to the ­center. The short length of 0.065" wide
+microstrip line is used to mount the lead of the diode’s
+SOT‑323 package. A shorted shunt stub of length <λ/4
+provides the necessary shunt inductance and simul­
+taneously provides the ­ return circuit for the current         Figure 13. Voltage Doubler Circuit.
+generated in the diode. The impedance of this circuit is
+given in Figure 11.                                   HSMS-285X fig 11 was 7
+
+
+                                                                             [2] Avago Application Note 969, An Optimum Zero Bias Schottky Detector Diode.
+
+                                                                             [3] Avago Application Note 963, Impedance Matching Techniques for Mixers
+
+                                                                             and Detectors.
+
+
+Such a circuit offers several ­advantages. First the voltage            Any Schottky junction, be it an RF diode or the gate of
+­outputs of two diodes are added in series, increasing the              a MESFET, is relatively delicate and can be burned out
+ overall value of voltage sensitivity for the network (com-             with excessive RF power. Many crystal video receivers
+ pared to a single ­diode detector). Second, the RF imped-              used in RFID (tag) applications find themselves in poorly
+ ances of the two diodes are added in parallel, making                  controlled environments where high power sources may
+ the job of reactive matching a bit easier. Such a circuit              be present. Examples are the areas around airport and
+ can easily be ­realized using the two series diodes in the             FAA radars, nearby ham radio operators, the vicinity of
+ HSMS-285C.                                                             a broadcast band transmitter, etc. In such environments,
+                                                                        the Schottky diodes of the ­ receiver can be protected
+Flicker Noise                                                           by a device known as a limiter diode.[6] Formerly avail-
+Reference to Figure 5 will show that there is a junc-                   able only in radar warning receivers and other high cost
+tion of metal, silicon, and passivation around the rim                  electronic warfare applications, these diodes have been
+of the Schottky contact. It is in this three-way junction               adapted to commercial and ­consumer circuits.
+that flicker noise[5] is generated. This noise can severely             Avago offers a com­plete line of surface mountable
+reduce the ­ sensitivity of a crystal video ­ receiver utiliz-          PIN limiter ­ diodes. Most notably, our HSMP‑4820 (SOT-
+ing a Schottky ­detector circuit if the video ­frequency is             23) can act as a very fast (nanosecond) power-sensi-
+below the noise ­corner. Flicker noise can be ­substantially            tive switch when placed ­ between the antenna and the
+reduced by the ­ elimination of passivation, but such                   Schottky diode, shorting out the RF circuit temporar-
+diodes cannot be mounted in non-hermetic packages.                      ily and ­ reflecting the excessive RF energy back out the
+p‑type silicon Schottky diodes have the least flicker noise             antenna.
+at a given value of external bias (compared to n‑type
+silicon or GaAs). At zero bias, such diodes can have                    Assembly Instructions
+­extremely low values of flicker noise. For the HSMS-285x
+                                                                        SOT-323 PCB Footprint
+ series, the noise temperature ratio is given in Figure 14.
+                                                                        A recommended PCB pad layout for the miniature SOT-
+                               15
+                                                                        323 (SC-70) package is shown in Figure 15 (dimensions
+NOISE TEMPERATURE RATIO (dB)
+
+
+
+
+                                                                        are in inches). This layout provides ample allowance for
+                               10                                       package placement by automated assembly equipment
+                                                                        without adding parasitics that could impair the perfor-
+                                                                        mance. Figure 16 shows the pad layout for the six-lead
+                               5
+                                                                        SOT-363.
+
+                               0
+                                                                                                                       0.026
+
+                               -5                                            0.026
+                                 10   100   1000    10000   100000
+                                        FREQUENCY (Hz)
+
+
+Diode Burnout                                                                                                                                 0.075
+                                                                                                   0.079
+Figure 14. Typical Noise ­Temperature Ratio.
+                                                                        0.039                                  0.035
+Noise temperature ratio is the quotient of the diode’s
+noise power (expressed in dBV/Hz) divided by the noise                                   0.022
+                                                                                                                                   0.016
+power of an ideal resistor of resistance R = RV.
+For an ideal resistor R, at 300°K, the noise voltage can be                          Dimensions in inches
+
+computed from                                                           Figure 15. Recommended PCB             Figure 16. Recommended PCB Pad
+                                        v = 1.287 X 10-10 √R volts/Hz   Pad Layout for Avago’s SC70            Layout for Avago's SC70 6L/SOT‑363
+                                                                        3L/SOT‑323 Products.                   Products.
+which can be expressed as
+                                             20 log10 v     dBV/Hz
+
+Thus, for a diode with RV = 9 KΩ, the noise voltage is
+12.2 nV/Hz or -158 dBV/Hz. On the graph of ­Figure 14, -                [4] Avago Application Note 956-4, Schottky Diode Voltage Doubler.
+158 dBV/Hz would ­replace the zero on the vertical scale                [5] Avago Application Note 965-3, Flicker Noise in Schottky Diodes.
+to convert the chart to one of absolute noise voltage vs.               [6] Avago Application Note 1050, Low Cost, Surface Mount Power Limiters.
+­frequency.
+
+SMT Assembly
+Reliable assembly of surface mount components is a                                  zones. The preheat zones increase the temperature of
+complex process that involves many material, process,                               the board and components to prevent thermal shock
+and equipment factors, including: method of heating                                 and begin evaporating solvents from the solder paste.
+(e.g., IR or vapor phase reflow, wave soldering, etc.)                              The reflow zone briefly elevates the temperature suffi-
+circuit board material, conductor thickness and pattern,                            ciently to produce a reflow of the solder.
+type of solder alloy, and the thermal conductivity and
+thermal mass of components. Components with a low                                   The rates of change of temperature for the ramp-up and
+mass, such as the SOT packages, will reach solder reflow                            cool-down zones are chosen to be low enough to not
+temperatures faster than those with a greater mass.                                 cause deformation of the board or damage to compo-
+Avago’s diodes have been qualified to the time-tem-                                 nents due to thermal shock. The maximum temperature
+perature profile shown in Figure 17. This profile is repre-                         in the reflow zone (TMAX) should not exceed 260°C.
+sentative of an IR reflow type of surface mount assembly                            These parameters are typical for a surface mount assem-
+process.                                                                            bly process for Avago diodes. As a general guideline, the
+After ramping up from room temperature, the circuit                                 circuit board and components should be exposed only to
+board with components attached to it (held in place                                 the minimum temperatures and times necessary to achieve
+with solder paste) passes through one or more preheat                               a uniform reflow of solder.
+
+
+
+                                                                               tp
+              Tp                                                                                    Critical Zone
+                                                                                                    T L to Tp
+                                                               Ramp-up
+
+              TL
+                      Ts max                                                         tL
+Temperature
+
+
+
+
+                     Ts min
+
+                                           ts                                 Ramp-down
+                                       Preheat
+
+
+
+              25
+                                      t 25° C to Peak
+                                                                 Time
+Figure 17. Surface Mount Assembly Profile.
+
+                   Lead-Free Reflow Profile Recommendation (IPC/JEDEC J-STD-020C)
+                    Reflow Parameter                                                        Lead-Free Assembly
+                    Average ramp-up rate (Liquidus Temperature (TS(max) to Peak)            3°C/ second max
+                    Preheat                               Temperature Min (TS(min))         150°C
+                                                          Temperature Max (TS(max))         200°C
+                                                          Time (min to max) (tS)            60-180 seconds
+                    Ts(max) to TL Ramp-up Rate                                              3°C/second max
+                    Time maintained above:                Temperature (TL)                  217°C
+                                                          Time (tL)                         60-150 seconds
+                    Peak Temperature (TP)                                                   260 +0/-5°C
+                    Time within 5 °C of actual                                              20-40 seconds
+                    Peak temperature (tP)
+                    Ramp-down Rate                                                          6°C/second max
+                    Time 25 °C to Peak Temperature                                          8 minutes max
+
+                   Note 1: All temperatures refer to topside of the package, measured on the package body surface
+
+
+Part Number Ordering Information
+		                                      No. of
+  Part Number                          Devices                 Container
+     HSMS-285x-TR2G                    10000                   13" Reel
+     HSMS-285x-TR1G                    3000                     7" Reel
+     HSMS-285x-BLK G                    100            antistatic bag
+
+
+where x = 0, 2, 5, B, C, L and P for HSMS-285x.
+
+
+
+
+Package Dimensions
+Outline 23 (SOT-23)                                                        Outline SOT-323 (SC-70 3 Lead)
+
+        e2                                                                                         e1
+
+
+
+                          e1
+
+
+
+                                                                            E
+                                                                                                XXX          E1
+
+
+
+ E
+                     XXX          E1
+                                                                                            e
+                                                                                                                                         L
+
+
+                 e                                                                                   B                          C
+                                                                  L
+
+                                                                                                    D                      DIMENSIONS (mm)
+                          B                                C
+                                                                                                                  SYMBOL   MIN.         MAX.
+                                                                                                                     A     0.80         1.00
+                         D                         DIMENSIONS (mm)
+                                                                                                             A      A1     0.00         0.10
+                                          SYMBOL   MIN.          MAX.                                                B     0.15         0.40
+                                             A     0.79          1.20                                                C     0.08         0.25
+                                            A1     0.000         0.100      A1                                       D     1.80         2.25
+                                  A          B     0.30          0.54                                               E1     1.10         1.40
+                                             C     0.08          0.20                                                e        0.65 typical
+                                             D     2.73          3.13            Notes:                             e1        1.30 typical
+ A1
+                                            E1     1.15          1.50            XXX-package marking                 E     1.80         2.40
+                                             e     0.89          1.02            Drawings are not to scale           L     0.26         0.46
+                                            e1     1.78          2.04
+      Notes:                                e2     0.45          0.60
+      XXX-package marking                    E     2.10          2.70
+      Drawings are not to scale              L     0.45          0.69
+
+
+
+
+10
+Outline 143 (SOT-143)                                                         Outline SOT-363 (SC-70 6 Lead)
+
+         e2
+
+                           e1
+
+                                                                              HE                               E
+                                           B1
+                                                                                                                                                      L
+
+
+
+ E
+                     XXX                   E1
+                                                                                           e                                          c
+
+                                                                                               D                                          DIMENSIONS (mm)
+                                                                      L                                                      SYMBOL       MIN.        MAX.
+                                                                                                                                E         1.15        1.35
+                                      B                        C                                                                D         1.80        2.25
+                    e
+                                                                                                                               HE         1.80        2.40
+                                                                               A1                         A2       A            A         0.80        1.10
+                                                            DIMENSIONS (mm)                                                    A2         0.80        1.00
+                          D                                                                                                    A1         0.00        0.10
+                                                  SYMBOL    MIN.      MAX.
+                                                     A      0.79      1.097                                                     e             0.650 BCS
+                                                    A1      0.013     0.10                                                      b         0.15        0.30
+                                                                                       b
+                                                     B      0.36      0.54                                                      c         0.08        0.25
+                                           A
+                                                    B1      0.76      0.92                                                      L         0.10        0.46
+                                                     C      0.086     0.152
+ A1                                                  D      2.80      3.06
+                                                    E1      1.20      1.40
+                                                     e      0.89      1.02
+                                                    e1      1.78      2.04
+       Notes:                                       e2      0.45      0.60
+       XXX-package marking                           E      2.10      2.65
+       Drawings are not to scale                     L      0.45      0.69
+
+
+
+
+Device Orientation                                                            For Outlines SOT-23, -323
+               REEL                                                                                       TOP VIEW                           END VIEW
+                                                                                                         4 mm
+
+
+
+
+                                                CARRIER                             8 mm
+                                                 TAPE                                              ABC   ABC           ABC     ABC
+
+USER
+FEED
+DIRECTION                                                                             Note: "AB" represents package marking code.
+                           COVER TAPE                                                       "C" represents date code.
+
+
+
+For Outline SOT-143                                                           For Outline SOT-363
+                                    TOP VIEW               END VIEW                                        TOP VIEW                           END VIEW
+                                   4 mm                                                                  4 mm
+
+
+
+
+ 8 mm                                                                               8 mm
+                                                                                                   ABC   ABC           ABC     ABC
+                    ABC            ABC    ABC   ABC
+
+
+
+
+      Note: "AB" represents package marking code.                                      Note: "AB" represents package marking code.
+            "C" represents date code.                                                        "C" represents date code.
+
+
+
+
+11
+Tape Dimensions and Product Orientation
+For Outline SOT-23
+           P                                               D                 P2
+
+
+                                                                                                              E
+                               P0
+
+
+
+
+                                                                                                               F
+
+
+                                                                                                                   W
+
+
+
+                                                                 D1
+                                          t1
+
+
+
+                                    9° MAX                Ko        8° MAX                        13.5° MAX
+
+
+
+                        A0                                                          B0
+
+
+                   DESCRIPTION                 SYMBOL          SIZE (mm)          SIZE (INCHES)
+CAVITY             LENGTH                       A0         3.15 ± 0.10            0.124 ± 0.004
+                   WIDTH                        B0         2.77 ± 0.10            0.109 ± 0.004
+                   DEPTH                        K0         1.22 ± 0.10            0.048 ± 0.004
+                   PITCH                        P          4.00 ± 0.10            0.157 ± 0.004
+                   BOTTOM HOLE DIAMETER         D1         1.00 + 0.05            0.039 ± 0.002
+PERFORATION        DIAMETER                     D          1.50 + 0.10            0.059 + 0.004
+                   PITCH                        P0         4.00 ± 0.10            0.157 ± 0.004
+                   POSITION                     E          1.75 ± 0.10            0.069 ± 0.004
+
+CARRIER TAPE       WIDTH                        W          8.00 +0.30 –0.10       0.315 +0.012 –0.004
+                   THICKNESS                    t1         0.229 ± 0.013          0.009 ± 0.0005
+
+DISTANCE           CAVITY TO PERFORATION        F          3.50 ± 0.05            0.138 ± 0.002
+BETWEEN            (WIDTH DIRECTION)
+CENTERLINE         CAVITY TO PERFORATION        P2         2.00 ± 0.05            0.079 ± 0.002
+                   (LENGTH DIRECTION)
+
+
+
+
+For Outline SOT-143
+               P                                D
+                                                                      P2
+                                     P0
+
+                                                                                                         E
+
+                                                                                                     F        W
+
+
+
+
+                                                                                                D1
+                         t1
+
+
+                     9° MAX                                    K0                                    9° MAX
+
+
+           A0                                                                            B0
+
+
+                    DESCRIPTION                      SYMBOL           SIZE (mm)               SIZE (INCHES)
+CAVITY              LENGTH                            A0            3.19 ± 0.10               0.126 ± 0.004
+                    WIDTH                             B0            2.80 ± 0.10               0.110 ± 0.004
+                    DEPTH                             K0            1.31 ± 0.10               0.052 ± 0.004
+                    PITCH                             P             4.00 ± 0.10               0.157 ± 0.004
+                    BOTTOM HOLE DIAMETER              D1            1.00 + 0.25               0.039 + 0.010
+PERFORATION         DIAMETER                          D             1.50 + 0.10               0.059 + 0.004
+                    PITCH                             P0            4.00 ± 0.10               0.157 ± 0.004
+                    POSITION                          E             1.75 ± 0.10               0.069 ± 0.004
+
+CARRIER TAPE        WIDTH                             W             8.00 +0.30 –0.10          0.315+0.012 –0.004
+                    THICKNESS                         t1            0.254 ± 0.013             0.0100 ± 0.0005
+
+DISTANCE            CAVITY TO PERFORATION             F             3.50 ± 0.05               0.138 ± 0.002
+                    (WIDTH DIRECTION)
+                    CAVITY TO PERFORATION             P2            2.00 ± 0.05               0.079 ± 0.002
+                    (LENGTH DIRECTION)
+
+
+
+
+12
+Tape Dimensions and Product Orientation
+For Outlines SOT-323, -363
+                               P                                               D                       P2
+
+                                                      P0
+
+
+                                                                                                                                     E
+
+
+
+                                                                                                                                     F
+                                                                                                                                           W
+  C
+
+
+
+
+                                                                                                  D1
+                                                     t1 (CARRIER TAPE THICKNESS)                                      Tt (COVER TAPE THICKNESS)
+
+
+
+                                               An                                            K0                  An
+
+
+
+                                       A0                                                                   B0
+
+
+                  DESCRIPTION                  SYMBOL       SIZE (mm)      SIZE (INCHES)
+   CAVITY          LENGTH                       A0         2.40 ± 0.10     0.094 ± 0.004
+                   WIDTH                        B0         2.40 ± 0.10     0.094 ± 0.004
+                   DEPTH                        K0         1.20 ± 0.10     0.047 ± 0.004
+                   PITCH                        P          4.00 ± 0.10     0.157 ± 0.004
+                   BOTTOM HOLE DIAMETER         D1         1.00 + 0.25     0.039 + 0.010
+   PERFORATION     DIAMETER                     D          1.55 ± 0.05     0.061 ± 0.002
+                   PITCH                        P0         4.00 ± 0.10     0.157 ± 0.004
+                   POSITION                     E          1.75 ± 0.10     0.069 ± 0.004
+
+   CARRIER TAPE    WIDTH                        W          8.00 ± 0.30     0.315 ± 0.012
+                   THICKNESS                    t1         0.254 ± 0.02    0.0100 ± 0.0008
+   COVER TAPE      WIDTH                        C          5.4 ± 0.10      0.205 ± 0.004
+                   TAPE THICKNESS               Tt         0.062 ± 0.001   0.0025 ± 0.00004
+   DISTANCE        CAVITY TO PERFORATION        F          3.50 ± 0.05     0.138 ± 0.002
+                   (WIDTH DIRECTION)
+                   CAVITY TO PERFORATION        P2         2.00 ± 0.05     0.079 ± 0.002
+                   (LENGTH DIRECTION)
+   ANGLE           FOR SOT-323 (SC70-3 LEAD)    An         8°C MAX
+                   FOR SOT-363 (SC70-6 LEAD)               10°C MAX
+
+
+
+
+For product information and a complete list of distributors, please go to our web site:           www.avagotech.com
+
+Avago, Avago Technologies, and the A logo are trademarks of Avago Technologies in the United States and other countries.
+Data subject to change. Copyright © 2005-2009 Avago Technologies. All rights reserved. Obsoletes 5989-4022EN
+AV02-1377EN - May 29, 2009
+

@@ -1,0 +1,142 @@
+                                                                                    BAT 15-03W
+
+Silicon Schottky Diode
+• DBS mixer applications up to 12 GHz
+                                                                                2
+• Low noise figure
+                                                                  1
+• Low barrier type
+
+
+
+
+                                                                                               VPS05176
+
+
+
+                                                                      1                   2
+                                                                                    EHA07001
+
+
+
+
+ESD: Electrostatic discharge sensitive device, observe handling precaution!
+Type                         Marking      Pin Configuration                      Package
+BAT 15-03W                   P/white      1=C               2=A                  SOD-323
+Maximum Ratings
+Parameter                                           Symbol                Value                   Unit
+Diode reverse voltage                               VR                      4                     V
+Forward current                                     IF                     100                    mA
+Total power dissipation, TS = 70 °C                 Ptot                   100                    mW
+Junction temperature                                Tj                     150                    °C
+Operating temperature range                         Top               -55 ... 150                 °C
+Storage temperature                                 Tstg              -55 ... 150                 °C
+
+Thermal Resistance
+Junction - ambient     1)                           RthJA                 ≤770                    K/W
+Junction - soldering point                          RthJS                 ≤690
+
+
+
+
+1) Package mounted on epoxy pcb 40mm x 40mm x 1.5mm / 0.5cm2 Cu
+
+                                                1                                      Oct-07-1999
+                                                                               BAT 15-03W
+
+
+
+Electrical Characteristics at TA = 25 °C, unless otherwise specified.
+Parameter                                         Symbol            Values             Unit
+                                                             min.       typ.    max.
+DC characteristics (per diode)
+Breakdown voltage                                 V(BR)        4         -       -     V
+I(BR) = 5 µA
+Forward voltage                                   VF
+IF = 1 mA                                                      -        0.23    0.32
+IF = 10 mA                                                     -        0.32    0.41
+
+AC characteristics (per diode)
+Diode capacitance                                 CT           -         -      0.35   pF
+VR = 1 V, f = 1 MHz
+Forward resistance                                RF           -         -      5.5    Ω
+IF = 10mA / 50mA
+
+
+
+
+                                              2                                  Oct-07-1999
+                                                                                      BAT 15-03W
+
+
+Forward current IF = f (VF )                           Reverse current IR = f (VR )
+TA = Parameter                                         TA = Parameter
+
+                                       EHD07079
+     10 2                                                                                  EHD07081
+                                                             10 3
+ΙF                       TA = -40 ˚C                    ΙR
+     mA                                                      µA
+                               25 ˚C                                                  T A =125 C
+                               85 ˚C
+     10 1                    125 ˚C
+                                                             10 2
+                                                                                           85 C
+
+
+
+
+     10 0                                                    10 1
+                                                                                           25 C
+
+
+
+     10 -1                                                   10 0
+
+
+
+
+     10 -2                                                   10 -1
+         0.0           0.5       V           1.0                     0   1     2           3       V   4
+
+                                       VF                                                      VR
+
+
+
+Diode capacitance CT = f (VR)
+f = 1MHz
+
+                                       EHD07082
+       0.5
+
+CT      pF
+
+       0.4
+
+
+
+       0.3
+
+
+
+       0.2
+
+
+
+       0.1
+
+
+
+       0.0
+             0           2        V           4
+                                       VR
+
+
+
+                                                   3                                     Oct-07-1999
+This datasheet has been download from:
+
+      www.datasheetcatalog.com
+
+Datasheets for electronics components.
+

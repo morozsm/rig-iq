@@ -1,0 +1,1042 @@
+                                                                                                       BAT15...
+
+
+Silicon Schottky Diodes
+• Low barrier type for DBS mixer applications
+    up to 12 GHz, phase detectors and modulators
+• Low noise figure
+• Pb-free (RoHS compliant) package
+
+
+
+
+BAT15-02LRH          BAT15-04W                  BAT15-05W           BAT15-099                         BAT15-099R
+BAT15-03W                                                           BAT15-099LRH
+                             !                          !                  "         !                       "                   !
+
+
+                                                                               ,        ,             , 
+                      ,        ,                ,        ,                                                        , !   , "
+                                                                                                                                     ,
+
+
+
+
+                                                                                                              
+
+
+
+
+ESD (Electrostatic discharge) sensitive device, observe handling precaution!
+Type                                 Package     Configuration                               LS(nH)   Marking
+BAT15-02LRH                          TSLP-2-7    single, leadless                              0.4    NP
+BAT15-03W                            SOD323      single                                        1.8    white P
+BAT15-04W                            SOT323      series                                        1.4    S8s
+BAT15-05W                            SOT323      common cathode                                1.4    S5s
+BAT15-07LRH                          TSLP-4-7    parallel pair, leadless                       0.4    NP
+BAT15-098LRH                         TSLP-4-7    anti-parallel pair, leadless                  0.4    B
+BAT15-099                            SOT143      anti-parallel pair                             2     S5s
+BAT15-099R                           SOT143      cross-over ring                                2     S6s
+BAT15-099LRH                         TSLP-4-7    anti-parallel pair, leadless                  0.4    S5
+
+
+
+
+                                                            1                                         2011-06-15
+                                                                                                  BAT15...
+
+Maximum Ratings at T A = 25°C, unless otherwise specified
+Parameter                                                      Symbol                Value           Unit
+Diode reverse voltage                                          VR                      4             V
+Forward current                                                IF                     110            mA
+Total power dissipation                                        Ptot                                  mW
+BAT15-02LRH, -099LRHTS ≤ 76 °C                                                        100
+BAT15-03W, TS ≤ 70 °C                                                                 100
+BAT15-04W, TS ≤ 68 °C                                                                 100
+BAT15-05W, TS ≤ 65 °C                                                                 100
+BAT15-099, TS ≤ 48 °C                                                                 100
+BAT15-099R, TS ≤ 67 °C                                                                100
+
+Junction temperature                                           Tj                     150            °C
+Operating temperature range                                    Top                 -55 ... 150
+Storage temperature                                            Tstg                -55 ... 150
+
+Thermal Resistance
+Parameter                                                      Symbol                Value           Unit
+Junction - soldering point1)                                   RthJS                                 K/W
+BAT15-02LRH, -099LRH                                                                 ≤ 780
+BAT15-03W                                                                            ≤ 795
+BAT15-04W                                                                            ≤ 820
+BAT15-05W                                                                            ≤ 850
+BAT15-099                                                                           ≤ 1020
+BAT15-099R                                                                           ≤ 830
+1For calculation of R
+                        thJA please refer to Application Note Thermal Resistance
+
+
+
+
+                                                           2                                     2011-06-15
+                                                                                             BAT15...
+
+Electrical Characteristics at TA = 25°C, unless otherwise specified
+Parameter                                                 Symbol                 Values            Unit
+                                                                         min.        typ.   max.
+DC Characteristics
+Breakdown voltage                                         V(BR)            4          -      -     V
+I(BR) = 100 µA
+Forward voltage                                           VF
+IF = 1 mA                                                                0.16        0.23   0.32
+IF = 10 mA                                                               0.25        0.32   0.41
+Forward voltage matching1)                                ∆ VF             -          -      20    mV
+IF = 10 mA
+AC Characteristics
+Diode capacitance                                         CT                                       pF
+VR = 0 V, f = 1 MHz, all other types                                       -          -     0.35
+VR = 0 V, f = 1 MHz, BAT15-099R                                            -          -     0.5
+Differential forward resistance                           RF               -         5.5     -     Ω
+IF = 10 mA / 50 mA
+1∆V
+  F is the difference between lowest and highest VF in a multiple diode component.
+
+
+
+
+                                                      3                                     2011-06-15
+                                                                                                         BAT15...
+
+
+Diode capacitance CT = ƒ (VR )                       Reverse current IR = ƒ(VR )
+f = 1MHz                                             TA = Parameter
+
+                                         EHD07082
+       0.5                                                    10 3
+                                                                                                          EHD07081
+
+
+CT        pF                                             ΙR
+                                                              µA                                    T A =125 C
+       0.4
+                                                              10 2
+                                                                                                         85 C
+
+       0.3
+
+                                                              10 1
+                                                                                                         25 C
+       0.2
+
+
+                                                              10 0
+       0.1
+
+
+
+       0.0                                                    10 -1
+               0              2      V           4                    0             1         2          3       V   4
+
+                                         VR                                                                  VR
+
+
+
+Forward current IF = ƒ (VF)                          Forward current IF = ƒ (TS )
+TA = Parameter                                       BAT15-02LRH, BAT15-099LRH
+
+               BAT 15-099R               EHD07077
+     10 2                                                      120
+                                                              mA
+ΙF
+     mA
+                                                               100
+
+     10 1                                                       90
+
+                                   TA = -40 ˚C                  80
+                                         25 ˚C
+                                                     IF
+
+
+
+
+                                         85 ˚C                  70
+                                       125 ˚C
+          0
+     10                                                         60
+
+                                                                50
+
+                                                                40
+
+     10 -1                                                      30
+
+                                                                20
+
+                                                                10
+          -2
+     10                                                            0
+           0.0               0.5           V 1.0                    0     15   30   45   60   75   90 105 120 °C     150
+
+                                         VF                                                                   TS
+
+
+                                                     4                                                  2011-06-15
+                                                                                                            BAT15...
+
+
+Forward current IF = ƒ (TS )                                  Forward current IF = ƒ (TS )
+BAT15-03W                                                     BAT15-04W
+
+
+     120                                                           120
+     mA                                                            mA
+
+
+     100                                                           100
+
+      90                                                            90
+
+      80                                                            80
+IF
+
+
+
+
+                                                              IF
+      70                                                            70
+
+      60                                                            60
+
+      50                                                            50
+
+      40                                                            40
+
+      30                                                            30
+
+      20                                                            20
+
+      10                                                            10
+
+          0                                                             0
+           0   15   30   45   60   75   90 105 120 °C   150              0   15   30   45   60   75   90 105 120 °C   150
+                                                   TS                                                            TS
+
+
+
+Forward current IF = ƒ (TS )                                  Forward current IF = ƒ (TS )
+BAT15-05W                                                     BAT15-099
+
+
+     120                                                           120
+     mA                                                            mA
+
+
+     100                                                           100
+
+      90                                                            90
+
+      80                                                            80
+IF
+
+
+
+
+                                                              IF
+
+
+
+
+      70                                                            70
+
+      60                                                            60
+
+      50                                                            50
+
+      40                                                            40
+
+      30                                                            30
+
+      20                                                            20
+
+      10                                                            10
+
+          0                                                             0
+           0   15   30   45   60   75   90 105 120 °C   150              0   15   30   45   60   75   90 105 120 °C   150
+                                                   TS                                                            TS
+
+
+                                                              5                                            2011-06-15
+                                                                                                                                                         BAT15...
+
+
+Forward current IF = ƒ (TS )
+BAT15-099R
+
+
+         120
+        mA
+
+
+         100
+
+          90
+
+          80
+IF
+
+
+
+
+          70
+
+          60
+
+          50
+
+          40
+
+          30
+
+          20
+
+          10
+
+              0
+               0   15    30   45        60     75     90 105 120 °C           150
+                                                                         TS
+
+
+
+Permissible Puls Load RthJS = ƒ (t p)                                                  Permissible Pulse Load
+BAT15-02LRH, BAT15-099LRH                                                              IFmax / IFDC = ƒ (t p) BAT15-02LRH,
+                                                                                       BAT15-099LRH
+         10 3                                                                                       10 1
+
+
+
+
+        K/W
+                                                                                       IFmax/IFDC
+
+
+
+
+                                                   0.5
+RthJS
+
+
+
+
+                                                   0.2
+                                                                                                                                            D=0
+                                                   0.1
+                                                                                                                                            0.005
+                                                   0.05
+                                                                                                                                            0.01
+                                                   0.02
+         10 2                                                                                                                               0.02
+                                                   0.01
+                                                                                                                                            0.05
+                                                   0.005
+                                                                                                                                            0.1
+                                                   D=0
+                                                                                                                                            0.2
+                                                                                                                                            0.5
+
+
+
+
+         10 1 -7         -6        -5         -4          -3        -2             0
+                                                                                                    10 0 -6        -5        -4        -3           -2               0
+            10      10        10         10          10        10        s    10                       10     10        10        10          10           s    10
+                                                                         tp                                                                                tp
+
+
+                                                                                       6                                                            2011-06-15
+                                                                                                                                         BAT15...
+
+
+Permissible Puls Load RthJS = ƒ (t p)                                     Permissible Pulse Load
+BAT15-03W                                                                 IFmax / IFDC = ƒ (t p)
+                                                                          BAT15-03W
+              3
+         10                                                                            10 1
+
+
+
+
+        K/W
+
+
+
+
+                                                                          IFmax/IFDC
+RthJS
+
+
+
+
+                                       D=0.5
+         10 2
+                                       0.2                                                                       D=0
+                                       0.1                                                                       0.005
+                                       0.05                                                                      0.01
+                                       0.02                                                                      0.02
+                                       0.01                                                                      0.05
+                                       0.005                                                                     0.1
+                                       0                                                                         0.2
+                                                                                                                 0.5
+
+
+
+         10 1 -6        -5        -4         -3        -2             0
+                                                                                       10 0 -6        -5        -4        -3        -2               0
+            10     10        10         10        10        s    10                       10     10        10        10        10          s    10
+                                                            tp                                                                             tp
+
+
+
+Permissible Puls Load RthJS = ƒ (t p)                                     Permissible Pulse Load
+BAT15-04W                                                                 IFmax / IFDC = ƒ (t p)
+                                                                          BAT15-04W
+         10 3                                                                          10 1
+
+
+
+
+        K/W
+                                                                          IFmax/IFDC
+RthJS
+
+
+
+
+                                       D=0.5
+         10 2
+                                       0.2                                                                       D=0
+                                       0.1                                                                       0.005
+                                       0.05                                                                      0.01
+                                       0.02                                                                      0.02
+                                       0.01                                                                      0.05
+                                       0.005                                                                     0.1
+                                       0                                                                         0.2
+                                                                                                                 0.5
+
+
+
+         10 1 -6        -5        -4         -3        -2             0
+                                                                                       10 0 -6        -5        -4        -3        -2               0
+            10     10        10         10        10        s    10                       10     10        10        10        10          s    10
+                                                            tp                                                                             tp
+
+
+                                                                          7                                                         2011-06-15
+                                                                                                                                         BAT15...
+
+
+Permissible Puls Load RthJS = ƒ (t p)                                     Permissible Pulse Load
+BAT15-05W                                                                 IFmax / IFDC = ƒ (t p)
+                                                                          BAT15-05W
+              3
+         10                                                                            10 1
+
+
+
+
+        K/W
+
+
+
+
+                                                                          IFmax/IFDC
+RthJS
+
+
+
+
+                                       D=0.5
+         10 2
+                                       0.2                                                                       D=0
+                                       0.1                                                                       0.005
+                                       0.05                                                                      0.01
+                                       0.02                                                                      0.02
+                                       0.01                                                                      0.05
+                                       0.005                                                                     0.1
+                                       0                                                                         0.2
+                                                                                                                 0.5
+
+
+
+         10 1 -6        -5        -4         -3        -2             0
+                                                                                       10 0 -6        -5        -4        -3        -2               0
+            10     10        10         10        10        s    10                       10     10        10        10        10          s    10
+                                                            tp                                                                             tp
+
+
+
+Permissible Puls Load RthJS = ƒ (t p)                                     Permissible Pulse Load
+BAT15-099                                                                 IFmax / IFDC = ƒ (t p)
+                                                                          BAT15-099
+         10 3                                                                          10 1
+
+
+
+
+        K/W
+                                                                          IFmax/IFDC
+RthJS
+
+
+
+
+                                                                                                                 D=0
+              2                        D=0.5                                                                     0.005
+         10
+                                       0.2                                                                       0.01
+                                       0.1                                                                       0.02
+                                       0.05                                                                      0.05
+                                       0.02                                                                      0.1
+                                       0.01                                                                      0.2
+                                       0.005                                                                     0.5
+                                       0
+
+
+
+
+         10 1 -6        -5        -4         -3        -2             0
+                                                                                       10 0 -6        -5        -4        -3        -2               0
+            10     10        10         10        10        s    10                       10     10        10        10        10          s    10
+                                                            tp                                                                             tp
+
+
+                                                                          8                                                         2011-06-15
+                                                                                                                                         BAT15...
+
+
+Permissible Puls Load RthJS = ƒ (t p)                                     Permissible Pulse Load
+BAT15-099R                                                                IFmax / IFDC = ƒ (t p)
+                                                                          BAT15-099R
+              3
+         10                                                                            10 1
+
+
+
+
+        K/W
+
+
+
+
+                                                                          IFmax/IFDC
+RthJS
+
+
+
+
+                                                                                                                 D=0
+                                       D=0.5                                                                     0.005
+         10 2                                                                                                    0.01
+                                       0.2
+                                       0.1                                                                       0.02
+                                       0.05                                                                      0.05
+                                       0.02                                                                      0.1
+                                       0.01                                                                      0.2
+                                       0.005                                                                     0.5
+                                       0
+
+
+
+
+         10 1 -6        -5        -4         -3        -2             0
+                                                                                       10 0 -6        -5        -4        -3        -2               0
+            10     10        10         10        10        s    10                       10     10        10        10        10          s    10
+                                                            tp                                                                             tp
+
+
+
+
+                                                                          9                                                         2011-06-15
+                                                                                                               BAT15...
+
+
+S11-Parameters for BAT15-099
+Typical impedance characteristics (with external bias I and Zo = 50Ω)
+    f           I = 0.02 mA                 I = 0.05 mA                  I = 0.1 mA       I = 0.2 mA      I = 0.5 mA
+GHz MAG               ANG                MAG       ANG              MAG       ANG       MAG    ANG      MAG      ANG
+
+
+1            0.94     -16.4              0.84      -16.6            0.77      -16.4     0.59   -17.2    0.19     -16.7
+2            0.93     -33.8              0.88      -33.8            0.77      -34.5     0.58   -35.2    0.15     -36.1
+3            0.92     -53.8              0.86      -54.5            0.75      -54.1     0.58   -56.1    0.13     -64.8
+4            0.91     -74.3              0.84      -75.3            0.72      -76.4     0.51   -78.4    0.11     -104.8
+5            0.91     -96.6              0.84      -97.6            0.72      -99.1     0.53   -102.3   0.15     -135.7
+6            0.91     -115.4             0.84      -116.7           0.73      -118.7    0.53   -122.9   0.18     -160.9
+7            0.91     -131               0.84      -132.3           0.73      -134.1    0.54   -138.1   0.2      -168.8
+8            0.91     -143               0.84      -144.5           0.73      -146.8    0.55   -150.5   0.81     179.4
+9            0.91     -155.6             0.83      -150.2           0.71      -159.7    0.53   -163.9   0.18     179.4
+10           0.9      -167.3             0.83      -169.7           0.71      -178.8    0.51   -175.8   0.14     151.2
+11           0.89     175.5               0.8      172.6             0.7          170   0.45   164.9    0.09     105.5
+12           0.88     175.5              0.76      146.5            0.62      142.8     0.39   134.2    0.14      43.6
+
+S11 = (f, I) BAT15-099
+
+
+
+
+                                + j 50
+
+             + j 25                                 + j 100
+
+        0.02 mA
+     12 Hz 0.05 mA
+                      0.1 mA
++ j 10                         0.2 mA                              + j 250
+         f
+                                         0.5 mA
+
+ 0               10    25          50        100      250           Ω
+
+                                                              1 GHz
+- j10                                                            - j 250
+
+         8 GHz
+
+             - j 25                                 - j 100
+                        5 GHz
+                                - j50
+                                                        EHD07083
+
+
+
+
+                                                                             10                               2011-06-15
+Package SOD323    BAT15...
+
+
+
+
+        11       2011-06-15
+                                       Package SOT143                                                                                                     BAT15...
+
+
+Package Outline
+
+
+
+
+                                                                                               0.15 MIN.
+                                          2.9 ±0.1                                                                    1 ±0.1
+                                                              B
+                                           1.9                                                                         0.1 MAX.
+
+                                           4           3
+
+
+
+
+                                                                                   2.4 ±0.15
+
+
+
+
+                                                                                                                                              1.3 ±0.1
+                                                                                                           10˚ MAX.
+
+
+
+
+                                                                                                                               10˚ MAX.
+                                               1       2
+                                 0.2                                                                                   0.08...0.1         A
+                                                                                                                                    5
+                              0.8 +0.1
+                                  -0.05
+                                                                                                           0...8˚
+                                                       0.4 +0.1
+                                                           -0.05
+                                                                       0.25 M B                       0.2 M A
+                                            1.7
+
+
+
+Foot Print
+
+                                                       0.8 1.2 0.8           0.9
+                                                                             1.1
+                                                                             0.9
+
+
+
+
+                                                       1.2             0.8
+                                                       0.8
+
+
+
+
+Marking Layout (Example)
+
+
+                                                                               Manufacturer
+                                                                    56
+
+
+
+
+                                               RF s                            2005, June
+                                                                               Date code (YM)
+
+
+                                      Pin 1                                    BFP181
+                                                                               Type code
+
+
+
+Standard Packing
+Reel ø180 mm = 3.000 Pieces/Reel
+Reel ø330 mm = 10.000 Pieces/Reel
+
+                                                   4                                0.2
+                                                                     8
+                                                                  2.6
+
+
+
+
+                              Pin 1                    3.15                                    1.15
+
+
+
+
+                                                                  12                                                                                     2011-06-15
+                                      Package SOT323                                                                                           BAT15...
+
+
+Package Outline
+                                          2 ±0.2                                                                    0.9 ±0.1
+                                                                                                   0.1 MAX.
+                                         0.3 +0.1
+                                             -0.05
+                                                                 3x
+                                                                      0.1 M                            0.1
+                                                                                                                                         A
+                                               3
+
+
+
+
+                                                                                                                                  1.25 ±0.1
+                                                                                        2.1 ±0.1
+
+                                                                                                   0.1 MIN.
+                                     1                       2
+                                     0.65 0.65                                                                       0.15 +0.1
+                                                                                                                          -0.05
+
+
+                                                                                                    0.2 M A
+
+
+
+
+Foot Print
+
+                                                                      0.6
+                                                                                  1.6
+                                                   0.8
+
+
+
+
+                                                                              0.65
+                                                         0.65
+
+
+
+
+Marking Layout (Example)
+
+                                                                                                   Manufacturer
+
+
+                                                                                                   2005, June
+                                                                                                   Date code (YM)
+
+
+
+                                            Pin 1                                                  BCR108W
+                                                                                                   Type code
+
+
+
+
+Standard Packing
+Reel ø180 mm = 3.000 Pieces/Reel
+Reel ø330 mm = 10.000 Pieces/Reel
+
+                                                         4                                         0.2
+                                                                              8
+                                                                       2.3
+
+
+
+
+                             Pin 1                   2.15                                                     1.1
+
+
+
+
+                                                                             13                                                               2011-06-15
+                                          Package TSLP-2-7                                                                                  BAT15...
+
+
+Package Outline
+
+                               Top view                                                   Bottom view
+                                                     0.39 +0.01
+                                                          -0.03
+
+                                        0.05 MAX.                                           0.6 ±0.05
+
+                                                                                           2
+
+
+
+
+                                                                             0.65 ±0.05
+
+
+
+
+                                                                                                                                  1±0.05
+                       2
+                                                                                           1
+                   1
+
+
+
+
+                                                                                                                 0.25 ±0.035 1)
+                                                                       0.5 ±0.035 1)
+                               Cathode
+                               marking
+
+                               1) Dimension applies to plated terminal
+
+
+Foot Print
+For board assembly information please refer to Infineon website "Packages"
+                                  0.6
+
+
+                                                                                                         0.275
+                                                                                          0.45
+                                           0.35
+
+                                                         0.3
+
+
+
+
+                                                                            0.925
+                           1
+
+
+
+
+                                                                                                                 0.375
+                                                                                                 0.275
+                                                  0.35
+
+
+
+
+                                 Copper           Solder mask                             Stencil apertures
+
+
+Marking Layout (Example)
+
+                                                                                               BAR90-02LRH
+                                                                                               Type code
+
+
+
+
+                                                                                               Cathode marking
+                                                                                               Laser marking
+
+
+
+
+Standard Packing
+Reel ø180 mm = 15.000 Pieces/Reel
+Reel ø330 mm = 50.000 Pieces/Reel (optional)
+                                                         4                                0.5
+                                                                1.16
+                                                                       8
+
+
+
+
+                               Cathode                         0.76
+                               marking
+
+
+
+                                                                       14                                                                  2011-06-15
+                                                    Package TSLP-4-7                                                                                                  BAT15...
+
+
+Package Outline
+                                    Top view                                                                     Bottom view
+
+
+
+
+                                                                                                                                   1)
+                                                                                                                                       4 x 0.35 ±0.035
+                                                                         0.39 +0.01
+                                                                              -0.03                                  0.8 ±0.05
+                                                      0.05 MAX.                       4 x 0.25 ±0.035 1)
+
+                                                                                                                 2
+                                                                                                                                  3
+
+
+
+
+                                                                                                   0.75 ±0.05
+                3
+
+
+
+
+                                                                                                                                                         1.2 ±0.05
+                        2
+            4                                                                                                    1
+                    1                                                                                                             4
+
+                                                                                                  0.45 ±0.05
+                                   Pin 1 marking
+
+                                   1) Dimension applies to plated terminal
+
+
+Foot Print
+For board assembly information please refer to Infineon website "Packages"
+                                              0.8
+                                                                                                                0.78
+
+
+
+
+                                                                                                                                0.38
+                                                             0.4
+
+
+
+
+                                                                                           1.18
+
+
+
+
+                                                                                                                                       0.42
+                            1.2
+
+
+
+
+                                                                   0.4
+
+
+
+
+                                                                                                                         0.38
+                                                       0.4
+
+
+
+
+                                                                                          0.28
+                                  0.3                                                                                    0.28
+                                                     0.3                                          0.22
+                                        0.2
+                                        Copper        Solder mask                              Stencil apertures
+Marking Layout (Example)
+
+
+                                                                                           BAR90-07LRH
+                                                                                           Type code
+
+
+
+
+                                                                                           Pin 1 marking
+                                                                                           Laser marking
+
+
+
+
+Standard Packing
+Reel ø180 mm = 15.000 Pieces/Reel
+                                                             4                           0.5
+                                                                         1.45
+                                                                         8
+
+
+
+
+                                        Pin 1              1.05
+                                        marking
+
+
+
+                                                                            15                                                                                       2011-06-15
+                                                                                    BAT15...
+
+
+Edition 2009-11-16
+
+Published by
+Infineon Technologies AG
+81726 Munich, Germany
+
+ 2009 Infineon Technologies AG
+All Rights Reserved.
+
+
+Legal Disclaimer
+
+The information given in this document shall in no event be regarded as a guarantee
+of conditions or characteristics. With respect to any examples or hints given herein,
+any typical values stated herein and/or any information regarding the application of
+the device, Infineon Technologies hereby disclaims any and all warranties and
+liabilities of any kind, including without limitation, warranties of non-infringement of
+intellectual property rights of any third party.
+
+
+Information
+
+For further information on technology, delivery terms and conditions and prices,
+please contact the nearest Infineon Technologies Office (<www.infineon.com>).
+
+
+Warnings
+
+Due to technical requirements, components may contain dangerous substances.
+For information on the types in question, please contact the nearest Infineon
+Technologies Office.
+Infineon Technologies components may be used in life-support devices or systems
+only with the express written approval of Infineon Technologies, if a failure of such
+components can reasonably be expected to cause the failure of that life-support
+device or system or to affect the safety or effectiveness of that device or system.
+Life support devices or systems are intended to be implanted in the human body or
+to support and/or maintain and sustain and/or protect human life. If they fail, it is
+reasonable to assume that the health of the user or other persons may be
+endangered.
+
+
+
+
+                                                16                                 2011-06-15
+

@@ -1,0 +1,412 @@
+DATA SHEET
+
+SMS7630-061: Surface Mount, 0201 Zero Bias Silicon
+Schottky Detector Diode
+Applications
+ Sensitive RF and microwave detector circuits
+ Sampling and mixer circuits
+ High volume wireless systems
+ WiFi and mobile devices
+ Low-noise receivers for high sensitivity ID tags
+ Radio designs
+
+                                                                                            Description
+Features                                                                                    The SMS7630-061 is a silicon, zero bias Schottky detector diode
+ Extremely low barrier height                                                              with an ultra-miniature 0201 footprint and very low barrier height.
+                                                                                            This P-type diode can be used for sensitive video detector circuits
+ Suitable for use above 26 GHz                                                             and sampling circuits.
+ Low parasitic impedance: CP < 0.05 pF, LS < 0.2 nH                                        The low barrier height results in good detector sensitivity without
+ Low profile, ultra-miniature 0201 SMT package                                             the need for external bias current. The low junction capacitance of
+  (MSL1, 260 C per JEDEC J-STD-020)                                                        this diode makes it an excellent detector at frequencies up to
+                                                                                            26 GHz and higher.
+                                                                                            A pinout diagram for the SMS7630-061 is shown in Figure 1.
+               Skyworks GreenTM products are compliant with
+               all applicable legislation and are halogen-free.
+               For additional information, refer to Skyworks
+               Definition of GreenTM, document number
+               SQ04–0074.
+
+
+
+
+                                                                                Bottom View
+
+
+
+
+                                                                                 Top View
+
+
+
+                                                                                                              Y1952
+
+
+
+                                                           Figure 1. SMS7630-061 Pinout Diagram
+
+
+
+
+                  Skyworks Solutions, Inc. • Phone [781] 376-3000 • Fax [781] 376-3100 • sales@skyworksinc.com • www.skyworksinc.com
+                      201295H • Skyworks Proprietary Information • Products and Product Information are Subject to Change Without Notice • May 7, 2015        1
+DATA SHEET • SMS7630-061 SCHOTTKY DIODE
+
+
+
+
+Mixer and Detector Applications
+24 GHz Detector Design                                                                   24 GHz Rat-Race Mixer
+A detector circuit that incorporates an SMS7630-061 Schottky                             A rat-race mixer that uses two SMS7630-061 Schottky diodes is
+diode and covers the 24 GHz band is shown in Figure 2. The RF                            shown in Figure 4. The LO signal (24 GHz) is fed from the right
+arrives on a 50 Ω microstrip line from the left and is shorted to                        side and reaches a rat-race ring. The diodes are positioned 90
+GND by a 90 degree line with a stud (GND arrives by a via).                              degrees apart from the LO input and are terminated in a stub.
+The cathode of the diode is directly connected to a 24 GHz stub.                         Both diodes are connected (using a 1206 resistor) and are loaded
+This output is loaded by a 100 kΩ resistor and a 100 pF                                  by a 470 Ω resistor and a 10 pF capacitor. This forms the IF
+capacitor. The output voltage is fed to a 2-pin, 2.54 mm header.                         output (10 MHz). The RF input (24.010 GHz) is directly connected
+                                                                                         to the rat-race ring. A layout design is illustrated in Figure 5.
+The circuit was built on a 0.254 mm Rogers RO-4350B substrate
+and measured with a power-variable 24 GHz source. A layout                               The mixer has been tested with the following conditions:
+design is illustrated in Figure 3.                                                       LO frequency: 24 GHz
+Input power versus detected voltage for this detector is shown in                        LO power:     –4 to +6 dBm
+Figure 8.                                                                                RF frequency: 24.010 GHz
+                                                                                         RF power:     –30 dBm
+                                                                                         Typical conversion loss data for this mixer is shown in Figure 9.
+
+
+
+                                                                                              RF Input                                          λ/4
+                        SMS7630-061                                                                                    λ/4       SMS7630-061
+                                                  Detected Voltage
+     RF Input                                                        λ/4                                                       λ/4
+                                                                                                              3λ/4                                          LO Input
+                                                                                                                               λ/4
+                            100 kΩ       100 pF
+
+
+
+
+                                                                                                                                                      λ/4
+                                                                                                                             SMS7630-061
+
+                λ/4                                                                              IF Out                  λ/4
+                                                                                                                                     100 kΩ    100 pF
+        Figure 2. Schematic of a 24 GHz Detector Design
+
+
+                                                                                                     Figure 4. Schematic of a 24 GHz Rat-Race Mixer
+
+
+
+
+          Figure 3. Layout for a 24 GHz Detector Design
+                                                                                                         Figure 5. Layout for a 24 GHz Rat-Race Mixer
+
+
+
+
+                  Skyworks Solutions, Inc. • Phone [781] 376-3000 • Fax [781] 376-3100 • sales@skyworksinc.com • www.skyworksinc.com
+2                     May 7, 2015 • Skyworks Proprietary Information • Products and Product Information are Subject to Change Without Notice • 201295H
+                                                                                                                                 DATA SHEET • SMS7630-061 SCHOTTKY DIODE
+
+
+
+Electrical and Mechanical Specifications                                                            Package and Handling Information
+The absolute maximum ratings of the SMS7630-061 are provided                                        Instructions on the shipping container label regarding exposure to
+in Table 1. Electrical specifications are provided in Table 2. The                                  moisture after the container seal is broken must be followed.
+associated SPICE model parameters are provided in Table 3.                                          Otherwise, problems related to moisture absorption may occur
+Typical performance characteristics are shown in Figures 6                                          when the part is subjected to high temperature during solder
+through 9.                                                                                          assembly.
+                                                                                                    The SMS7630-061 is rated to Moisture Sensitivity Level 1 (MSL1)
+                                                                                                    at 260 C. It can be used for lead or lead-free soldering. For
+Package Dimensions                                                                                  additional information, refer to the Skyworks Application Note,
+The PCB layout footprint for the SMS7630-061 is provided in                                         Solder Reflow Information, document number 200164.
+Figure 10. Package dimensions are shown in Figure 11, and tape                                      Care must be taken when attaching this product, whether it is
+and reel dimensions are provided in Figure 12.                                                      done manually or in a production solder reflow environment.
+                                                                                                    Production quantities of this product are shipped in a standard
+                                                                                                    tape and reel format.
+
+
+Table 1. SMS7630-061 Series Absolute Maximum Ratings (Note 1)
+                                   Parameter                                                 Symbol                   Minimum                    Maximum                        Units
+  Reverse voltage                                                                   VR                                                       Minimum reverse                      V
+                                                                                                                                            breakdown voltage
+  Forward current                                                                   IF                                                                50                         mA
+  Power dissipation                                                                 PD                                                                75                         mW
+  Storage temperature                                                               TSTG                                   –65                      +200                         C
+  Operating temperature                                                             TA                                     –65                      +150                         C
+  Electrostatic discharge:                                                          ESD
+     Charged Device Model (CDM), Class 4                                                                                                            1000                          V
+     Human Body Model (HBM), Class 1A                                                                                                                250                          V
+     Machine Model (MM), Class A                                                                                                                    <30                           V
+Note 1: Exposure to maximum rating conditions for extended periods may reduce device reliability. There is no damage to device with only one parameter set at the limit and all other
+        parameters set at or below their nominal value. Exceeding any of the limits listed here may result in permanent damage to the device.
+
+
+
+CAUTION: Although this device is designed to be as robust as possible, electrostatic discharge (ESD) can damage this device. This device
+         must be protected at all times from ESD. Static charges may easily produce potentials of several kilovolts on the human body
+         or equipment, which can discharge without detection. Industry-standard ESD precautions should be used at all times.
+
+
+Table 2. SMS7630-061 Electrical Specifications (Note 1)
+(TA = +25 C, Unless Otherwise Noted)
+                     Parameter                                 Symbol               Test Condition                    Min                Typical               Max                 Units
+  Breakdown voltage                                       VB                   IR = 100 μA                             1                                                                V
+  Total capacitance                                       CT                   VR = 0.15 V, f = 1 MHz                                      0.2                                          pF
+  Video resistance                                        RV                                                                              5000                                          Ω
+  Series inductance                                       LS                                                                               0.2                                          nH
+  Forward voltage                                         VF                   IF = 0.1 mA                             60                                      120                    mV
+                                                                               IF = 1 mA                              135                  180                 240                    mV
+Note 1: Performance is guaranteed only under the conditions listed in this table.
+
+
+
+
+                      Skyworks Solutions, Inc. • Phone [781] 376-3000 • Fax [781] 376-3100 • sales@skyworksinc.com • www.skyworksinc.com
+                            201295H • Skyworks Proprietary Information • Products and Product Information are Subject to Change Without Notice • May 7, 2015                                 3
+DATA SHEET • SMS7630-061 SCHOTTKY DIODE
+
+
+
+
+Table 3. SPICE Model Parameters
+              Parameter                                       Units                           SMS7630-061
+                 IS                                             A                                  5E-06
+                 RS                                             Ω                                   20
+                 N                                              –                                  1.05
+                 TT                                            sec                                 1E-11
+                 CJO                                           pF                                  0.14
+                 M                                              –                                   0.4
+                 EG                                            eV                                  0.69
+                 XTI                                            –                                    2
+                 FC                                             –                                   0.5
+                 BV                                             V                                    2
+                 IBV                                            A                                  1E-04
+                 VJ                                             V                                  0.34
+
+
+
+
+               Skyworks Solutions, Inc. • Phone [781] 376-3000 • Fax [781] 376-3100 • sales@skyworksinc.com • www.skyworksinc.com
+4                     May 7, 2015 • Skyworks Proprietary Information • Products and Product Information are Subject to Change Without Notice • 201295H
+                                                                                                                                                                               DATA SHEET • SMS7630-061 SCHOTTKY DIODE
+
+
+
+Typical Performance Characteristics @ 25 °C
+
+                                0.50                                                                                                               10000
+                                0.45
+                                0.40                                                                                                                      1000
+
+
+
+
+                                                                                                                                  Detected Voltage (mV)
+         Forward Voltage (V)
+
+
+
+
+                                0.35
+                                0.30                                                                                                                       100
+                                0.25
+                                0.20                                                                                                                           10
+                                0.15
+                                0.10                                                                                                                             1                                     10 kΩ Video Resistance
+                                0.05                                                                                                                                                                   100 kΩ Video Resistance
+                                     0                                                                                                                         0.1
+                                         0    2     4     6      8    10     12   14       16   18   20                                                           –40          –30          –20           –10         0          +10
+                                                          Forward Current (mA)                                                                                                            Input Power (dBm)
+
+                                     Figure 6. Forward Voltage vs Forward Current                                                                                    Figure 7. Detector Voltage vs Input Power
+
+
+
+                    10000                                                                                                                                 20
+                                                                                                                                                          18
+                                                                                                                          Conversion Loss (dB)
+  Output Voltage (mV)
+
+
+
+
+                        1000
+                                                                                                                                                          16
+                                                                                                                                                          14
+                               100
+                                                                                                                                                          12
+
+                               10                                                                                                                         10
+                                                                                                                                                           8
+                                1                                                                                                                          6
+                                –30                –20               –10               0              +10                                                   –5            –3         –1           +1            +3        +5      +7
+                                                              Input Power (dBm)                                                                                                           LO Power (dBm)
+
+
+                                         Figure 8. Output Voltage vs Input Power                                                                                      Figure 9. Conversion Loss vs LO Power
+
+
+
+
+                                             Skyworks Solutions, Inc. • Phone [781] 376-3000 • Fax [781] 376-3100 • sales@skyworksinc.com • www.skyworksinc.com
+                                                  201295H • Skyworks Proprietary Information • Products and Product Information are Subject to Change Without Notice • May 7, 2015                                                     5
+DATA SHEET • SMS7630-061 SCHOTTKY DIODE
+
+
+                                                                                                         PCB Pad
+                                                                                                        Metallization
+                                                             0.280                      0.200
+
+
+
+
+                   0.400    0.300
+                                                                                                                                                    Device
+                                                                                                                                                    Outline
+
+
+
+                                                              0.380                     0.100
+                                                                                                     PCB Solder
+                                                                                                    Mask Opening
+                                                               0.250                    0.200
+
+
+
+
+                                         0.300
+                                                                                                                                         Device
+                                                                                                                                         Outline
+
+
+                                                                                 Stencil Aperture
+                      All measurements are in millimeters                                                                                    S2030
+
+                                                      Figure 10. SMS7630-061 PCB Layout Footprint
+
+
+
+                                                                        0.0236 ± 0.001 (0.600 ± 0.025 mm)
+                                           Cathode Terminal
+                                            (P-Type Device)
+
+
+
+                         0.0089 ± 0.001 (0.226 ± 0.025 mm)                                                          0.0118 ± 0.001 (0.300 ± 0.025 mm)
+
+
+
+
+                                    0.0065 ± 0.001 (0.165 ± 0.025 mm)                          0.0077 ± 0.001 (0.196 ± 0.025 mm)
+
+                                                                                           P-Type
+
+                                                                                                                  0.0007 ± 0.0002 (0.0175 ± 0.005 mm)
+
+
+                        0.0107 ± 0.001 (0.273 ± 0.030 mm)
+
+
+
+                                   Cathode Indicator Must
+                                  Match Cathode Terminal
+                                        On The Front Side
+
+
+
+
+                                                                                                                                            S1999
+
+
+                                                Figure 11. SMS7630-061 Package Dimension Drawing
+
+
+
+
+              Skyworks Solutions, Inc. • Phone [781] 376-3000 • Fax [781] 376-3100 • sales@skyworksinc.com • www.skyworksinc.com
+6                 May 7, 2015 • Skyworks Proprietary Information • Products and Product Information are Subject to Change Without Notice • 201295H
+                                                                                                                                            DATA SHEET • SMS7630-061 SCHOTTKY DIODE
+
+
+
+                                                                                                           ∅1.50 +0.1/–0.0
+                                                                                  4.00 ± 0.01
+                                                         2.00 ± 0.05
+                                    1.75 ± 0.10
+                                                                                                                                                      A
+                   8.00 +0.3/–0.1
+
+                                      3.50 ± 0.05
+
+
+
+
+                                                                                                                         C
+
+
+                                                                             2.00 ± 0.05                                         ∅0.20 ± 0.05
+                                                                                                                                                             A
+                                                                                                 B        B
+                                                                                                                                                  0.20 ± 0.05
+
+                                                                                                           Cathode Indicator
+
+
+                                                                             0.38 ± 0.05 (Ao)
+
+
+
+                                                                                                                                                             0.70 ± 0.05 (Bo)
+                                                                                    B
+                     Notes:
+                      1. Carrier tape: black conductive polycarbonate bakeable
+                         material at 125 °C.
+                      2. Cover tape: transparent conductive material.
+                                                                                                                       C                        0.35 ± 0.05 (Ko)
+                      3. Cover tape size: 5.4 mm width.                                                            Scale: 5X                           A
+                      4. ESD surface resistivity meets requirements of GP01-D232.
+                      5. All measurements are in millimeters.                                                                                                                    S2000
+
+
+
+                                                                           Figure 12. SMS7630-061 Tape and Reel Dimensions
+
+
+
+Copyright © 2010, 2012, 2015 Skyworks Solutions, Inc. All Rights Reserved.
+
+Information in this document is provided in connection with Skyworks Solutions, Inc. (“Skyworks”) products or services. These materials, including the information contained herein, are provided by
+Skyworks as a service to its customers and may be used for informational purposes only by the customer. Skyworks assumes no responsibility for errors or omissions in these materials or the
+information contained herein. Skyworks may change its documentation, products, services, specifications or product descriptions at any time, without notice. Skyworks makes no commitment to
+update the materials or information and shall have no responsibility whatsoever for conflicts, incompatibilities, or other difficulties arising from any future changes.
+
+No license, whether express, implied, by estoppel or otherwise, is granted to any intellectual property rights by this document. Skyworks assumes no liability for any materials, products or
+information provided hereunder, including the sale, distribution, reproduction or use of Skyworks products, information or materials, except as may be provided in Skyworks Terms and Conditions
+of Sale.
+
+THE MATERIALS, PRODUCTS AND INFORMATION ARE PROVIDED “AS IS” WITHOUT WARRANTY OF ANY KIND, WHETHER EXPRESS, IMPLIED, STATUTORY, OR OTHERWISE, INCLUDING FITNESS FOR A
+PARTICULAR PURPOSE OR USE, MERCHANTABILITY, PERFORMANCE, QUALITY OR NON-INFRINGEMENT OF ANY INTELLECTUAL PROPERTY RIGHT; ALL SUCH WARRANTIES ARE HEREBY EXPRESSLY
+DISCLAIMED. SKYWORKS DOES NOT WARRANT THE ACCURACY OR COMPLETENESS OF THE INFORMATION, TEXT, GRAPHICS OR OTHER ITEMS CONTAINED WITHIN THESE MATERIALS. SKYWORKS
+SHALL NOT BE LIABLE FOR ANY DAMAGES, INCLUDING BUT NOT LIMITED TO ANY SPECIAL, INDIRECT, INCIDENTAL, STATUTORY, OR CONSEQUENTIAL DAMAGES, INCLUDING WITHOUT LIMITATION,
+LOST REVENUES OR LOST PROFITS THAT MAY RESULT FROM THE USE OF THE MATERIALS OR INFORMATION, WHETHER OR NOT THE RECIPIENT OF MATERIALS HAS BEEN ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.
+
+Skyworks products are not intended for use in medical, lifesaving or life-sustaining applications, or other equipment in which the failure of the Skyworks products could lead to personal injury,
+death, physical or environmental damage. Skyworks customers using or selling Skyworks products for use in such applications do so at their own risk and agree to fully indemnify Skyworks for any
+damages resulting from such improper use or sale.
+
+Customers are responsible for their products and applications using Skyworks products, which may deviate from published specifications as a result of design defects, errors, or operation of
+products outside of published parameters or design specifications. Customers should include design and operating safeguards to minimize these and other risks. Skyworks assumes no liability for
+applications assistance, customer product design, or damage to any equipment resulting from the use of Skyworks products outside of stated published specifications or parameters.
+
+Skyworks and the Skyworks symbol are trademarks or registered trademarks of Skyworks Solutions, Inc., in the United States and other countries. Third-party brands and names are for
+identification purposes only, and are the property of their respective owners. Additional information, including relevant terms and conditions, posted at www.skyworksinc.com, are incorporated by
+reference.
+
+
+
+
+                                    Skyworks Solutions, Inc. • Phone [781] 376-3000 • Fax [781] 376-3100 • sales@skyworksinc.com • www.skyworksinc.com
+                                              201295H • Skyworks Proprietary Information • Products and Product Information are Subject to Change Without Notice • May 7, 2015                       7
+
