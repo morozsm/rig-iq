@@ -1,0 +1,419 @@
+"""Generate the rig-iq Lite / Lite-Wide daughterboard layout (pure Python, no pcbnew).
+
+    python3 kicad/tools/pcblite_gen.py [--no-route]
+
+Placement, hand routes (RF, LO, I/Q), ground fan-out, autorouting of the rest, shield fence, board file and rules.
+Zones are written unfilled: KiCad fills them and runs the real DRC (pcblite_kicad.sh). Once the board is edited by
+hand in KiCad, stop using this script: it overwrites the board.
+"""
+import hashlib
+import json
+import math
+import sys
+import time
+
+import pcblite_model as LM
+import pcblite_layout as L
+import pcb07_model as M
+import pcb07_gen as GEN
+import pcb07_route as R
+
+
+def box_of(comp, margin=0.0):
+    return comp.crtyd(margin)
+
+
+def blocks(comp, side):
+    """does this footprint occupy `side`?"""
+    return comp.side == side or any(p.type in ('thru_hole', 'np_thru_hole') for p in comp.fp.pads
+                                    if comp.ref in ('J1',) or comp.ref.startswith('H'))
+
+
+def thru_boxes(comp):
+    """the other side of a part with thermal vias: only the via field is occupied"""
+    out = []
+    for p in comp.fp.pads:
+        if p.type == 'thru_hole' and comp.ref != 'J1':
+            out.append(M.bbox(comp.pad_shape(p), 0.2))
+    return out
+
+
+def place_fixed(b):
+    for ref, spec in L.FIXED.items():
+        x, y, a = spec[:3]
+        b.add_comp(LM.make_comp(ref, b.parts[ref], x, y, a, spec[3] if len(spec) > 3 else 'F'))
+    for ref, (x, y) in L.HOLES.items():
+        c = M.Comp(ref, 'MountingHole:MountingHole_2.7mm_M2.5', 'M2.5', x, y, 0)
+        b.add_comp(c)
+        b.keepouts.append([(x + L.HOLE_KEEP * math.cos(k * math.pi / 8), y + L.HOLE_KEEP * math.sin(k * math.pi / 8))
+                           for k in range(16)])
+    for i, (x, y) in enumerate(L.FIDUCIALS, 1):
+        c = M.Comp(f'FID{i}', 'Fiducial:Fiducial_1mm_Mask2mm', 'fiducial', x, y, 0)
+        b.comps[c.ref] = c
+        b.index.add(M.Item(c.pad_shape(c.fp.pads[0]), c.fp.pads[0].layers, f'~FID{i}', 'pad', c.ref, '1'))
+        b.keepouts.append([(x - 1.0, y - 1.0), (x + 1.0, y - 1.0), (x + 1.0, y + 1.0), (x - 1.0, y + 1.0)])
+
+
+def all_routes(b):
+    return L.routes(b.pos)
+
+
+def points(b, pts, net):
+    out = []
+    for p in pts:
+        if isinstance(p[0], str):
+            ref, num = p
+            if b.net_of(ref, num) != net:
+                raise SystemExit(f'route {net}: pad {ref}.{num} is on {b.net_of(ref, num)}')
+            out.append(b.pos(ref, num))
+        else:
+            out.append(p)
+    return out
+
+
+def fence_segments():
+    return list(zip(L.FENCE, L.FENCE[1:] + L.FENCE[:1]))
+
+
+def place_auto(b):
+    corridors, below = [], []
+    for net, layer, width, pts in L.routes(lambda r, p: b.pos(r, p) if r in b.comps else (-9.0, -9.0)):
+        if layer == 'I':
+            continue
+        if any(isinstance(p[0], str) and p[0] not in b.comps for p in pts):
+            continue
+        xy = points(b, pts, net)
+        (corridors if layer == 'F' else below).extend(([a, c], width / 2 + 0.2) for a, c in zip(xy, xy[1:]) if math.dist(a, c) > 1e-4)
+    fence = [([a, c], L.FENCE_W / 2 + 0.05) for a, c in fence_segments()]
+    vias = [([(x, y)], 0.4) for _, x, y in L.SIGNAL_VIAS]
+    vias += [([(x, b.pos(ref, pad)[1])], 0.4) for _, x, ref, pad in L.PAD_VIAS]
+    vias += [([(x, y)], 1.0) for x, y in L.HOP_VIAS]
+    boxes = {'F': [], 'B': []}
+    for comp in b.comps.values():
+        for side in 'FB':
+            if blocks(comp, side):
+                boxes[side].append(box_of(comp))
+            else:
+                boxes[side] += thru_boxes(comp)
+    for x, y in L.HOLES.values():
+        for side in 'FB':
+            boxes[side].append((x - L.HOLE_KEEP, y - L.HOLE_KEEP, x + L.HOLE_KEEP, y + L.HOLE_KEEP))
+    failed = []
+    for anchor, refs, side in L.AUTO:
+        for ref in refs:
+            p = b.parts[ref]
+            probe = LM.make_comp(ref, p, 0, 0, 0, side)
+            local = {a: LM.make_comp(ref, p, 0, 0, a, side).crtyd(0.02) for a in (0, 90, 180, 270)}
+            wanted = []
+            for pad in probe.fp.pads:
+                net = b.net_of(ref, pad.num)
+                if net and net != 'GND':
+                    others = [it.shape[0][0] for it in b.items() if it.net == net and it.kind == 'pad']
+                    if others:
+                        wanted.append((pad, others))
+            best, first, step = None, None, 0.25
+            for ring in range(0, 80):
+                if first is not None and ring > first + 6:
+                    break
+                for i in range(-ring, ring + 1):
+                    for j in range(-ring, ring + 1):
+                        if max(abs(i), abs(j)) != ring:
+                            continue
+                        x = round(anchor[0] + i * step, 3)
+                        y = round(anchor[1] + j * step, 3)
+                        for a, lb in local.items():
+                            bb = (lb[0] + x, lb[1] + y, lb[2] + x, lb[3] + y)
+                            if bb[0] < 0.35 or bb[1] < 0.35 or bb[2] > b.W - 0.35 or bb[3] > b.H - 0.35:
+                                continue
+                            if any(M.overlap(bb, o) for o in boxes[side]):
+                                continue
+                            rect = ([(bb[0] + 0.15, bb[1] + 0.15), (bb[2] - 0.15, bb[1] + 0.15),
+                                     (bb[2] - 0.15, bb[3] - 0.15), (bb[0] + 0.15, bb[3] - 0.15)], 0.0)
+                            if side == 'F' and any(M.shape_dist(rect, k) < 0 for k in corridors + fence):
+                                continue
+                            if any(M.shape_dist(rect, k) < 0 for k in vias + (below if side == 'B' else [])):
+                                continue
+                            first = ring if first is None else first
+                            cost = ring * step * 0.8
+                            comp = LM.make_comp(ref, p, x, y, a, side)
+                            for pad, others in wanted:
+                                px, py = comp.at(pad.x, pad.y)
+                                cost += min(math.hypot(px - ox, py - oy) for ox, oy in others)
+                            if best is None or cost < best[0]:
+                                best = (cost, x, y, a)
+            if best is None:
+                failed.append(f'{ref} near {anchor} {side}')
+                continue
+            comp = LM.make_comp(ref, p, best[1], best[2], best[3], side)
+            b.add_comp(comp)
+            boxes[side].append(box_of(comp))
+    missing = sorted(set(b.parts) - set(b.comps))
+    if failed or missing:
+        preview(b)
+        raise SystemExit(f'no room: {failed}; unplaced: {missing}')
+
+
+def preview(b):
+    import pcb07_render as P
+    P.render(b, LM.OUT / 'preview-top.png', [M.F], scale=20)
+    shown = {r: c for r, c in b.comps.items() if c.side == 'B'}
+    cv = P.Canvas(b.W + 2, b.H + 2, 20, origin=(-1, -1))
+    cv.rect((0, 0, b.W, b.H), (230, 230, 120), 0.2)
+    for it in b.items():
+        if M.B in it.layers:
+            cv.shape(it.shape, (232, 190, 90) if it.kind == 'pad' else (70, 110, 220), 0.9)
+    for r, c in shown.items():
+        bb = c.crtyd()
+        cv.rect(bb, (120, 120, 140), 0.05)
+        cv.text(r, (bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2, 0.6, (255, 255, 255))
+    cv.save(LM.OUT / 'preview-bottom.png')
+
+
+def hand_route(b):
+    layer_of = {'F': M.F, 'B': M.B, 'I': M.I2}
+    for net, layer, width, pts in all_routes(b):
+        xy = points(b, pts, net)
+        for a, c in zip(xy, xy[1:]):
+            if math.dist(a, c) > 1e-4:
+                b.add_track(net, layer_of[layer], width, a, c)
+                if net in L.KEEP_NETS:
+                    b.rf_lines.append((a, c, width, layer_of[layer]))
+    for net, x, y in L.SIGNAL_VIAS:
+        b.add_via(net, x, y)
+    for net, x, ref, pad in L.PAD_VIAS:
+        b.add_via(net, x, b.pos(ref, pad)[1])
+
+
+def hand_check(b):
+    """clearance of the hand-routed copper before anything automatic is added"""
+    bad = []
+    items = b.items()
+    for it in items:
+        if it.kind == 'pad':
+            continue
+        for o in b.index.near(M.bbox(it.shape, 0.3)):
+            if o is it or o.net == it.net or not (it.layers & o.layers):
+                continue
+            need = 0.2 if it.net in L.RF_NETS or o.net in L.RF_NETS else 0.127
+            d = M.shape_dist(it.shape, o.shape)
+            if d < need - 0.002:
+                where = f'{o.owner}.{o.num}' if o.owner else f'{o.kind} {o.shape[0]}'
+                bad.append(f'{d:.3f} {it.net} {it.kind} {it.shape[0]} <> {o.net} {where}')
+    for it in items:
+        if it.kind != 'pad':
+            for (hx, hy), r in b.holes:
+                if M.shape_dist(it.shape, ([(hx, hy)], L.HOLE_KEEP - 0.3)) < 0:
+                    bad.append(f'{it.net} runs under a mounting screw at ({hx}, {hy})')
+    return sorted(set(bad))
+
+
+def hop_ground_vias(b):
+    for x, y in L.HOP_VIAS:
+        for d, a in ((d, a) for d in (0.8, 0.9, 1.0, 1.1, 1.3, 1.5) for a in range(0, 360, 10)):
+            vx = round(x + d * math.cos(math.radians(a)), 3)
+            vy = round(y + d * math.sin(math.radians(a)), 3)
+            if b.via_free('GND', vx, vy):
+                b.add_via('GND', vx, vy)
+                break
+        else:
+            for it in b.index.near((x - 1.6, y - 1.6, x + 1.6, y + 1.6)):
+                if it.net != 'GND':
+                    print('   near', it.net, it.kind, it.owner, it.num, M.bbox(it.shape))
+            preview(b)
+            raise SystemExit(f'no room for a ground via beside ({x}, {y})')
+
+
+def fanout(b):
+    pads = [it for it in list(b.items()) if it.kind == 'pad' and it.net == 'GND' and len(it.layers) == 1]
+    # exposed pads already carry thermal vias
+    pads = [it for it in pads if not (it.owner == 'U5' and it.num == '49') and not (it.owner == 'U6' and it.num == '17')]
+    first = ('U2', 'U1', 'U15', 'U10', 'U8', 'U9', 'U12', 'U13', 'D301', 'J2')
+    shunt = {r for r in b.parts if r.startswith('C4')}
+    pads.sort(key=lambda it: (it.owner not in first, it.owner not in shunt, not it.owner.startswith('U')))
+    left = []
+    for it in pads:
+        n, w = (1, 0.3)
+        if it.owner in shunt or it.owner in ('J2', 'D301', 'R301', 'R304', 'L201', 'C207', 'C208', 'C209', 'C210'):
+            n, w = 2, 0.4
+        bb = M.bbox(it.shape)
+        w = min(w, max(0.2, min(bb[2] - bb[0], bb[3] - bb[1])))
+        if not GEN.plane_vias(b, it, n, w):
+            left.append(it)
+    return left
+
+
+def fences(b):
+    """via rows: both sides of the shield strip and along the RF lines"""
+    for p0, p1 in fence_segments():
+        d = math.dist(p0, p1)
+        ux, uy = (p1[0] - p0[0]) / d, (p1[1] - p0[1]) / d
+        for side in (1, -1):
+            off = (L.FENCE_W / 2 + 0.4) * side
+            GEN.via_row(b, 'GND', (p0[0] - uy * off, p0[1] + ux * off), (p1[0] - uy * off, p1[1] + ux * off), 2.0, 0.4)
+    for net, layer, width, p0, p1 in list(b.tracks):
+        if net not in L.RF_NETS or layer != M.F or math.dist(p0, p1) < 3.0:
+            continue
+        d = math.dist(p0, p1)
+        ux, uy = (p1[0] - p0[0]) / d, (p1[1] - p0[1]) / d
+        for side in (1, -1):
+            off = (width / 2 + 0.4 + R.VIA_D / 2) * side
+            GEN.via_row(b, 'GND', (p0[0] - uy * off, p0[1] + ux * off), (p1[0] - uy * off, p1[1] + ux * off), 2.2, 0.4)
+
+
+def autoroute(b, left):
+    return GEN.autoroute(b, left)
+
+
+def stitching(b, pitch=2.2):
+    y = 1.0
+    while y < b.H - 0.8:
+        x = 1.0
+        while x < b.W - 0.8:
+            if b.via_free('GND', round(x, 3), round(y, 3), extra=0.7, smd_gap=0.3) and \
+                    b.free(([(x, y)], R.VIA_D / 2 + 0.2), M.ALL, 'GND') and \
+                    not any(M.inside(x, y, k) for k in b.keepouts):
+                b.add_via('GND', round(x, 3), round(y, 3))
+            x += pitch
+        y += pitch
+
+
+def shield(b):
+    """solder pads of the shield can: the fence centre line cut wherever other copper is closer than 0.4 mm.
+    -> list of (x, y, length, horizontal), fraction of the perimeter covered"""
+    pads, total, covered = [], 0.0, 0.0
+    step = 0.1
+    others = [it for it in b.items() if it.net != 'GND' and M.F in it.layers]
+    parts = [it for it in b.items() if it.kind == 'pad' and M.F in it.layers]
+    for p0, p1 in fence_segments():
+        d = math.dist(p0, p1)
+        total += d
+        horizontal = abs(p1[1] - p0[1]) < 1e-6
+        ux, uy = (p1[0] - p0[0]) / d, (p1[1] - p0[1]) / d
+        run = None
+        n = int(d / step)
+        for k in range(n + 2):
+            t = min(k * step, d)
+            x, y = p0[0] + ux * t, p0[1] + uy * t
+            spot = ([(x, y)], L.FENCE_W / 2)
+            ok = k <= n and not any(M.shape_dist(spot, it.shape) < 0.4 for it in others) \
+                and not any(M.shape_dist(spot, it.shape) < 0.25 for it in parts) \
+                and L.FENCE_W / 2 + 0.05 < x < b.W - L.FENCE_W / 2 - 0.05 \
+                and L.FENCE_W / 2 + 0.05 < y < b.H - L.FENCE_W / 2 - 0.05
+            if ok:
+                run = [t, t] if run is None else [run[0], t]
+            elif run is not None:
+                length = run[1] - run[0]
+                if length >= 1.0:
+                    mid = (run[0] + run[1]) / 2
+                    pads.append((round(p0[0] + ux * mid, 3), round(p0[1] + uy * mid, 3), round(length, 3),
+                                 horizontal))
+                    covered += length
+                run = None
+    for x, y, length, horizontal in pads:
+        w, h = (length, L.FENCE_W) if horizontal else (L.FENCE_W, length)
+        b.index.add(M.Item(([(x - w / 2, y - h / 2), (x + w / 2, y - h / 2), (x + w / 2, y + h / 2),
+                             (x - w / 2, y + h / 2)], 0.0), [M.F], 'GND', 'pad', 'SH1', '1'))
+    return pads, covered / total
+
+
+def check(b):
+    clear, court, unconnected = [], [], []
+    seen = set()
+    for it in b.items():
+        for o in b.index.near(M.bbox(it.shape, 0.5)):
+            if o is it or o.net == it.net or not (it.layers & o.layers) or (it.owner and it.owner == o.owner):
+                continue
+            k = (min(id(it), id(o)), max(id(it), id(o)))
+            if k in seen:
+                continue
+            seen.add(k)
+            need = GEN.clearance_nets(it.net, o.net)
+            if it.kind == 'pad' and o.kind == 'pad':
+                need = 0.127
+            d = M.shape_dist(it.shape, o.shape)
+            if d < need - 0.002:
+                def name(x):
+                    where = f'{x.owner}.{x.num}' if x.owner else '(%.2f,%.2f)' % x.shape[0][0]
+                    return f'{x.kind} {x.net} {where}'
+                clear.append(f'{d:.3f} < {need}: {name(it)} / {name(o)}')
+    refs = [r for r in b.comps if not r.startswith('FID')]
+    for i, a in enumerate(refs):
+        for c in refs[i + 1:]:
+            ca, cc = b.comps[a], b.comps[c]
+            if any(blocks(ca, s) and blocks(cc, s) for s in 'FB') and M.overlap(box_of(ca), box_of(cc)):
+                court.append(f'{a} / {c}')
+    for net in sorted({it.net for it in b.items() if not it.net.startswith(('~', 'unconnected'))}):
+        mine = [it for it in b.items() if it.net == net]
+        named = [{(i.owner, i.num) for i in g if i.kind == 'pad'} for g in GEN.groups_of(b, net, mine)]
+        merged = []
+        for s in named:
+            if not s:
+                continue
+            hit = [m for m in merged if m & s]
+            for m in hit:
+                s |= m
+                merged.remove(m)
+            merged.append(s)
+        if len(merged) > 1:
+            rest = sorted(merged, key=len)[:-1]
+            unconnected.append(f'{net}: ' + '; '.join(','.join(f'{r}.{n}' for r, n in sorted(s)) for s in rest))
+    return clear, court, unconnected
+
+
+def build(route=True):
+    b = LM.Board()
+    t = time.time()
+    place_fixed(b)
+    place_auto(b)
+    print(f'placed {len(b.comps)} footprints in {time.time() - t:.0f} s', flush=True)
+    hand_route(b)
+    bad = hand_check(b)
+    for line in bad:
+        print('  hand route:', line)
+    preview(b)
+    (LM.OUT / 'hand-check.txt').write_text('\n'.join(bad) + '\n')
+    hop_ground_vias(b)
+    left = fanout(b)
+    print(f'fan-out: {len(b.vias)} vias, {len(left)} pads left: ' + ', '.join(f'{i.owner}.{i.num}' for i in left))
+    fences(b)
+    print(f'after fences: {len(b.vias)} vias', flush=True)
+    b.failures = []
+    if route:
+        n_tracks, n_vias = len(b.tracks), len(b.vias)
+        key = hashlib.sha256(repr((b.tracks, b.vias, sorted((r, c.x, c.y, c.angle, c.side) for r, c in b.comps.items()),
+                                   [(LM.TOOLS / f).read_text() for f in ('pcb07_gen.py', 'pcb07_route.py',
+                                    'pcblite_layout.py', 'pcblite_model.py', 'pcb07_astar.c')])).encode()).hexdigest()
+        cache = LM.OUT / 'route-cache.json'
+        old = json.loads(cache.read_text()) if cache.exists() else {}
+        if old.get('key') == key:
+            for net, layer, width, p0, p1 in old['tracks']:
+                b.add_track(net, layer, width, tuple(p0), tuple(p1))
+            for net, x, y in old['vias']:
+                b.add_via(net, x, y)
+            b.failures = old['failures']
+            print('routing taken from the cache')
+        else:
+            b.failures = autoroute(b, left)
+            cache.write_text(json.dumps({'key': key, 'tracks': b.tracks[n_tracks:], 'vias': b.vias[n_vias:],
+                                         'failures': b.failures}))
+        GEN.prune_unused(b)
+        stitching(b)
+        print(f'after stitching: {len(b.vias)} vias, {len(b.tracks)} track segments')
+    b.shield_pads, b.shield_cover = shield(b)
+    print(f'shield strip: {len(b.shield_pads)} pads, {100 * b.shield_cover:.0f} % of the perimeter')
+    return b
+
+
+def main():
+    import pcblite_out as O
+    b = build('--no-route' not in sys.argv)
+    clear, court, unconnected = check(b)
+    O.write_all(b, clear, court, unconnected)
+    print(f'clearance: {len(clear)}  courtyard overlaps: {len(court)}  unconnected nets: {len(unconnected)}'
+          f'  router failures: {len(b.failures)}')
+    for line in court[:60] + clear[:20] + unconnected[:20]:
+        print(' ', line)
+
+
+if __name__ == '__main__':
+    main()
