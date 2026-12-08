@@ -1,0 +1,4 @@
+plain ladder      IL 1.89 dB, 3f 38.3 dB
+with trap         C1=C7 270 pF, L2=L6 1.20 uH, C3=C5 470 pF, L4 1.10 uH || Ct 75 pF
+                  IL 1.94 dB, 3f 50.9 dB; Monte-Carlo worst IL 2.18 dB, 3f 46.7 dB
+                  trap at 17.5 MHz; min rejection 30-300 MHz 73.8 dB

@@ -1,0 +1,42 @@
+s1 {'R1': '2200', 'R2': '1000', 'R3': '8870', 'C1': '200 pF', 'C2': '36 pF'}
+s2 {'R': '1050', 'C1': '360 pF', 'C2': '180 pF'}
+s3 {'R': '909', 'C1': '1100 pF', 'C2': '75 pF'}
+gain at 1 kHz: QSD EMF -> ADC pin 11.25 dB per leg, stages 1-3 12.11 dB
+
+  f [kHz]   stages 1-3   Butterworth 6   total incl. QSD pole + ADC RC
+       50        0.01        -0.00            0.01
+      107        0.01        -0.00            0.02
+      192        0.03        -0.00            0.04
+      300        0.07        -0.00            0.04
+      400        0.09        -0.03           -0.06
+      500       -0.37        -0.46           -0.70
+      600       -3.28        -3.01           -3.86
+      700       -9.30        -8.67          -10.16
+      960      -25.27       -24.51          -27.00
+     1420      -45.67       -44.90          -49.02
+     1730      -55.98       -55.19          -60.41
+     1920      -61.43       -60.62          -66.51
+     3000      -84.88       -83.88          -93.32
+    10000     -135.83      -146.62         -158.30
+
+-3 dB of stages 1-3: 594 kHz
+peaking of stages 1-3: 0.10 dB
+
+alias rejection (input at fs - f relative to the signal at f):
+  folds to   0 kHz:  66.5 dB
+  folds to 100 kHz:  63.4 dB
+  folds to 250 kHz:  58.4 dB
+  folds to 384 kHz:  53.5 dB
+  folds to 500 kHz:  48.3 dB
+
+loop (crossover, phase margin) per op amp:
+  stage 1:  38.8 MHz, 93 deg
+  stage 2:  44.6 MHz, 88 deg
+  stage 3:  24.1 MHz, 87 deg
+
+uncorrected image rejection from filter mismatch (R 0.1 %, C 1 %, median / worst of 200):
+  100 kHz: -57 / -46 dB
+  250 kHz: -49 / -39 dB
+  500 kHz: -41 / -32 dB
+
+ngspice cross-check: max difference 0.000 dB

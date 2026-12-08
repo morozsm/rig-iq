@@ -37,6 +37,35 @@ The PDFs are copyright of their manufacturers and are kept here as engineering r
 | [sdr-v2/Si5351A-B_clock-gen.pdf](sdr-v2/Si5351A-B_clock-gen.pdf) | Si5351A-B | — | MS5351M is a drop-in; register-compatible |
 | [sdr-v2/AN619_Si5351-register-map.pdf](sdr-v2/AN619_Si5351-register-map.pdf) | AN619 | — | Si5351/MS5351M register programming |
 
+## `lite/`: Lite / Lite-Wide receiver daughterboard (`kicad/rig-iq-lite/`)
+
+Fetched on 2026-12-07 to verify pinouts for schematic capture.
+
+| File | Part (maker) | LCSC | Used for | Source |
+|---|---|---|---|---|
+| [lite/SN74CBTLV3253.pdf](lite/SN74CBTLV3253.pdf) | SN74CBTLV3253 (TI); the BOM part is Nexperia 74CBTLV3253PW,118 | C546447 | U1, U2, U15 | https://www.ti.com/lit/ds/symlink/sn74cbtlv3253.pdf |
+| [lite/OPA2365.pdf](lite/OPA2365.pdf) | OPA2365AIDR (TI) | C130011 | U3, U4 | https://www.ti.com/lit/ds/symlink/opa2365.pdf |
+| [lite/OPA2356.pdf](lite/OPA2356.pdf) | OPA2356AIDR (TI) | — | U3, U4 on Lite-Wide | https://www.ti.com/lit/ds/symlink/opa2356.pdf |
+| [lite/TPS61023.pdf](lite/TPS61023.pdf) | TPS61023DRLR (TI) | — | U12 | https://www.ti.com/lit/ds/symlink/tps61023.pdf |
+| [lite/TPS7A20.pdf](lite/TPS7A20.pdf) | TPS7A2050 / TPS7A2025 (TI) | — | U13, U14 | https://www.ti.com/lit/ds/symlink/tps7a20.pdf |
+| [lite/SN74AUC2G79.pdf](lite/SN74AUC2G79.pdf) | SN74AUC2G79DCTR (TI) | C2677827 | U8 | https://www.ti.com/lit/ds/symlink/sn74auc2g79.pdf |
+| [lite/SN74AUC1G04.pdf](lite/SN74AUC1G04.pdf) | SN74AUC1G04 (TI) | — | U9 | https://www.ti.com/lit/ds/symlink/sn74auc1g04.pdf |
+| [lite/SN74LVC157A.pdf](lite/SN74LVC157A.pdf) | SN74LVC157APWR (TI) | — | U10 | https://www.ti.com/lit/ds/symlink/sn74lvc157a.pdf |
+| [lite/SN74LVC2G157.pdf](lite/SN74LVC2G157.pdf) | SN74LVC2G157 (TI) | — | rejected for U10: single mux, not dual | https://www.ti.com/lit/ds/symlink/sn74lvc2g157.pdf |
+| [lite/SN74LVC1G66.pdf](lite/SN74LVC1G66.pdf) | SN74LVC1G66DCK (TI) | — | U11 | https://www.ti.com/lit/ds/symlink/sn74lvc1g66.pdf |
+| [lite/PCA9536.pdf](lite/PCA9536.pdf) | PCA9536DGKR (TI) | — | U16 | https://www.ti.com/lit/ds/symlink/pca9536.pdf |
+| [lite/HSMS-286x.pdf](lite/HSMS-286x.pdf) | HSMS-2862 (Avago / Broadcom) | — | D301 (DNP, consigned) | https://www.farnell.com/datasheets/89210.pdf |
+| [lite/AK5552VN.pdf](lite/AK5552VN.pdf) | AK5552VN (AKM) | C2651617 | U5 | LCSC page of C2651617 (URL in `index.json`) |
+| [lite/AD7380.pdf](lite/AD7380.pdf) | AD7380BCPZ-RL7 (ADI) | C578426 | U6 | LCSC page of C578426 (URL in `index.json`) |
+| [lite/SMS7621.pdf](lite/SMS7621.pdf) | SMS7621-005LF (Skyworks 200041AB) | C74287 | D301 | https://datasheet.lcsc.com/datasheet/pdf/ab827c9376e34837ba08557c65cf4bd4.pdf?productCode=C74287 |
+
+Package drawings used for the footprints (manufacturer drawings inside the datasheets above):
+
+* AK5552VN, p. 68 "Outline Dimensions": 7.00 x 7.00 mm, pitch 0.50, lead 0.23 x 0.40, **exposed pad 5.1 x 5.1 mm**.
+* AD7380, p. 31, Figure 44 (CP-16-45): 3.00 x 3.00 mm, pitch 0.50, lead 0.25 x 0.40, **exposed pad 1.10 mm square** (1.00-1.20).
+
+`HSMS-286x.pdf` is no longer used (D301 is now the SMS7621).
+
 ## Not here
 
 - CH32X035 reference manual (CH32X035RM.PDF): WCH serves it only through its web app; download it by hand from

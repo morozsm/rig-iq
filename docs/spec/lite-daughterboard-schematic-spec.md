@@ -6,6 +6,7 @@
 > - **A2 detectors: accepted.** One detector output and one comparator per band, combined in hardware logic into the override (logical OR of TX on either band); keep the DNP 0 Ω R_TIE. Both FWD levels go to MCU ADC pins. The blank-MCU override invariant must hold.
 > - **LPF bank (Lite open question 6): adopt six branches** — add a 160 m branch (f_c ≈2.3 MHz) and a 20–15 m branch (f_c ≈22.5 MHz) via a second mux pair, so 3f rejection is ≥ ~40 dB on every band. 7th-order Chebyshev kept.
 > - Pin numbers marked unverified (PE42540, U10, 2.5 V LDO) must be taken from datasheets during schematic capture; HSMS-28xx parts are consigned to JLC.
+> - **Fix round 1 (after the 2026-12-07 review):** J1 is a 2 x 12 **male pin header on the bottom side** (not a socket), mating a female socket on the main board (`lite-header-pinout.md`). Lite-Wide uses a 6th-order anti-alias filter of OPA2365 stages for fs = 1.92 MS/s (`sim/lite/wide_antialias.py`), replacing the OPA2356 and the placeholder of section 9.2. D_IN is SMS7621-005LF. Details: `kicad/rig-iq-lite/SCHEMATIC-REPORT.md`, "Fix round 1".
 
 
 Status: DRAFT 1, 2026-12-07. Companion of `rev07-main-schematic-spec.md` (section 12 has the mating header). Authority: `plan/rev07-dual-band-plan.md` L1-L13. Written for a later KiCad-capture step.

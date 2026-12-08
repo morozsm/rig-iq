@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "filename": "rig-iq-lite.kicad_pro",
+    "version": 3
+  },
+  "schematic": {
+    "variants": [
+      {
+        "name": "Lite-Wide",
+        "description": "AD7380 wideband assembly (base design is Lite / AK5552)"
+      }
+    ]
+  },
+  "sheets": [
+    [
+      "86b98a30-0b27-5217-89c6-a05550ced3ee",
+      "Root"
+    ],
+    [
+      "25c74aa0-d247-5868-9921-0e27d6658afa",
+      "interface"
+    ],
+    [
+      "49c38715-334b-5f52-9c05-43b6379721d5",
+      "power"
+    ],
+    [
+      "03e509b3-dcb2-53f1-9002-69c151a2f807",
+      "rf_input"
+    ],
+    [
+      "2e86e0f6-53e3-5891-9f98-5711ac56e55d",
+      "lpf_bank"
+    ],
+    [
+      "50821b4b-2349-5fb8-ba09-15a686272ba4",
+      "qsd"
+    ],
+    [
+      "60567232-37b4-5151-85e0-9df9796201f2",
+      "baseband"
+    ],
+    [
+      "0f928910-3370-5798-95d1-51c077324d52",
+      "adc_ak5552"
+    ],
+    [
+      "907eae1e-d36b-5c9f-8683-501a18a0ac61",
+      "wide_aa"
+    ],
+    [
+      "1119ff31-c085-5557-8de6-c4ac5e418d78",
+      "adc_ad7380"
+    ],
+    [
+      "4a089619-0429-576e-b34a-2405ee61082b",
+      "lo"
+    ]
+  ]
+}

@@ -52,6 +52,22 @@ PARTS = [
     ("sdr-v2", "AN619_Si5351-register-map", None,
      "https://www.skyworksinc.com/-/media/Skyworks/SL/documents/public/application-notes/AN619.pdf",
      "Si5351/MS5351M register programming"),
+    # --- Lite / Lite-Wide daughterboard (kicad/rig-iq-lite) ---
+    ("lite", "SN74CBTLV3253", None, "https://www.ti.com/lit/ds/symlink/sn74cbtlv3253.pdf", "U1, U1B, U2"),
+    ("lite", "OPA2365", None, "https://www.ti.com/lit/ds/symlink/opa2365.pdf", "U3, U4"),
+    ("lite", "TPS61023", None, "https://www.ti.com/lit/ds/symlink/tps61023.pdf", "U12"),
+    ("lite", "TPS7A20", None, "https://www.ti.com/lit/ds/symlink/tps7a20.pdf", "U13, U14"),
+    ("lite", "SN74AUC2G79", None, "https://www.ti.com/lit/ds/symlink/sn74auc2g79.pdf", "U8"),
+    ("lite", "SN74AUC1G04", None, "https://www.ti.com/lit/ds/symlink/sn74auc1g04.pdf", "U9"),
+    ("lite", "SN74LVC2G157", None, "https://www.ti.com/lit/ds/symlink/sn74lvc2g157.pdf", "rejected for U10 (single mux)"),
+    ("lite", "SN74LVC1G66", None, "https://www.ti.com/lit/ds/symlink/sn74lvc1g66.pdf", "U11"),
+    ("lite", "AK5552VN", "C2651617", None, "U5"),
+    ("lite", "AD7380", "C578426", None, "U6"),
+    ("lite", "SN74LVC157A", None, "https://www.ti.com/lit/ds/symlink/sn74lvc157a.pdf", "U10"),
+    ("lite", "PCA9536", None, "https://www.ti.com/lit/ds/symlink/pca9536.pdf", "U16"),
+    ("lite", "OPA2356", None, "https://www.ti.com/lit/ds/symlink/opa2356.pdf", "U3, U4 on Lite-Wide"),
+    ("lite", "HSMS-286x", None, "https://www.farnell.com/datasheets/89210.pdf", "unused (old D301)"),
+    ("lite", "SMS7621", "C74287", None, "D301"),
 ]
 
 

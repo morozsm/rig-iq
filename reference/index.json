@@ -1,5 +1,5 @@
 {
- "fetched": "2026-10-20",
+ "fetched": "2026-12-07",
  "parts": [
   {
    "dir": "v1",
@@ -297,6 +297,160 @@
    "note": "Si5351/MS5351M register programming",
    "status": "ok",
    "size": 1189762
+  },
+  {
+   "dir": "lite",
+   "file": "SN74CBTLV3253.pdf",
+   "lcsc": "",
+   "mpn": "",
+   "maker": "",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74cbtlv3253.pdf",
+   "note": "U1, U1B, U2",
+   "status": "ok",
+   "size": 2660016
+  },
+  {
+   "dir": "lite",
+   "file": "OPA2365.pdf",
+   "lcsc": "",
+   "mpn": "",
+   "maker": "",
+   "url": "https://www.ti.com/lit/ds/symlink/opa2365.pdf",
+   "note": "U3, U4",
+   "status": "ok",
+   "size": 1484209
+  },
+  {
+   "dir": "lite",
+   "file": "TPS61023.pdf",
+   "lcsc": "",
+   "mpn": "",
+   "maker": "",
+   "url": "https://www.ti.com/lit/ds/symlink/tps61023.pdf",
+   "note": "U12",
+   "status": "ok",
+   "size": 2392725
+  },
+  {
+   "dir": "lite",
+   "file": "TPS7A20.pdf",
+   "lcsc": "",
+   "mpn": "",
+   "maker": "",
+   "url": "https://www.ti.com/lit/ds/symlink/tps7a20.pdf",
+   "note": "U13, U14",
+   "status": "ok",
+   "size": 8987703
+  },
+  {
+   "dir": "lite",
+   "file": "SN74AUC2G79.pdf",
+   "lcsc": "",
+   "mpn": "",
+   "maker": "",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74auc2g79.pdf",
+   "note": "U8",
+   "status": "ok",
+   "size": 707356
+  },
+  {
+   "dir": "lite",
+   "file": "SN74AUC1G04.pdf",
+   "lcsc": "",
+   "mpn": "",
+   "maker": "",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74auc1g04.pdf",
+   "note": "U9",
+   "status": "ok",
+   "size": 1848056
+  },
+  {
+   "dir": "lite",
+   "file": "SN74LVC2G157.pdf",
+   "lcsc": "",
+   "mpn": "",
+   "maker": "",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74lvc2g157.pdf",
+   "note": "rejected for U10 (single mux)",
+   "status": "ok",
+   "size": 811521
+  },
+  {
+   "dir": "lite",
+   "file": "SN74LVC1G66.pdf",
+   "lcsc": "",
+   "mpn": "",
+   "maker": "",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g66.pdf",
+   "note": "U11",
+   "status": "ok",
+   "size": 2567826
+  },
+  {
+   "dir": "lite",
+   "file": "AK5552VN.pdf",
+   "lcsc": "C2651617",
+   "mpn": "AK5552VN",
+   "maker": "AKM",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6e494812eb76fcadd6755abc1a5c4c23.pdf?productCode=C2651617",
+   "note": "U5",
+   "status": "ok",
+   "size": 3045009
+  },
+  {
+   "dir": "lite",
+   "file": "AD7380.pdf",
+   "lcsc": "C578426",
+   "mpn": "AD7380BCPZ-RL7",
+   "maker": "ADI",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/4d166a3dcf8a1cfc408bc6b668ae3bd0.pdf?productCode=C578426",
+   "note": "U6",
+   "status": "ok",
+   "size": 527053
+  },
+  {
+   "dir": "lite",
+   "file": "SN74LVC157A.pdf",
+   "lcsc": "",
+   "mpn": "",
+   "maker": "",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74lvc157a.pdf",
+   "note": "U10",
+   "status": "ok",
+   "size": 2264907
+  },
+  {
+   "dir": "lite",
+   "file": "PCA9536.pdf",
+   "lcsc": "",
+   "mpn": "",
+   "maker": "",
+   "url": "https://www.ti.com/lit/ds/symlink/pca9536.pdf",
+   "note": "U16",
+   "status": "ok",
+   "size": 1523649
+  },
+  {
+   "dir": "lite",
+   "file": "OPA2356.pdf",
+   "lcsc": "",
+   "mpn": "",
+   "maker": "",
+   "url": "https://www.ti.com/lit/ds/symlink/opa2356.pdf",
+   "note": "U3, U4 on Lite-Wide",
+   "status": "ok",
+   "size": 433238
+  },
+  {
+   "dir": "lite",
+   "file": "HSMS-286x.pdf",
+   "lcsc": "",
+   "mpn": "",
+   "maker": "",
+   "url": "https://www.farnell.com/datasheets/89210.pdf",
+   "note": "D301",
+   "status": "ok",
+   "size": 371995
   }
  ]
 }
