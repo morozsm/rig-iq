@@ -390,6 +390,7 @@ def shield(b):
             x, y = p0[0] + ux * t, p0[1] + uy * t
             spot = ([(x, y)], L.FENCE_W / 2)
             ok = k <= n and not any(M.shape_dist(spot, it.shape) < 0.4 for it in others) \
+                and not any(math.hypot(x - hx, y - hy) < 2.6 + L.FENCE_W / 2 for hx, hy in L.HOLES.values()) \
                 and not any(M.shape_dist(spot, it.shape) < 0.25 for it in parts) \
                 and L.FENCE_W / 2 + 0.05 < x < b.W - L.FENCE_W / 2 - 0.05 \
                 and L.FENCE_W / 2 + 0.05 < y < b.H - L.FENCE_W / 2 - 0.05

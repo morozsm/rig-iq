@@ -85,7 +85,8 @@ def gerbers_rev07():
 
 def gerbers_lite():
     """Lite daughterboard: one board, one set of copper / mask / silk / drill, and one paste layer pair per assembly
-    variant (paste only on the pads of parts that variant fits). BOM and CPL come from pcblite_gen.py."""
+    variant (paste only on the pads of parts that variant fits). BOM and CPL come from pcblite_gen.py. Gerbers and drill use
+    the same origin as the CPL: the lower left board corner."""
     import tempfile
     import gen_rev07_sch as G
     import pcblite_model as LM
@@ -103,9 +104,9 @@ def gerbers_lite():
         os.makedirs(common)
         run(cli, "pcb", "export", "gerbers", "--output", common + "/",
             "--layers", "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts",
-            "--subtract-soldermask", pcb)
+            "--subtract-soldermask", "--use-drill-file-origin", pcb)
         run(cli, "pcb", "export", "drill", "--output", common + "/", "--format", "excellon",
-            "--excellon-separate-th", "--generate-map", "--map-format", "gerberx2", pcb)
+            "--excellon-separate-th", "--drill-origin", "plot", "--generate-map", "--map-format", "gerberx2", pcb)
         for variant in LM.VARIANTS:
             tree = G.parse(text)
             for fp in G.kids(tree, "footprint"):
@@ -124,7 +125,7 @@ def gerbers_lite():
             open(copy, "w").write(G.dump(tree) + "\n")
             out = os.path.join(vdir, "paste")
             os.makedirs(out)
-            run(cli, "pcb", "export", "gerbers", "--output", out + "/", "--layers", "F.Paste,B.Paste", copy)
+            run(cli, "pcb", "export", "gerbers", "--output", out + "/", "--layers", "F.Paste,B.Paste", "--use-drill-file-origin", copy)
             gdir = os.path.join(fab, "gerbers-" + variant)
             shutil.rmtree(gdir, ignore_errors=True)
             shutil.copytree(common, gdir)

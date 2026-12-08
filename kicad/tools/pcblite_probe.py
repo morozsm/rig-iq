@@ -68,31 +68,58 @@ def path_length(pads, segs, vias, net, a, b):
         nodes[v].append((u, d, via))
 
     mine = [(s, l) for s, l, n in segs if n == net]
-    ends = [(p, l) for s, l in mine for p in s[0]]
-    for (pts, r), layer in mine:
-        p, q = pts
-        # split at every other end that touches the middle of this segment (T junctions)
-        cuts = [(0.0, p), (math.dist(p, q), q)]
-        for e, l in ends:
-            if l == layer and M.seg_pt(*e, *p, *q) < 0.005:
-                cuts.append((math.dist(p, e), e))
-        cuts.sort()
-        for (d0, u), (d1, v) in zip(cuts, cuts[1:]):
-            link(key(u, layer), key(v, layer), d1 - d0)
+    cuts = [[(0.0, s[0][0]), (math.dist(*s[0]), s[0][1])] for s, _ in mine]
+    ends = [(p, l, s[1]) for s, l in mine for p in s[0]]
+
+    def tap(i, point, reach):
+        """node on segment i next to `point`, if within `reach` -> (position, gap)"""
+        p, q = mine[i][0][0]
+        length = math.dist(p, q)
+        t = 0.0 if not length else max(0.0, min(1.0, ((point[0] - p[0]) * (q[0] - p[0]) +
+                                                      (point[1] - p[1]) * (q[1] - p[1])) / length ** 2))
+        at = (p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t)
+        gap = math.dist(at, point)
+        if gap > reach:
+            return None
+        cuts[i].append((t * length, at))
+        return at, gap
+
+    for i, ((pts, r), layer) in enumerate(mine):              # joints: an end inside another segment's copper
+        for e, l, re in ends:
+            if l == layer:
+                hit = tap(i, e, r + re - 0.01)
+                if hit:
+                    link(key(e, layer), key(hit[0], layer), hit[1])
     for x, y, r, _, n in vias:
-        if n == net:
-            for l in (M.F, M.I2, M.B):
-                for l2 in (M.F, M.I2, M.B):
-                    if l < l2:
-                        link(key((x, y), l), key((x, y), l2), 0.0, 1)
+        if n != net:
+            continue
+        for l in (M.F, M.I2, M.B):
+            link((x, y, 'via'), key((x, y), l), 0.0, 0)
+        for i, (_, layer) in enumerate(mine):
+            hit = tap(i, (x, y), r)
+            if hit:
+                link(key(hit[0], layer), key((x, y), layer), hit[1])
     for shape, layers, n, ref, num in pads:
         if n != net:
             continue
-        inside = [key(e, l) for e, l in ends if l in layers and M.shape_dist(([e], 0), shape) <= 0.01]
         cx = sum(p[0] for p in shape[0]) / len(shape[0])
         cy = sum(p[1] for p in shape[0]) / len(shape[0])
-        for k in inside:
-            link((ref, num), k, math.dist(k[:2], (cx, cy)))
+        for i, (_, layer) in enumerate(mine):
+            if layer in layers and M.shape_dist(mine[i][0], shape) <= 0:
+                p, q = mine[i][0][0]
+                hit = tap(i, (cx, cy), 99)
+                for at in (hit[0], p, q):
+                    if M.shape_dist(([at], mine[i][0][1]), shape) <= 0:
+                        cuts[i].append((math.dist(p, at), at))
+                        link((ref, num), key(at, layer), math.dist(at, (cx, cy)))
+        for x, y, r, _, vn in vias:
+            if vn == net and M.shape_dist(([(x, y)], r), shape) <= 0:
+                for l in layers:
+                    link((ref, num), key((x, y), l), math.dist((x, y), (cx, cy)))
+    for i, ((pts, r), layer) in enumerate(mine):
+        cuts[i].sort()
+        for (d0, u), (d1, v) in zip(cuts[i], cuts[i][1:]):
+            link(key(u, layer), key(v, layer), d1 - d0)
     start, goal = (a[0], a[1]), (b[0], b[1])
     best = {start: 0.0}
     queue = [(0.0, 0, 0, start)]
@@ -102,6 +129,8 @@ def path_length(pads, segs, vias, net, a, b):
         if u == goal:
             return d, nvia
         for v, w, via in nodes.get(u, ()):
+            if len(u) == 3 and u[2] == 'via':
+                via = 1
             nd = d + w
             if nd < best.get(v, 1e9):
                 best[v] = nd
@@ -120,6 +149,7 @@ def main():
     for (pts, r), layer, net in segs:
         if net in L.KEEP_NETS:
             by_net[net].append((layer, 2 * r, pts[0], pts[1]))
+    gaps = []
     for net in sorted(by_net):
         row = []
         for layer, ref in ((M.F, 'In1.Cu'), (M.B, 'In2.Cu')):
@@ -129,8 +159,19 @@ def main():
                 continue
             strip = unary_union([LineString([a, b]).buffer(w / 2 + 0.3) for w, a, b in part]).intersection(
                 inside_board)
-            row += [sum(math.dist(a, b) for _, a, b in part), strip.difference(fill[(ref, 'GND')]).area]
+            hole = strip.difference(fill[(ref, 'GND')])
+            row += [sum(math.dist(a, b) for _, a, b in part), hole.area]
+            for g in getattr(hole, 'geoms', [hole]):
+                if g.area > 0.05:
+                    c = g.centroid
+                    near = [f'{n} via' for x, y, r, _, n in vias if math.hypot(x - c.x, y - c.y) < 1.0]
+                    near += [f'{rf}.{num}' for s, layers, _, rf, num in pads if len(layers) > 1
+                             and geom(s).distance(c) < 1.0]
+                    gaps.append('    %s: %.2f mm2 in %s at (%.1f, %.1f) %s' % (net, g.area, ref, c.x, c.y,
+                                                                         ', '.join(sorted(set(near)))))
         say('  %-22s %6.1f   %8.3f       %6.1f   %8.3f' % (net, *row))
+    say('  gaps over 0.05 mm2:')
+    OUT.extend(gaps)
 
     say('\nFOREIGN L3 / L4 TRACKS UNDER RF AND LO COPPER (within %.2f mm edge to edge in plan)' % L.RF_KEEP)
     crossings = collections.defaultdict(set)
@@ -154,6 +195,16 @@ def main():
     say('  other (not declared): %d' % len(bad))
     OUT.extend(f'    {o} on {l} under {n}' for o, l, n in sorted(bad))
 
+    say('\nL3 / L4 COPPER INSIDE THE U.FL AND MIXER KEEP-OUT BOXES (tracks and bottom pads other than ground)')
+    ufl = next(geom(s) for s, _, _, r, num in pads if r == 'J2' and num == '1').bounds
+    k = L.LAUNCH_KEEP
+    for label, area in (('U.FL', box(max(ufl[0] - k, 0), ufl[1] - k, ufl[2] + k, ufl[3] + k)),
+                        ('mixer', box(*L.MIXER_BOX))):
+        found = {f'{n} {M.LAYER_NAME[l]}' for s, l, n in segs
+                 if l in (M.I2, M.B) and n != 'GND' and geom(s).intersects(area)}
+        found |= {f'pad {r}.{num}' for s, layers, n, r, num in pads
+                  if layers == frozenset([M.B]) and n != 'GND' and geom(s).intersects(area)}
+        say('  %-6s %s' % (label, ', '.join(sorted(found)) or 'clear'))
     say('\nFOREIGN PADS ON L4 UNDER RF COPPER (bottom-side parts)')
     under = set()
     for net, lines in by_net.items():
@@ -221,15 +272,21 @@ def main():
         d, nv = path_length(pads, segs, vias, net, a, b)
         say('  %-8s %s.%s -> %s.%s: %s' % (net, *a, *b, 'n/a' if d is None else '%.1f mm, %d vias' % (d, nv)))
 
-    say('\nMOUNTING SCREWS (nearest copper other than ground pour, from the hole centre; screw head radius 2.25)')
+    say('\nMOUNTING SCREWS (copper other than the ground pour within the screw-head radius 2.5 of the hole centre)')
     for ref, (hx, hy) in L.HOLES.items():
-        d = min(min(geom(s).distance(Point(hx, hy)) for s, _, _ in segs),
-                min(geom(s).distance(Point(hx, hy)) for s, _, n, r, _ in pads if r != ref),
-                min(Point(x, y).distance(Point(hx, hy)) - r for x, y, r, _, _ in vias))
-        say('  %s (%.1f, %.1f): %.2f mm' % (ref, hx, hy, d))
+        at = Point(hx, hy)
+        found = [(geom(s).distance(at), f'{n} track {l}') for s, l, n in segs]
+        found += [(geom(s).distance(at), f'pad {r}.{num} {n}') for s, _, n, r, num in pads if r != ref]
+        found += [(Point(x, y).distance(at) - r, f'{n} via') for x, y, r, _, n in vias]
+        near = sorted((round(d, 2), w) for d, w in found if d < 2.5)
+        say('  %s (%.1f, %.1f): %s' % (ref, hx, hy, ', '.join(f'{w} at {d}' for d, w in near[:8]) or 'clear'))
+
+    def centre(k):
+        pts = next(s[0] for s, _, _, r, num in pads if r == 'J1' and num == k)
+        return '(%.2f, %.2f)' % (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts))
+
     say('\nJ1 pin 1 %s, pin 2 %s, pin 23 %s (expected (9.9, 25.7), (7.36, 25.7), (9.9, 53.64))' % tuple(
-        next('(%.2f, %.2f)' % tuple(s[0][0]) for s, _, _, r, num in pads if r == 'J1' and num == k)
-        for k in ('1', '2', '23')))
+        centre(k) for k in ('1', '2', '23')))
     (LM.OUT / 'probe.txt').write_text('\n'.join(OUT) + '\n')
     print('\n'.join(OUT))
 
