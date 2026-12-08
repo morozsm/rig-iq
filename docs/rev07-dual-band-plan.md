@@ -66,6 +66,8 @@ estimates at 100 pcs until a real BOM with LCSC part numbers exists.
 | L12 | Later / to think: digital step attenuator with a "see your own TX" panorama mode (needs a safety review of the TX isolation invariant); REV detector for SWR (≈$1) | Sergey: "интересно, пока думаем" |
 | L13 | After schematic + preliminary values: a Russian-language info package for fellow hams (schematic, device and function description) to gather feedback before the open-hardware release; no critical unreleased details | Sergey, 2026-12-07 |
 | L14 | Two boards for prototype AND as the default product layout: main board (Switch) + plug-in Lite daughterboard (stacked on standoffs; RF via U.FL, SPI/I2C/GPIO + 5 V / analog 3.3 V on a header). One daughterboard PCB with two assembly variants: Lite (AK5552) and Lite-Wide (AD7380); differences by fitted parts and values. Upgrade path Switch → Lite → Lite-Wide without replacing the main unit. Merge into one board only if tests show shielding is not needed and cost matters | Sergey, 2026-12-07 |
+| L15 | RF Schottky diodes (SMS7630/SMS7621/BAT15) via JLC Global Sourcing (LCSC out of stock 2026-12-07) | Sergey, 2026-12-07 |
+| L16 | LNA fitted on every main-board variant (not only Lite), so the Switch → Lite upgrade works by adding the daughterboard only; also helps external SDRs on VHF/UHF. Found by the business case (`docs/business/`) | coordinator, 2026-12-07 |
 
 ## Phases
 
