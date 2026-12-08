@@ -68,6 +68,7 @@ estimates at 100 pcs until a real BOM with LCSC part numbers exists.
 | L14 | Two boards for prototype AND as the default product layout: main board (Switch) + plug-in Lite daughterboard (stacked on standoffs; RF via U.FL, SPI/I2C/GPIO + 5 V / analog 3.3 V on a header). One daughterboard PCB with two assembly variants: Lite (AK5552) and Lite-Wide (AD7380); differences by fitted parts and values. Upgrade path Switch → Lite → Lite-Wide without replacing the main unit. Merge into one board only if tests show shielding is not needed and cost matters | Sergey, 2026-12-07 |
 | L15 | RF Schottky diodes (SMS7630/SMS7621/BAT15) via JLC Global Sourcing (LCSC out of stock 2026-12-07) | Sergey, 2026-12-07 |
 | L16 | LNA fitted on every main-board variant (not only Lite), so the Switch → Lite upgrade works by adding the daughterboard only; also helps external SDRs on VHF/UHF. Found by the business case (`docs/business/`) | coordinator, 2026-12-07 |
+| L17 | Whole-band view is a wish, not a requirement: Lite shows ≈±107 kHz (≈214 kHz screen) around the operating frequency; no LO stepping/stitching. Coverage: Lite shows 160/60/30/17/12 m whole, 40 m ≈70 %, 20 m ≈60 %, 15 m ≈50 %, 80 m ≈40 %; Lite-Wide (≈1 MHz screen) shows every HF band whole except 10 m (lower 1 MHz) and 6 m (lower 1 MHz). Lite-Wide stays a later SKU | Sergey, 2026-12-07 |
 
 ## Phases
 
