@@ -240,3 +240,82 @@ in the review (not re-measured); irregular M3 hole pattern.
 7. USB HS enumeration and error rate; crystal start-up.
 8. SDR spurs from MCU and ADC clock, with and without the daughterboard.
 9. **Gate:** HF line rise at 100 W CW, 54 MHz, SWR 3: at most 40 K (section 2, N2).
+
+## 10. Test points
+
+Each of the 25 test pads has its net name on the top silk (all are top-side, 1.0 mm round). Stroke 0.15 mm; height
+1.0 mm, or 0.8 mm where 1.0 did not fit (TP103, TP201, TP202, TP203, TP601, TP801, TP1002). The labels come from
+`kicad/tools/pcb07_tp.py`, which places them at generation time; they cause no routing or placement change.
+x / y are the pad centre in mm from the top-left board corner. **L** = under the Lite daughterboard outline, so
+probably not reachable with the daughterboard fitted.
+
+![test point labels, lower left of the board](output/render-tp-labels.png)
+
+| TP | Label | Net | Purpose | x | y | L |
+|---|---|---|---|---|---|---|
+| TP101 | 3V3D | 3V3D | digital 3.3 V rail (U101) | 32.5 | 64 | L |
+| TP102 | 3V3A | 3V3A | analog 3.3 V rail (U102) | 7 | 54.25 | |
+| TP103 | +5V | +5V | 5 V from USB, after F101 / FB101 | 32.75 | 66.25 | L |
+| TP104 | GND | GND | ground, near the HF strip | 57.5 | 21.75 | |
+| TP105 | GND | GND | ground, right side | 86 | 71 | L |
+| TP106 | GND | GND | ground, left side | 9.5 | 50.5 | |
+| TP201 | BOOT0 | BOOT0 | MCU boot select (10 k down, button to 3V3D) | 11 | 88 | |
+| TP202 | BOOT1 | BOOT1 | MCU boot select (10 k down) | 33.75 | 85 | L |
+| TP203 | UTX | UART_TX | MCU UART transmit | 33.75 | 82.75 | L |
+| TP204 | URX | UART_RX | MCU UART receive | 8.75 | 89.75 | |
+| TP205 | MCO | MCO | MCU clock output | 14 | 82 | |
+| TP206 | NRST | NRST | MCU reset, for SWD | 11 | 91 | |
+| TP207 | PD2 | PD2_SPARE | spare MCU pin | 11.75 | 82 | |
+| TP601 | OUT_HF | OUT_HF | HF forward detector output | 19 | 39.75 | |
+| TP602 | OUT_VU | OUT_VU | VHF / UHF forward detector output | 74 | 88.75 | L |
+| TP701 | VREF | V_REF | TX trip threshold of both comparators | 71.25 | 41 | L |
+| TP702 | CMP_N | CMP_N | TX detect: RF or PTT, active low | 76 | 54.5 | L |
+| TP703 | CTL1 | CTL1 | RF switch control 1, after the TX override | 67 | 52 | L |
+| TP704 | CTL2 | CTL2 | RF switch control 2, after the TX override | 58.5 | 58.75 | L |
+| TP705 | TXHOLD | TX_HOLD_N | stretched TX signal, active low (also the TX LED) | 82 | 56.25 | L |
+| TP706 | HOLD_RC | HOLD_RC | hold-off timing node (470 k, 47 nF) | 83 | 59.75 | L |
+| TP801 | RF3_IN | RF3_IN | RF at the switch RF3 pin, from the diplexer | 47.25 | 64.25 | L |
+| TP1001 | RXOUT | RXOUT | RF after the LNA / bypass, before the SDR / Lite select | 26.2 | 58.85 | |
+| TP1002 | RLY_G | RLY_G | gate of the fail-safe relay driver | 10 | 66.25 | |
+| TP1101 | ADC_CLK | ADC_CLK | ADC clock from the Lite header | 33.75 | 72.75 | L |
+
+**Watch out:** the older "BOOT" caption (it names button SW201) sits right beside the TP207 pad. That pad is **PD2**,
+labelled above it. BOOT0 and BOOT1 are TP201 and TP202.
+
+DRC after adding the labels: 0 errors, 0 unconnected, 0 parity issues, the same 7 silkscreen warnings as before.
+Gerber read-back: 0 mm2 of silk over mask openings.
+
+## 11. Reference designators, pin-1 marks, assembly drawing
+
+`tools/pcb07_refs.py` places the designators when the board is generated (all parts are on the top side). Text is
+1.0 mm high, 0.8 mm where space is short and for all R and C; stroke 0.15 mm; 0 or 90 degrees. A label is kept off
+pads, component bodies (F.Fab outline; the courtyard for the toroids), other silk and RF lines. The test point
+labels of section 10 did not move.
+
+| Class | On silk | Not on silk |
+|---|---|---|
+| ICs | 15/15 | |
+| Connectors | 13/13 | |
+| Relay, transformers, crystal, switch | 1/1, 2/2, 1/1, 1/1 | |
+| LEDs | 3/3 | |
+| Test point net names | 25/25 | |
+| Fuse | 1/1 | |
+| Inductors and ferrite beads | 9/11 | FB102, L503 |
+| Diodes (without LEDs) | 15/23 | D101, D605, D801, D1001-D1005 |
+| Transistors | 3/4 | Q1001 |
+| Solder jumpers | 1/2 | JP202 |
+| Resistors | 48/96 | in dense clusters |
+| Capacitors | 19/67 | in dense clusters |
+
+**Leader lines** (no free place right beside the part, so a short silk line points to it): U101, U701, U901, U902,
+U1001, J1001, K1001, F101, FB101, FB103, D102, D602, D803, D807, Q101.
+
+**Pin 1 / polarity:** ICs, diodes, LEDs, the relay, the pin headers and the U.FL have the mark of their library
+footprint. A dot was added at pin A1 of the USB-C receptacle J101. The eight SMA connectors have none: a coaxial
+edge launch has only one orientation. The board has no polarised capacitors.
+
+**Assembly drawing:** `output/assembly-top.pdf` / `.png` shows every designator on its part (zoom into the PDF for
+0402s); `output/assembly-bottom.pdf` shows that the bottom side has no parts. Made by `tools/pcb07_assembly.py`.
+
+DRC after this step: 0 errors, 0 unconnected, 0 parity issues, the same 7 silkscreen warnings. Gerber read-back:
+0 mm2 of silk over mask openings. Tracks, vias and zones are identical to the previous board.
