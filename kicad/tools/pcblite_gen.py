@@ -14,6 +14,7 @@ import time
 
 import pcblite_model as LM
 import pcblite_layout as L
+import pcblite_finish
 import pcb07_model as M
 import pcb07_gen as GEN
 import pcb07_route as R
@@ -135,7 +136,8 @@ def place_auto(b):
                             if any(M.overlap(bb, o) for o in boxes[side]):
                                 continue
                             if not tight:                    # leave routing channels between parts
-                                wide = (bb[0] - L.GAP, bb[1] - L.GAP, bb[2] + L.GAP, bb[3] + L.GAP)
+                                gap = L.GAP_B if side == 'B' else L.GAP
+                                wide = (bb[0] - gap, bb[1] - gap, bb[2] + gap, bb[3] + gap)
                                 if any(M.overlap(wide, o) for o in boxes[side]):
                                     continue
                             if any(M.overlap(bb, o) for o in escape[side]):
@@ -472,6 +474,9 @@ def build(route=True):
             b.failures = autoroute(b, left)
             cache.write_text(json.dumps({'key': key, 'tracks': b.tracks[n_tracks:], 'vias': b.vias[n_vias:],
                                          'failures': b.failures}))
+        if b.failures:
+            ground = [f for f in b.failures if f.startswith('plane GND')]
+            b.failures = ground + pcblite_finish.finish(b, n_tracks, n_vias)
         GEN.prune_unused(b)
         stitching(b)
         print(f'after stitching: {len(b.vias)} vias, {len(b.tracks)} track segments')
