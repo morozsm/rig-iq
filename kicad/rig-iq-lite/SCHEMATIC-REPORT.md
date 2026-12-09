@@ -12,7 +12,7 @@ No PCB layout. Values are preliminary: the QSD is not yet verified on a breadboa
 * Netlist check (`kicad/tools/lite_netcheck.py`): **0 mismatches**. It checks the J1 and
   IC pin tables, the LPF ladders and trap, the MFB legs, the Lite-Wide filter stages, the RF
   chains, the LO option links, that every footprint exists, and the variant population.
-* 325 parts (test points included) on 10 sheets. Fitted: 207 on Lite, 215 on Lite-Wide
+* 326 parts (test points included) on 10 sheets. Fitted: 208 on Lite, 216 on Lite-Wide
   (test points not counted).
 * Not done: a review of this fix round by a second agent or person, an editing pass in the KiCad
   GUI, PCB layout. Nothing has been measured.
@@ -67,6 +67,7 @@ X1 + C905 + C906 + R907 (TCXO), R910/R911 (divider bypass).
 | D10 | Lite-Wide filter: 6th-order Butterworth, OPA2365 throughout | Spec 9.2 gave no topology or values (it suggested an OPA2354-class part for a 1.5 MHz corner) |
 | D11 | U2 unused half: one 0 R link (R501) to ground for the five pins | Spec text and table differed slightly |
 | D12 | Reference designators are numbered by sheet | The spec's names are kept in the `SpecRef` field. U-numbers of ICs follow the spec; U15 = U1B, U16-U20 = new |
+| D13 | **Added C223**, 100 nF 0402 X7R from `VCOM` to GND at the U3 / U4 non-inverting inputs, both variants | Layout review 2 N5: the bias node had no bypass at the op-amps and digital lines run beside it (approved 2026-12-08) |
 
 ## 5. LPF bank (`python3 sim/qsd/lpf_bank.py`)
 

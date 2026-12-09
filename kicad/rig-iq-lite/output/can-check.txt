@@ -1,7 +1,7 @@
 signal tracks on L1 closer than 0.127 mm to the frame land: none
 signal pads on L1 closer than 0.127 mm to the frame land: none
-vias whose pad reaches into the mask opening: 22 (deepest 0.025 mm); drill holes inside the opening: 0
-frame land: perimeter 137 mm, 85 ground vias within 1.4 mm of its centre line, largest pitch 2.50 mm, over 2.0 mm: 2.5 mm at (9.9, 23.9)
+vias whose pad reaches into the mask opening: 23 (deepest 0.075 mm); drill holes inside the opening: 0
+frame land: perimeter 137 mm, 85 ground vias within 1.4 mm of its centre line, largest pitch 2.50 mm, over 2.0 mm: 2.5 mm at (47.9, 23.9), 2.5 mm at (9.9, 23.9)
 56 RF parts that must be under the can: outside it: none; J2 under it: no
 LITE_RF  passes the wall on: In2.Cu
 LO_S0    passes the wall on: In2.Cu
@@ -13,4 +13,4 @@ P3       passes the wall on: In2.Cu
 LPF_IN   passes the wall on: In2.Cu
 stripline LITE_RF x 4.7 to 7.3: ground vias above it at x = 4.7, 7.1
 stripline LITE_RF x 4.7 to 7.3: ground vias below it at x = 4.7, 5.2, 6.8
-optional LO can 16.5 x 16.5 centred (20.0, 33.0) would cover Y1, U7, U9; in the way of its land: 21 L1 nets and 14 parts (C203, C204, C212, C215, C216, C902, C908, FB201, R305, SH1, U11, U14, U16, U9)
+optional LO can 16.5 x 16.5 centred (20.0, 33.0) would cover Y1, U7, U9; in the way of its land: 20 L1 nets and 14 parts (C203, C204, C212, C215, C216, C902, C908, FB201, R305, SH1, U11, U14, U16, U9)

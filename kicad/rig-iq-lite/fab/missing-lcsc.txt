@@ -1,4 +1,4 @@
-Lite: 207 placed parts (0 on the bottom), 161 without an LCSC number
+Lite: 208 placed parts (0 on the bottom), 162 without an LCSC number
   C201  10uF  (TBD)
   C203  10uF  (TBD)
   C205  10uF  (TBD)
@@ -12,6 +12,7 @@ Lite: 207 placed parts (0 on the bottom), 161 without an LCSC number
   C216  2.2uF  (TBD)
   C217  10uF  (TBD)
   C219  10uF  (TBD)
+  C223  100nF  (TBD)
   C301  100nF  (TBD)
   C305  100nF  (TBD)
   C306  100nF  (TBD)
@@ -160,7 +161,7 @@ Lite: 207 placed parts (0 on the bottom), 161 without an LCSC number
   X2  24.576MHz XO  (TBD)
   Y1  25MHz CL10pF  (TBD)
   SH1  shield frame  (Wurth 3670473)
-Lite-Wide: 215 placed parts (69 on the bottom), 156 without an LCSC number
+Lite-Wide: 216 placed parts (69 on the bottom), 157 without an LCSC number
   C201  10uF  (TBD)
   C203  10uF  (TBD)
   C205  10uF  (TBD)
@@ -168,6 +169,7 @@ Lite-Wide: 215 placed parts (69 on the bottom), 156 without an LCSC number
   C216  2.2uF  (TBD)
   C217  10uF  (TBD)
   C221  10uF  (TBD)
+  C223  100nF  (TBD)
   C301  100nF  (TBD)
   C305  100nF  (TBD)
   C306  100nF  (TBD)

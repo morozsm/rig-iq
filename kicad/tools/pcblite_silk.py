@@ -18,7 +18,7 @@ import pcblite_can as CAN
 STROKE = R7.STROKE
 R7.LEADER_REACH = 9.0          # farther than on the main board: the LPF bank and the bead row are dense
 TP_TEXT = {  # net -> silk text of its test point
-    '3V3D_L': '3V3D', 'GND': 'GND', 'AVDD_A': 'AVDD', 'VBIAS': 'VBIAS', 'VREF_Q': 'VREFQ', 'QSD_IN': 'QSD',
+    '3V3D_L': '3V3D', 'GND': 'GND', 'AVDD_A': 'AVDD', 'VBIAS': 'VBIAS', 'VREF_Q': 'VREFQ', 'QSD_IN': 'QSD_IN',
     'P0': 'P0', 'P1': 'P1', 'P2': 'P2', 'P3': 'P3', 'LEG_P0': 'LP0', 'LEG_P1': 'LP1', 'LEG_P2': 'LP2',
     'LEG_P3': 'LP3', 'AIN1P': 'AIN1P', 'AIN1N': 'AIN1N', 'AIN2P': 'AIN2P', 'AIN2N': 'AIN2N',
     'AK_MCLK': 'MCLK', 'AK_BICK': 'BICK', 'AK_LRCK': 'LRCK', 'AK_SDTO': 'SDTO', 'OVF': 'OVF', 'AK_TESTO': 'TESTO',
@@ -33,11 +33,14 @@ CLASSES = [  # name, reference pattern, required on silk
 ]
 # board texts on the bottom silk: (text, x, y, size)
 TEXTS_B = [('rig-iq Lite RX: fit J1 on this side', 30.0, 20.0, 1.0), ('J1 pin 1', 15.0, 22.5, 0.8),
-           ('J2 = LITE_RF   draft D', 30.0, 16.0, 1.0)]
+           ('J2 = LITE_RF   draft E', 30.0, 16.0, 1.0)]
 # labels whose free slot is narrower than the search grid: ref -> (x, y, size, angle). Checked like all others.
-TP_FIXED = {'TP501': (51.05, 5.65, 0.8, 90)}          # between C306 and the pad, inside the shield wall
-TP_SHORT = {'TP501': 'QS'}                            # 'QSD' does not fit there
-NO_LABEL = {'TP901'}                                  # no room on its side of the shield wall: assembly drawing
+# These may cross a mask-covered RF track (there is no other room); pads, bodies, the frame land and other silk are
+# kept clear of as for every label.
+TP_FIXED = {'TP501': (50.85, 5.1, 0.8, 0), 'TP901': (27.9, 26.5, 0.8, 0)}
+TP_SHORT = {'TP501': 'QSD'}                           # QSD_IN does not fit in any slot beside this pad
+REF_FIXED = {'L411': (14.85, 17.7, 0.8, 90), 'L413': (14.85, 7.2, 0.8, 90), 'L421': (19.3, 19.083, 0.8, 90),
+             'L423': (19.3, 5.867, 0.8, 90), 'L433': (38.7, 6.8, 0.8, 90)}
 LOST = []             # test points without a label (must stay empty: the writer stops)
 POLAR = re.compile(r'(U|D|J|X|Y)\d+|C(214|710)')
 
@@ -59,7 +62,7 @@ def side_pads(comp, side):
                 yield p
 
 
-def obstacle_list(b, side):
+def obstacle_list(b, side, rf_lines=True):
     """[(shape, gap)] no silk text of this side may come closer to"""
     out = []
     for ref, comp in b.comps.items():
@@ -79,7 +82,8 @@ def obstacle_list(b, side):
     layer = M.F if side == 'F' else M.B
     rf = [(p0, p1, w) for p0, p1, w, lay in b.rf_lines if lay == layer]
     rf += [(p0, p1, w) for net, lay, w, p0, p1 in b.tracks if lay == layer and net in L.RF_NETS]
-    out += [(([p0, p1], w / 2), R7.GAP_RF) for p0, p1, w in rf]
+    if rf_lines:
+        out += [(([p0, p1], w / 2), R7.GAP_RF) for p0, p1, w in rf]
     return out
 
 
@@ -113,17 +117,8 @@ def add_dot(b, ref, ob, side):
 
 
 def tp_labels(b, side, raw, ob, placed, extents):
-    tps = {r: c for r, c in b.comps.items() if r.startswith('TP') and c.side == side and r not in NO_LABEL}
+    tps = {r: c for r, c in b.comps.items() if r.startswith('TP') and c.side == side and r not in TP_FIXED}
     out, leaders = [], []
-    for ref, (x, y, size, angle) in TP_FIXED.items():
-        if ref in tps:
-            text = TP_SHORT.get(ref, TP_TEXT[b.net_of(ref, 1)])
-            shape = TP.box(x, y, text, size, angle)
-            if not ob.free(shape):
-                raise SystemExit(f'the fixed silk label of {ref} is no longer free')
-            placed.append(shape)
-            out.append((ref, text, x, y, size, angle, side))
-            del tps[ref]
     fixed = [(shape, gap, M.bbox(shape, gap)) for shape, gap in raw]
     fixed += [(shape, R7.GAP_TEXT, M.bbox(shape, R7.GAP_TEXT)) for shape in placed]
     room = {}
@@ -227,9 +222,30 @@ def place_side(b, side):
             dots.append(dot)
             raw.append((([(dot[1], dot[2])], dot[3]), R7.GAP_SILK))
     placed = []
+    # labels with a fixed position: checked without the RF-line rule, then everything else keeps clear of them
+    relaxed = R7.Obstacles()
+    for shape, gap in obstacle_list(b, side, rf_lines=False):
+        relaxed.add(shape, gap)
+    for _, x, y, r, _ in dots:
+        relaxed.add(([(x, y)], r), R7.GAP_SILK)
+    fixed_tp, refs_out = [], {}
+    for ref, (x, y, size, angle) in {**TP_FIXED, **REF_FIXED}.items():
+        if ref not in mine:
+            continue
+        text = TP_SHORT.get(ref) or (TP_TEXT[b.net_of(ref, 1)] if ref in TP_FIXED else ref)
+        shape = TP.box(x, y, text, size, angle)
+        if not (relaxed.free(shape) and R7.apart(shape, placed)):
+            raise SystemExit(f'the fixed silk label of {ref} is no longer free')
+        relaxed.add(shape, R7.GAP_TEXT)
+        ob.add(shape, R7.GAP_TEXT)
+        placed.append(shape)
+        if ref in TP_FIXED:
+            fixed_tp.append((ref, text, x, y, size, angle, side))
+        else:
+            refs_out[ref] = (x, y, size, angle, side)
     tp, leaders = tp_labels(b, side, raw, ob, placed, extents)
-    refs_out = {}
-    wanted = {r: c for r, c in mine.items() if klass(r)}
+    tp = fixed_tp + tp
+    wanted = {r: c for r, c in mine.items() if klass(r) and r not in REF_FIXED}
     for name, _, required in CLASSES:
         refs = sorted((r for r in wanted if klass(r) == name), key=lambda r: int(re.sub(r'\D', '', r)))
         sizes = (1.0, 0.8) if required else (0.8,)

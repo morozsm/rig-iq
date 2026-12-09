@@ -73,6 +73,12 @@ def board():
             effects.append(['justify', 'mirror'])
         tree.append(['gr_text', Q(text), ['at', K.n(K.OX + 29.5), K.n(K.OY - 2), '0'], ['layer', Q(side + '.Fab')],
                      K.uid('asm', side), effects])
+    # review 2 N3: assembly note at the foot of the top drawing
+    for k, text in enumerate(('J1: hand solder from this side. Pins 1 / 2 (+5V_L) sit beside the grounded shield frame:',
+                              'use a fine tip, and measure J1 pin 1 to GND before the first power-up.')):
+        tree.append(['gr_text', Q(text), ['at', K.n(K.OX + 29.5), K.n(K.OY + 57.0 + 1.6 * k), '0'],
+                     ['layer', Q('F.Fab')], K.uid('asm-j1', k),
+                     ['effects', ['font', ['size', '1', '1'], ['thickness', '0.15']]]])
     return tree, counts
 
 

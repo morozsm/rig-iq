@@ -5,7 +5,7 @@ Land pattern from the Wuerth datasheet of 3670473 (rev 002.000, 2025-05-12): out
 outer corner radius 2.6 mm, "0,5 recommended tin paste mask layer" (read here as a 0.5 mm wide paste stripe).
 Wall 0.3 mm, centred on the land. Two deviations from the datasheet land, both stated in LAYOUT-REPORT section 7:
  * the solder mask opening is 1.1 mm wide, not 1.5: the ground stitching vias sit tented under the mask;
- * the land is cut back where a M2.5 screw head (H1, H2) or a J1 pad is in the way.
+ * the land is cut back where a screw head (H1, H2) or a J1 pad is in the way, and along the top board edge.
 """
 import math
 
@@ -21,9 +21,10 @@ HX, HY = (FRAME[0] - WALL) / 2, (FRAME[1] - WALL) / 2       # land centre line
 RADIUS = 2.6 - LAND_W / 2                                   # of the centre line
 STEP = 0.1
 SCREWS = ((3.5, 2.7), (55.5, 2.7))
-SCREW_R = 2.40                         # M2.5 cheese head (ISO 1207 / DIN 84, 4.5 mm) + 0.15 mm
+SCREW_R = 2.40                         # land cut-back radius; the M2 head (DIN 84) is 1.9 mm in radius
 J1_PADS = ((9.9, 25.7), (7.36, 25.7))
-J1_HALF, J1_GAP = 0.85, 0.30
+J1_HALF, J1_GAP = 0.85, 0.60          # review 2 N3: +5V_L pins beside the exposed land
+EDGE_GAP = 0.35                        # review 2 N2: copper to the top board edge
 VIA_OFF = (0.8, -0.8, 0.9, -0.9, 0.75, -0.75, 1.0, -1.0, 1.15, -1.15, 1.35, -1.35)   # via centre from the land centre line
 PITCH = 2.0                            # wanted ground via pitch along the land
 VIA_R = 0.225                          # 0.45 / 0.2 vias
@@ -59,6 +60,8 @@ def centre_line():
 
 
 def allowed(x, y):
+    if y < EDGE_GAP:
+        return False
     if any(math.hypot(x - hx, y - hy) < SCREW_R for hx, hy in SCREWS):
         return False
     return not any(math.hypot(max(abs(x - px) - J1_HALF, 0), max(abs(y - py) - J1_HALF, 0)) < J1_GAP

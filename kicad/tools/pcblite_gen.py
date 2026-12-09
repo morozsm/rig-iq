@@ -64,7 +64,7 @@ def place_fixed(b):
         x, y, a = spec[:3]
         b.add_comp(LM.make_comp(ref, b.parts[ref], x, y, a, spec[3] if len(spec) > 3 else 'F'))
     for ref, (x, y) in L.HOLES.items():
-        c = M.Comp(ref, 'MountingHole:MountingHole_2.7mm_M2.5', 'M2.5', x, y, 0)
+        c = M.Comp(ref, 'MountingHole:MountingHole_2.7mm_M2.5', 'M2', x, y, 0)
         b.add_comp(c)
         b.keepouts.append([(x + L.HOLE_KEEP * math.cos(k * math.pi / 8), y + L.HOLE_KEEP * math.sin(k * math.pi / 8))
                            for k in range(16)])

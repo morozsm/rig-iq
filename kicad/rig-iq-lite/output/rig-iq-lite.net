@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/Users/moroz/Projects/rig-iq-wt-litelayout/kicad/rig-iq-lite/rig-iq-lite.kicad_sch")
-		(date "2026-12-08T08:47:15")
+		(date "2026-12-08T18:39:48")
 		(tool "Eeschema 10.0.6")
 		(sheet
 			(number "1")
@@ -3237,6 +3237,90 @@
 				(tstamps "/49c38715-334b-5f52-9c05-43b6379721d5/")
 			)
 			(tstamps "d907e4b0-86ea-5883-83d8-f962f3447ec2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C223")
+			(value "100nF")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "MPN") "TBD")
+				(field
+					(name "LCSC") "TBD")
+				(field
+					(name "Variant") "Lite + Lite-Wide")
+				(field
+					(name "Spec") "X7R")
+				(field
+					(name "SpecRef") "C_VCOM")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "TBD")
+			)
+			(property
+				(name "LCSC")
+				(value "TBD")
+			)
+			(property
+				(name "Variant")
+				(value "Lite + Lite-Wide")
+			)
+			(property
+				(name "Spec")
+				(value "X7R")
+			)
+			(property
+				(name "SpecRef")
+				(value "C_VCOM")
+			)
+			(property
+				(name "Sheetname")
+				(value "power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/power/")
+				(tstamps "/49c38715-334b-5f52-9c05-43b6379721d5/")
+			)
+			(tstamps "57a8483a-3d24-5efa-85c9-53d8225455de")
 			(units
 				(unit
 					(name "A")
@@ -29826,7 +29910,7 @@
 		(net
 			(code "1")
 			(name "+5V_L")
-			(class "Default")
+			(class "PWR")
 			(node
 				(ref "C207")
 				(pin "1")
@@ -29870,7 +29954,7 @@
 		(net
 			(code "2")
 			(name "3V3A")
-			(class "Default")
+			(class "PWR")
 			(node
 				(ref "FB201")
 				(pin "1")
@@ -29919,7 +30003,7 @@
 		(net
 			(code "4")
 			(name "3V3_ADC")
-			(class "Default")
+			(class "PWR")
 			(node
 				(ref "C205")
 				(pin "1")
@@ -30070,7 +30154,7 @@
 		(net
 			(code "5")
 			(name "3V3_LO")
-			(class "Default")
+			(class "PWR")
 			(node
 				(ref "C203")
 				(pin "1")
@@ -30177,7 +30261,7 @@
 		(net
 			(code "6")
 			(name "3V3_QSD")
-			(class "Default")
+			(class "PWR")
 			(node
 				(ref "C201")
 				(pin "1")
@@ -30907,7 +30991,7 @@
 		(net
 			(code "41")
 			(name "AVDD_A")
-			(class "Default")
+			(class "PWR")
 			(node
 				(ref "C212")
 				(pin "1")
@@ -31006,7 +31090,7 @@
 		(net
 			(code "44")
 			(name "BOOST_SW")
-			(class "Default")
+			(class "PWR")
 			(node
 				(ref "L201")
 				(pin "2")
@@ -31184,6 +31268,11 @@
 			)
 			(node
 				(ref "C222")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C223")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -32313,7 +32402,7 @@
 		(net
 			(code "56")
 			(name "LITE_RF")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "J2")
 				(pin "1")
@@ -32532,7 +32621,7 @@
 		(net
 			(code "66")
 			(name "LPF0_IN")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C401")
 				(pin "1")
@@ -32554,7 +32643,7 @@
 		(net
 			(code "67")
 			(name "LPF0_OUT")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C404")
 				(pin "1")
@@ -32576,7 +32665,7 @@
 		(net
 			(code "68")
 			(name "LPF1_IN")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C411")
 				(pin "1")
@@ -32598,7 +32687,7 @@
 		(net
 			(code "69")
 			(name "LPF1_OUT")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C414")
 				(pin "1")
@@ -32620,7 +32709,7 @@
 		(net
 			(code "70")
 			(name "LPF2_IN")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C421")
 				(pin "1")
@@ -32642,7 +32731,7 @@
 		(net
 			(code "71")
 			(name "LPF2_OUT")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C424")
 				(pin "1")
@@ -32664,7 +32753,7 @@
 		(net
 			(code "72")
 			(name "LPF3_IN")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C441")
 				(pin "1")
@@ -32686,7 +32775,7 @@
 		(net
 			(code "73")
 			(name "LPF3_OUT")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C444")
 				(pin "1")
@@ -32708,7 +32797,7 @@
 		(net
 			(code "74")
 			(name "LPF4_IN")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C431")
 				(pin "1")
@@ -32730,7 +32819,7 @@
 		(net
 			(code "75")
 			(name "LPF4_OUT")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C434")
 				(pin "1")
@@ -32752,7 +32841,7 @@
 		(net
 			(code "76")
 			(name "LPF6_IN")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C451")
 				(pin "1")
@@ -32774,7 +32863,7 @@
 		(net
 			(code "77")
 			(name "LPF6_OUT")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C454")
 				(pin "1")
@@ -32796,7 +32885,7 @@
 		(net
 			(code "78")
 			(name "LPF_IN")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C301")
 				(pin "2")
@@ -32885,7 +32974,7 @@
 		(net
 			(code "81")
 			(name "LPF_OUT")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C305")
 				(pin "1")
@@ -32980,7 +33069,7 @@
 		(net
 			(code "85")
 			(name "Net-(C305-Pad2)")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C305")
 				(pin "2")
@@ -33005,7 +33094,7 @@
 		(net
 			(code "86")
 			(name "Net-(C306-Pad1)")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C306")
 				(pin "1")
@@ -33030,7 +33119,7 @@
 		(net
 			(code "87")
 			(name "Net-(C402-Pad1)")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C402")
 				(pin "1")
@@ -33052,7 +33141,7 @@
 		(net
 			(code "88")
 			(name "Net-(C403-Pad1)")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C403")
 				(pin "1")
@@ -33074,7 +33163,7 @@
 		(net
 			(code "89")
 			(name "Net-(C412-Pad1)")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C412")
 				(pin "1")
@@ -33096,7 +33185,7 @@
 		(net
 			(code "90")
 			(name "Net-(C413-Pad1)")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C413")
 				(pin "1")
@@ -33118,7 +33207,7 @@
 		(net
 			(code "91")
 			(name "Net-(C422-Pad1)")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C422")
 				(pin "1")
@@ -33145,7 +33234,7 @@
 		(net
 			(code "92")
 			(name "Net-(C423-Pad1)")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C423")
 				(pin "1")
@@ -33172,7 +33261,7 @@
 		(net
 			(code "93")
 			(name "Net-(C432-Pad1)")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C432")
 				(pin "1")
@@ -33194,7 +33283,7 @@
 		(net
 			(code "94")
 			(name "Net-(C433-Pad1)")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C433")
 				(pin "1")
@@ -33216,7 +33305,7 @@
 		(net
 			(code "95")
 			(name "Net-(C442-Pad1)")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C442")
 				(pin "1")
@@ -33238,7 +33327,7 @@
 		(net
 			(code "96")
 			(name "Net-(C443-Pad1)")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C443")
 				(pin "1")
@@ -33260,7 +33349,7 @@
 		(net
 			(code "97")
 			(name "Net-(C452-Pad1)")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C452")
 				(pin "1")
@@ -33282,7 +33371,7 @@
 		(net
 			(code "98")
 			(name "Net-(C453-Pad1)")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C453")
 				(pin "1")
@@ -33624,7 +33713,7 @@
 		(net
 			(code "115")
 			(name "Net-(D301-K1{slash}A2)")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C301")
 				(pin "1")
@@ -34120,7 +34209,7 @@
 		(net
 			(code "137")
 			(name "QSD_IN")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "C306")
 				(pin "2")
@@ -34311,7 +34400,7 @@
 		(net
 			(code "146")
 			(name "V5_PRE")
-			(class "Default")
+			(class "PWR")
 			(node
 				(ref "C211")
 				(pin "1")
@@ -34373,7 +34462,7 @@
 		(net
 			(code "148")
 			(name "VCC25")
-			(class "Default")
+			(class "PWR")
 			(node
 				(ref "C216")
 				(pin "1")
@@ -34443,6 +34532,11 @@
 			(name "VCOM")
 			(class "Default")
 			(node
+				(ref "C223")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
 				(ref "C602")
 				(pin "2")
 				(pintype "passive")
@@ -34500,7 +34594,7 @@
 		(net
 			(code "151")
 			(name "VOPA")
-			(class "Default")
+			(class "PWR")
 			(node
 				(ref "C641")
 				(pin "1")
@@ -34698,7 +34792,7 @@
 		(net
 			(code "154")
 			(name "V_BOOST")
-			(class "Default")
+			(class "PWR")
 			(node
 				(ref "C208")
 				(pin "1")

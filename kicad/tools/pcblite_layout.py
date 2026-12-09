@@ -192,6 +192,9 @@ WIDE_C = {
 }
 FIXED.update(WIDE_C)
 FIXED['C844'] = (34.27, 50.8, 270, 'B')                    # REFIO within 1.5 mm of pin 11
+# draft E (review 2 N1): the U17B Sallen-Key leaves the corridor under the LO selects (x 43.9 to 44.65)
+FIXED.update({'R811': (45.9, 22.35, 0, 'B'), 'C812': (45.9, 24.05, 180, 'B'), 'R812': (47.35, 23.6, 270, 'B'),
+              'C811': (48.35, 23.6, 270, 'B')})
 WIDE_PLACED = set(WIDE_C) | {'C843', 'C844', 'C845', 'C846', 'C847', 'C848'}
 
 AUTO = [# parts that made room for the fixes
@@ -229,6 +232,8 @@ CAN_D = {
     'TP901': (30.2, 25.45, 0), 'R905': (30.2, 27.95, 90),
 }
 FIXED.update(CAN_D)
+# draft E (review 2 N5): VCOM bypass at the junction of the U3 / U4 non-inverting inputs
+FIXED['C223'] = (52.4, 36.4, 270)
 AUTO += [((20.5, 25.5), ['C204'], 'F'), ]
 for _r in ('C204',):
     del FIXED[_r]
