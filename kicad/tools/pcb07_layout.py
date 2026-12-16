@@ -17,6 +17,13 @@ CPL_YM = (Y_VU + CPL_YT) / 2
 
 RF_W = 0.34                                       # 50 ohm microstrip, L1 over L2, with mask (sim/vu)
 USB_W, USB_GAP = 0.21, 0.15                       # 89.7 ohm differential (sim/vu/t6_coplanar.py)
+# HF through line (review N2): 50 ohm grounded coplanar line on L1 referenced to L3 (L2 removed under it), sim/vu/t8_hf_wide.py
+HF_W = 2.0                                        # strip width: Z0 50.1 ohm (solver), eeff 3.17
+HF_GAP = 1.0                                      # L1 pour to strip edge (the 300 V clearance rule)
+HF_H = 1.2906                                     # L1 to L3 with L2 removed
+HF_KEEP = 2.6                                     # >= 2 h: L2 void, no foreign L3 / L4 copper beyond the strip edge
+HF_HALF = HF_W / 2 + HF_KEEP                      # corridor half width, 3.6 mm
+HF_STEPS = [(1.5, 1.0), (1.8, 1.0)]               # stepped transition from the 1.2 mm SMA launch pad (w, length)
 RF_KEEP = 0.65                                    # >= 3 x 0.2104 mm, RF copper edge to foreign L3/L4 copper
 X_HFT = 52.0                                      # TAP_HF vertical run
 X_VUT = 41.5                                      # TAP_VU vertical run
@@ -139,11 +146,25 @@ def routes():
     def rt(net, pts, w=RF_W, layer='F'):
         r.append((net, layer, w, pts))
 
-    # HF through line, its tap-off to T302, and the selectors at the ANT end
-    rt('RADIO_HF', [('J302', 1), (27.2, Y_HF), ('T301', 1)])
-    rt('RADIO_HF', [(27.2, Y_HF), ('T302', 3)])
-    rt('ANT_HF', [('T301', 2), (J_HF, Y_HF)])
-    rt('ANT_HF_J', [('R307', 2), ('J301', 1)])
+    # HF through line, its tap-off to T302, and the selectors at the ANT end. 2.0 mm wide (50 ohm over L3), stepped
+    # from the 1.2 mm launch pads (pad 4.8 mm long, centred on the connector: it ends 2.4 mm from the pad centre).
+    x_l = 2.7 + 2.4                                           # J302: launch pad end
+    x_r = W - 2.7 - 2.4                                       # J301: launch pad start
+    rt('RADIO_HF', [('J302', 1), (x_l, Y_HF)], 1.2)
+    x = x_l
+    for w_, l_ in HF_STEPS:
+        rt('RADIO_HF', [(x, Y_HF), (x + l_, Y_HF)], w_)
+        x += l_
+    rt('RADIO_HF', [(x, Y_HF), (27.2, Y_HF)], HF_W)
+    rt('RADIO_HF', [(27.2, Y_HF), ('T301', 1)], HF_W)
+    rt('RADIO_HF', [(27.2, Y_HF), ('T302', 3)])               # T302 voltage tap stays 0.34 mm
+    rt('ANT_HF', [('T301', 2), (J_HF - 0.5, Y_HF)], HF_W)       # ends inside selector pad 1 (round cap, 2.0 mm)
+    rt('ANT_HF_J', [(J_HF + 3.4, Y_HF), (x_r - sum(l for _, l in HF_STEPS), Y_HF)], HF_W)   # starts inside selector pad 2
+    x = x_r
+    for w_, l_ in HF_STEPS:
+        rt('ANT_HF_J', [(x - l_, Y_HF), (x, Y_HF)], w_)
+        x -= l_
+    rt('ANT_HF_J', [(x_r, Y_HF), ('J301', 1)], 1.2)
     # D1 internal link, selector to selector
     rt('LINK_HF', [('R306', 2), (J_HF, 33.5), (91, 49.5), (91, Y_VU - 4.425), ('R308', 2)])
     # FWD port of the tandem match: 4 x 200 ohm
@@ -287,6 +308,10 @@ GATES = [
 # refers to L3 (sim/vu/REVIEW-em3d-vs-qs.md rule 6); the 50 ohm coupon has the same launch and can verify it.
 CUTOUTS = [('R401', ('1', '2'), ('In1.Cu', 'In2.Cu'))] + [
     (r, ('1',), ('In1.Cu',)) for r in ('J301', 'J302', 'J401', 'J402', 'J403', 'J404', 'J801', 'J1001')]
+
+# L2 void under the HF through line (keepout zone on In1.Cu, whole board width: the SMA cut-outs under J301 / J302
+# merge with it); L3 stays solid ground and L3 / L4 carry nothing foreign inside the same corridor.
+HF_VOID = (0.0, Y_HF - HF_HALF, W, Y_HF + HF_HALF)
 
 # routes that get a ground-via fence (short net names)
 FENCED = ['RADIO_HF', 'ANT_HF', 'ANT_HF_J', 'LINK_HF', 'TAP_HF', 'ANT_VU', 'RADIO_VU', 'RADIO_VU_J', 'TAP_VU',
