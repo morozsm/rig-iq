@@ -71,19 +71,20 @@ X1 + C905 + C906 + R907 (TCXO), R910/R911 (divider bypass).
 
 ## 5. LPF bank (`python3 sim/qsd/lpf_bank.py`)
 
+Values changed 2026-12-16 to inductors that JLC stocks (docs/bom-resolve-2026-12.md: before/after table, return loss, datasheet-DCR sensitivity).
 Simulated with 6 ohm Ron, inductor Q 40-60, C 2 %, L 5 %, 300 Monte-Carlo runs. Not measured.
 
 | Branch | C1, L2, C3, L4, C5, L6, C7 | Max in-band loss | Min rejection at 3f (nominal / worst MC) |
 |---|---|---|---|
-| LPF0 160 m | 1.6n, 5.1u, 3n, 5.6u, 3n, 5.1u, 1.6n | 1.86 dB | 72 / 71 dB |
-| LPF1 80 m | 820p, 2.4u, 1.5n, 2.7u, 1.5n, 2.4u, 820p | 1.81 dB | 70 / 68 dB |
-| LPF2 60-30 m | 270p, 1.2u, 470p, 1.1u \|\| 75p, 470p, 1.2u, 270p | 1.94 dB | 51 / 47 dB |
+| LPF0 160 m | 1.6n, 4.7u, 3.3n, 4.7u, 3.3n, 4.7u, 1.6n | 1.81 dB | 71 / 69 dB |
+| LPF1 80 m | 820p, 2.2u, 1.8n, 2.2u, 1.8n, 2.2u, 820p | 1.82 dB | 69 / 68 dB |
+| LPF2 60-30 m | 270p, 1.2u, 470p, 1.0u \|\| 100p, 470p, 1.2u, 270p | 2.01 dB | 55 / 52 dB |
 | LPF4 20-15 m | 120p, 510n, 300p, 560n, 300p, 510n, 120p | 1.75 dB | 55 / 53 dB |
 | LPF3 12-10 m | 68p, 360n, 200p, 390n, 200p, 360n, 68p | 1.67 dB | 69 / 67 dB |
 | LPF6 6 m | 16p, 180n, 110p, 200n, 110p, 180n, 16p | 1.63 dB | 72 / 70 dB |
 
 LPF6's 16 pF end capacitors are small compared with the mux capacitance, which is an estimate
-(spec Q12), so expect to trim that branch. LPF2's trap frequency (17.5 MHz) depends on the
+(spec Q12), so expect to trim that branch. LPF2's trap frequency (15.9 MHz) depends on the
 self-resonance of L422; check it with the chosen inductor.
 
 ## 6. Lite-Wide anti-alias filter (`python3 sim/lite/wide_antialias.py`)

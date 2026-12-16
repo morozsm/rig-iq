@@ -45,13 +45,28 @@ def fitted(fc):
     return [e24(x) for x in v]
 
 
-# branches with values that are not the plain prototype: (C1, L2, C3, L4, C5, L6, C7), trap C across L4
-# LPF2: trap added after the 2026-12-07 review, values from sim/lite/lpf2_trap.py
-OVERRIDE = {"LPF2 60-30 m": ([270e-12, 1.2e-6, 470e-12, 1.1e-6, 470e-12, 1.2e-6, 270e-12], 75e-12)}
+# Branch values as built: (C1, L2, C3, L4, C5, L6, C7), trap C across L4.  Inductors are values JLC stocks as
+# +-5 % wire-wound (docs/bom-resolve-2026-12.md); LPF2 has the trap (sim/lite/lpf2_trap.py).
+OVERRIDE = {
+    "LPF0 160 m": ([1.6e-9, 4.7e-6, 3.3e-9, 4.7e-6, 3.3e-9, 4.7e-6, 1.6e-9], 0.0),
+    "LPF1 80 m": ([820e-12, 2.2e-6, 1.8e-9, 2.2e-6, 1.8e-9, 2.2e-6, 820e-12], 0.0),
+    "LPF2 60-30 m": ([270e-12, 1.2e-6, 470e-12, 1.0e-6, 470e-12, 1.2e-6, 270e-12], 100e-12),
+}
+# the values before 2026-12-16 (5.1 / 2.4 / 1.1 uH had no JLC part); run with --before
+BEFORE_OVERRIDE = {
+    "LPF0 160 m": ([1.6e-9, 5.1e-6, 3e-9, 5.6e-6, 3e-9, 5.1e-6, 1.6e-9], 0.0),
+    "LPF1 80 m": ([820e-12, 2.4e-6, 1.5e-9, 2.7e-6, 1.5e-9, 2.4e-6, 820e-12], 0.0),
+    "LPF2 60-30 m": ([270e-12, 1.2e-6, 470e-12, 1.1e-6, 470e-12, 1.2e-6, 270e-12], 75e-12),
+}
 
 
 def gain_db(f, v, q, ct=0.0):
     """Insertion gain relative to a matched 50 ohm source/load pair."""
+    return gain_rl(f, v, q, ct)[0]
+
+
+def gain_rl(f, v, q, ct=0.0):
+    """(insertion gain in dB relative to a matched 50 ohm pair, return loss in dB at the input)"""
     w = 2 * math.pi * f
     a, b, c, d = 1, 0, 0, 1
 
@@ -76,7 +91,8 @@ def gain_db(f, v, q, ct=0.0):
     shunt(1j * w * C_ON)
     series(RON)
     shunt(1j * w * C_OFF)
-    return 20 * math.log10(abs(2 / (a + b / Z0 + c * Z0 + d)))
+    s11 = (a + b / Z0 - c * Z0 - d) / (a + b / Z0 + c * Z0 + d)
+    return 20 * math.log10(abs(2 / (a + b / Z0 + c * Z0 + d))), -20 * math.log10(max(abs(s11), 1e-9))
 
 
 def grid(lo, hi, n=41):
@@ -86,7 +102,8 @@ def grid(lo, hi, n=41):
 def evaluate(v, band, q, ct=0.0):
     il = -min(gain_db(f, v, q, ct) for f in grid(*band))
     rej3 = -max(gain_db(3 * f, v, q, ct) for f in grid(*band))
-    return il, rej3
+    rl = min(gain_rl(f, v, q, ct)[1] for f in grid(*band))
+    return il, rej3, rl
 
 
 def fmt(x):
@@ -96,17 +113,19 @@ def fmt(x):
     return f"{x:g}"
 
 
-def main():
+def main(before=False):
     random.seed(1)
+    table = BEFORE_OVERRIDE if before else OVERRIDE
+    print("values before 2026-12-16 (no JLC inductors)" if before else "values as built (JLC-stocked inductors)")
     for name, fc, band, q in BRANCHES:
-        v, ct = OVERRIDE.get(name, (fitted(fc), 0.0))
-        il, rej = evaluate(v, band, q, ct)
-        mc_il, mc_rej = 0.0, 999.0
+        v, ct = table.get(name, OVERRIDE.get(name, (fitted(fc), 0.0)))
+        il, rej, rl = evaluate(v, band, q, ct)
+        mc_il, mc_rej, mc_rl = 0.0, 999.0, 999.0
         for _ in range(300):
             t = [x * (1 + random.uniform(-1, 1) * (0.02 if i % 2 == 0 else 0.05))
                  for i, x in enumerate(v)]
-            a, b = evaluate(t, band, q, ct * (1 + random.uniform(-0.02, 0.02)))
-            mc_il, mc_rej = max(mc_il, a), min(mc_rej, b)
+            a, b, c = evaluate(t, band, q, ct * (1 + random.uniform(-0.02, 0.02)))
+            mc_il, mc_rej, mc_rl = max(mc_il, a), min(mc_rej, b), min(mc_rl, c)
         vals = []
         for i, x in enumerate(v):
             if i % 2 == 0:
@@ -115,9 +134,10 @@ def main():
                 vals.append(f"{x * 1e9:.0f} nH" if x < 1e-6 else f"{x * 1e6:.3g} uH")
         trap = f", trap {ct * 1e12:.0f} pF across L4" if ct else ""
         print(f"{name:14s} fc {fc / 1e6:5.1f} MHz  {', '.join(vals)}{trap}")
-        print(f"{'':14s} IL max {il:.2f} dB, min rejection at 3f {rej:.1f} dB; "
-              f"MC worst IL {mc_il:.2f} dB, worst 3f {mc_rej:.1f} dB")
+        print(f"{'':14s} IL max {il:.2f} dB, min rejection at 3f {rej:.1f} dB, min return loss {rl:.1f} dB; "
+              f"MC worst IL {mc_il:.2f} dB, worst 3f {mc_rej:.1f} dB, worst RL {mc_rl:.1f} dB")
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main("--before" in sys.argv)

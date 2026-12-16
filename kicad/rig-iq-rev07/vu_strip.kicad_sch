@@ -2213,7 +2213,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD (Murata GJM1555C2E series)"
+		(property "MPN" "GQM1555C2DR10BB01D"
 			(at 34.29 87.63 0)
 			(effects
 				(font
@@ -2222,7 +2222,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "GS"
 			(at 34.29 87.63 0)
 			(effects
 				(font
@@ -2369,7 +2369,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "GJM1555C2ER20WB01 (verify)"
+		(property "MPN" "GQM1555C2DR20BB01D"
 			(at 72.39 87.63 0)
 			(effects
 				(font
@@ -2378,7 +2378,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "GS"
 			(at 72.39 87.63 0)
 			(effects
 				(font
@@ -2537,7 +2537,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD (Murata GJM1555C2E series)"
+		(property "MPN" "GQM1555C2DR30BB01D"
 			(at 111.76 87.63 0)
 			(effects
 				(font
@@ -2546,7 +2546,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "GS"
 			(at 111.76 87.63 0)
 			(effects
 				(font
@@ -2693,7 +2693,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD (Murata GJM1555C2E series)"
+		(property "MPN" "GQM1555C2DR10BB01D"
 			(at 35.56 113.03 0)
 			(effects
 				(font
@@ -2702,7 +2702,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "GS"
 			(at 35.56 113.03 0)
 			(effects
 				(font
@@ -2849,7 +2849,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "GJM1555C2ER20WB01 (verify)"
+		(property "MPN" "GQM1555C2DR20BB01D"
 			(at 77.47 113.03 0)
 			(effects
 				(font
@@ -2858,7 +2858,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "GS"
 			(at 77.47 113.03 0)
 			(effects
 				(font
@@ -3017,7 +3017,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD (Murata GJM1555C2E series)"
+		(property "MPN" "GQM1555C2DR30BB01D"
 			(at 118.11 113.03 0)
 			(effects
 				(font
@@ -3026,7 +3026,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "GS"
 			(at 118.11 113.03 0)
 			(effects
 				(font

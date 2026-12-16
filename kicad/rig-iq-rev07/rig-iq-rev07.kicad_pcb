@@ -198,7 +198,7 @@
 				)
 			)
 		)
-		(property "MPN" "BAT15-03W E6327 (BAT1503WE6327HTSA1)"
+		(property "MPN" "BAT1503WE6327HTSA1"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -210,7 +210,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5310874"
+		(property "LCSC" "GS"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -258,7 +258,7 @@
 				)
 			)
 		)
-		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)"
+		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -712,7 +712,7 @@
 				)
 			)
 		)
-		(property "Value" "100nF C0G 50V"
+		(property "Value" "100nF"
 			(at 0 1.5 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -748,7 +748,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD (100nF C0G 50V; 0603 availability not confirmed)"
+		(property "MPN" "generic 100nF 0603"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -760,7 +760,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C14663"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -808,7 +808,7 @@
 				)
 			)
 		)
-		(property "Note" "DC block against an SDR bias-T (R1007 position of the first draft)"
+		(property "Note" "DC block against an SDR bias-T (R1007 position of the first draft); X7R 50 V as C803"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -3139,7 +3139,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD (wire-wound 0603)"
+		(property "MPN" "MPL1608S1R0MHT"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3151,7 +3151,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C98326"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5845,7 +5845,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD (Murata GJM1555C2E series)"
+		(property "MPN" "GQM1555C2DR30BB01D"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5857,7 +5857,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "GS"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10393,7 +10393,7 @@
 				)
 			)
 		)
-		(property "MPN" "PE4239 (alt. PE4259-63, LCSC C470892)"
+		(property "MPN" "PE4239A-Z"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10405,7 +10405,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "GS"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12617,7 +12617,7 @@
 				)
 			)
 		)
-		(property "MPN" "BAT15-03W E6327 (BAT1503WE6327HTSA1)"
+		(property "MPN" "BAT1503WE6327HTSA1"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -12629,7 +12629,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5310874"
+		(property "LCSC" "GS"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -12677,7 +12677,7 @@
 				)
 			)
 		)
-		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)"
+		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -13607,7 +13607,7 @@
 				)
 			)
 		)
-		(property "MPN" "BAT15-03W E6327 (BAT1503WE6327HTSA1)"
+		(property "MPN" "BAT1503WE6327HTSA1"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -13619,7 +13619,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5310874"
+		(property "LCSC" "GS"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -13667,7 +13667,7 @@
 				)
 			)
 		)
-		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)"
+		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -15292,7 +15292,7 @@
 				)
 			)
 		)
-		(property "MPN" "BAT15-03W E6327 (BAT1503WE6327HTSA1)"
+		(property "MPN" "BAT1503WE6327HTSA1"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -15304,7 +15304,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5310874"
+		(property "LCSC" "GS"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -15352,7 +15352,7 @@
 				)
 			)
 		)
-		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)"
+		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -19199,7 +19199,7 @@
 				)
 			)
 		)
-		(property "MPN" "PE4239 (alt. PE4259-63, LCSC C470892)"
+		(property "MPN" "PE4239A-Z"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -19211,7 +19211,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "GS"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -22233,7 +22233,7 @@
 				)
 			)
 		)
-		(property "Value" "100nF C0G 50V"
+		(property "Value" "100nF"
 			(at 0 1.5 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -22269,7 +22269,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD (100nF C0G 50V; 0603 availability not confirmed)"
+		(property "MPN" "generic 100nF 0603"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -22281,7 +22281,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C14663"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -22329,7 +22329,7 @@
 				)
 			)
 		)
-		(property "Note" ""
+		(property "Note" "DC block: X7R 50 V (no 100 nF C0G 0603 at JLC; decision L1, docs/bom-resolve-2026-12.md)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -22634,7 +22634,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD (Murata GJM1555C2E series)"
+		(property "MPN" "GQM1555C2DR10BB01D"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -22646,7 +22646,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "GS"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -24005,7 +24005,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C4468530"
+		(property "LCSC" "GS"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -24053,7 +24053,7 @@
 				)
 			)
 		)
-		(property "Note" "POLARITY: package mark = ANODE on this part (opposite of the footprint cathode bar); check placement rotation. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)"
+		(property "Note" "POLARITY: package mark = ANODE on this part (opposite of the footprint cathode bar); check placement rotation. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -26883,7 +26883,7 @@
 				)
 			)
 		)
-		(property "MPN" "PE4239 (alt. PE4259-63, LCSC C470892)"
+		(property "MPN" "PE4239A-Z"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -26895,7 +26895,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "GS"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -30928,7 +30928,7 @@
 				)
 			)
 		)
-		(property "MPN" "BAT15-03W E6327 (BAT1503WE6327HTSA1)"
+		(property "MPN" "BAT1503WE6327HTSA1"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -30940,7 +30940,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5310874"
+		(property "LCSC" "GS"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -30988,7 +30988,7 @@
 				)
 			)
 		)
-		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)"
+		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -32334,7 +32334,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C4468530"
+		(property "LCSC" "GS"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -32382,7 +32382,7 @@
 				)
 			)
 		)
-		(property "Note" "POLARITY: package mark = ANODE on this part (opposite of the footprint cathode bar); check placement rotation. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)"
+		(property "Note" "POLARITY: package mark = ANODE on this part (opposite of the footprint cathode bar); check placement rotation. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -33380,7 +33380,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C74287"
+		(property "LCSC" "GS"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -33428,7 +33428,7 @@
 				)
 			)
 		)
-		(property "Note" "antiparallel pair node-GND (pins 1+2 tied). CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)"
+		(property "Note" "antiparallel pair node-GND (pins 1+2 tied). JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -33799,7 +33799,7 @@
 				)
 			)
 		)
-		(property "MPN" "BAT15-03W E6327 (BAT1503WE6327HTSA1)"
+		(property "MPN" "BAT1503WE6327HTSA1"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -33811,7 +33811,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5310874"
+		(property "LCSC" "GS"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -33859,7 +33859,7 @@
 				)
 			)
 		)
-		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)"
+		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -35037,7 +35037,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C4468530"
+		(property "LCSC" "GS"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -35085,7 +35085,7 @@
 				)
 			)
 		)
-		(property "Note" "POLARITY: package mark = ANODE on this part (opposite of the footprint cathode bar); check placement rotation. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)"
+		(property "Note" "POLARITY: package mark = ANODE on this part (opposite of the footprint cathode bar); check placement rotation. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -36773,7 +36773,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C74287"
+		(property "LCSC" "GS"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -36821,7 +36821,7 @@
 				)
 			)
 		)
-		(property "Note" "antiparallel pair node-GND (pins 1+2 tied). CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)"
+		(property "Note" "antiparallel pair node-GND (pins 1+2 tied). JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -40438,7 +40438,7 @@
 				)
 			)
 		)
-		(property "MPN" "BAT15-03W E6327 (BAT1503WE6327HTSA1)"
+		(property "MPN" "BAT1503WE6327HTSA1"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -40450,7 +40450,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5310874"
+		(property "LCSC" "GS"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -40498,7 +40498,7 @@
 				)
 			)
 		)
-		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)"
+		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -43792,7 +43792,7 @@
 				)
 			)
 		)
-		(property "MPN" "BAT15-03W E6327 (BAT1503WE6327HTSA1)"
+		(property "MPN" "BAT1503WE6327HTSA1"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -43804,7 +43804,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5310874"
+		(property "LCSC" "GS"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -43852,7 +43852,7 @@
 				)
 			)
 		)
-		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)"
+		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -44764,7 +44764,7 @@
 				)
 			)
 		)
-		(property "MPN" "BAT15-03W E6327 (BAT1503WE6327HTSA1)"
+		(property "MPN" "BAT1503WE6327HTSA1"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -44776,7 +44776,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5310874"
+		(property "LCSC" "GS"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -44824,7 +44824,7 @@
 				)
 			)
 		)
-		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)"
+		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -49785,7 +49785,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD (Murata GJM1555C2E series)"
+		(property "MPN" "GQM1555C2DR30BB01D"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -49797,7 +49797,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "GS"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -55009,7 +55009,7 @@
 				)
 			)
 		)
-		(property "MPN" "BAT15-03W E6327 (BAT1503WE6327HTSA1)"
+		(property "MPN" "BAT1503WE6327HTSA1"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -55021,7 +55021,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5310874"
+		(property "LCSC" "GS"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -55069,7 +55069,7 @@
 				)
 			)
 		)
-		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)"
+		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -60106,7 +60106,7 @@
 				)
 			)
 		)
-		(property "MPN" "BAT15-03W E6327 (BAT1503WE6327HTSA1)"
+		(property "MPN" "BAT1503WE6327HTSA1"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -60118,7 +60118,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5310874"
+		(property "LCSC" "GS"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -60166,7 +60166,7 @@
 				)
 			)
 		)
-		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)"
+		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -61289,7 +61289,7 @@
 				)
 			)
 		)
-		(property "MPN" "BAT15-03W E6327 (BAT1503WE6327HTSA1)"
+		(property "MPN" "BAT1503WE6327HTSA1"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -61301,7 +61301,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5310874"
+		(property "LCSC" "GS"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -61349,7 +61349,7 @@
 				)
 			)
 		)
-		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)"
+		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -63539,7 +63539,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C74287"
+		(property "LCSC" "GS"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -63587,7 +63587,7 @@
 				)
 			)
 		)
-		(property "Note" "antiparallel pair node-GND (pins 1+2 tied). CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)"
+		(property "Note" "antiparallel pair node-GND (pins 1+2 tied). JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -63957,7 +63957,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD (Murata GJM1555C2E series)"
+		(property "MPN" "GQM1555C2DR10BB01D"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -63969,7 +63969,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "GS"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -65048,7 +65048,7 @@
 				)
 			)
 		)
-		(property "MPN" "GJM1555C2ER20WB01 (verify)"
+		(property "MPN" "GQM1555C2DR20BB01D"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -65060,7 +65060,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "GS"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -66287,7 +66287,7 @@
 				)
 			)
 		)
-		(property "MPN" "GJM1555C2ER20WB01 (verify)"
+		(property "MPN" "GQM1555C2DR20BB01D"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -66299,7 +66299,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "GS"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)

@@ -112,7 +112,7 @@ def C(ref, value, a, b='GND', size='0402', **kw):
     return Part(ref, 'Device:C', value, FP_C[size], {'1': a, '2': b}, **kw)
 
 
-L_PARTS = {'47nH': ('C98076', 'LQW18AN47NG00D'), '100nH': ('C98088', 'LQW18ANR10G00D'),
+L_PARTS = {'1uH': ('C98326', 'MPL1608S1R0MHT'), '47nH': ('C98076', 'LQW18AN47NG00D'), '100nH': ('C98088', 'LQW18ANR10G00D'),
            '150nH': ('C113131', 'LQW18ANR15G00D'), '220nH': ('C77127', 'LQW18ANR22J00D')}
 
 
@@ -138,20 +138,20 @@ def LINK(ref, a, b, **kw):
                 note='carries full TX current; pad 1 shared with the other selector: fit only one of the two', **kw)
 
 
-CONSIGN = 'CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)'
+CONSIGN = 'JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)'
 
 
 def SMS7621(ref, node, **kw):
     kw.setdefault('note', 'antiparallel pair node-GND (pins 1+2 tied). ' + CONSIGN)
     return Part(ref, 'rig-iq07:SMS7621-005LF', 'SMS7621-005LF', FP_SOT23,
-                {'1': node, '2': node, '3': 'GND'}, mpn='SMS7621-005LF', lcsc='C74287', **kw)
+                {'1': node, '2': node, '3': 'GND'}, mpn='SMS7621-005LF', lcsc='GS', **kw)
 
 
 def SMS7630(ref, a, k, **kw):
     kw.setdefault('note', 'POLARITY: package mark = ANODE on this part (opposite of the footprint cathode '
                           'bar); check placement rotation. ' + CONSIGN)
     return Part(ref, 'Device:D_Schottky', 'SMS7630-079LF', 'Diode_SMD:D_SOD-523', {'1': k, '2': a},
-                mpn='SMS7630-079LF', lcsc='C4468530', **kw)
+                mpn='SMS7630-079LF', lcsc='GS', **kw)
 
 
 def BAT15x4(refs, node, **kw):
@@ -159,14 +159,14 @@ def BAT15x4(refs, node, **kw):
     kw.setdefault('note', '4 x BAT15-03W = 2 antiparallel pairs; place at one point. ' + CONSIGN)
     return [Part(ref, 'Device:D_Schottky', 'BAT15-03W', 'Diode_SMD:D_SOD-323',
                  {'1': node, '2': 'GND'} if i % 2 == 0 else {'1': 'GND', '2': node},
-                 mpn='BAT15-03W E6327 (BAT1503WE6327HTSA1)', lcsc='C5310874', **kw)
+                 mpn='BAT1503WE6327HTSA1', lcsc='GS', **kw)
             for i, ref in enumerate(refs)]
 
 
 def PE4239(ref, rfc, rf1, rf2, ctrl, **kw):
     return Part(ref, 'rig-iq07:PE4239', 'PE4239', FP_SOT363,
                 {'5': rfc, '1': rf1, '3': rf2, '4': ctrl, '6': '3V3D', '2': 'GND'},
-                mpn='PE4239 (alt. PE4259-63, LCSC C470892)', **kw)
+                mpn='PE4239A-Z', lcsc='GS', **kw)
 
 
 def TLV9002(ref, pins, **kw):
@@ -349,14 +349,14 @@ vu = Sheet('vu_strip', 'VHF/UHF strip (coupled microstrip)', [
         LINK('R309', 'RADIO_VU', 'RADIO_VU_J', rf=('VU', 'D4'), spec='R_SEL_RADIO_VU'),
     ]),
     ('Bridge capacitors, ANT end (fit one, default 0.2 pF)', [
-        C('C401', '0.1pF 200V', 'ANT_VU', 'TAP_VU', spec='C_BR1A', mpn='TBD (Murata GJM1555C2E series)', tier='never'),
-        C('C402', '0.2pF 200V', 'ANT_VU', 'TAP_VU', spec='C_BR1B', mpn='GJM1555C2ER20WB01 (verify)', rf=VU),
-        C('C403', '0.3pF 200V', 'ANT_VU', 'TAP_VU', spec='C_BR1C', mpn='TBD (Murata GJM1555C2E series)', tier='never'),
+        C('C401', '0.1pF 200V', 'ANT_VU', 'TAP_VU', spec='C_BR1A', mpn='GQM1555C2DR10BB01D', lcsc='GS', tier='never'),
+        C('C402', '0.2pF 200V', 'ANT_VU', 'TAP_VU', spec='C_BR1B', mpn='GQM1555C2DR20BB01D', lcsc='GS', rf=VU),
+        C('C403', '0.3pF 200V', 'ANT_VU', 'TAP_VU', spec='C_BR1C', mpn='GQM1555C2DR30BB01D', lcsc='GS', tier='never'),
     ]),
     ('Bridge capacitors, RADIO end', [
-        C('C404', '0.1pF 200V', 'RADIO_VU', 'FWD_VU', spec='C_BR2A', mpn='TBD (Murata GJM1555C2E series)', tier='never'),
-        C('C405', '0.2pF 200V', 'RADIO_VU', 'FWD_VU', spec='C_BR2B', mpn='GJM1555C2ER20WB01 (verify)', rf=VU),
-        C('C406', '0.3pF 200V', 'RADIO_VU', 'FWD_VU', spec='C_BR2C', mpn='TBD (Murata GJM1555C2E series)', tier='never'),
+        C('C404', '0.1pF 200V', 'RADIO_VU', 'FWD_VU', spec='C_BR2A', mpn='GQM1555C2DR10BB01D', lcsc='GS', tier='never'),
+        C('C405', '0.2pF 200V', 'RADIO_VU', 'FWD_VU', spec='C_BR2B', mpn='GQM1555C2DR20BB01D', lcsc='GS', rf=VU),
+        C('C406', '0.3pF 200V', 'RADIO_VU', 'FWD_VU', spec='C_BR2C', mpn='GQM1555C2DR30BB01D', lcsc='GS', tier='never'),
     ]),
     ('Tap termination (L2 cut-out under pads)', [
         R('R401', '49.9R 1W', 'FWD_VU', 'GND', size='2512', rf=VU, spec='R_TERM_VU',
@@ -549,8 +549,8 @@ sw = Sheet('rf_switch', 'PE42540 SP4T, RF3 clamp, RX ANT', [
     ('RX ANT (DC blocked by C803; R803 is the DNP alternative)', [
         SMA('J801', 'RXANT', 'RXANT_IN', spec='J_RXANT'),
         R('R804', '100k', 'RXANT_IN', 'GND', note='static bleed, antenna side; on the SMA launch pad'),
-        C('C803', '100nF C0G 50V', 'RXANT_IN', 'RXANT_SW', size='0603', spec='C_DB2', lcsc='TBD',
-          mpn='TBD (100nF C0G 50V; 0603 availability not confirmed)'),
+        C('C803', '100nF', 'RXANT_IN', 'RXANT_SW', size='0603', spec='C_DB2',
+          note='DC block: X7R 50 V (no 100 nF C0G 0603 at JLC; decision L1, docs/bom-resolve-2026-12.md)'),
         R('R803', '0R', 'RXANT_IN', 'RXANT_SW', spec='R_RXA', tier='never', note='fit INSTEAD of C803'),
         R('R805', '100k', 'RXANT_SW', 'GND', size='0603', note='0 V DC on the switch pin (rev 0.6 R8)'),
     ] + BAT15x4(('D802', 'D806', 'D807', 'D808'), 'RXANT_SW', spec='RX ANT clamp')),
@@ -607,9 +607,8 @@ out = Sheet('output', 'SDR select, fail-safe', [
              {'1': '+5V', '8': 'RLY_COIL', '3': 'FS_NODE', '6': 'FS_NODE', '2': 'GND', '7': 'GND',
               '4': None, '5': None}, mpn='G6K-2F-Y-TR DC5', lcsc='C47190', spec='K1'),
     ] + BAT15x4(('D1001', 'D1003', 'D1004', 'D1005'), 'FS_NODE', spec='D_FS1+2') + [
-        C('C1003', '100nF C0G 50V', 'FS_NODE', 'SDR_OUT', size='0603', spec='R_FS2', lcsc='TBD',
-          mpn='TBD (100nF C0G 50V; 0603 availability not confirmed)',
-          note='DC block against an SDR bias-T (R1007 position of the first draft)'),
+        C('C1003', '100nF', 'FS_NODE', 'SDR_OUT', size='0603', spec='R_FS2',
+          note='DC block against an SDR bias-T (R1007 position of the first draft); X7R 50 V as C803'),
         R('R1011', '100k', 'SDR_OUT', 'GND', note='static bleed at the SMA; on the SMA launch pad'),
         SMA('J1001', 'SDR', 'SDR_OUT', spec='J_SDR'),
     ]),

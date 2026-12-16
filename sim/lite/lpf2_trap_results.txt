@@ -2,3 +2,9 @@ plain ladder      IL 1.89 dB, 3f 38.3 dB
 with trap         C1=C7 270 pF, L2=L6 1.20 uH, C3=C5 470 pF, L4 1.10 uH || Ct 75 pF
                   IL 1.94 dB, 3f 50.9 dB; Monte-Carlo worst IL 2.18 dB, 3f 46.7 dB
                   trap at 17.5 MHz; min rejection 30-300 MHz 73.8 dB
+
+2026-12-16 update (docs/bom-resolve-2026-12.md): JLC stocks no 1.1 uH wire-wound and no 91 pF C0G, so the built LPF2 is
+C1=C7 270 pF, L2=L6 1.20 uH, C3=C5 470 pF, L4 1.00 uH || Ct 100 pF (trap at 15.9 MHz), all +-5 % parts.
+Model of sim/qsd/lpf_bank.py (python3 sim/qsd/lpf_bank.py, ngspice cross-check sim/lite/lpf_spice_check.py):
+                  IL 2.01 dB, 3f 55.1 dB, return loss 14.6 dB; Monte-Carlo worst IL 2.35 dB, 3f 52.5 dB, RL 11.1 dB
+(before: IL 1.94 dB, 3f 50.9 dB, RL 13.6 dB; Monte-Carlo worst IL 2.17 dB, 3f 46.6 dB, RL 11.2 dB)

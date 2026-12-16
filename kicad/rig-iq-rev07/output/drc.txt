@@ -1,5 +1,5 @@
 ** Drc report for rig-iq-rev07.kicad_pcb **
-** Created on 2026-12-08T10:31:50 **
+** Created on 2026-12-16T13:15:13 **
 ** Report includes: Errors, Warnings, Exclusions **
 
 ** Found 7 DRC violations **
@@ -17,20 +17,20 @@
     @(121.8700 mm, 135.5964 mm): Segment of R705 on F.Silkscreen
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
-    @(105.6000 mm, 145.6000 mm): Segment of J801 on F.Silkscreen
-    @(105.4500 mm, 142.3500 mm): Pad 1 [/rf_switch/RXANT_IN] of R804 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(105.6000 mm, 145.6000 mm): Segment of J801 on F.Silkscreen
-    @(105.4500 mm, 143.3700 mm): Pad 2 [GND] of R804 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
     @(105.6000 mm, 163.1000 mm): Segment of J1001 on F.Silkscreen
     @(105.4500 mm, 159.8500 mm): Pad 1 [/output/SDR_OUT] of R1011 on F.Cu
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(105.6000 mm, 163.1000 mm): Segment of J1001 on F.Silkscreen
     @(105.4500 mm, 160.8700 mm): Pad 2 [GND] of R1011 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(105.6000 mm, 145.6000 mm): Segment of J801 on F.Silkscreen
+    @(105.4500 mm, 142.3500 mm): Pad 1 [/rf_switch/RXANT_IN] of R804 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(105.6000 mm, 145.6000 mm): Segment of J801 on F.Silkscreen
+    @(105.4500 mm, 143.3700 mm): Pad 2 [GND] of R804 on F.Cu
 
 ** Found 0 unconnected pads **
 

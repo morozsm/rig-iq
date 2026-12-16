@@ -198,7 +198,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF0000T5E"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -210,7 +210,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C21189"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -373,7 +373,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF1003T5E"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -560,7 +560,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL10A105KB8NNNC"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -966,7 +966,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL10C271JB8NNNC"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -978,7 +978,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C1657"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1165,7 +1165,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0402CRNPO9BN7R5"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -1177,7 +1177,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C505479"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -2294,7 +2294,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -2306,7 +2306,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C1525"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -2576,7 +2576,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF2201TCE"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -2588,7 +2588,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25879"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -2775,7 +2775,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3617,7 +3617,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3804,7 +3804,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -3979,7 +3979,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0402JRNPO9BN680"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3991,7 +3991,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C107009"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4313,7 +4313,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -4325,7 +4325,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C1525"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -4512,7 +4512,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL21A106KAYNNNE"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -4524,7 +4524,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C15850"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -4699,7 +4699,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "FHW0805UCR51JGT"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -4711,7 +4711,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C433880"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -4898,7 +4898,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF330JTCE"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -4910,7 +4910,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25105"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -5085,7 +5085,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0603JRNPO9BN301"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -5097,7 +5097,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C519401"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -5284,7 +5284,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "FHW0805UCR51JGT"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -5296,7 +5296,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C433880"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -5483,7 +5483,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF2202TCE"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -5495,7 +5495,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25768"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -6302,7 +6302,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "GS"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6713,7 +6713,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "GRM1885C1H152JA01D"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -6725,7 +6725,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C162204"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -7226,7 +7226,7 @@
 				)
 			)
 		)
-		(property "Value" "2.4uH"
+		(property "Value" "2.2uH"
 			(at 0 1.5 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -7262,7 +7262,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "AHW2520C-2R2JTF"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -7274,7 +7274,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C6808065"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -7461,7 +7461,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL21A106KAYNNNE"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -7473,7 +7473,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C15850"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -7660,7 +7660,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL10A225KO8NNNC"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -7672,7 +7672,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C23630"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -7859,7 +7859,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL10A225KO8NNNC"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7871,7 +7871,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C23630"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8169,7 +8169,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "LQW18ANR18G00D"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -8181,7 +8181,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C98091"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -8368,7 +8368,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF0000T5E"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8380,7 +8380,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C21189"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8742,7 +8742,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL10C271JB8NNNC"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8754,7 +8754,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C1657"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8941,7 +8941,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF8063TCE"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -8953,7 +8953,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C29263"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -9315,7 +9315,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "LQW18ANR39G00D"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -9327,7 +9327,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C98095"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -9514,7 +9514,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF1002TCE"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -9526,7 +9526,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25744"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -9701,7 +9701,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -9876,7 +9876,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0402JRNPO9BN181"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -9888,7 +9888,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C106999"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10075,7 +10075,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "LQW18ANR20G80D"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -10087,7 +10087,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C6584846"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -10274,7 +10274,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -10461,7 +10461,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL21A106KAYNNNE"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -10473,7 +10473,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C15850"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -10847,7 +10847,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF1003T5E"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -11034,7 +11034,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "GRM1885C1H152JA01D"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -11046,7 +11046,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C162204"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -11245,7 +11245,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C74287"
+		(property "LCSC" "GS"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -12910,7 +12910,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF1002T5E"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -12922,7 +12922,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25804"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -13109,7 +13109,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF100JTCE"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -13121,7 +13121,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25077"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -13916,7 +13916,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -14091,7 +14091,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF1003T5E"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -14713,7 +14713,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF1002T5E"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -14725,7 +14725,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25804"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -14900,7 +14900,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -15075,7 +15075,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "LQW18ANR36G80D"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -15087,7 +15087,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C2044012"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -15274,7 +15274,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF200JTCE"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -15286,7 +15286,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25089"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -15473,7 +15473,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0402CRNPO9BN7R5"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -15485,7 +15485,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C505479"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -15636,7 +15636,7 @@
 				)
 			)
 		)
-		(property "Value" "2.7uH"
+		(property "Value" "2.2uH"
 			(at 0 1.5 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -15672,7 +15672,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "AHW2520C-2R2JTF"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -15684,7 +15684,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C6808065"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -15871,7 +15871,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL21A106KAYNNNE"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -15883,7 +15883,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C15850"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -16477,7 +16477,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "LQW18ANR18G00D"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -16489,7 +16489,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C98091"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -16811,7 +16811,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17081,7 +17081,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF1003TCE"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -17093,7 +17093,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25741"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -17379,7 +17379,7 @@
 				)
 			)
 		)
-		(property "Value" "5.1uH"
+		(property "Value" "4.7uH"
 			(at 0 1.5 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -17415,7 +17415,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "AHW2520C-4R7JTF"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -17427,7 +17427,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C7427077"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -17614,7 +17614,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF1001TCE"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -17626,7 +17626,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C11702"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -17813,7 +17813,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF0000T5E"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17825,7 +17825,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C21189"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -18000,7 +18000,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "GRM1885C1H162JA01D"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -18012,7 +18012,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C437532"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -18199,7 +18199,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL21A106KAYNNNE"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -18211,7 +18211,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C15850"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -18386,7 +18386,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0402JRNPO9BN181"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -18398,7 +18398,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C106999"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19181,7 +19181,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF1002TCE"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -19193,7 +19193,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25744"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -19503,7 +19503,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0603JRNPO9BN821"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19515,7 +19515,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C107057"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19702,7 +19702,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "LQW18ANR36G80D"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -19714,7 +19714,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C2044012"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -19901,7 +19901,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF1002TCE"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -19913,7 +19913,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25744"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -20088,7 +20088,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0402JRNPO9BN181"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -20100,7 +20100,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C106999"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -20386,7 +20386,7 @@
 				)
 			)
 		)
-		(property "Value" "1.5nF"
+		(property "Value" "1.8nF"
 			(at 0 1.5 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -20422,7 +20422,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "GRM1885C1H182JA01D"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -20434,7 +20434,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C97878"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -20621,7 +20621,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL10A225KO8NNNC"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -20633,7 +20633,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C23630"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -20784,7 +20784,7 @@
 				)
 			)
 		)
-		(property "Value" "5.6uH"
+		(property "Value" "4.7uH"
 			(at 0 1.5 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -20820,7 +20820,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "AHW2520C-4R7JTF"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -20832,7 +20832,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C7427077"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -21019,7 +21019,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF330JTCE"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -21031,7 +21031,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25105"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -21206,7 +21206,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "WPN252012H1R0MT"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -21218,7 +21218,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C98348"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -21405,7 +21405,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -21592,7 +21592,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -21604,7 +21604,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C1525"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -21791,7 +21791,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL10A225KO8NNNC"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -21803,7 +21803,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C23630"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -21990,7 +21990,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL21A106KAYNNNE"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -22002,7 +22002,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C15850"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -22189,7 +22189,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0603JRNPO9BN121"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -22201,7 +22201,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C107035"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -22388,7 +22388,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL21A106KAYNNNE"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -22400,7 +22400,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C15850"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -22575,7 +22575,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF330JTCE"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -22587,7 +22587,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25105"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -22762,7 +22762,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF1002TCE"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -22774,7 +22774,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25744"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -22949,7 +22949,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0603JRNPO9BN201"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -22961,7 +22961,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C113796"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -23148,7 +23148,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF2202TCE"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -23160,7 +23160,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25768"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -23347,7 +23347,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL21A106KAYNNNE"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -23359,7 +23359,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C15850"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -23546,7 +23546,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF2201TCE"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -23558,7 +23558,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25879"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -24067,7 +24067,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF330JTCE"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -24079,7 +24079,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25105"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -24254,7 +24254,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF1002TCE"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -24266,7 +24266,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25744"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -24628,7 +24628,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "FRC0603F37R4TS"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -24640,7 +24640,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C2933212"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -24827,7 +24827,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF2201TCE"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -24839,7 +24839,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25879"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -25026,7 +25026,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402CG101J500NT"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -25038,7 +25038,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C1546"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -25225,7 +25225,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF330JTCE"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -25237,7 +25237,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25105"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -25412,7 +25412,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF1001TCE"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -25424,7 +25424,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C11702"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -25611,7 +25611,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -25750,7 +25750,7 @@
 				)
 			)
 		)
-		(property "Value" "5.1uH"
+		(property "Value" "4.7uH"
 			(at 0 1.5 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -25786,7 +25786,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "AHW2520C-4R7JTF"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -25798,7 +25798,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C7427077"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -25985,7 +25985,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF1002TCE"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -25997,7 +25997,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25744"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -26172,7 +26172,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL21A106KAYNNNE"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -26184,7 +26184,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C15850"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -26371,7 +26371,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF330JTCE"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -26383,7 +26383,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25105"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -26745,7 +26745,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -26920,7 +26920,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL21A106KAYNNNE"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -26932,7 +26932,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C15850"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -27242,7 +27242,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "AHW2520C-1R2JTF"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -27254,7 +27254,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C6364739"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -27441,7 +27441,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF1001TCE"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -27453,7 +27453,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C11702"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -27640,7 +27640,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "AHW2520C-1R2JTF"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -27652,7 +27652,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C6364739"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -27803,7 +27803,7 @@
 				)
 			)
 		)
-		(property "Value" "75pF"
+		(property "Value" "100pF"
 			(at 0 1.5 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -27839,7 +27839,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402CG101J500NT"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -27851,7 +27851,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C1546"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -28173,7 +28173,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0603JRNPO9BN201"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -28185,7 +28185,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C113796"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -28372,7 +28372,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF1001TCE"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -28384,7 +28384,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C11702"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -28881,7 +28881,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL10A105KB8NNNC"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -29578,7 +29578,7 @@
 				)
 			)
 		)
-		(property "Value" "1.5nF"
+		(property "Value" "1.8nF"
 			(at 0 1.5 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -29614,7 +29614,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "GRM1885C1H182JA01D"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -29626,7 +29626,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C97878"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -29825,7 +29825,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2677827"
+		(property "LCSC" "GS"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -30120,7 +30120,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "RS-03K1500FT"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -30132,7 +30132,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C146823"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -30319,7 +30319,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL10A475KO8NNNC"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -30331,7 +30331,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C19666"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -30939,7 +30939,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF1002TCE"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -30951,7 +30951,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25744"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -31126,7 +31126,7 @@
 				)
 			)
 		)
-		(property "MPN" "Si5351A-B-GT"
+		(property "MPN" "SI5351A-B-GT"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -31539,7 +31539,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -31849,7 +31849,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0402CRNPO9BN7R5"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -31861,7 +31861,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C505479"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -32048,7 +32048,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL21A106KAYNNNE"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -32060,7 +32060,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C15850"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -32235,7 +32235,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF1002TCE"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -32247,7 +32247,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25744"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -32422,7 +32422,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0402JRNPO9BN160"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -32434,7 +32434,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C77590"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -32621,7 +32621,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF1003T5E"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -34140,7 +34140,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -34152,7 +34152,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C1525"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -34327,7 +34327,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -34502,7 +34502,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "T520B107M010ATE070"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -34514,7 +34514,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C600583"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -34750,7 +34750,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -34762,7 +34762,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C1525"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -34937,7 +34937,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL21A106KAYNNNE"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -34949,7 +34949,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C15850"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -35124,7 +35124,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF100JTCE"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -35136,7 +35136,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25077"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -35446,7 +35446,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0603JRNPO9BN121"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -35458,7 +35458,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C107035"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -35645,7 +35645,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL21A106KAYNNNE"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -35657,7 +35657,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C15850"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -35844,7 +35844,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0603JRNPO9BN471"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -35856,7 +35856,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C106211"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -36043,7 +36043,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF2201TCE"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -36055,7 +36055,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25879"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -36242,7 +36242,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0603JRNPO9BN111"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -36254,7 +36254,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C327208"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -36441,7 +36441,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF330JTCE"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -36453,7 +36453,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25105"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -36592,7 +36592,7 @@
 				)
 			)
 		)
-		(property "Value" "2.4uH"
+		(property "Value" "2.2uH"
 			(at 0 1.5 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -36628,7 +36628,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "AHW2520C-2R2JTF"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -36640,7 +36640,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C6808065"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -36827,7 +36827,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0402CRNPO9BN7R5"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -36839,7 +36839,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C505479"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -37026,7 +37026,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "GRM1885C1H152JA01D"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -37038,7 +37038,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C162204"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -37225,7 +37225,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0402JRNPO9BN680"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -37237,7 +37237,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C107009"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -37424,7 +37424,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "GRM3195C1H153JA01D"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -37436,7 +37436,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C440199"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -37622,7 +37622,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "X322525MMB4SI"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -37634,7 +37634,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C70582"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -38247,7 +38247,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -38259,7 +38259,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C1525"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -38446,7 +38446,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402CG101J500NT"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -38458,7 +38458,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C1546"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -38645,7 +38645,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -38657,7 +38657,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C1525"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -38832,7 +38832,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL21A106KAYNNNE"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -38844,7 +38844,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C15850"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -39031,7 +39031,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF1002T5E"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -39043,7 +39043,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25804"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -39353,7 +39353,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF100JTCE"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -39365,7 +39365,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25077"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -39504,7 +39504,7 @@
 				)
 			)
 		)
-		(property "Value" "3nF"
+		(property "Value" "3.3nF"
 			(at 0 1.5 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -39540,7 +39540,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "TCC0603COG332J500CT"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -39552,7 +39552,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C20416441"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -39874,7 +39874,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -40049,7 +40049,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -40224,7 +40224,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF1003T5E"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -40411,7 +40411,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF1003T5E"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -40598,7 +40598,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF330JTCE"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -40610,7 +40610,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25105"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -40797,7 +40797,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C919459"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -41126,7 +41126,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF0000TCE"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -41138,7 +41138,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C17168"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -41313,7 +41313,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -41488,7 +41488,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL10A225KO8NNNC"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -41500,7 +41500,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C23630"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -41627,7 +41627,7 @@
 				)
 			)
 		)
-		(property "Value" "4.99k"
+		(property "Value" "5.1k"
 			(at 0 1.5 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -41663,7 +41663,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF5101TCE"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -41675,7 +41675,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25905"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -41699,7 +41699,7 @@
 				)
 			)
 		)
-		(property "Spec" "0.1%"
+		(property "Spec" "1%, equal pair"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -41850,7 +41850,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "RS-03K1500FT"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -41862,7 +41862,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C146823"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -42049,7 +42049,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF1001TCE"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -42061,7 +42061,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C11702"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -42236,7 +42236,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF1002TCE"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -42248,7 +42248,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25744"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -42558,7 +42558,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0603JRNPO9BN111"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -42570,7 +42570,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C327208"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -42757,7 +42757,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF0000TCE"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -42769,7 +42769,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C17168"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -43040,7 +43040,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402CG101J500NT"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -43052,7 +43052,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C1546"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -43239,7 +43239,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF2202TCE"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -43251,7 +43251,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25768"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -43438,7 +43438,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF2202TCE"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -43450,7 +43450,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25768"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -43637,7 +43637,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -43812,7 +43812,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF100JTCE"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -43824,7 +43824,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25077"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -43999,7 +43999,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF3303TCE"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -44011,7 +44011,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25778"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -44198,7 +44198,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF1002T5E"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -44210,7 +44210,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25804"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -44520,7 +44520,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF0000T5E"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -44532,7 +44532,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C21189"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -44695,7 +44695,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL21A106KAYNNNE"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -44707,7 +44707,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C15850"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -44894,7 +44894,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0603JRNPO9BN821"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -44906,7 +44906,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C107057"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -45093,7 +45093,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0603JRNPO9BN301"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -45105,7 +45105,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C519401"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -45292,7 +45292,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF1001TCE"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -45304,7 +45304,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C11702"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -45491,7 +45491,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF1002T5E"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -45503,7 +45503,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25804"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -45690,7 +45690,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF1002TCE"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -45702,7 +45702,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25744"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -46012,7 +46012,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF1002TCE"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -46024,7 +46024,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25744"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -46199,7 +46199,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0603JRNPO9BN471"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -46211,7 +46211,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C106211"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -46410,7 +46410,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C2864504"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -46916,7 +46916,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL10A225KO8NNNC"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -46928,7 +46928,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C23630"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -47115,7 +47115,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF1002TCE"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -47127,7 +47127,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25744"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -47636,7 +47636,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402CG101J500NT"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -47648,7 +47648,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C1546"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -47835,7 +47835,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0402JRNPO9BN160"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -47847,7 +47847,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C77590"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -48169,7 +48169,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF1003T5E"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -48356,7 +48356,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF1002TCE"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -48368,7 +48368,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25744"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -48507,7 +48507,7 @@
 				)
 			)
 		)
-		(property "Value" "1.1uH"
+		(property "Value" "1uH"
 			(at 0 1.5 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -48543,7 +48543,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "AHW2520C-1R0JTF"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -48555,7 +48555,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C6364738"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -48742,7 +48742,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "GRM3195C1H153JA01D"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -48754,7 +48754,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C440199"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -48941,7 +48941,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF1002T5E"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -48953,7 +48953,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25804"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -49140,7 +49140,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "GRM1885C1H152JA01D"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -49152,7 +49152,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C162204"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -49474,7 +49474,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF1001T5E"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -49486,7 +49486,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22548"
+		(property "LCSC" "C21190"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -49649,7 +49649,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "GRM1885C1H162JA01D"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -49661,7 +49661,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C437532"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -49848,7 +49848,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF1002TCE"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -49860,7 +49860,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25744"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -49999,7 +49999,7 @@
 				)
 			)
 		)
-		(property "Value" "4.99k"
+		(property "Value" "5.1k"
 			(at 0 1.5 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -50035,7 +50035,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF5101TCE"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -50047,7 +50047,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25905"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -50071,7 +50071,7 @@
 				)
 			)
 		)
-		(property "Spec" "0.1%"
+		(property "Spec" "1%, equal pair"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -50409,7 +50409,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -50560,7 +50560,7 @@
 				)
 			)
 		)
-		(property "Value" "3nF"
+		(property "Value" "3.3nF"
 			(at 0 1.5 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -50596,7 +50596,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "TCC0603COG332J500CT"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -50608,7 +50608,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C20416441"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -50795,7 +50795,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0402JRNPO9BN181"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -50807,7 +50807,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C106999"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -50994,7 +50994,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "FHW0805UCR56JGT"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -51006,7 +51006,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C139264"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -51289,7 +51289,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF1002T5E"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -51301,7 +51301,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25804"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -51476,7 +51476,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "OT2EL4C4JI-111OLP-24.576M"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -51488,7 +51488,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C5203547"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -51691,7 +51691,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -51878,7 +51878,7 @@
 				)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -51890,7 +51890,7 @@
 				)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C1525"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -52081,7 +52081,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF8201T5E"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -52094,7 +52094,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25981"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -52277,7 +52277,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "GRM1885C1H112JA01D"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -52290,7 +52290,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C710889"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -52473,7 +52473,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF330JTCE"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -52486,7 +52486,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25105"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -52656,7 +52656,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL10A105KB8NNNC"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -53258,7 +53258,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0402JRNPO9BN750"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -53271,7 +53271,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C107010"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -53454,7 +53454,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF0000T5E"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -53467,7 +53467,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C21189"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -53637,7 +53637,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "GRM1885C1H112JA01D"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -53650,7 +53650,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C710889"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -53833,7 +53833,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "GRM1885C1H112JA01D"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -53846,7 +53846,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C710889"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -54029,7 +54029,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "2541WV-2x12P"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -54042,7 +54042,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C5383110"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -54943,7 +54943,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "TCC0402COG361J500AT"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -54956,7 +54956,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C18164612"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -55139,7 +55139,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "GRM1885C1H112JA01D"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -55152,7 +55152,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C710889"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -55741,7 +55741,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -55924,7 +55924,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -56120,7 +56120,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "FRC0402F1051TS"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -56133,7 +56133,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C49196926"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -56459,7 +56459,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0402JRNPO9BN181"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -56472,7 +56472,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C106999"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -56655,7 +56655,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL10A105KB8NNNC"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -56838,7 +56838,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "FRC0402F9090TS"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -56851,7 +56851,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C2998156"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -57034,7 +57034,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF330JTCE"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -57047,7 +57047,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25105"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -57243,7 +57243,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL21A106KAYNNNE"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -57256,7 +57256,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C15850"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -57725,7 +57725,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL10A105KB8NNNC"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -57921,7 +57921,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "FRC0402F9090TS"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -57934,7 +57934,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C2998156"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -58117,7 +58117,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0402JRNPO9BN750"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -58130,7 +58130,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C107010"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -58313,7 +58313,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "FRC0402F1051TS"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -58326,7 +58326,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C49196926"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -58894,7 +58894,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0402JRNPO9BN680"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -58907,7 +58907,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C107009"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -59509,7 +59509,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0402JRNPO9BN750"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -59522,7 +59522,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C107010"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -59848,7 +59848,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "FRC0402F1051TS"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -59861,7 +59861,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C49196926"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -60044,7 +60044,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -60326,7 +60326,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF330JTCE"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -60339,7 +60339,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25105"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -60509,7 +60509,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "TCC0402COG361J500AT"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -60522,7 +60522,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C18164612"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -60705,7 +60705,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0402JRNPO9BN680"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -60718,7 +60718,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C107009"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -60914,7 +60914,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "FRC0402F1051TS"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -60927,7 +60927,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C49196926"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -61110,7 +61110,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL10A105KB8NNNC"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -61293,7 +61293,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "TCC0402COG361J500AT"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -61306,7 +61306,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C18164612"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -61489,7 +61489,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF330JTCE"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -61502,7 +61502,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25105"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -61698,7 +61698,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0402JRNPO9BN680"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -61711,7 +61711,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C107009"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -61907,7 +61907,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL10A105KB8NNNC"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -62090,7 +62090,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "FRC0402F9090TS"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -62103,7 +62103,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C2998156"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -62286,7 +62286,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "FRC0402F9090TS"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -62299,7 +62299,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C2998156"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -62482,7 +62482,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0402JRNPO9BN331"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -62495,7 +62495,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C107006"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -62977,7 +62977,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "FRC0402F1051TS"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -62990,7 +62990,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C49196926"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -63921,7 +63921,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF0000T5E"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -63934,7 +63934,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C21189"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -64104,7 +64104,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF5101T5E"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -64300,7 +64300,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "TCC0402COG361J500AT"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -64313,7 +64313,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C18164612"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -64496,7 +64496,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF330JTCE"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -64509,7 +64509,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25105"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -64804,7 +64804,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL10A105KB8NNNC"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -64987,7 +64987,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0402JRNPO9BN181"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -65000,7 +65000,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C106999"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -65183,7 +65183,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "FRC0402F1051TS"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -65196,7 +65196,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C49196926"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -65379,7 +65379,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL10A105KB8NNNC"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -65807,7 +65807,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0402JRNPO9BN750"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -65820,7 +65820,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C107010"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -66003,7 +66003,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "FRC0402F1051TS"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -66016,7 +66016,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C49196926"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -66342,7 +66342,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "FRC0402F9090TS"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -66355,7 +66355,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C2998156"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -66538,7 +66538,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -66551,7 +66551,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C1525"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -66721,7 +66721,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -66904,7 +66904,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL10A105KB8NNNC"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -67087,7 +67087,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -67270,7 +67270,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "FRC0402F9090TS"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -67283,7 +67283,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C2998156"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -67466,7 +67466,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "FRC0402F1051TS"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -67479,7 +67479,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C49196926"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -67662,7 +67662,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "FRC0402F9090TS"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -67675,7 +67675,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C2998156"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -67858,7 +67858,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "FRC0402F9090TS"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -67871,7 +67871,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C2998156"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -68054,7 +68054,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0402JRNPO9BN680"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -68067,7 +68067,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C107009"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -68263,7 +68263,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0402JRNPO9BN181"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -68276,7 +68276,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C106999"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -68459,7 +68459,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0402WGF330JTCE"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -68472,7 +68472,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C25105"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -68668,7 +68668,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -68851,7 +68851,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0402JRNPO9BN181"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -68864,7 +68864,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C106999"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -69047,7 +69047,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CC0402JRNPO9BN331"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -69060,7 +69060,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C107006"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)

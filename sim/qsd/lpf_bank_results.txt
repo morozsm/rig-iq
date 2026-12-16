@@ -1,0 +1,13 @@
+values as built (JLC-stocked inductors)
+LPF0 160 m     fc   2.3 MHz  1.6 nF, 4.7 uH, 3.3 nF, 4.7 uH, 3.3 nF, 4.7 uH, 1.6 nF
+               IL max 1.81 dB, min rejection at 3f 70.7 dB, min return loss 16.9 dB; MC worst IL 1.94 dB, worst 3f 69.0 dB, worst RL 11.8 dB
+LPF1 80 m      fc   4.5 MHz  820 pF, 2.2 uH, 1.8 nF, 2.2 uH, 1.8 nF, 2.2 uH, 820 pF
+               IL max 1.82 dB, min rejection at 3f 69.3 dB, min return loss 21.4 dB; MC worst IL 1.96 dB, worst 3f 67.7 dB, worst RL 14.0 dB
+LPF2 60-30 m   fc  10.7 MHz  270 pF, 1.2 uH, 470 pF, 1 uH, 470 pF, 1.2 uH, 270 pF, trap 100 pF across L4
+               IL max 2.01 dB, min rejection at 3f 55.1 dB, min return loss 14.6 dB; MC worst IL 2.35 dB, worst 3f 52.5 dB, worst RL 11.1 dB
+LPF4 20-15 m   fc  22.5 MHz  120 pF, 510 nH, 300 pF, 560 nH, 300 pF, 510 nH, 120 pF
+               IL max 1.75 dB, min rejection at 3f 54.6 dB, min return loss 16.2 dB; MC worst IL 1.97 dB, worst 3f 52.9 dB, worst RL 11.4 dB
+LPF3 12-10 m   fc  32.0 MHz  68 pF, 360 nH, 200 pF, 390 nH, 200 pF, 360 nH, 68 pF
+               IL max 1.67 dB, min rejection at 3f 68.5 dB, min return loss 14.1 dB; MC worst IL 1.87 dB, worst 3f 66.8 dB, worst RL 10.2 dB
+LPF6 6 m       fc  60.0 MHz  16 pF, 180 nH, 110 pF, 200 nH, 110 pF, 180 nH, 16 pF
+               IL max 1.63 dB, min rejection at 3f 72.1 dB, min return loss 18.5 dB; MC worst IL 1.73 dB, worst 3f 70.8 dB, worst RL 12.2 dB
