@@ -80,26 +80,35 @@ def main():
             l3 = strip.difference(fill[('In2.Cu', 'GND')]).difference(fill.get(('In2.Cu', '3V3D'), Polygon()))
             say('  %-14s %6.1f  %s  %8.3f          %6.3f       %6.3f%s' % (
                 net, sum(math.dist(a, b) for _, a, b in part), name, miss.area, v33, l3.difference(cut).area,
-                '   (wide HF line: L2 removed, reference L3; plated-hole antipads at T301 count as void)' if wide else ''))
+                '   (wide line: L2 removed, reference L3; plated-hole antipads at T301 count as void)' if wide else ''))
 
-    # ---- HF corridor (review N2): L2 void, solid L3, nothing foreign on L3 / L4
-    cor = box(*L.HF_VOID)
-    l2g = fill[('In1.Cu', 'GND')].intersection(cor)
-    say('\nHF CORRIDOR  (y %.2f to %.2f, whole width): L2 copper left inside: %.3f mm2 (pads of the through-hole parts and'
-        ' the SMA ground rings count)' % (L.HF_VOID[1], L.HF_VOID[3], l2g.area))
-    wide_lines = [(w, a, b) for net in rf for l, w, a, b in rf[net] if l == M.F and w >= 1.0]
-    core = unary_union([LineString([a, b]).buffer(w / 2 + L.HF_KEEP - 0.02) for w, a, b in wide_lines])
-    for lname, layer in (('L3', 'In2.Cu'), ('L4', 'B.Cu')):
-        foreign = [(other, hit) for (pts, r), l2, other in segs if M.LAYER_NAME[l2] == layer and other != 'GND'
-                   for hit in [LineString(pts).buffer(r).intersection(core)] if not hit.is_empty]
-        fv = [(net, x, y) for x, y, r, _, net in vias if net != 'GND' and Point(x, y).buffer(r).intersects(core)]
-        say('  %s foreign tracks within HF_KEEP %.1f mm of the wide line: %d (%s); signal vias: %d (%s)' % (
-            lname, L.HF_KEEP, len(foreign), ', '.join(sorted({o for o, _ in foreign})) or '-', len(fv),
-            ', '.join(sorted({n for n, _, _ in fv})) or '-'))
-    v33c = fill.get(('In2.Cu', '3V3D'), Polygon()).intersection(core).area
-    say('  L3 3V3D copper in the corridor: %.3f mm2' % v33c)
-    gnd3 = core.difference(fill[('In2.Cu', 'GND')]).area
-    say('  L3 not ground inside the corridor (pad antipads, plated holes): %.2f mm2 of %.1f mm2' % (gnd3, core.area))
+    # ---- HF and VU corridors (review N2, round 4): L2 void, solid L3, nothing foreign on L3 / L4
+    for cname, boxes, keep, sel in (
+            ('HF', [L.HF_VOID], L.HF_KEEP, lambda a: a[1] < 50),
+            ('VU', L.VU_VOIDS, L.VU_KEEP, lambda a: a[1] > 50)):
+        cor = unary_union([box(*v) for v in boxes])
+        l2g = fill[('In1.Cu', 'GND')].intersection(cor)
+        say('\n%s CORRIDOR  (L2 void zones %s): L2 copper left inside: %.3f mm2 (pads of the through-hole parts and'
+            ' the SMA ground rings count)' % (cname, ', '.join('x %.1f..%.1f y %.2f..%.2f' % (v[0], v[2], v[1], v[3])
+                                                               for v in boxes), l2g.area))
+        wide_lines = [(w, a, b) for net in rf for l, w, a, b in rf[net] if l == M.F and w >= 1.0 and sel(a)]
+        core3 = unary_union([LineString([a, b]).buffer(w / 2 + keep - 0.02) for w, a, b in wide_lines])
+        core4 = core3 if cname == 'HF' else unary_union(     # L4 sits behind the solid L3: VU keeps the 3 h rule there
+            [LineString([a, b]).buffer(w / 2 + L.RF_KEEP - 0.02) for w, a, b in wide_lines])
+        core = core3
+        for lname, layer in (('L3', 'In2.Cu'), ('L4', 'B.Cu')):
+            core = core3 if lname == 'L3' else core4
+            foreign = [(other, hit) for (pts, r), l2, other in segs if M.LAYER_NAME[l2] == layer and other != 'GND'
+                       for hit in [LineString(pts).buffer(r).intersection(core)] if not hit.is_empty]
+            fv = [(net, x, y) for x, y, r, _, net in vias if net != 'GND' and Point(x, y).buffer(r).intersects(core)]
+            say('  %s foreign tracks within %.2f mm of the wide %s line: %d (%s); signal vias (L3 and L4 rule): %d (%s)' % (
+                lname, keep if lname == 'L3' else (keep if cname == 'HF' else L.RF_KEEP), cname, len(foreign), ', '.join(sorted({o for o, _ in foreign})) or '-', len(fv),
+                ', '.join(sorted({n for n, _, _ in fv})) or '-'))
+        core = core3
+        v33c = fill.get(('In2.Cu', '3V3D'), Polygon()).intersection(core).area
+        say('  L3 3V3D copper in the corridor: %.3f mm2' % v33c)
+        gnd3 = core.difference(fill[('In2.Cu', 'GND')]).area
+        say('  L3 not ground inside the corridor (pad antipads, plated holes): %.2f mm2 of %.1f mm2' % (gnd3, core.area))
 
     # ---- foreign copper in the RF shadow
     say('\nFOREIGN L3 / L4 TRACKS WITHIN %.2f mm OF RF COPPER (edge to edge, in plan)' % L.RF_KEEP)
@@ -108,13 +117,17 @@ def main():
     bad = []
     for net, lines in rf.items():
         for layer, w, a, b in lines:
-            shadow = LineString([a, b]).buffer(w / 2 + (L.HF_KEEP if w >= 1.0 else L.RF_KEEP) - 0.02)
+            def reach(lay):
+                if w < 1.0:
+                    return L.RF_KEEP
+                return L.HF_KEEP if a[1] < 50 else (L.VU_KEEP if lay == M.I2 else L.RF_KEEP)
+            shadows = {lay: LineString([a, b]).buffer(w / 2 + reach(lay) - 0.02) for lay in (M.I2, M.B)}
             for (pts, r), l2, other in segs:
                 if l2 not in (M.I2, M.B) or other == net or other in GEN.KEEPSET:
                     continue
                 if l2 == M.B and layer == M.B:
                     continue
-                hit = LineString(pts).buffer(r).intersection(shadow)
+                hit = LineString(pts).buffer(r).intersection(shadows[l2])
                 if hit.is_empty:
                     continue
                 gname = next((n for n, x0, y0, x1, y1 in L.GATES
@@ -142,7 +155,7 @@ def main():
         if net == 'GND' or net in GEN.KEEPSET:
             continue
         for rn, lines in rf.items():
-            d = min(M.seg_pt(x, y, *a, *b) - w / 2 - r - (L.HF_KEEP - L.RF_KEEP if w >= 1.0 else 0.0)
+            d = min(M.seg_pt(x, y, *a, *b) - w / 2 - r - (((L.HF_KEEP if a[1] < 50 else L.VU_KEEP) - L.RF_KEEP) if w >= 1.0 else 0.0)
                     for _, w, a, b in lines)
             if d < L.RF_KEEP - 0.01:
                 near.append('  %s via (%.2f, %.2f): %.2f mm from %s' % (net, x, y, d, rn))

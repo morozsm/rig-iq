@@ -1,4 +1,4 @@
-# rig-iq rev 0.7 main board: layout report (after fix round 3: wide HF line)
+# rig-iq rev 0.7 main board: layout report (after fix round 4: wide VU through segments, 50 W VU class)
 
 Date 2026-12-08. Schematic: `SCHEMATIC-REPORT.md`. Reviews answered: `docs/reviews/2026-12-07-layout-review.md`,
 `docs/reviews/2026-12-08-layout-recheck.md`.
@@ -10,7 +10,7 @@ Date 2026-12-08. Schematic: `SCHEMATIC-REPORT.md`. Reviews answered: `docs/revie
 | Item | Value |
 |---|---|
 | Board | 100 x 100 mm, 4 layers, 1.6 mm, ENIG |
-| Footprints / track segments / vias | 279 / 2986 / 1625 |
+| Footprints / track segments / vias | 279 / 2996 / 1611 |
 | KiCad 10 DRC (`--severity-all --schematic-parity`, zones refilled) | **0 errors, 0 unconnected, 0 parity issues, 7 silkscreen warnings** (`output/drc.txt`) |
 | ERC | 0 violations; netlist check 719 pins, 137 nets, 0 differences |
 | CPL against `kicad-cli pcb export pos` + rotation table | 12 variants, 0 differences |
@@ -23,9 +23,118 @@ RF-to-pour (including the HF forward port); VU through line and coupon 1.05 mm t
 copper; the 0.35 mm coupler gap is the exception. Minimum via 0.45 / 0.2 mm (20 holes: MCU escapes and under the
 PE4239 bodies).
 
-## 2. Fix round 3 (N2, wide HF line) and fix round 2
+## 2. Fix round 4 (wide VU segments, 50 W class), fix round 3 (N2, wide HF line) and fix round 2
 
-### N2 closed: HF through line widened to 2.0 mm, still 50 ohm (round 3, plan L25)
+### Round 4: VU through segments widened to 50 ohm, VU power class 50 W (plan P10, L26)
+
+Owner decision 2026-12-16: the VHF / UHF class is **50 W on 2 m and 70 cm, with margin**; design target 50 W,
+verified at 75 W (coordinator). Everything of the VU through path outside the 41.2 mm coupled section is now the same
+grounded coplanar line over L3 as the HF line (generator: `pcb07_layout.py` `VU_*`, `routes()`, `VU_VOIDS`;
+`pcb07_gen.py`, `pcb07_kio.py`, `pcb07_probe.py`):
+
+| | Before | After (outside the coupled section) |
+|---|---|---|
+| ANT_VU, J401 to the coupler (x 5.1 to 42) | 0.34 mm over L2 | launch pad 1.2 mm, steps 1.5 / 1.8 mm (1 mm each), **2.0 mm** from x 7.1 to 39.2, step 1.0 mm x 0.8 mm, 0.34 mm for the last 2.0 mm |
+| RADIO_VU, coupler to the R308 / R309 junction (x 83.2 to 89.5) | 0.34 mm | 0.34 mm for 1.8 mm, step 1.0 mm x 0.8 mm, **2.0 mm** from x 85.8 into the selector pad |
+| RADIO_VU_J, R309 pad 2 to the J402 launch | 0.34 mm | 1.5 mm (only 1.6 mm of copper between the pad and the launch), launch 1.2 mm |
+| Reference | L2, h 0.2104 mm | L3, h 1.2906 mm: L2 void zones x 0 to 40.0 and x 85.0 to 100, y 91.7 to 96.3 (half width w / 2 + 1.3 mm) |
+| L1 pour to strip edge | 1.05 mm | 1.05 mm (DRU rule of the VU through line) |
+| Z0 [SIM] | 50.1 ohm | **50.4 ohm** (w 2.0, void half width 2.3 mm; 50.44 ohm with 3.6 mm: the L1 pour screens the L2 edge) |
+| Coupled section, bridge caps, coupon, TAP_VU, FWD_VU | w 0.337, gap 0.350, 41.2 mm, pour 1.05 mm | **unchanged** (same pads, tracks and pour keep-out; the L2 under it is solid) |
+
+Differences from the HF line, and why: the void and the keep-out for foreign L3 / L4 copper are **1 h (1.3 mm)** from
+the strip edge instead of 2 h (2.6 mm). The 2.6 mm rule closed the MCU corner for the router (the first attempts left
+3V3D or REV_HF_ADC open), and the solver gives the same Z0 (50.36 against 50.44 ohm). On L4, which sits behind the solid
+L3, the VU keeps the 3 h rule of the narrow lines (0.65 mm). The fence is at 2.3 mm from the axis, pitch 1.8 mm,
+gap-filled to at most 3.0 mm; one gap remains (north side, x 21.8 to 25.85, 4.05 mm: the crystal and JP201 are in the
+way). Probe result for D4 / VU: 0 foreign tracks and 0 signal vias on L3 / L4 in the corridors, 0 mm2 of 3V3D, L2 copper
+left in the voids 0.000 mm2, L3 ground under all launches 100 %. Parts did not move (the placement corridor of the VU
+strip keeps its old width): 0 clearance conflicts, 0 courtyard overlaps, the router completes all 129 jobs.
+
+**Thermal, whole VU path** (`sim/vu/t9_vu_heat.py`, output `sim/vu/data/t9_vu_heat.txt`). The reviewer's model: 2-D
+conduction across the board with the real stack, the line 6 mm from the south edge, pours at 70 / 90 / 70 % fill, all
+conductor loss plus dielectric loss (tan d 0.02 [EST], copper 70 C, roughness x1.1), the standing wave evaluated at
+the conductor maximum and at the dielectric maximum (worst of the two), closed box h 6 / 4 W/m2K (x 1.3 on the rise,
+the reviewer's "closed"). It reproduces the reviewer's HF numbers (54 MHz, 100 W, SWR 3: 12.1 K at his nominal h
+10 / 8, he gave 12.0 K; 16.6 K closed). A = heat of the strip resistance only, B = all conductor loss counted in the
+strip (the conservative convention of t7 / t8). Temperature rise of the strip peak, K. The coupled section column
+is the 0.337 mm line over L2 (one strip; the tap line is a sink and is left out).
+
+| Case | Wide 2.0 mm (A .. B) | Coupled section (A .. B) | Old 0.34 mm line (B) | Target |
+|---|---|---|---|---|
+| 144 MHz 50 W matched | 13 .. 14 | 27 .. 34 | 34 | |
+| **144 MHz 50 W SWR 3** | **22 .. 23** | **39 .. 53** | 53 | 20 |
+| 144 MHz 75 W matched / SWR 3 | 20 .. 22 / 34 | 41 .. 50 / 59 .. 80 | 50 / 80 | |
+| 430 MHz 50 W matched | 35 .. 37 | 61 .. 72 | 72 | |
+| **430 MHz 50 W SWR 3** | **66** | **81 .. 96** | 96 | 20 |
+| 430 MHz 75 W matched / SWR 3 | 52 .. 55 / 98 .. 99 | 91 .. 107 / 121 .. 144 | 107 / 144 | |
+
+Open box (h 10 / 10), for comparison, B: wide 10 / 16 K at 144 MHz 50 W matched / SWR 3 and 26 / 46 K at 430 MHz;
+coupled 26 / 42 K and 54 / 74 K. tan d 0.016 instead of 0.020 lowers the wide-line 430 MHz SWR 3 figure from 66 to 53 K.
+
+**The target (at most 20 K at 50 W, SWR 3) is not met.** The widening halves the 430 MHz rise outside the coupler
+(72 to 37 K matched) but cannot reach 20 K, because at 430 MHz **dielectric loss dominates**: 1.23 dB/m for the wide
+line against 0.28 dB/m of conductor loss, and it is about the same for any width on this FR-4 (1.30 dB/m on the narrow
+line). 144 MHz at SWR 3 is at the limit for the wide segments (22 K), and the **coupled section alone exceeds the
+target** at both bands (39 to 53 K and 81 to 96 K). Per the brief the coupler was not redesigned. Remaining model
+conservatism: 2-D (infinite line, no along-line conduction into the SMA pins and the cooler ends), nothing from the
+enclosure walls. The 40 K bench gate remains the arbiter.
+
+**Options for the coordinator** (numbers from the same model, closed box, 430 MHz 50 W SWR 3 unless stated):
+
+1. **Derate the VU class in firmware** (smallest change). For 20 K at the coupled section: 144 MHz about 19 to 25 W
+   at SWR 3 and 30 to 37 W matched; 430 MHz about 10 to 12 W at SWR 3 and 14 to 16 W matched. For the 40 K bench
+   limit: 144 MHz 38 to 51 W at SWR 3; 430 MHz 21 to 25 W at SWR 3. That is not a 50 W 70 cm class.
+2. **Thermal path to the enclosure** (gap pad from the bottom face to a metal lid under the VU strip). With the
+   bottom-face h at 4 / 20 / 50 / 100 W/m2K the rise at SWR 3 is: coupled 96 / 70 / 58 / 52 K, wide 66 / 41 / 30 /
+   23 K. Useful (about -40 %), not enough alone, and `mechanical/` would have to carry it.
+3. **Shorter coupler:** no gain in this model (the rise per metre is set by the cross-section); only the 3-D end
+   effect helps, which the 2-D model does not have. Not recommended without a 3-D solve.
+4. **Coupler over L3 with new w / gap** (2 mm lines like the wide segments): the rise falls to the wide-line column
+   (37 / 66 K matched / SWR 3 at 430 MHz, 14 / 23 K at 144 MHz), half of today and still above 20 K at 430 MHz. It
+   needs a new coupler design (gap, length, bridge caps, directivity) and a new simulation round.
+5. **A lower-loss laminate** is the only option that moves the 430 MHz dielectric floor (tan d about 0.004 leaves the
+   0.28 dB/m conductor loss: about 10 K matched at 430 MHz, 50 W). It means a hybrid stackup or another fab
+   process: a cost and schedule decision.
+
+Recommendation: ship D4-Lite with option 1 as the firmware default (SWR fold-back included), keep the bench gates
+below, and decide on 2 / 4 / 5 after the first IR measurement at 144 and 430 MHz.
+
+**D1 (6 m, 100 W through the link and the VU strip).** With the same model the 54 MHz, 100 W rise of the 0.34 mm link
+and of the 0.337 mm coupled section is 36 K matched, 45 K SWR 1.5, 53 K SWR 2, 64 K SWR 3 (B; A is 28 / 34 / 39 /
+47 K), so the reviewer's 54 K nominal at SWR 3 sits in the middle. **LINK_HF is not widened.** The widening would
+not help D1, because the 0.337 mm coupled section carries the same 100 W and stays at 36 to 64 K. The link corridor
+(2.0 mm strip, 2.3 mm half-width void along 85 mm) would also need the M3 hole at (95.8, 76) kept off the 1.0 mm
+rule, the 3V3D L3 area clipped along its diagonal edge (1.4 mm from the link today) and the dense right side
+re-routed. **D1 derating (plan L26):** no 100 W CW on 6 m in D1; at most **50 W with SWR up to 2** (20 to 26 K),
+folded back to 30 W at SWR 3; 100 W only as SSB or with a duty cycle verified on the bench. D1 is not part of the
+D4-Lite order.
+
+**Return loss of the VU through path to 450 MHz** (`sim/vu/t10_vu_rl.py`, `sim/vu/data/t10_vu_rl.txt`; cascaded ABCD
+model as in t8, the coupled section as one 41.2 mm line of Z = sqrt(Ze Zo) = 49.75 ohm with the tap ports in 50 ohm,
+the 1206 selector as 0.9 nH + 0.25 pF [EST]):
+
+| f MHz | 54 | 144 | 300 | 430 | 450 |
+|---|---|---|---|---|---|
+| RL before, dB | 46.0 | 38.7 | 38.2 | 52.8 | 45.8 |
+| **RL after, dB** | 42.5 | 34.9 | 33.0 | 41.6 | 46.4 |
+| IL before / after, dB | 0.050 / 0.038 | 0.098 / 0.078 | 0.168 / 0.139 | 0.221 / 0.184 | 0.229 / 0.191 |
+
+Worst RL between 20 and 450 MHz: 37.0 dB before, **32.6 dB after** (at 255 MHz). The target of 20 dB is met with
+12 dB to spare, and the insertion loss improves by 0.04 dB at 450 MHz. The launch pad (1.2 mm, about 33 dB alone) is
+the largest single contributor. The step and selector parasitics are [EST]; the bench (items 1 and 3) decides.
+**Directivity:** nothing in the coupled section was edited (pads, tracks, bridge caps, pour keep-out and the solid L2
+under it are as in round 3), so the coupler's own directivity cannot change. The lead-ins that terminate it
+now return 32 dB or better (37 dB before): a reflection at that level can show in a measured directivity at about
+-32 dB, so compare the bench directivity (item 2) with the 0.34 mm-only expectation before blaming the coupler.
+
+**Other round 4 changes:** selector jumpers R306 to R309 are now LCSC **C190124**, Vishay CRCW12060000Z0EA (3.5 A
+rated, section 9 item 1), replacing C2988666. GND fence vias closer than 0.95 mm to another one are no longer placed
+in the HF and VU corridors: the In1 gaps under 0.127 mm fall from 5 to 3 (two are the MCU-area ones that existed
+before round 3; one at (26.3, 12.6), the T302 tap gap-fill via, remains). The silk designator count changed slightly
+(capacitors 18 / 67, solder jumpers 0 / 2) because the fence vias moved.
+
+### N2 closed: HF through line widened to 2.0 mm, still 50 ohm (round 3, plan L25; numbers corrected in round 4)
 
 The 100 W line J302 to J301 (RADIO_HF, ANT_HF, ANT_HF_J) is now a **grounded coplanar line on L1 referenced to L3**:
 L2 is removed in a corridor 7.2 mm wide (y 6.4 to 13.6, full board width), so h = L1 to L3 = 1.2906 mm instead of
@@ -58,8 +167,13 @@ conductor loss counted as heat in the strip (conservative), same model in both c
 
 (`t7_hf_line_heat.py` gives 41.2 K for the old line at 54 MHz: it scales the 450 MHz loss with sqrt(f), t8 solves
 each frequency. The model has no thermal vias, so the fence only helps; the current is held at its maximum along
-the whole line, which is conservative.) The 54 MHz, SWR 3 case is now **8 K, inside the 20 K design limit**. With
-copper roughness x1.4 instead of x1.1 it would be about 10 K.
+the whole line, which is conservative.) The author's 8.4 K for 54 MHz, SWR 3 was optimistic
+(review N2, corrected in round 4): it left out the dielectric heat (2.8 to 3.5 W/m at 100 W, as large as the
+conductor loss of the wide line) and assumed a symmetric 100 mm board with 10 W/m2K on both faces. The reviewer's
+model (`sim/vu/t9_vu_heat.py`) gives **12 K nominal (open box, h 10 / 8; 8 to 18 K over his optimistic to pessimistic
+inputs) and 16 K in a closed box (h 6 / 4)** at 54 MHz, 100 W, SWR 3, and 9 K matched / 8 K at 28 MHz, SWR 3 nominal.
+Still inside the 20 K design limit and far from the 40 K bench gate; the ambient rise inside the enclosure is not
+included.
 
 **Return loss and insertion loss of the PCB part of the through path** (cascaded ABCD model in the same script, not
 openEMS: launch pad 1.2 mm over L3, the steps, the T302 tap stub, plated-hole pads, a 1206 selector as 0.9 nH +
@@ -90,24 +204,29 @@ same model:
   and 0 signal vias on L3 and L4 within 2.6 mm of the strip edge, 0 mm2 of 3V3D**; L3 ground under both SMA centre
   pads 100 %; L1 pour 1.000 mm from the strip edge.
 * Router: foreign L3 / L4 copper kept 2.6 mm (2 h) from the wide line (0.65 mm, 3 h, for the thin lines).
-* Ground via fence on both sides, 2.3 mm from the axis, **at most 3.0 mm apart** except where a branch leaves the
-  line: the T302 tap (x 26.5 to 31.3, south side, 4.8 mm), the R306 / R307 selector (x 72.5 to 78.4, south side,
-  5.95 mm) and the span between the toroid pads (no copper strip there).
+* Ground via fence on both sides, 2.3 mm from the axis, **median pitch 1.8 mm, at most 3.0 mm** outside the
+  branches (review N4c: both statements are true), except where a branch leaves the line: the T302 tap (south side,
+  x 26.2 to 31.25: **5.05 mm**, not 4.8), the R306 / R307 selector (x 72.5 to 78.45, south side, 5.95 mm) and the
+  span between the toroid pads (no copper strip there).
 * The two 2.0 mm tracks at R307 end inside the selector pads, so the two nets keep their 1.0 mm.
 * Unchanged: the T302 voltage tap (0.34 mm; its first 3.6 mm lie over the void, so over L3, about 110 ohm for 3.6 mm,
   which is in the tap-stub rows above), VU coupler, coupon, and all other review fixes (M1 to M4, N1, N3 to N6; the
   router again routes all 129 jobs, 0 failures). Connectors, holes and outline did not move.
-* **Not widened, and why:** `LINK_HF` (the D1 link, 85 mm) and the VU strip. In **D1 the 100 W HF / 6 m current also
-  flows through them** (RADIO to HF strip to link to VU strip to ANT). The link would need a 2.0 mm strip and a
+* **Not widened in round 3 (the VU segments followed in round 4, above):** `LINK_HF` (the D1 link, 85 mm) and the VU
+  strip. In **D1 the 100 W HF / 6 m current also flows through them** (RADIO to HF strip to link to VU strip to ANT). The link would need a 2.0 mm strip and a
   3.6 mm corridor along x = 91, which passes the M3 hole at (95.8, 76) with its roughly 6 mm pad (about 0.8 mm from
   a 2 mm strip, under the 1.0 mm rule), and the coupled section cannot be widened at all. **In D1 the 54 MHz heating
-  of the link and the VU strip stays at the old 39 to 41 K**, and RADIO_VU / ANT_VU (0.34 mm) in D1 and VU builds
-  likewise. For those the derating and bench gate below still apply. HF, HF-Lite / Wide and D4 builds are closed.
+  of the link and the 0.337 mm coupled section stays at 36 to 64 K** (round 4 model, matched to SWR 3, 100 W; the
+  39 to 41 K quoted here before was optimistic, review N3), so D1 is derated (round 4, plan L26). The HF through line
+  of HF, HF-Lite / Wide and D4 builds is closed; the VU path of D4 / VU builds is **not** "closed" (review N1): see
+  the round 4 table.
 
 **Fab notes:** JLC calculator input for the new line: coplanar waveguide with ground, trace on L1, reference L3 (L2
 removed), w 2.0 mm, gap 1.0 mm, h = 1.2906 mm (0.2104 + 0.0152 + 1.065, JLC04161H-7628), mask on. In1 gaps under
-0.127 mm rose from 2 to 5 in the Gerber check (slivers where L2 pad rings meet the void edge, near (6.9, 7.6),
-(6.9, 12.3), (26.3, 12.6)); nothing else changed in `output/gerber-dfm.txt`.
+0.127 mm rose from 2 to 5 in the Gerber check. They are **not** L2 pad rings meeting the void edge (review N4a):
+they are ring-to-ring gaps (0.06 to 0.08 mm) between adjacent **GND** vias inside the void, where two fence rows of
+different strip widths met, near (6.6, 7.7), (6.6, 12.3) and (26.3, 12.6). Both vias of a pair are GND, so a bridge
+changes nothing electrically. Round 4 stops placing such close pairs (O5): 3 gaps remain (see round 4).
 
 ### Fix round 2
 
@@ -292,14 +411,13 @@ x 29.5 to 88.5, y 35.8 to 90.5. Keep clear of the standing toroids above y = 35.
 
 ### Decide or check before ordering
 
-1. **Selector part, C2988666** (Milliohm HoLLR1206-1W-0R, metal alloy, 1 W). The LCSC page shows 0 ohm and 1 W but
-   no current rating, and the datasheet could not be read; a community parts index lists 70 A. My inference: 1 W at
-   5 A allows up to 40 mohm, far above any metal 0 ohm part. Confirm the datasheet and stock (the index showed none).
-   Alternative: Vishay CRCW12060000Z0EAHP (distributor listing: 10 A), not found at LCSC.
-   Re-check in round 3 (2026-12-16): the LCSC datasheet link returned only a stub page, so **the 5 A class is still
-   not confirmed from a datasheet**. The selector current is 2.12 A rms at 54 MHz, 100 W, SWR 3 (a 1206 jumper of
-   3 A or more is enough on HF; 5 A is margin). The part number is unchanged (C2988666): confirm the rating before
-   ordering, or switch to the Vishay part by consignment.
+1. **Selector part (review O4, closed in round 4).** C2988666 (Milliohm HoLLR1206-1W-0R, metal alloy) has no current
+   rating on its LCSC page, and its datasheet link returned only a stub page again (2026-12-16); a 1 W rating cannot
+   be turned into a current for 0 ohm. Replaced by **LCSC C190124, Vishay CRCW12060000Z0EA**, a standard 1206
+   zero-ohm jumper listed at **3.5 A** rated current (20 mohm max) in the distributor datasheet listings. I could not
+   open the Vishay PDF itself here: check the 3.5 A figure in the datasheet before ordering. Margin: 2.12 A at
+   54 MHz, 100 W, SWR 3 (HF, D1); 1.84 A at 75 W, SWR 3 on the VU class. Stock of C190124 at LCSC / JLC was not
+   checked (extended part). Fallback by consignment: Vishay CRCW12060000Z0EAHP. The footprint is unchanged.
 2. **Still without LCSC numbers** (`fab/missing-lcsc.txt`): 0.2 pF 200 V bridge caps (only a 50 V part found: not
    acceptable), 100 nF C0G 0603 (none found), 1 uH choke (needs a choice by self-resonance), three PE4239
    (PE4259-63, C470892, is **not** a drop-in: not specified below 10 MHz). Skyworks and Infineon diodes are consigned.
@@ -329,9 +447,13 @@ in the review (not re-measured); irregular M3 hole pattern.
 6. LNA gain, stability and bypass isolation.
 7. USB HS enumeration and error rate; crystal start-up.
 8. SDR spurs from MCU and ADC clock, with and without the daughterboard.
-9. **Gate:** HF line rise at 100 W CW, 54 MHz, SWR 3: at most 40 K (section 2, N2). Expected 8 K on the new 2.0 mm
-   line (HF, D4); still mandatory for **D1** (link and VU strip 0.34 mm, expected about 40 K).
-10. **Bench, wide HF line:** S11 / S21 of J302 to J301 to 450 MHz (the model gives 19 dB at 450 MHz with the
+9. **Gate:** HF line rise at 100 W CW, 54 MHz, SWR 3: at most 40 K (section 2, N2). Expected 12 K (8 to 18 K) on
+   the new 2.0 mm line (HF, D4); still mandatory for **D1** (link and coupled section, expected 36 to 64 K at
+   100 W, hence the 50 W derating).
+9a. **Gate, VU path (new, review N1):** IR camera, CW, ramp from 25 W: 144 MHz at 50 W matched and SWR 3, and 430 MHz
+   at 25 W, 50 W and 75 W matched and SWR 3, stop at 40 K rise. The coupled section is the expected hot spot
+   (round 4 table). The firmware derating of option 1 stays until this passes.
+10. **Bench, wide HF line and wide VU segments:** S11 / S21 of J302 to J301 and of J401 to J402 to 450 MHz (the model gives 19 dB at 450 MHz with the
     toroid estimate) and a TDR of the 2.0 mm line (expect 50 ohm; a 0.05 mm width error is 0.7 ohm).
 
 ## 10. Test points

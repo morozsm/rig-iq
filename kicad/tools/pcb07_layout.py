@@ -24,6 +24,14 @@ HF_H = 1.2906                                     # L1 to L3 with L2 removed
 HF_KEEP = 2.6                                     # >= 2 h: L2 void, no foreign L3 / L4 copper beyond the strip edge
 HF_HALF = HF_W / 2 + HF_KEEP                      # corridor half width, 3.6 mm
 HF_STEPS = [(1.5, 1.0), (1.8, 1.0)]               # stepped transition from the 1.2 mm SMA launch pad (w, length)
+# VU through path (round 4, plan L26): the same 50 ohm cross-section outside the 41.2 mm coupled section. L1 pour 1.05 mm
+# from the strip edge (DRU rule of the VU through line), Z0 50.4 ohm at 2.0 mm (sim/vu/t9_vu_heat.py)
+VU_W = 2.0
+VU_KEEP = 1.3                                     # L2 void margin and keep-out for foreign L3 / L4 copper: 1 h (Z0 50.36 / 50.44 ohm at 1.3 / 3.6 mm)
+VU_STEPS = HF_STEPS                               # SMA launch pad -> wide line
+VU_END = (1.0, 0.8)                               # step into the narrow line at the coupled section (w, length)
+VU_XL = (CPL_X0 - 2.0 - VU_END[1], CPL_X0 - 2.0)  # ANT_VU: wide until 40.0 - 0.8, step to 40.0, 0.34 mm to the coupler (x 42)
+VU_XR = (CPL_X1 + 1.8, CPL_X1 + 1.8 + VU_END[1])  # RADIO_VU: 0.34 mm from the coupler to 85.0, step to 85.8, wide
 RF_KEEP = 0.65                                    # >= 3 x 0.2104 mm, RF copper edge to foreign L3/L4 copper
 X_HFT = 52.0                                      # TAP_HF vertical run
 X_VUT = 41.5                                      # TAP_VU vertical run
@@ -175,9 +183,22 @@ def routes():
     rt('TAP_HF', [('T302', 1), (49.7, 27), (X_HFT - 1.8, 27), (X_HFT, 28.8), ('L501', 1)])
     rt('TAP_HF', [('T301', 4), (55.2, 21.5), (49.7, 27)])
     # VHF/UHF through line and the selectors at the RADIO end
-    rt('ANT_VU', [('J401', 1), (CPL_X0, Y_VU)])
-    rt('RADIO_VU', [(CPL_X1, Y_VU), (J_VU, Y_VU)])
-    rt('RADIO_VU_J', [('R309', 2), ('J402', 1)])
+    # 2.0 mm / 50 ohm over L3 (L2 void) outside the coupled section (round 4); the coupled section keeps 0.337 mm over L2
+    x_l = 2.7 + 2.4                                           # J401: launch pad end
+    rt('ANT_VU', [('J401', 1), (x_l, Y_VU)], 1.2)
+    x = x_l
+    for w_, l_ in VU_STEPS:
+        rt('ANT_VU', [(x, Y_VU), (x + l_, Y_VU)], w_)
+        x += l_
+    rt('ANT_VU', [(x, Y_VU), (VU_XL[0], Y_VU)], VU_W)
+    rt('ANT_VU', [(VU_XL[0], Y_VU), (VU_XL[1], Y_VU)], VU_END[0])
+    rt('ANT_VU', [(VU_XL[1], Y_VU), (CPL_X0, Y_VU)])
+    rt('RADIO_VU', [(CPL_X1, Y_VU), (VU_XR[0], Y_VU)])
+    rt('RADIO_VU', [(VU_XR[0], Y_VU), (VU_XR[1], Y_VU)], VU_END[0])
+    rt('RADIO_VU', [(VU_XR[1], Y_VU), (J_VU - 0.5, Y_VU)], VU_W)        # ends inside selector pad 1 (round cap)
+    x_r = W - 2.7 - 2.4                                       # J402: launch pad start (4.8 mm pad)
+    rt('RADIO_VU_J', [('R309', 2), (x_r, Y_VU)], 1.5)         # only 1.6 mm between the selector pad and the launch
+    rt('RADIO_VU_J', [(x_r, Y_VU), ('J402', 1)], 1.2)
     # coupled tap line leaves at the ends of the parallel run
     rt('TAP_VU', [(CPL_X0, CPL_YT), (X_VUT, CPL_YT - (CPL_X0 - X_VUT)), (X_VUT, 68.8), (42.71, 67.59), (46.9, 67.59),
                   (47.98, 68.67), ('C503', 1)])
@@ -312,6 +333,9 @@ CUTOUTS = [('R401', ('1', '2'), ('In1.Cu', 'In2.Cu'))] + [
 # L2 void under the HF through line (keepout zone on In1.Cu, whole board width: the SMA cut-outs under J301 / J302
 # merge with it); L3 stays solid ground and L3 / L4 carry nothing foreign inside the same corridor.
 HF_VOID = (0.0, Y_HF - HF_HALF, W, Y_HF + HF_HALF)
+# the same for the VU through path outside the coupled section: from the SMA launches to the step into the narrow line
+VU_HALF = VU_W / 2 + VU_KEEP
+VU_VOIDS = [(0.0, Y_VU - VU_HALF, VU_XL[1], Y_VU + VU_HALF), (VU_XR[0], Y_VU - VU_HALF, W, Y_VU + VU_HALF)]
 
 # routes that get a ground-via fence (short net names)
 FENCED = ['RADIO_HF', 'ANT_HF', 'ANT_HF_J', 'LINK_HF', 'TAP_HF', 'ANT_VU', 'RADIO_VU', 'RADIO_VU_J', 'TAP_VU',

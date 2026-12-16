@@ -134,7 +134,7 @@ def SMA(ref, value, net, **kw):
 def LINK(ref, a, b, **kw):
     """0 ohm selector on a 100 W line. Pad 1 is the common pad: two selectors share it (never both fitted)."""
     return Part(ref, 'Device:R', '0R', 'rig-iq:R_1206_Selector', {'1': a, '2': b},
-                mpn='HoLLR1206-1W-0R-1% (Milliohm metal alloy, 1 W)', lcsc='C2988666',
+                mpn='CRCW12060000Z0EA (Vishay thick film 0R, 3.5 A rated)', lcsc='C190124',
                 note='carries full TX current; pad 1 shared with the other selector: fit only one of the two', **kw)
 
 

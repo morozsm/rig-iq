@@ -1,0 +1,17 @@
+VU through path J401 .. J402, PCB part, cascaded model [EST parasitics]. RL / IL in dB
+  f MHz                       54      144      300      430      450
+  RL before (0.34 mm all along)     46.0     38.7     38.2     52.8     45.8
+  IL                               0.050    0.098    0.168    0.221    0.229
+  RL after, with 1.0 mm end steps     42.5     34.9     33.0     41.6     46.4
+  IL                               0.038    0.078    0.139    0.184    0.191
+  RL after, direct step, no 1.0 mm     43.8     36.3     35.0     46.8     47.9
+  IL                               0.038    0.078    0.139    0.184    0.192
+  worst RL 20 .. 450 MHz, before  37.0 dB at 230 MHz
+  worst RL 20 .. 450 MHz, after   32.6 dB at 255 MHz
+
+contribution of single elements to RL at 450 MHz (after, each one alone in an otherwise ideal 50 ohm line):
+   launch pad 1.2 mm x 4.8 mm                                 32.8 dB
+   steps 1.5 / 1.8 mm                                         48.3 dB
+   1.0 mm step + 0.34 mm x 2.0 mm (left of the coupler)       47.1 dB
+   1206 selector 0.9 nH + 0.25 pF                             42.1 dB
+   1.5 mm x 1.6 mm selector to launch                         47.9 dB

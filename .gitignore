@@ -25,3 +25,6 @@ docs/business/
 docs/order/
 .env
 *.env
+
+# Local scratch space of agents (never committed)
+.scratch/

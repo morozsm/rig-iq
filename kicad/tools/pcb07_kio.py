@@ -212,6 +212,8 @@ def write_board(b):
     tree.append(keepout(['F.Cu'], [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 'no pour beside the coupled lines'))
     x0, y0, x1, y1 = L.HF_VOID
     tree.append(keepout(['In1.Cu'], [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 'L2 void under the HF through line'))
+    for i, (x0, y0, x1, y1) in enumerate(L.VU_VOIDS):
+        tree.append(keepout(['In1.Cu'], [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], f'L2 void under the VU through line {i + 1}'))
     for ref, nums, inner in L.CUTOUTS:
         comp = b.comps[ref]
         for p in comp.fp.pads:
