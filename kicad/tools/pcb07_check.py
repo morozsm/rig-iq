@@ -170,7 +170,7 @@ def main():
               [(0.3, vy1), (L.W - 0.3, vy1), (L.W - 0.3, L.H - 0.3), (0.3, L.H - 0.3)]]
     term = [(x, y, r, 'GND via') for x, y, r, _, n in vias if n == gnd and not in_void(x, y)]
     lost, pieces = plane(M.I1, gnd, plates, pads, segs, vias, term, any_plate=True)   # the strip above the void is tied by its vias
-    print(f'L2 ground (void y {vy0:.1f} to {vy1:.1f} left out): {pieces} piece(s) over 0.5 mm2, GND vias off the main piece: {len(lost)}', lost[:10])
+    print(f'L2 ground (HF void y {vy0:.1f} to {vy1:.1f} left out; the VU voids are bays of the south edge, not islands): {pieces} piece(s) over 0.5 mm2, GND vias off the main piece: {len(lost)}', lost[:10])
     inpoly = [(x, y, r, 'via') for x, y, r, _, n in vias if n == v33 and
               any(M.inside(x, y, p) for p in L.V33_POLYS)]
     union = L.V33_POLYS

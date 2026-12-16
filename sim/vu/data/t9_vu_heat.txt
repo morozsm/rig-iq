@@ -1,0 +1,66 @@
+section wide   w 2.000  Z0 50.36 ohm  eeff 3.179
+     54.0 MHz  conductor 0.100 dB/m (strip share 75 %, copper 70 C, rough x1.1)  dielectric 0.154 dB/m (tan d 0.02)
+    144.0 MHz  conductor 0.163 dB/m (strip share 75 %, copper 70 C, rough x1.1)  dielectric 0.412 dB/m (tan d 0.02)
+    430.0 MHz  conductor 0.281 dB/m (strip share 75 %, copper 70 C, rough x1.1)  dielectric 1.230 dB/m (tan d 0.02)
+section narrow w 0.337  Z0 50.34 ohm  eeff 3.378
+     54.0 MHz  conductor 0.436 dB/m (strip share 72 %, copper 70 C, rough x1.1)  dielectric 0.164 dB/m (tan d 0.02)
+    144.0 MHz  conductor 0.713 dB/m (strip share 72 %, copper 70 C, rough x1.1)  dielectric 0.436 dB/m (tan d 0.02)
+    430.0 MHz  conductor 1.231 dB/m (strip share 72 %, copper 70 C, rough x1.1)  dielectric 1.302 dB/m (tan d 0.02)
+
+thermal resistance to the strip peak [K per W/m], VU line (6 mm from the south edge):
+   wide   symmetric 100 mm, h 10/10    strip heat 1.58   dielectric heat 0.98
+   wide   real edge, h 10/10 (open)    strip heat 1.98   dielectric heat 1.39
+   wide   real edge, h 6/4 (closed)    strip heat 2.61   dielectric heat 2.01
+   narrow symmetric 100 mm, h 10/10    strip heat 1.75   dielectric heat 1.19
+   narrow real edge, h 10/10 (open)    strip heat 2.14   dielectric heat 1.58
+   narrow real edge, h 6/4 (closed)    strip heat 2.75   dielectric heat 2.18
+
+rise of the strip peak, K (A = strip resistance only, B = all conductor loss in the strip), closed box h 6/4
+case                                  wide A    wide B |   coupl A   coupl B | wide open B coupl open B
+144 MHz  50 W SWR 1                     13.2      14.4 |      27.2      33.5 |      10.3      25.5
+144 MHz  50 W SWR 3                     22.3      22.6 |      39.3      53.4 |      15.7      41.5
+144 MHz  75 W SWR 1                     19.8      21.6 |      40.8      50.2 |      15.4      38.2
+144 MHz  75 W SWR 3                     33.5      34.0 |      59.0      80.2 |      23.6      62.3
+430 MHz  50 W SWR 1                     34.7      36.9 |      60.8      71.6 |      26.1      54.0
+430 MHz  50 W SWR 3                     65.5      66.1 |      80.6      95.8 |      45.9      74.2
+430 MHz  75 W SWR 1                     52.1      55.3 |      91.2     107.4 |      39.1      81.0
+430 MHz  75 W SWR 3                     98.3      99.1 |     120.9     143.7 |      68.8     111.4
+
+old 0.34 mm line for comparison (same model), closed box, B:
+   144 MHz  50 W SWR 1   33.5 K
+   144 MHz  50 W SWR 3   53.4 K
+   144 MHz  75 W SWR 1   50.2 K
+   144 MHz  75 W SWR 3   80.2 K
+   430 MHz  50 W SWR 1   71.6 K
+   430 MHz  50 W SWR 3   95.8 K
+   430 MHz  75 W SWR 1   107.4 K
+   430 MHz  75 W SWR 3   143.7 K
+
+D1: 54 MHz, 100 W through the 0.337 coupled section and the 0.34 mm link (closed box, B / A):
+   SWR 1.0   0.34 mm line 35.8 / 28.1 K   wide line 13.1 / 11.6 K
+   SWR 1.5   0.34 mm line 45.0 / 34.0 K   wide line 14.1 / 13.1 K
+   SWR 2.0   0.34 mm line 52.7 / 39.1 K   wide line 15.3 / 14.7 K
+   SWR 3.0   0.34 mm line 64.1 / 46.9 K   wide line 17.6 / 17.2 K
+
+D1 derating: power that keeps the 0.337 mm coupled section at 20 K (A) .. (B), 54 MHz, closed box:
+   SWR 1.0   71 W (A)  ..  56 W (B)   [40 K bench limit: 142 .. 112 W]
+   SWR 1.5   59 W (A)  ..  44 W (B)   [40 K bench limit: 118 .. 89 W]
+   SWR 2.0   51 W (A)  ..  38 W (B)   [40 K bench limit: 102 .. 76 W]
+   SWR 3.0   43 W (A)  ..  31 W (B)   [40 K bench limit: 85 .. 62 W]
+
+what a thermal path would give (bottom face on a metal enclosure through a gap pad, h_bottom in W/m2K), 430 MHz, 50 W,
+SWR 3, B model, top face 6:  (the 2-D model: no extra spreading in the enclosure)
+   h_bottom   4   wide 66.1 K / coupled 95.8 K at SWR 3;  matched: wide 36.9 K / coupled 71.6 K
+   h_bottom  20   wide 41.0 K / coupled 69.6 K at SWR 3;  matched: wide 23.6 K / coupled 50.2 K
+   h_bottom  50   wide 29.6 K / coupled 58.1 K at SWR 3;  matched: wide 17.5 K / coupled 40.7 K
+   h_bottom 100   wide 23.3 K / coupled 51.9 K at SWR 3;  matched: wide 14.1 K / coupled 35.7 K
+
+tan d 0.016 / 0.018 / 0.020 (430 MHz, 50 W, SWR 3, closed, B): wide / coupled
+   tan d 0.016   53.3 K / 94.1 K
+   tan d 0.018   59.7 K / 95.0 K
+   tan d 0.020   66.1 K / 95.8 K
+
+HF line check (2.0 mm over the void, 10 mm from the north edge, pour gap 1.0): the reviewer got 12 K nominal (8 to 18 K)
+   54 MHz 100 W SWR 3  closed (6/4) A 16.2 B 16.6 K | nominal h 10/8  A 11.8 B 12.1 K
+   54 MHz 100 W SWR 1  closed (6/4) A 11.0 B 12.5 K | nominal h 10/8  A 8.2 B 9.4 K
+   28 MHz 100 W SWR 3  closed (6/4) A 8.6 B 10.3 K | nominal h 10/8  A 6.3 B 8.0 K

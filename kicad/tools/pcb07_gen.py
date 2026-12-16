@@ -37,9 +37,12 @@ STALL_STEPS = 20            # repair stops after this many steps without fewer o
 MAX_REPAIR_S = 240          # ... or after this long
 
 
-def extra_keep(w):
-    """the wide HF through line (referenced to L3) keeps foreign copper 2 h away, the 0.34 mm lines 3 h"""
-    return L.HF_KEEP - L.RF_KEEP if w >= 1.0 else 0.0
+def extra_keep(w, y=0.0):
+    """the wide HF through line (referenced to L3) keeps foreign copper 2 h away, the wide VU segments 1 h (round 4:
+    the MCU corner has no room for 2 h), the 0.34 mm lines 3 h"""
+    if w < 1.0:
+        return 0.0
+    return (L.VU_KEEP if y > 50 else L.HF_KEEP) - L.RF_KEEP
 
 
 def clearance_nets(a, b):
@@ -140,7 +143,7 @@ class Board:
         return [it for it in self.items() if it.kind == 'pad' and it.net in KEEPSET and it.owner != 'TL401']
 
     def near_rf(self, x, y, margin):
-        return any(M.seg_pt(x, y, *p0, *p1) < w / 2 + margin + extra_keep(w) for p0, p1, w, _ in self.rf_lines)
+        return any(M.seg_pt(x, y, *p0, *p1) < w / 2 + margin + extra_keep(w, p0[1]) for p0, p1, w, _ in self.rf_lines)
 
     def via_free(self, net, x, y, extra=0.0, smd_gap=0.08):
         # a foreign via cuts a hole into L2: none within 3 h of RF copper
@@ -189,6 +192,8 @@ def route_corridors(b):
         if any(isinstance(p[0], str) for p in xy):
             continue
         grow = 1.65 if net in VU_THRU else 1.2 if net in HV else 0.9 if net in L.FENCED else 0.35
+        if net in VU_THRU and width >= 1.0:
+            grow = 1.65 + 0.17 - width / 2       # the wide VU segments keep the old corridor (round 4): same placement
         if layer == 'F':
             out += [([a, c], width / 2 + grow) for a, c in zip(xy, xy[1:])]
     return out
@@ -412,6 +417,10 @@ def in_gate(x, y):
     return any(x0 - 0.3 < x < x1 + 0.3 and y0 - 0.3 < y < y1 + 0.3 for _, x0, y0, x1, y1 in L.GATES)
 
 
+def in_wide_corridor(y):
+    return abs(y - L.Y_HF) < 3.7 or abs(y - L.Y_VU) < 3.7
+
+
 def via_row(b, net, p0, p1, pitch, extra):
     d = math.dist(p0, p1)
     n = int(d / pitch)
@@ -419,6 +428,8 @@ def via_row(b, net, p0, p1, pitch, extra):
         t = (k * pitch + (d - n * pitch) / 2) / d if d else 0
         x = round(p0[0] + (p1[0] - p0[0]) * t, 3)
         y = round(p0[1] + (p1[1] - p0[1]) * t, 3)
+        if in_wide_corridor(y) and any(v[0] == net and math.hypot(v[1] - x, v[2] - y) < 0.95 for v in b.vias):
+            continue          # fence rows of two neighbouring track widths meet at a step: one via of a close pair (DFM, O5)
         if not in_gate(x, y) and b.via_free(net, x, y, extra=extra, smd_gap=0.2):
             b.add_via(net, x, y)
 
@@ -442,29 +453,32 @@ def fences(b):
 
 def hf_fence_gaps(b, max_gap=3.0):
     """ground via fence of the wide HF line: pitch at most `max_gap` wherever a via can stand (review N2). Where a
-    branch leaves the line (T302 tap, R306 / R307) the 1.0 mm clearance leaves wider gaps; those are reported."""
-    y0 = L.Y_HF
-    for side in (-1, 1):
-        stuck = set()
-        for _ in range(60):
-            band = sorted(x for _, x, y in b.vias if abs(abs(y - y0) - 2.3) < 0.5 and (y - y0) * side > 0
-                          and 5.0 < x < L.W - 5.0)
-            gaps = [(a, c) for a, c in zip(band, band[1:])
-                    if c - a > max_gap and not (42.0 < a and c < 62.0) and (a, c) not in stuck]
-            if not gaps:
-                break
-            a, c = gaps[0]
-            for dx in (max_gap - 0.05 - 0.1 * k for k in range(24)):
-                spot = next(((round(a + dx, 3), round(y0 + side * off, 3)) for off in (2.325, 2.4, 2.5, 2.2)
-                             if b.via_free('GND', round(a + dx, 3), round(y0 + side * off, 3), extra=0.5, smd_gap=0.2)),
-                            None)
-                if spot:
-                    b.add_via('GND', *spot)
+    branch leaves the line (T302 tap, R306 / R307) the 1.0 mm clearance leaves wider gaps; those are reported.
+    The same for the wide VU segments (round 4): left of the coupler (x 5 to VU_XL) and right of it (VU_XR to 95)."""
+    for name, y0, x0, x1, skip in (('HF', L.Y_HF, 5.0, L.W - 5.0, (42.0, 62.0)),
+                                   ('VU left', L.Y_VU, 5.0, L.VU_XL[0], None),
+                                   ('VU right', L.Y_VU, L.VU_XR[1], L.W - 5.0, None)):
+        for side in (-1, 1):
+            stuck = set()
+            for _ in range(60):
+                band = sorted(x for _, x, y in b.vias if abs(abs(y - y0) - 2.3) < 0.5 and (y - y0) * side > 0
+                              and x0 < x < x1)
+                gaps = [(a, c) for a, c in zip(band, band[1:])
+                        if c - a > max_gap and not (skip and skip[0] < a and c < skip[1]) and (a, c) not in stuck]
+                if not gaps:
                     break
-            else:
-                stuck.add((a, c))
-        for a, c in sorted(stuck):
-            print(f'HF fence: gap of {c - a:.2f} mm from x {a:.2f} to {c:.2f} (side {side:+d}) left open')
+                a, c = gaps[0]
+                for dx in (max_gap - 0.05 - 0.1 * k for k in range(24)):
+                    spot = next(((round(a + dx, 3), round(y0 + side * off, 3)) for off in (2.325, 2.4, 2.5, 2.2)
+                                 if b.via_free('GND', round(a + dx, 3), round(y0 + side * off, 3), extra=0.5, smd_gap=0.2)),
+                                None)
+                    if spot:
+                        b.add_via('GND', *spot)
+                        break
+                else:
+                    stuck.add((a, c))
+            for a, c in sorted(stuck):
+                print(f'{name} fence: gap of {c - a:.2f} mm from x {a:.2f} to {c:.2f} (side {side:+d}) left open')
 
 
 def stitching(b, pitch=2.5):
@@ -592,9 +606,12 @@ def autoroute(b, failed_fanout):
         deny3 = bytearray(deny)
         shadow_b = bytearray(gr.n)
         for p0, p1, w, layer in b.rf_lines:
-            for c in R.cells_near(([p0, p1], 0.0), w / 2 + L.RF_KEEP + extra_keep(w) + width / 2 + 0.005, gr.nx, gr.ny):
+            for c in R.cells_near(([p0, p1], 0.0), w / 2 + L.RF_KEEP + extra_keep(w, p0[1]) + width / 2 + 0.005, gr.nx, gr.ny):
                 deny3[c] = 1
-                if layer == M.F:
+            if layer == M.F:
+                # L4 sits behind the solid L3: the wide VU segments (1 h on L3) keep only the 3 h rule of the narrow lines there
+                d4 = w / 2 + L.RF_KEEP + (extra_keep(w, p0[1]) if p0[1] < 50 else 0.0) + width / 2 + 0.005
+                for c in R.cells_near(([p0, p1], 0.0), d4, gr.nx, gr.ny):
                     shadow_b[c] = 1
         shadow_gated = bytearray(0 if gate[c] else shadow_b[c] for c in range(gr.n))
         for x0, y0, x1, y1 in b.launch_boxes():
@@ -603,7 +620,7 @@ def autoroute(b, failed_fanout):
         deny_for[True, width] = [None, shadow_gated, deny3]
         deny_for[False, width] = [None, shadow_b, deny3]
     for p0, p1, w, layer in b.rf_lines:
-        gr.block(([p0, p1], 0.0), w / 2 + L.RF_KEEP + extra_keep(w) + R.VIA_D / 2, ('v',))
+        gr.block(([p0, p1], 0.0), w / 2 + L.RF_KEEP + extra_keep(w, p0[1]) + R.VIA_D / 2, ('v',))
     for x0, y0, x1, y1 in b.launch_boxes():
         gr.block(([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 0.0), R.VIA_D / 2, ('v',))
     for it in b.rf_pads():

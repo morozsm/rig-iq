@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/Users/moroz/Projects/rig-iq/kicad/rig-iq-rev07/rig-iq-rev07.kicad_sch")
-		(date "2026-12-16T13:06:05")
+		(date "2026-12-16T18:17:47")
 		(tool "Eeschema 10.0.6")
 		(sheet
 			(number "1")
@@ -9683,9 +9683,9 @@
 			(footprint "rig-iq:R_1206_Selector")
 			(fields
 				(field
-					(name "MPN") "HoLLR1206-1W-0R-1% (Milliohm metal alloy, 1 W)")
+					(name "MPN") "CRCW12060000Z0EA (Vishay thick film 0R, 3.5 A rated)")
 				(field
-					(name "LCSC") "C2988666")
+					(name "LCSC") "C190124")
 				(field
 					(name "SpecRef") "R_LINK_A")
 				(field
@@ -9711,11 +9711,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "HoLLR1206-1W-0R-1% (Milliohm metal alloy, 1 W)")
+				(value "CRCW12060000Z0EA (Vishay thick film 0R, 3.5 A rated)")
 			)
 			(property
 				(name "LCSC")
-				(value "C2988666")
+				(value "C190124")
 			)
 			(property
 				(name "SpecRef")
@@ -9800,9 +9800,9 @@
 			(footprint "rig-iq:R_1206_Selector")
 			(fields
 				(field
-					(name "MPN") "HoLLR1206-1W-0R-1% (Milliohm metal alloy, 1 W)")
+					(name "MPN") "CRCW12060000Z0EA (Vishay thick film 0R, 3.5 A rated)")
 				(field
-					(name "LCSC") "C2988666")
+					(name "LCSC") "C190124")
 				(field
 					(name "SpecRef") "R_SEL_ANT_HF")
 				(field
@@ -9828,11 +9828,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "HoLLR1206-1W-0R-1% (Milliohm metal alloy, 1 W)")
+				(value "CRCW12060000Z0EA (Vishay thick film 0R, 3.5 A rated)")
 			)
 			(property
 				(name "LCSC")
-				(value "C2988666")
+				(value "C190124")
 			)
 			(property
 				(name "SpecRef")
@@ -9935,9 +9935,9 @@
 			(footprint "rig-iq:R_1206_Selector")
 			(fields
 				(field
-					(name "MPN") "HoLLR1206-1W-0R-1% (Milliohm metal alloy, 1 W)")
+					(name "MPN") "CRCW12060000Z0EA (Vishay thick film 0R, 3.5 A rated)")
 				(field
-					(name "LCSC") "C2988666")
+					(name "LCSC") "C190124")
 				(field
 					(name "SpecRef") "R_LINK_B")
 				(field
@@ -9963,11 +9963,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "HoLLR1206-1W-0R-1% (Milliohm metal alloy, 1 W)")
+				(value "CRCW12060000Z0EA (Vishay thick film 0R, 3.5 A rated)")
 			)
 			(property
 				(name "LCSC")
-				(value "C2988666")
+				(value "C190124")
 			)
 			(property
 				(name "SpecRef")
@@ -10052,9 +10052,9 @@
 			(footprint "rig-iq:R_1206_Selector")
 			(fields
 				(field
-					(name "MPN") "HoLLR1206-1W-0R-1% (Milliohm metal alloy, 1 W)")
+					(name "MPN") "CRCW12060000Z0EA (Vishay thick film 0R, 3.5 A rated)")
 				(field
-					(name "LCSC") "C2988666")
+					(name "LCSC") "C190124")
 				(field
 					(name "SpecRef") "R_SEL_RADIO_VU")
 				(field
@@ -10080,11 +10080,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "HoLLR1206-1W-0R-1% (Milliohm metal alloy, 1 W)")
+				(value "CRCW12060000Z0EA (Vishay thick film 0R, 3.5 A rated)")
 			)
 			(property
 				(name "LCSC")
-				(value "C2988666")
+				(value "C190124")
 			)
 			(property
 				(name "SpecRef")
