@@ -1,7 +1,7 @@
 PLANES UNDER RF  (strip = trace width + 0.3 mm each side)
   net            len mm  ref   ref missing mm2   L3 3V3D mm2  L3 void mm2   (L1 lines: ref L2)
-  ANT_HF           13.5  L2     2.495           0.000        2.495
-  ANT_HF_J         19.4  L2     0.000           0.000        0.000
+  ANT_HF           13.0  L3     8.301           0.000        8.301   (wide HF line: L2 removed, reference L3; plated-hole antipads at T301 count as void)
+  ANT_HF_J         18.9  L3     0.000           0.000        0.000   (wide HF line: L2 removed, reference L3; plated-hole antipads at T301 count as void)
   ANT_VU           39.3  L2     0.000           0.000        0.000
   BYP_LINE          2.1  L2     1.905           0.000        1.905
   BYP_LINE          4.8  L3     1.905           0.000        1.905
@@ -16,14 +16,15 @@ PLANES UNDER RF  (strip = trace width + 0.3 mm each side)
   HP_D              2.2  L2     0.000           0.000        0.000
   ISO50_1           2.7  L2     0.000           0.000        0.000
   ISO50_4           2.9  L2     0.000           0.000        0.000
-  LINK_HF          85.4  L2     0.000           0.000        0.000
+  LINK_HF          85.4  L2     0.981           0.000        0.000
   LITE_RF           3.6  L2     0.000           0.000        0.000
   LNA_CHOKE         1.5  L2     0.000           0.000        0.000
   LNA_IN            3.1  L2     0.000           0.000        0.000
   LNA_OUT           4.3  L2     0.000           0.000        0.000
   LP_A              4.7  L2     0.000           0.272        0.240
   LP_B              3.6  L2     0.000           0.000        0.000
-  RADIO_HF         48.6  L2     4.564           0.000        4.564
+  RADIO_HF          8.8  L2     5.957           0.000        2.068
+  RADIO_HF         39.8  L3     8.301           0.000        8.301   (wide HF line: L2 removed, reference L3; plated-hole antipads at T301 count as void)
   RADIO_VU          6.3  L2     0.000           0.000        0.000
   RADIO_VU_J        4.9  L2     0.000           0.000        0.000
   RF3_IN           16.8  L2     0.000           0.000        0.000
@@ -37,6 +38,12 @@ PLANES UNDER RF  (strip = trace width + 0.3 mm each side)
   SWB_LNA           4.4  L2     0.052           0.000        0.052
   TAP_HF           70.6  L2     3.420           0.000        3.420
   TAP_VU           33.0  L2     0.000           0.000        0.000
+
+HF CORRIDOR  (y 6.40 to 13.60, whole width): L2 copper left inside: 0.000 mm2 (pads of the through-hole parts and the SMA ground rings count)
+  L3 foreign tracks within HF_KEEP 2.6 mm of the wide line: 0 (-); signal vias: 0 (-)
+  L4 foreign tracks within HF_KEEP 2.6 mm of the wide line: 0 (-); signal vias: 0 (-)
+  L3 3V3D copper in the corridor: 0.000 mm2
+  L3 not ground inside the corridor (pad antipads, plated holes): 37.74 mm2 of 607.5 mm2
 
 FOREIGN L3 / L4 TRACKS WITHIN 0.65 mm OF RF COPPER (edge to edge, in plan)
   outside the declared gates, or on L3: 0
@@ -54,8 +61,8 @@ NON-GND VIAS WITHIN 0.65 mm OF RF COPPER (via edge to trace edge)
   count: 0
 
 L1 GROUND POUR, MINIMUM DISTANCE FROM THE TRACE EDGE (mm, excluding the SMA / selector pads)
-  ANT_HF         1.001
-  ANT_HF_J       1.001
+  ANT_HF         1.000
+  ANT_HF_J       1.000
   ANT_VU         1.050
   BYP_LINE       0.400
   COUPLED_MAIN   1.053

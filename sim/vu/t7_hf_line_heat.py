@@ -39,8 +39,8 @@ def edges(marks, fine, ratio=1.15):
     return np.array(out)
 
 
-def conduction(w, power, gap=1.0):
-    """peak strip temperature rise, K"""
+def conduction(w, power, gap=1.0, void=None):
+    """peak strip temperature rise, K. void: half width of the L2 removal under the strip (None = L2 solid), mm"""
     half = W_BOARD / 2 * 1e3
     xs = edges([-half, -w / 2 - gap, -w / 2, w / 2, w / 2 + gap, half], 0.03) * 1e-3
     # layers from the bottom: L4, prepreg, L3, core, L2, prepreg, L1
@@ -52,6 +52,8 @@ def conduction(w, power, gap=1.0):
     kx, ky = np.full(X.shape, 0.8), np.full(X.shape, 0.35)           # FR4 in plane / through
     for lo, hi, k in ((0, 0.035, 280), (0.2454, 0.2606, 350), (1.3256, 1.3408, 380)):
         sel = (Y > lo) & (Y < hi)
+        if void is not None and lo > 1.0:                             # L2 removed under the strip: resin
+            sel &= np.abs(X) >= void
         kx[sel] = ky[sel] = k                                         # pours and planes
     strip = (Y > 1.5512) & (np.abs(X) < w / 2)
     top = (Y > 1.5512) & (strip | (np.abs(X) > w / 2 + gap))

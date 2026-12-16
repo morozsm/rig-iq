@@ -102,7 +102,7 @@ def raster(shape, grow, mask, nx, ny, value):
                 mask[j * nx + i] = value
 
 
-def plane(layer, net, polys, pads, segs, vias, terminals):
+def plane(layer, net, polys, pads, segs, vias, terminals, any_plate=False):
     """flood fill of the zone on `layer`; returns (terminals not in the largest connected piece, pieces)"""
     nx, ny = int(L.W / RES) + 1, int(L.H / RES) + 1
     m = bytearray(nx * ny)
@@ -142,7 +142,8 @@ def plane(layer, net, polys, pads, segs, vias, terminals):
     for x, y, r, name in terminals:
         ring = [(x + (r + 0.05) * math.cos(a), y + (r + 0.05) * math.sin(a)) for a in
                 (k * math.pi / 8 for k in range(16))] + [(x, y)]
-        if not any(comp[int(round(py / RES)) * nx + int(round(px / RES))] == main for px, py in ring):
+        ok = {main} if not any_plate else {k for k in range(len(sizes)) if sizes[k] > 50}
+        if not any(comp[int(round(py / RES)) * nx + int(round(px / RES))] in ok for px, py in ring):
             lost.append(f'{name} ({x:.2f},{y:.2f})')
     return lost, sum(1 for s in sizes if s > 50)
 
@@ -163,9 +164,13 @@ def main():
     whole = [(0.3, 0.3), (L.W - 0.3, 0.3), (L.W - 0.3, L.H - 0.3), (0.3, L.H - 0.3)]
     gnd = next(n for _, _, n, _, _ in pads if M.short(n) == 'GND')
     v33 = next(n for _, _, n, _, _ in pads if M.short(n) == '3V3D')
-    term = [(x, y, r, 'GND via') for x, y, r, _, n in vias if n == gnd]
-    lost, pieces = plane(M.I1, gnd, [whole], pads, segs, vias, term)
-    print(f'L2 ground: {pieces} piece(s) over 0.5 mm2, GND vias off the main piece: {len(lost)}', lost[:10])
+    vx0, vy0, vx1, vy1 = L.HF_VOID                 # L2 is removed under the HF through line: two plates
+    in_void = lambda x, y: vy0 - 0.3 < y < vy1 + 0.3
+    plates = [[(0.3, 0.3), (L.W - 0.3, 0.3), (L.W - 0.3, vy0), (0.3, vy0)],
+              [(0.3, vy1), (L.W - 0.3, vy1), (L.W - 0.3, L.H - 0.3), (0.3, L.H - 0.3)]]
+    term = [(x, y, r, 'GND via') for x, y, r, _, n in vias if n == gnd and not in_void(x, y)]
+    lost, pieces = plane(M.I1, gnd, plates, pads, segs, vias, term, any_plate=True)   # the strip above the void is tied by its vias
+    print(f'L2 ground (void y {vy0:.1f} to {vy1:.1f} left out): {pieces} piece(s) over 0.5 mm2, GND vias off the main piece: {len(lost)}', lost[:10])
     inpoly = [(x, y, r, 'via') for x, y, r, _, n in vias if n == v33 and
               any(M.inside(x, y, p) for p in L.V33_POLYS)]
     union = L.V33_POLYS
