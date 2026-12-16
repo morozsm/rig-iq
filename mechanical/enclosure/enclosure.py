@@ -54,12 +54,19 @@ CBORE_H = 3.2
 INSERT_D = 4.0        # hole for M3 heat-set insert (OD ~4.6, L 5.7)
 INSERT_DEPTH = 6.5
 
-# LEDs: 1.75 mm clear filament pieces as light pipes
-PIPE_BORE = 1.9
-PIPE_GAP = 1.0        # column bottom above board top
+# LEDs: 1.75 mm clear filament pieces as light pipes, each in its own tube
+# that runs from the lid top down to just above the LED.
+PIPE_BORE = 1.9       # fit parameter for 1.75 filament (see rig-iq-pipe-coupon.stl)
+PIPE_OD = 3.8         # tube outer diameter (0.95 mm wall); the two tubes merge (LEDs 2.6 mm apart)
+PIPE_GAP = 0.6        # tube bottom above the LED top (no contact)
+PIPE_RIB_DZ = 6.0     # ribs to the walls start this far above the board top
+COUPON_BORES = (1.80, 1.85, 1.90, 1.95, 2.00)
+# BOOT: guide tube for a pin / paper clip down to just above SW1
 BOOT_BORE = 2.2
 BOOT_TUBE_D = 5.0
-BOOT_GAP = 4.0        # tube bottom above board top (PTS810 is 2.5 mm tall)
+BOOT_GAP = 1.0        # tube bottom above the switch top (PTS810 is 2.5 mm tall)
+BOOT_FUNNEL = 3.6     # lead-in countersink diameter on the outer face
+BOOT_FUNNEL_H = 0.7
 
 EDGE_R = 2.0          # fillet on the lid top and base bottom perimeter
 SEAM_CHAMFER = 0.5    # small chamfer on the outer seam edges
@@ -238,7 +245,7 @@ def label_specs(L):
     specs.append(('PWR', Xp + 2.4, Yp - 1.0, LABEL_SMALL, 'left'))
     Xb, Yb = L.ref_xy('SW1')
     specs.append(('BOOT', Xb, Yb + 5.0, LABEL_SMALL, 'center'))
-    specs.append(('rig-iq', 2.0, 6.0, LABEL_LOGO, 'center'))
+    specs.append(('RigIQ', 2.0, 6.0, LABEL_LOGO, 'center'))
     return specs
 
 
@@ -498,28 +505,43 @@ def make_lid(L):
         lid = lid.cut(cq.Workplane('XY', origin=(X, Y, L.z_top - 0.1))
                       .circle(INSERT_D / 2).extrude(INSERT_DEPTH + 0.1))
 
-    # light-pipe column for LED1/LED2, merged into the left/front walls
+    # light-pipe tubes for LED1/LED2: one tube per LED, ending PIPE_GAP above
+    # the LED top; ribs tie the tubes to the nearby walls above the parts
     leds = [L.ref_xy('LED1'), L.ref_xy('LED2')]
-    cx0 = -L.in_x - 0.01
-    cx1 = max(X for X, _ in leds) + 1.8
-    cy0 = -L.in_y - 0.01
-    cy1 = max(Y for _, Y in leds) + 2.0
-    zc0 = L.z_top + PIPE_GAP
-    col = (cq.Workplane('XY', origin=(0, 0, zc0))
-           .center((cx0 + cx1) / 2, (cy0 + cy1) / 2)
-           .rect(cx1 - cx0, cy1 - cy0).extrude(L.z_ceil - zc0 + 0.01))
-    lid = lid.union(col)
+    led_top = L.z_top + height_for(L.fp['LED1']['lib'])
+    zc0 = led_top + PIPE_GAP
+    tubes = None
+    for X, Y in leds:
+        t = (cq.Workplane('XY', origin=(X, Y, zc0))
+             .circle(PIPE_OD / 2).extrude(L.z_ceil - zc0 + 0.01))
+        tubes = t if tubes is None else tubes.union(t)
+    (X1, Y1), (X2, Y2) = leds
+    tubes = tubes.union(cq.Workplane('XY', origin=(0, 0, zc0))
+                        .center((X1 + X2) / 2, (Y1 + Y2) / 2)
+                        .rect(PIPE_OD, abs(Y1 - Y2)).extrude(L.z_ceil - zc0 + 0.01))
+    rz0 = L.z_top + PIPE_RIB_DZ
+    Xm, Ym = (X1 + X2) / 2, min(Y1, Y2)
+    tubes = tubes.union(cq.Workplane('XY', origin=(0, 0, rz0))
+                        .center((Xm - L.in_x) / 2, (Y1 + Y2) / 2)
+                        .rect(Xm + L.in_x + 0.5, 1.6).extrude(L.z_ceil - rz0 + 0.01))
+    tubes = tubes.union(cq.Workplane('XY', origin=(0, 0, rz0))
+                        .center(Xm, (Ym - L.in_y) / 2)
+                        .rect(1.6, Ym + L.in_y + 0.5).extrude(L.z_ceil - rz0 + 0.01))
+    lid = lid.union(tubes)
     for X, Y in leds:
         lid = lid.cut(cq.Workplane('XY', origin=(X, Y, zc0 - 1))
                       .circle(PIPE_BORE / 2).extrude(L.height - zc0 + 2))
 
-    # BOOT poke hole with a guide tube
+    # BOOT guide tube for a pin, with a lead-in funnel on the outer face
     Xb, Yb = L.ref_xy('SW1')
-    zt0 = L.z_top + BOOT_GAP
+    zt0 = L.z_top + height_for(L.fp['SW1']['lib']) + BOOT_GAP
     lid = lid.union(cq.Workplane('XY', origin=(Xb, Yb, zt0))
                     .circle(BOOT_TUBE_D / 2).extrude(L.z_ceil - zt0 + 0.01))
     lid = lid.cut(cq.Workplane('XY', origin=(Xb, Yb, zt0 - 1))
                   .circle(BOOT_BORE / 2).extrude(L.height - zt0 + 2))
+    lid = lid.cut(cq.Workplane('XY').add(cq.Solid.makeCone(
+        BOOT_BORE / 2, BOOT_FUNNEL / 2 + 0.01, BOOT_FUNNEL_H + 0.01,
+        pnt=cq.Vector(Xb, Yb, L.height - BOOT_FUNNEL_H), dir=cq.Vector(0, 0, 1))))
 
     # keep everything clear of the base lap ring (light-pipe column, ribs)
     ring_o = (cq.Workplane('XY', origin=(0, 0, z0 - 1))
@@ -535,6 +557,21 @@ def make_lid(L):
     labels = lid_labels(L)
     lid = lid.cut(labels)
     return lid, labels
+
+
+def make_pipe_coupon():
+    """Fit coupon for the light-pipe bore: one 3.8 mm tube per COUPON_BORES value."""
+    n = len(COUPON_BORES)
+    pitch = PIPE_OD + 2.0
+    cpn = (cq.Workplane('XY').center((n - 1) * pitch / 2, 0)
+           .rect(n * pitch + 2, 10).extrude(1.2))
+    for i, d in enumerate(COUPON_BORES):
+        X = i * pitch
+        cpn = cpn.union(cq.Workplane('XY', origin=(X, 0, 0)).circle(PIPE_OD / 2).extrude(8.0))
+        cpn = cpn.cut(cq.Workplane('XY', origin=(X, 0, -1)).circle(d / 2).extrude(10))
+        cpn = cpn.cut(cq.Workplane('XY', origin=(X, -3.4, 0.6))
+                      .text(f'{d:.2f}'[2:], 2.2, 1.0, font=FONT, kind='bold'))
+    return cpn
 
 
 # ------------------------------------------------------------------ PCB mock
@@ -636,11 +673,19 @@ def main():
     base = make_base(L)
     lid, labels = make_lid(L)
     mock = make_board_mock(L)
+    coupon = make_pipe_coupon()
+    cq.exporters.export(coupon, os.path.join(out, 'rig-iq-pipe-coupon.stl'),
+                        tolerance=0.02, angularTolerance=0.15)
 
     for name, obj in (('rig-iq-base', base), ('rig-iq-lid', lid),
                       ('rig-iq-lid-labels', labels), ('rig-iq-pcb-mock', mock)):
         cq.exporters.export(obj, os.path.join(out, name + '.step'))
         cq.exporters.export(obj, os.path.join(out, name + '.stl'),
+                            tolerance=0.02, angularTolerance=0.15)
+    # print orientation: lid top face on the bed, labels moved with it
+    flip = lambda o: o.rotate((0, 0, 0), (1, 0, 0), 180).translate((0, 0, L.height))
+    for name, obj in (('rig-iq-lid-print', lid), ('rig-iq-lid-labels-print', labels)):
+        cq.exporters.export(flip(obj), os.path.join(out, name + '.stl'),
                             tolerance=0.02, angularTolerance=0.15)
     asm = (cq.Assembly()
            .add(base, name='base', color=cq.Color(0.20, 0.22, 0.25))

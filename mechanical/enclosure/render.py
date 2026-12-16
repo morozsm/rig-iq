@@ -72,7 +72,7 @@ def main():
     shot([(base, COL['base']), (lid, COL['lid']), (labels, COL['labels'])],
          'render-closed-left.png', 'Closed, front-left (RADIO / USB / LEDs side)', 22, -135)
     shot([(moved(lid, 0, flip=True), COL['lid'])], 'render-lid-inside.png',
-         'Lid underside: clamp pillars, light-pipe column, BOOT tube', 40, -60)
+         'Lid underside: clamp pillars, TX/PWR light-pipe tubes, BOOT guide tube', 40, -60)
     shot([(base, COL['base']), (pcb, COL['pcb'])], 'render-base-pcb.png',
          'Base with PCB mock in place', 40, -60)
     shot([(base, COL['base'])], 'render-base-web.png',
@@ -94,6 +94,38 @@ def main():
         axs.set_title(f'Section at Y = {y:+.0f} mm (X right, Z up)', fontsize=10)
         axs.grid(alpha=0.3)
     save(fig, 'section-xz.png')
+
+    # close-up of the tubes on the lid underside
+    lf = moved(lid, 0, flip=True)
+    shot([(lf.slice_plane([10, 0, 0], [-1, 0, 0]).slice_plane([0, 12, 0], [0, 1, 0]),
+           COL['lid'])], 'render-lid-tubes.png',
+         'Lid underside close-up: TX/PWR light-pipe tubes (left), BOOT guide tube (right)', 50, -70)
+
+    # sections through every tube with the PCB mock in place
+    import pcbparse
+    brd = pcbparse.load(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                     '../../kicad/rig-iq/rig-iq.kicad_pcb'))
+    x0, y0, x1, y1 = brd['outline']
+    fp = {f['ref']: f for f in brd['footprints']}
+    xl = fp['LED1']['x'] - (x0 + x1) / 2
+    xb, yb = fp['SW1']['x'] - (x0 + x1) / 2, (y0 + y1) / 2 - fp['SW1']['y']
+    cuts = [('TX + PWR tubes, section at X = %.1f (Y right, Z up)' % xl, [1, 0, 0], xl, 1, (-31, -18)),
+            ('BOOT tube, section at Y = %.1f (X right, Z up)' % yb, [0, 1, 0], yb, 0, (xb - 9, xb + 9))]
+    fig, axes = plt.subplots(1, 2, figsize=(12, 6.5))
+    for axs, (title, n, v, ax_i, lim) in zip(axes, cuts):
+        for mesh, rgb in ((base, COL['base']), (lid, COL['lid']), (pcb, COL['pcb'])):
+            sec = mesh.section(plane_origin=np.array(n) * v, plane_normal=n)
+            if sec is None:
+                continue
+            for ent in sec.discrete:
+                axs.fill(ent[:, ax_i], ent[:, 2], color=rgb, alpha=0.6, lw=0.6,
+                         edgecolor='k')
+        axs.set_xlim(*lim)
+        axs.set_ylim(0, 28)
+        axs.set_aspect('equal')
+        axs.set_title(title, fontsize=10)
+        axs.grid(alpha=0.3)
+    save(fig, 'section-tubes.png')
 
 
 if __name__ == '__main__':

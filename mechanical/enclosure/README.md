@@ -27,10 +27,10 @@ Requires `cadquery` (2.x); `render.py` also needs `trimesh`, `pyvista`, `matplot
 | Alignment | half-lap joint between base and lid; SMA flanges sit against the inner wall, so the walls locate the board in X |
 | SMA (x4) | edge-launch threads pass through half-slots split between base and lid; the board drops into the base from above |
 | USB-C | through opening for the shell + outside pocket (12.8 x 7.2) for the cable overmold, 0.6 mm web |
-| LEDs | column in the lid with two 1.9 mm bores; light pipes are 1.75 mm clear filament pieces cut to 18 mm |
-| BOOT | 2.2 mm poke hole with a guide tube down to 4 mm above SW1 |
+| LEDs | two merged tubes (OD 3.8 mm, 1.9 mm bores) from the lid top down to 0.6 mm above LED1/LED2, ribs to the left/front walls above the parts; light pipes are 1.75 mm clear filament pieces cut to ~17.5 mm. `rig-iq-pipe-coupon.stl` has bores 1.80..2.00 mm to tune `PIPE_BORE` |
+| BOOT | 2.2 mm guide tube (OD 5 mm) for a pin, down to 1.0 mm above SW1, 3.6 mm lead-in funnel on the top face |
 | Cooling | 3 slots in the lid (1.6 mm, 3.4 mm pitch) and 4 in the left wall next to the 1 W FWD termination (R1..R4) |
-| Labels | debossed 0.6 mm, DejaVu Sans Bold: connectors 4.5 mm, TX/PWR/BOOT 3.5 mm, logo 10 mm; USB is on the front wall above the port; `rig-iq-lid-labels.stl` fills them for a two-colour print |
+| Labels | debossed 0.6 mm, DejaVu Sans Bold: connectors 4.5 mm, TX/PWR/BOOT 3.5 mm, logo `RigIQ` 10 mm; USB is on the front wall above the port; `rig-iq-lid-labels.stl` fills them for a two-colour print |
 | Edges | 3 mm vertical corners, 2 mm fillet around the lid top and the base bottom, 0.5 mm chamfer on both sides of the seam |
 | Feet | 4 recesses, 10 mm x 0.8 mm, for adhesive bumpers |
 
@@ -51,7 +51,7 @@ printed parts, lid vs base, PCB mock vs both parts): all zero.
   fillets on the bed side start nearly horizontal, so the first ~0.3 mm of the
   rounding can droop slightly; it is cosmetic.
 - 0.2 mm layers, 4 walls, 4 top/bottom layers, 15-20 % gyroid.
-- Two-colour labels: load `rig-iq-lid.stl` and `rig-iq-lid-labels.stl` together as one object (parts), assign the labels to the second nozzle.
+- Two-colour labels: load `rig-iq-lid-print.stl` and `rig-iq-lid-labels-print.stl` (already flipped top-down) together as one object (parts), assign the labels to the second nozzle. Sliced H2D job: `slice/rigiq-lid-petgcf-grey.gcode.3mf` (PETG-CF left nozzle from AMS HT, grey PETG letters right nozzle).
 - Light pipes: a black or dark lid keeps TX and PWR (2.6 mm apart) from bleeding into each other.
 - PCB mock (`rig-iq-pcb-mock.stl`): flat, with tree supports (SMA barrels and the toroids hang below/over the board plane).
 
