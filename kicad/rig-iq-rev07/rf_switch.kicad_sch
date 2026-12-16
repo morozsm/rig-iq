@@ -3207,7 +3207,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "BAT15-03W E6327 (BAT1503WE6327HTSA1)"
+		(property "MPN" "BAT1503WE6327HTSA1"
 			(at 34.29 97.79 0)
 			(effects
 				(font
@@ -3216,7 +3216,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C5310874"
+		(property "LCSC" "GS"
 			(at 34.29 97.79 0)
 			(effects
 				(font
@@ -3252,7 +3252,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)"
+		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)"
 			(at 34.29 97.79 0)
 			(effects
 				(font
@@ -3401,7 +3401,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "BAT15-03W E6327 (BAT1503WE6327HTSA1)"
+		(property "MPN" "BAT1503WE6327HTSA1"
 			(at 62.23 97.79 0)
 			(effects
 				(font
@@ -3410,7 +3410,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C5310874"
+		(property "LCSC" "GS"
 			(at 62.23 97.79 0)
 			(effects
 				(font
@@ -3446,7 +3446,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)"
+		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)"
 			(at 62.23 97.79 0)
 			(effects
 				(font
@@ -3595,7 +3595,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "BAT15-03W E6327 (BAT1503WE6327HTSA1)"
+		(property "MPN" "BAT1503WE6327HTSA1"
 			(at 101.6 97.79 0)
 			(effects
 				(font
@@ -3604,7 +3604,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C5310874"
+		(property "LCSC" "GS"
 			(at 101.6 97.79 0)
 			(effects
 				(font
@@ -3640,7 +3640,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)"
+		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)"
 			(at 101.6 97.79 0)
 			(effects
 				(font
@@ -3789,7 +3789,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "BAT15-03W E6327 (BAT1503WE6327HTSA1)"
+		(property "MPN" "BAT1503WE6327HTSA1"
 			(at 130.81 97.79 0)
 			(effects
 				(font
@@ -3798,7 +3798,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C5310874"
+		(property "LCSC" "GS"
 			(at 130.81 97.79 0)
 			(effects
 				(font
@@ -3834,7 +3834,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)"
+		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)"
 			(at 130.81 97.79 0)
 			(effects
 				(font
@@ -4476,7 +4476,7 @@
 				)
 			)
 		)
-		(property "Value" "100nF C0G 50V"
+		(property "Value" "100nF"
 			(at 81.28 138.43 90)
 			(effects
 				(font
@@ -4502,7 +4502,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD (100nF C0G 50V; 0603 availability not confirmed)"
+		(property "MPN" "generic 100nF 0603"
 			(at 81.28 135.89 0)
 			(effects
 				(font
@@ -4511,7 +4511,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C14663"
 			(at 81.28 135.89 0)
 			(effects
 				(font
@@ -4547,7 +4547,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "Note" "DC block: X7R 50 V (no 100 nF C0G 0603 at JLC; decision L1, docs/bom-resolve-2026-12.md)"
 			(at 81.28 135.89 0)
 			(effects
 				(font
@@ -5004,7 +5004,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "BAT15-03W E6327 (BAT1503WE6327HTSA1)"
+		(property "MPN" "BAT1503WE6327HTSA1"
 			(at 182.88 135.89 0)
 			(effects
 				(font
@@ -5013,7 +5013,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C5310874"
+		(property "LCSC" "GS"
 			(at 182.88 135.89 0)
 			(effects
 				(font
@@ -5049,7 +5049,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)"
+		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)"
 			(at 182.88 135.89 0)
 			(effects
 				(font
@@ -5196,7 +5196,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "BAT15-03W E6327 (BAT1503WE6327HTSA1)"
+		(property "MPN" "BAT1503WE6327HTSA1"
 			(at 212.09 135.89 0)
 			(effects
 				(font
@@ -5205,7 +5205,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C5310874"
+		(property "LCSC" "GS"
 			(at 212.09 135.89 0)
 			(effects
 				(font
@@ -5241,7 +5241,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)"
+		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)"
 			(at 212.09 135.89 0)
 			(effects
 				(font
@@ -5388,7 +5388,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "BAT15-03W E6327 (BAT1503WE6327HTSA1)"
+		(property "MPN" "BAT1503WE6327HTSA1"
 			(at 255.27 135.89 0)
 			(effects
 				(font
@@ -5397,7 +5397,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C5310874"
+		(property "LCSC" "GS"
 			(at 255.27 135.89 0)
 			(effects
 				(font
@@ -5433,7 +5433,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)"
+		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)"
 			(at 255.27 135.89 0)
 			(effects
 				(font
@@ -5580,7 +5580,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "BAT15-03W E6327 (BAT1503WE6327HTSA1)"
+		(property "MPN" "BAT1503WE6327HTSA1"
 			(at 283.21 135.89 0)
 			(effects
 				(font
@@ -5589,7 +5589,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C5310874"
+		(property "LCSC" "GS"
 			(at 283.21 135.89 0)
 			(effects
 				(font
@@ -5625,7 +5625,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)"
+		(property "Note" "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)"
 			(at 283.21 135.89 0)
 			(effects
 				(font

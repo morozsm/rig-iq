@@ -313,8 +313,9 @@ def write_project(b, hv, rf, power):
 # 2026-12-07). USB-C: the table says 180, but the rev 0.6 JLC placement preview showed 0 is right (fab_export.py).
 ROT_FIX = [(r'^SOT-23', -90), (r'^SOT-353', 180), (r'^SOT-363', 180), (r'^TSSOP-', 270), (r'^SSOP-', 270),
            (r'^SOIC-', 270), (r'^LQFP-', 270), (r'^Relay_DPDT_Omron_G6K-2F-Y', 270)]
-HAND = {'T301', 'T302', 'J201', 'JP201', 'JP202'}          # not in the JLC order at all
-NO_CPL = {'J1101', 'J701'}                                  # through-hole: in the BOM, soldered by hand
+HAND = {'T301', 'T302', 'J201', 'JP201', 'JP202',          # not in the JLC order at all
+        'J1101', 'J701'}                                   # through-hole, soldered by hand (not in BOM or CPL)
+NO_CPL = set()
 
 
 def write_bom_cpl(b):
@@ -329,11 +330,13 @@ def write_bom_cpl(b):
                 continue
             name = part.fp.split(':')[1]
             lcsc = part.lcsc if part.lcsc.startswith('C') else ''
+            shown = part.value
             if not lcsc:
-                missing.append(f'  {ref}  {part.value}  ({part.mpn})')
-            g = groups.setdefault((name, lcsc or part.value), {'refs': [], 'values': set(), 'lcsc': lcsc})
+                missing.append(f'  {ref}  {part.value}  Global Sourcing, MPN {part.mpn}')
+                shown = part.value if part.value == part.mpn else f'{part.value} [{part.mpn}]'
+            g = groups.setdefault((name, lcsc or shown), {'refs': [], 'values': set(), 'lcsc': lcsc})
             g['refs'].append(ref)
-            g['values'].add(part.value)
+            g['values'].add(shown)
             if ref in NO_CPL:
                 continue
             rot = comp.angle + next((d for pat, d in ROT_FIX if re.match(pat, name)), 0)
@@ -350,4 +353,5 @@ def write_bom_cpl(b):
         report.append(f'{variant}: {len(rows)} placed parts, {len(missing)} without an LCSC number')
         report += missing
 
+    report += ['', 'hand soldered, not in the JLC BOM or CPL: ' + ', '.join(sorted(HAND))]
     (fab / 'missing-lcsc.txt').write_text('\n'.join(report) + '\n')

@@ -1,8 +1,8 @@
 (export
 	(version "E")
 	(design
-		(source "/Users/moroz/Projects/rig-iq-wt-layout/kicad/rig-iq-rev07/rig-iq-rev07.kicad_sch")
-		(date "2026-12-08T06:08:24")
+		(source "/Users/moroz/Projects/rig-iq/kicad/rig-iq-rev07/rig-iq-rev07.kicad_sch")
+		(date "2026-12-16T13:06:05")
 		(tool "Eeschema 10.0.6")
 		(sheet
 			(number "1")
@@ -8639,9 +8639,9 @@
 			(footprint "rig-iq:C_0402_CoupledBridge_NoPaste")
 			(fields
 				(field
-					(name "MPN") "TBD (Murata GJM1555C2E series)")
+					(name "MPN") "GQM1555C2DR10BB01D")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "GS")
 				(field
 					(name "SpecRef") "C_BR1A")
 				(field
@@ -8667,11 +8667,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD (Murata GJM1555C2E series)")
+				(value "GQM1555C2DR10BB01D")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "GS")
 			)
 			(property
 				(name "SpecRef")
@@ -8733,9 +8733,9 @@
 			(footprint "rig-iq:C_0402_CoupledBridge")
 			(fields
 				(field
-					(name "MPN") "GJM1555C2ER20WB01 (verify)")
+					(name "MPN") "GQM1555C2DR20BB01D")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "GS")
 				(field
 					(name "SpecRef") "C_BR1B")
 				(field
@@ -8762,11 +8762,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "GJM1555C2ER20WB01 (verify)")
+				(value "GQM1555C2DR20BB01D")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "GS")
 			)
 			(property
 				(name "SpecRef")
@@ -8848,9 +8848,9 @@
 			(footprint "rig-iq:C_0402_CoupledBridge_NoPaste")
 			(fields
 				(field
-					(name "MPN") "TBD (Murata GJM1555C2E series)")
+					(name "MPN") "GQM1555C2DR30BB01D")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "GS")
 				(field
 					(name "SpecRef") "C_BR1C")
 				(field
@@ -8876,11 +8876,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD (Murata GJM1555C2E series)")
+				(value "GQM1555C2DR30BB01D")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "GS")
 			)
 			(property
 				(name "SpecRef")
@@ -8942,9 +8942,9 @@
 			(footprint "rig-iq:C_0402_CoupledBridge_NoPaste")
 			(fields
 				(field
-					(name "MPN") "TBD (Murata GJM1555C2E series)")
+					(name "MPN") "GQM1555C2DR10BB01D")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "GS")
 				(field
 					(name "SpecRef") "C_BR2A")
 				(field
@@ -8970,11 +8970,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD (Murata GJM1555C2E series)")
+				(value "GQM1555C2DR10BB01D")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "GS")
 			)
 			(property
 				(name "SpecRef")
@@ -9036,9 +9036,9 @@
 			(footprint "rig-iq:C_0402_CoupledBridge")
 			(fields
 				(field
-					(name "MPN") "GJM1555C2ER20WB01 (verify)")
+					(name "MPN") "GQM1555C2DR20BB01D")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "GS")
 				(field
 					(name "SpecRef") "C_BR2B")
 				(field
@@ -9065,11 +9065,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "GJM1555C2ER20WB01 (verify)")
+				(value "GQM1555C2DR20BB01D")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "GS")
 			)
 			(property
 				(name "SpecRef")
@@ -9151,9 +9151,9 @@
 			(footprint "rig-iq:C_0402_CoupledBridge_NoPaste")
 			(fields
 				(field
-					(name "MPN") "TBD (Murata GJM1555C2E series)")
+					(name "MPN") "GQM1555C2DR30BB01D")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "GS")
 				(field
 					(name "SpecRef") "C_BR2C")
 				(field
@@ -9179,11 +9179,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD (Murata GJM1555C2E series)")
+				(value "GQM1555C2DR30BB01D")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "GS")
 			)
 			(property
 				(name "SpecRef")
@@ -12973,7 +12973,7 @@
 				(field
 					(name "MPN") "SMS7621-005LF")
 				(field
-					(name "LCSC") "C74287")
+					(name "LCSC") "GS")
 				(field
 					(name "SpecRef") "D_HC1+D_HC2")
 				(field
@@ -12982,7 +12982,7 @@
 					(name "Option")
 				)
 				(field
-					(name "Note") "antiparallel pair node-GND (pins 1+2 tied). CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)")
+					(name "Note") "antiparallel pair node-GND (pins 1+2 tied). JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)")
 				(field
 					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
 				(field
@@ -13003,7 +13003,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C74287")
+				(value "GS")
 			)
 			(property
 				(name "SpecRef")
@@ -13019,7 +13019,7 @@
 			)
 			(property
 				(name "Note")
-				(value "antiparallel pair node-GND (pins 1+2 tied). CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)")
+				(value "antiparallel pair node-GND (pins 1+2 tied). JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)")
 			)
 			(property
 				(name "Sheetname")
@@ -13082,7 +13082,7 @@
 				(field
 					(name "MPN") "SMS7630-079LF")
 				(field
-					(name "LCSC") "C4468530")
+					(name "LCSC") "GS")
 				(field
 					(name "SpecRef") "D_HF1")
 				(field
@@ -13091,7 +13091,7 @@
 					(name "Option")
 				)
 				(field
-					(name "Note") "POLARITY: package mark = ANODE on this part (opposite of the footprint cathode bar); check placement rotation. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)")
+					(name "Note") "POLARITY: package mark = ANODE on this part (opposite of the footprint cathode bar); check placement rotation. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)")
 				(field
 					(name "Footprint") "Diode_SMD:D_SOD-523")
 				(field
@@ -13112,7 +13112,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C4468530")
+				(value "GS")
 			)
 			(property
 				(name "SpecRef")
@@ -13128,7 +13128,7 @@
 			)
 			(property
 				(name "Note")
-				(value "POLARITY: package mark = ANODE on this part (opposite of the footprint cathode bar); check placement rotation. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)")
+				(value "POLARITY: package mark = ANODE on this part (opposite of the footprint cathode bar); check placement rotation. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)")
 			)
 			(property
 				(name "Sheetname")
@@ -13196,7 +13196,7 @@
 				(field
 					(name "MPN") "SMS7621-005LF")
 				(field
-					(name "LCSC") "C74287")
+					(name "LCSC") "GS")
 				(field
 					(name "SpecRef") "D_VC1+D_VC2")
 				(field
@@ -13205,7 +13205,7 @@
 					(name "Option")
 				)
 				(field
-					(name "Note") "antiparallel pair node-GND (pins 1+2 tied). CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)")
+					(name "Note") "antiparallel pair node-GND (pins 1+2 tied). JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)")
 				(field
 					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
 				(field
@@ -13226,7 +13226,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C74287")
+				(value "GS")
 			)
 			(property
 				(name "SpecRef")
@@ -13242,7 +13242,7 @@
 			)
 			(property
 				(name "Note")
-				(value "antiparallel pair node-GND (pins 1+2 tied). CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)")
+				(value "antiparallel pair node-GND (pins 1+2 tied). JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)")
 			)
 			(property
 				(name "Sheetname")
@@ -13305,7 +13305,7 @@
 				(field
 					(name "MPN") "SMS7630-079LF")
 				(field
-					(name "LCSC") "C4468530")
+					(name "LCSC") "GS")
 				(field
 					(name "SpecRef") "D_VU1")
 				(field
@@ -13314,7 +13314,7 @@
 					(name "Option")
 				)
 				(field
-					(name "Note") "POLARITY: package mark = ANODE on this part (opposite of the footprint cathode bar); check placement rotation. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)")
+					(name "Note") "POLARITY: package mark = ANODE on this part (opposite of the footprint cathode bar); check placement rotation. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)")
 				(field
 					(name "Footprint") "Diode_SMD:D_SOD-523")
 				(field
@@ -13335,7 +13335,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C4468530")
+				(value "GS")
 			)
 			(property
 				(name "SpecRef")
@@ -13351,7 +13351,7 @@
 			)
 			(property
 				(name "Note")
-				(value "POLARITY: package mark = ANODE on this part (opposite of the footprint cathode bar); check placement rotation. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)")
+				(value "POLARITY: package mark = ANODE on this part (opposite of the footprint cathode bar); check placement rotation. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)")
 			)
 			(property
 				(name "Sheetname")
@@ -13419,7 +13419,7 @@
 				(field
 					(name "MPN") "SMS7621-005LF")
 				(field
-					(name "LCSC") "C74287")
+					(name "LCSC") "GS")
 				(field
 					(name "SpecRef")
 				)
@@ -13428,7 +13428,7 @@
 				(field
 					(name "Option") "DNP/bench")
 				(field
-					(name "Note") "antiparallel pair node-GND (pins 1+2 tied). CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)")
+					(name "Note") "antiparallel pair node-GND (pins 1+2 tied). JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)")
 				(field
 					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
 				(field
@@ -13449,7 +13449,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C74287")
+				(value "GS")
 			)
 			(property
 				(name "SpecRef")
@@ -13465,7 +13465,7 @@
 			)
 			(property
 				(name "Note")
-				(value "antiparallel pair node-GND (pins 1+2 tied). CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)")
+				(value "antiparallel pair node-GND (pins 1+2 tied). JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)")
 			)
 			(property
 				(name "Sheetname")
@@ -13508,7 +13508,7 @@
 				(field
 					(name "MPN") "SMS7630-079LF")
 				(field
-					(name "LCSC") "C4468530")
+					(name "LCSC") "GS")
 				(field
 					(name "SpecRef")
 				)
@@ -13517,7 +13517,7 @@
 				(field
 					(name "Option") "DNP/bench")
 				(field
-					(name "Note") "POLARITY: package mark = ANODE on this part (opposite of the footprint cathode bar); check placement rotation. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)")
+					(name "Note") "POLARITY: package mark = ANODE on this part (opposite of the footprint cathode bar); check placement rotation. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)")
 				(field
 					(name "Footprint") "Diode_SMD:D_SOD-523")
 				(field
@@ -13538,7 +13538,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C4468530")
+				(value "GS")
 			)
 			(property
 				(name "SpecRef")
@@ -13554,7 +13554,7 @@
 			)
 			(property
 				(name "Note")
-				(value "POLARITY: package mark = ANODE on this part (opposite of the footprint cathode bar); check placement rotation. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)")
+				(value "POLARITY: package mark = ANODE on this part (opposite of the footprint cathode bar); check placement rotation. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)")
 			)
 			(property
 				(name "Sheetname")
@@ -20558,13 +20558,13 @@
 		)
 		(comp
 			(ref "C803")
-			(value "100nF C0G 50V")
+			(value "100nF")
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD (100nF C0G 50V; 0603 availability not confirmed)")
+					(name "MPN") "generic 100nF 0603")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C14663")
 				(field
 					(name "SpecRef") "C_DB2")
 				(field
@@ -20573,8 +20573,7 @@
 					(name "Option")
 				)
 				(field
-					(name "Note")
-				)
+					(name "Note") "DC block: X7R 50 V (no 100 nF C0G 0603 at JLC; decision L1, docs/bom-resolve-2026-12.md)")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
 				(field
@@ -20591,11 +20590,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD (100nF C0G 50V; 0603 availability not confirmed)")
+				(value "generic 100nF 0603")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C14663")
 			)
 			(property
 				(name "SpecRef")
@@ -20611,7 +20610,7 @@
 			)
 			(property
 				(name "Note")
-				(value "")
+				(value "DC block: X7R 50 V (no 100 nF C0G 0603 at JLC; decision L1, docs/bom-resolve-2026-12.md)")
 			)
 			(property
 				(name "Sheetname")
@@ -20654,9 +20653,9 @@
 			(footprint "Diode_SMD:D_SOD-323")
 			(fields
 				(field
-					(name "MPN") "BAT15-03W E6327 (BAT1503WE6327HTSA1)")
+					(name "MPN") "BAT1503WE6327HTSA1")
 				(field
-					(name "LCSC") "C5310874")
+					(name "LCSC") "GS")
 				(field
 					(name "SpecRef") "D_RF3A+B")
 				(field
@@ -20665,7 +20664,7 @@
 					(name "Option")
 				)
 				(field
-					(name "Note") "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)")
+					(name "Note") "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)")
 				(field
 					(name "Footprint") "Diode_SMD:D_SOD-323")
 				(field
@@ -20682,11 +20681,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "BAT15-03W E6327 (BAT1503WE6327HTSA1)")
+				(value "BAT1503WE6327HTSA1")
 			)
 			(property
 				(name "LCSC")
-				(value "C5310874")
+				(value "GS")
 			)
 			(property
 				(name "SpecRef")
@@ -20702,7 +20701,7 @@
 			)
 			(property
 				(name "Note")
-				(value "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)")
+				(value "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)")
 			)
 			(property
 				(name "Sheetname")
@@ -20745,9 +20744,9 @@
 			(footprint "Diode_SMD:D_SOD-323")
 			(fields
 				(field
-					(name "MPN") "BAT15-03W E6327 (BAT1503WE6327HTSA1)")
+					(name "MPN") "BAT1503WE6327HTSA1")
 				(field
-					(name "LCSC") "C5310874")
+					(name "LCSC") "GS")
 				(field
 					(name "SpecRef") "RX ANT clamp")
 				(field
@@ -20756,7 +20755,7 @@
 					(name "Option")
 				)
 				(field
-					(name "Note") "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)")
+					(name "Note") "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)")
 				(field
 					(name "Footprint") "Diode_SMD:D_SOD-323")
 				(field
@@ -20773,11 +20772,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "BAT15-03W E6327 (BAT1503WE6327HTSA1)")
+				(value "BAT1503WE6327HTSA1")
 			)
 			(property
 				(name "LCSC")
-				(value "C5310874")
+				(value "GS")
 			)
 			(property
 				(name "SpecRef")
@@ -20793,7 +20792,7 @@
 			)
 			(property
 				(name "Note")
-				(value "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)")
+				(value "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)")
 			)
 			(property
 				(name "Sheetname")
@@ -20836,9 +20835,9 @@
 			(footprint "Diode_SMD:D_SOD-323")
 			(fields
 				(field
-					(name "MPN") "BAT15-03W E6327 (BAT1503WE6327HTSA1)")
+					(name "MPN") "BAT1503WE6327HTSA1")
 				(field
-					(name "LCSC") "C5310874")
+					(name "LCSC") "GS")
 				(field
 					(name "SpecRef") "D_RF3A+B")
 				(field
@@ -20847,7 +20846,7 @@
 					(name "Option")
 				)
 				(field
-					(name "Note") "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)")
+					(name "Note") "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)")
 				(field
 					(name "Footprint") "Diode_SMD:D_SOD-323")
 				(field
@@ -20864,11 +20863,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "BAT15-03W E6327 (BAT1503WE6327HTSA1)")
+				(value "BAT1503WE6327HTSA1")
 			)
 			(property
 				(name "LCSC")
-				(value "C5310874")
+				(value "GS")
 			)
 			(property
 				(name "SpecRef")
@@ -20884,7 +20883,7 @@
 			)
 			(property
 				(name "Note")
-				(value "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)")
+				(value "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)")
 			)
 			(property
 				(name "Sheetname")
@@ -20927,9 +20926,9 @@
 			(footprint "Diode_SMD:D_SOD-323")
 			(fields
 				(field
-					(name "MPN") "BAT15-03W E6327 (BAT1503WE6327HTSA1)")
+					(name "MPN") "BAT1503WE6327HTSA1")
 				(field
-					(name "LCSC") "C5310874")
+					(name "LCSC") "GS")
 				(field
 					(name "SpecRef") "D_RF3A+B")
 				(field
@@ -20938,7 +20937,7 @@
 					(name "Option")
 				)
 				(field
-					(name "Note") "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)")
+					(name "Note") "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)")
 				(field
 					(name "Footprint") "Diode_SMD:D_SOD-323")
 				(field
@@ -20955,11 +20954,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "BAT15-03W E6327 (BAT1503WE6327HTSA1)")
+				(value "BAT1503WE6327HTSA1")
 			)
 			(property
 				(name "LCSC")
-				(value "C5310874")
+				(value "GS")
 			)
 			(property
 				(name "SpecRef")
@@ -20975,7 +20974,7 @@
 			)
 			(property
 				(name "Note")
-				(value "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)")
+				(value "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)")
 			)
 			(property
 				(name "Sheetname")
@@ -21018,9 +21017,9 @@
 			(footprint "Diode_SMD:D_SOD-323")
 			(fields
 				(field
-					(name "MPN") "BAT15-03W E6327 (BAT1503WE6327HTSA1)")
+					(name "MPN") "BAT1503WE6327HTSA1")
 				(field
-					(name "LCSC") "C5310874")
+					(name "LCSC") "GS")
 				(field
 					(name "SpecRef") "D_RF3A+B")
 				(field
@@ -21029,7 +21028,7 @@
 					(name "Option")
 				)
 				(field
-					(name "Note") "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)")
+					(name "Note") "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)")
 				(field
 					(name "Footprint") "Diode_SMD:D_SOD-323")
 				(field
@@ -21046,11 +21045,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "BAT15-03W E6327 (BAT1503WE6327HTSA1)")
+				(value "BAT1503WE6327HTSA1")
 			)
 			(property
 				(name "LCSC")
-				(value "C5310874")
+				(value "GS")
 			)
 			(property
 				(name "SpecRef")
@@ -21066,7 +21065,7 @@
 			)
 			(property
 				(name "Note")
-				(value "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)")
+				(value "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)")
 			)
 			(property
 				(name "Sheetname")
@@ -21109,9 +21108,9 @@
 			(footprint "Diode_SMD:D_SOD-323")
 			(fields
 				(field
-					(name "MPN") "BAT15-03W E6327 (BAT1503WE6327HTSA1)")
+					(name "MPN") "BAT1503WE6327HTSA1")
 				(field
-					(name "LCSC") "C5310874")
+					(name "LCSC") "GS")
 				(field
 					(name "SpecRef") "RX ANT clamp")
 				(field
@@ -21120,7 +21119,7 @@
 					(name "Option")
 				)
 				(field
-					(name "Note") "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)")
+					(name "Note") "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)")
 				(field
 					(name "Footprint") "Diode_SMD:D_SOD-323")
 				(field
@@ -21137,11 +21136,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "BAT15-03W E6327 (BAT1503WE6327HTSA1)")
+				(value "BAT1503WE6327HTSA1")
 			)
 			(property
 				(name "LCSC")
-				(value "C5310874")
+				(value "GS")
 			)
 			(property
 				(name "SpecRef")
@@ -21157,7 +21156,7 @@
 			)
 			(property
 				(name "Note")
-				(value "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)")
+				(value "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)")
 			)
 			(property
 				(name "Sheetname")
@@ -21200,9 +21199,9 @@
 			(footprint "Diode_SMD:D_SOD-323")
 			(fields
 				(field
-					(name "MPN") "BAT15-03W E6327 (BAT1503WE6327HTSA1)")
+					(name "MPN") "BAT1503WE6327HTSA1")
 				(field
-					(name "LCSC") "C5310874")
+					(name "LCSC") "GS")
 				(field
 					(name "SpecRef") "RX ANT clamp")
 				(field
@@ -21211,7 +21210,7 @@
 					(name "Option")
 				)
 				(field
-					(name "Note") "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)")
+					(name "Note") "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)")
 				(field
 					(name "Footprint") "Diode_SMD:D_SOD-323")
 				(field
@@ -21228,11 +21227,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "BAT15-03W E6327 (BAT1503WE6327HTSA1)")
+				(value "BAT1503WE6327HTSA1")
 			)
 			(property
 				(name "LCSC")
-				(value "C5310874")
+				(value "GS")
 			)
 			(property
 				(name "SpecRef")
@@ -21248,7 +21247,7 @@
 			)
 			(property
 				(name "Note")
-				(value "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)")
+				(value "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)")
 			)
 			(property
 				(name "Sheetname")
@@ -21291,9 +21290,9 @@
 			(footprint "Diode_SMD:D_SOD-323")
 			(fields
 				(field
-					(name "MPN") "BAT15-03W E6327 (BAT1503WE6327HTSA1)")
+					(name "MPN") "BAT1503WE6327HTSA1")
 				(field
-					(name "LCSC") "C5310874")
+					(name "LCSC") "GS")
 				(field
 					(name "SpecRef") "RX ANT clamp")
 				(field
@@ -21302,7 +21301,7 @@
 					(name "Option")
 				)
 				(field
-					(name "Note") "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)")
+					(name "Note") "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)")
 				(field
 					(name "Footprint") "Diode_SMD:D_SOD-323")
 				(field
@@ -21319,11 +21318,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "BAT15-03W E6327 (BAT1503WE6327HTSA1)")
+				(value "BAT1503WE6327HTSA1")
 			)
 			(property
 				(name "LCSC")
-				(value "C5310874")
+				(value "GS")
 			)
 			(property
 				(name "SpecRef")
@@ -21339,7 +21338,7 @@
 			)
 			(property
 				(name "Note")
-				(value "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)")
+				(value "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)")
 			)
 			(property
 				(name "Sheetname")
@@ -22759,9 +22758,9 @@
 			(footprint "Inductor_SMD:L_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD (wire-wound 0603)")
+					(name "MPN") "MPL1608S1R0MHT")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C98326")
 				(field
 					(name "SpecRef") "L_LNA")
 				(field
@@ -22788,11 +22787,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD (wire-wound 0603)")
+				(value "MPL1608S1R0MHT")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C98326")
 			)
 			(property
 				(name "SpecRef")
@@ -23691,9 +23690,9 @@
 			(footprint "Package_TO_SOT_SMD:SOT-363_SC-70-6")
 			(fields
 				(field
-					(name "MPN") "PE4239 (alt. PE4259-63, LCSC C470892)")
+					(name "MPN") "PE4239A-Z")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "GS")
 				(field
 					(name "SpecRef") "SW_A")
 				(field
@@ -23720,11 +23719,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "PE4239 (alt. PE4259-63, LCSC C470892)")
+				(value "PE4239A-Z")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "GS")
 			)
 			(property
 				(name "SpecRef")
@@ -23787,9 +23786,9 @@
 			(footprint "Package_TO_SOT_SMD:SOT-363_SC-70-6")
 			(fields
 				(field
-					(name "MPN") "PE4239 (alt. PE4259-63, LCSC C470892)")
+					(name "MPN") "PE4239A-Z")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "GS")
 				(field
 					(name "SpecRef") "SW_B")
 				(field
@@ -23816,11 +23815,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "PE4239 (alt. PE4259-63, LCSC C470892)")
+				(value "PE4239A-Z")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "GS")
 			)
 			(property
 				(name "SpecRef")
@@ -24153,13 +24152,13 @@
 		)
 		(comp
 			(ref "C1003")
-			(value "100nF C0G 50V")
+			(value "100nF")
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD (100nF C0G 50V; 0603 availability not confirmed)")
+					(name "MPN") "generic 100nF 0603")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C14663")
 				(field
 					(name "SpecRef") "R_FS2")
 				(field
@@ -24168,7 +24167,7 @@
 					(name "Option")
 				)
 				(field
-					(name "Note") "DC block against an SDR bias-T (R1007 position of the first draft)")
+					(name "Note") "DC block against an SDR bias-T (R1007 position of the first draft); X7R 50 V as C803")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
 				(field
@@ -24185,11 +24184,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD (100nF C0G 50V; 0603 availability not confirmed)")
+				(value "generic 100nF 0603")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C14663")
 			)
 			(property
 				(name "SpecRef")
@@ -24205,7 +24204,7 @@
 			)
 			(property
 				(name "Note")
-				(value "DC block against an SDR bias-T (R1007 position of the first draft)")
+				(value "DC block against an SDR bias-T (R1007 position of the first draft); X7R 50 V as C803")
 			)
 			(property
 				(name "Sheetname")
@@ -24248,9 +24247,9 @@
 			(footprint "Diode_SMD:D_SOD-323")
 			(fields
 				(field
-					(name "MPN") "BAT15-03W E6327 (BAT1503WE6327HTSA1)")
+					(name "MPN") "BAT1503WE6327HTSA1")
 				(field
-					(name "LCSC") "C5310874")
+					(name "LCSC") "GS")
 				(field
 					(name "SpecRef") "D_FS1+2")
 				(field
@@ -24259,7 +24258,7 @@
 					(name "Option")
 				)
 				(field
-					(name "Note") "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)")
+					(name "Note") "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)")
 				(field
 					(name "Footprint") "Diode_SMD:D_SOD-323")
 				(field
@@ -24276,11 +24275,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "BAT15-03W E6327 (BAT1503WE6327HTSA1)")
+				(value "BAT1503WE6327HTSA1")
 			)
 			(property
 				(name "LCSC")
-				(value "C5310874")
+				(value "GS")
 			)
 			(property
 				(name "SpecRef")
@@ -24296,7 +24295,7 @@
 			)
 			(property
 				(name "Note")
-				(value "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)")
+				(value "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)")
 			)
 			(property
 				(name "Sheetname")
@@ -24431,9 +24430,9 @@
 			(footprint "Diode_SMD:D_SOD-323")
 			(fields
 				(field
-					(name "MPN") "BAT15-03W E6327 (BAT1503WE6327HTSA1)")
+					(name "MPN") "BAT1503WE6327HTSA1")
 				(field
-					(name "LCSC") "C5310874")
+					(name "LCSC") "GS")
 				(field
 					(name "SpecRef") "D_FS1+2")
 				(field
@@ -24442,7 +24441,7 @@
 					(name "Option")
 				)
 				(field
-					(name "Note") "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)")
+					(name "Note") "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)")
 				(field
 					(name "Footprint") "Diode_SMD:D_SOD-323")
 				(field
@@ -24459,11 +24458,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "BAT15-03W E6327 (BAT1503WE6327HTSA1)")
+				(value "BAT1503WE6327HTSA1")
 			)
 			(property
 				(name "LCSC")
-				(value "C5310874")
+				(value "GS")
 			)
 			(property
 				(name "SpecRef")
@@ -24479,7 +24478,7 @@
 			)
 			(property
 				(name "Note")
-				(value "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)")
+				(value "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)")
 			)
 			(property
 				(name "Sheetname")
@@ -24522,9 +24521,9 @@
 			(footprint "Diode_SMD:D_SOD-323")
 			(fields
 				(field
-					(name "MPN") "BAT15-03W E6327 (BAT1503WE6327HTSA1)")
+					(name "MPN") "BAT1503WE6327HTSA1")
 				(field
-					(name "LCSC") "C5310874")
+					(name "LCSC") "GS")
 				(field
 					(name "SpecRef") "D_FS1+2")
 				(field
@@ -24533,7 +24532,7 @@
 					(name "Option")
 				)
 				(field
-					(name "Note") "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)")
+					(name "Note") "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)")
 				(field
 					(name "Footprint") "Diode_SMD:D_SOD-323")
 				(field
@@ -24550,11 +24549,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "BAT15-03W E6327 (BAT1503WE6327HTSA1)")
+				(value "BAT1503WE6327HTSA1")
 			)
 			(property
 				(name "LCSC")
-				(value "C5310874")
+				(value "GS")
 			)
 			(property
 				(name "SpecRef")
@@ -24570,7 +24569,7 @@
 			)
 			(property
 				(name "Note")
-				(value "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)")
+				(value "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)")
 			)
 			(property
 				(name "Sheetname")
@@ -24613,9 +24612,9 @@
 			(footprint "Diode_SMD:D_SOD-323")
 			(fields
 				(field
-					(name "MPN") "BAT15-03W E6327 (BAT1503WE6327HTSA1)")
+					(name "MPN") "BAT1503WE6327HTSA1")
 				(field
-					(name "LCSC") "C5310874")
+					(name "LCSC") "GS")
 				(field
 					(name "SpecRef") "D_FS1+2")
 				(field
@@ -24624,7 +24623,7 @@
 					(name "Option")
 				)
 				(field
-					(name "Note") "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)")
+					(name "Note") "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)")
 				(field
 					(name "Footprint") "Diode_SMD:D_SOD-323")
 				(field
@@ -24641,11 +24640,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "BAT15-03W E6327 (BAT1503WE6327HTSA1)")
+				(value "BAT1503WE6327HTSA1")
 			)
 			(property
 				(name "LCSC")
-				(value "C5310874")
+				(value "GS")
 			)
 			(property
 				(name "SpecRef")
@@ -24661,7 +24660,7 @@
 			)
 			(property
 				(name "Note")
-				(value "4 x BAT15-03W = 2 antiparallel pairs; place at one point. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)")
+				(value "4 x BAT15-03W = 2 antiparallel pairs; place at one point. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)")
 			)
 			(property
 				(name "Sheetname")
@@ -26072,9 +26071,9 @@
 			(footprint "Package_TO_SOT_SMD:SOT-363_SC-70-6")
 			(fields
 				(field
-					(name "MPN") "PE4239 (alt. PE4259-63, LCSC C470892)")
+					(name "MPN") "PE4239A-Z")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "GS")
 				(field
 					(name "SpecRef") "A1 SPDT")
 				(field
@@ -26101,11 +26100,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "PE4239 (alt. PE4259-63, LCSC C470892)")
+				(value "PE4239A-Z")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "GS")
 			)
 			(property
 				(name "SpecRef")

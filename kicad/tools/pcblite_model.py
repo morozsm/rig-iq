@@ -59,7 +59,7 @@ def read_netlist():
 
 
 def variant_values(variant):
-    """ref -> value of the KiCad design variant, from the schematic BOM exports"""
+    """ref -> (value, LCSC, MPN) of the KiCad design variant, from the schematic BOM exports"""
     out = {}
     with open(OUT / f'bom-{variant.lower()}.csv') as f:
         for row in csv.DictReader(f):
@@ -68,9 +68,9 @@ def variant_values(variant):
                     a, b = item.split('-')
                     head = a.rstrip('0123456789')
                     for n in range(int(a[len(head):]), int(b[len(head):]) + 1):
-                        out[f'{head}{n}'] = row['Value']
+                        out[f'{head}{n}'] = (row['Value'], row['LCSC'], row['MPN'])
                 else:
-                    out[item] = row['Value']
+                    out[item] = (row['Value'], row['LCSC'], row['MPN'])
     return out
 
 

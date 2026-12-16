@@ -1811,7 +1811,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "PE4239 (alt. PE4259-63, LCSC C470892)"
+		(property "MPN" "PE4239A-Z"
 			(at 43.18 44.45 0)
 			(effects
 				(font
@@ -1820,7 +1820,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "GS"
 			(at 43.18 44.45 0)
 			(effects
 				(font
@@ -2898,7 +2898,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "PE4239 (alt. PE4259-63, LCSC C470892)"
+		(property "MPN" "PE4239A-Z"
 			(at 243.84 44.45 0)
 			(effects
 				(font
@@ -2907,7 +2907,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "GS"
 			(at 243.84 44.45 0)
 			(effects
 				(font
@@ -4710,7 +4710,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD (wire-wound 0603)"
+		(property "MPN" "MPL1608S1R0MHT"
 			(at 250.19 82.55 0)
 			(effects
 				(font
@@ -4719,7 +4719,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "TBD"
+		(property "LCSC" "C98326"
 			(at 250.19 82.55 0)
 			(effects
 				(font

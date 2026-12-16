@@ -1,8 +1,8 @@
 (export
 	(version "E")
 	(design
-		(source "/Users/moroz/Projects/rig-iq-wt-litelayout/kicad/rig-iq-lite/rig-iq-lite.kicad_sch")
-		(date "2026-12-08T18:39:48")
+		(source "/Users/moroz/Projects/rig-iq/kicad/rig-iq-lite/rig-iq-lite.kicad_sch")
+		(date "2026-12-16T13:13:04")
 		(tool "Eeschema 10.0.6")
 		(sheet
 			(number "1")
@@ -540,9 +540,9 @@
 			(footprint "Connector_PinHeader_2.54mm:PinHeader_2x12_P2.54mm_Vertical")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "2541WV-2x12P")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C5383110")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -565,11 +565,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "2541WV-2x12P")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C5383110")
 			)
 			(property
 				(name "Variant")
@@ -762,9 +762,9 @@
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0603WAF1002T5E")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25804")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -787,11 +787,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0603WAF1002T5E")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25804")
 			)
 			(property
 				(name "Variant")
@@ -819,6 +819,8 @@
 					(fields
 						(field
 							(name "LCSC") "C31850")
+						(field
+							(name "MPN") "0603WAF2202T5E")
 						(field
 							(name "Value") "22k")
 					)
@@ -857,7 +859,7 @@
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0603WAF1003T5E")
 				(field
 					(name "LCSC") "C25803")
 				(field
@@ -880,7 +882,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0603WAF1003T5E")
 			)
 			(property
 				(name "LCSC")
@@ -935,7 +937,7 @@
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0603WAF1003T5E")
 				(field
 					(name "LCSC") "C25803")
 				(field
@@ -958,7 +960,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0603WAF1003T5E")
 			)
 			(property
 				(name "LCSC")
@@ -1013,7 +1015,7 @@
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0603WAF1003T5E")
 				(field
 					(name "LCSC") "C25803")
 				(field
@@ -1036,7 +1038,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0603WAF1003T5E")
 			)
 			(property
 				(name "LCSC")
@@ -1091,7 +1093,7 @@
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0603WAF1003T5E")
 				(field
 					(name "LCSC") "C25803")
 				(field
@@ -1114,7 +1116,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0603WAF1003T5E")
 			)
 			(property
 				(name "LCSC")
@@ -1457,9 +1459,9 @@
 			(footprint "Capacitor_SMD:C_0805_2012Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL21A106KAYNNNE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C15850")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -1480,11 +1482,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL21A106KAYNNNE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C15850")
 			)
 			(property
 				(name "Variant")
@@ -1535,7 +1537,7 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0603KRX7R9BB104")
 				(field
 					(name "LCSC") "C14663")
 				(field
@@ -1556,7 +1558,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0603KRX7R9BB104")
 			)
 			(property
 				(name "LCSC")
@@ -1607,9 +1609,9 @@
 			(footprint "Capacitor_SMD:C_0805_2012Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL21A106KAYNNNE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C15850")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -1630,11 +1632,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL21A106KAYNNNE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C15850")
 			)
 			(property
 				(name "Variant")
@@ -1685,7 +1687,7 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0603KRX7R9BB104")
 				(field
 					(name "LCSC") "C14663")
 				(field
@@ -1706,7 +1708,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0603KRX7R9BB104")
 			)
 			(property
 				(name "LCSC")
@@ -1757,9 +1759,9 @@
 			(footprint "Capacitor_SMD:C_0805_2012Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL21A106KAYNNNE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C15850")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -1780,11 +1782,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL21A106KAYNNNE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C15850")
 			)
 			(property
 				(name "Variant")
@@ -1835,7 +1837,7 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0603KRX7R9BB104")
 				(field
 					(name "LCSC") "C14663")
 				(field
@@ -1856,7 +1858,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0603KRX7R9BB104")
 			)
 			(property
 				(name "LCSC")
@@ -1907,9 +1909,9 @@
 			(footprint "Capacitor_SMD:C_0805_2012Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL21A106KAYNNNE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C15850")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -1932,11 +1934,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL21A106KAYNNNE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C15850")
 			)
 			(property
 				(name "Variant")
@@ -2000,9 +2002,9 @@
 			(footprint "Capacitor_SMD:C_0805_2012Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL21A106KAYNNNE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C15850")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -2025,11 +2027,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL21A106KAYNNNE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C15850")
 			)
 			(property
 				(name "Variant")
@@ -2093,9 +2095,9 @@
 			(footprint "Capacitor_SMD:C_0805_2012Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL21A106KAYNNNE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C15850")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -2118,11 +2120,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL21A106KAYNNNE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C15850")
 			)
 			(property
 				(name "Variant")
@@ -2186,9 +2188,9 @@
 			(footprint "Capacitor_SMD:C_0805_2012Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL21A106KAYNNNE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C15850")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -2211,11 +2213,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL21A106KAYNNNE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C15850")
 			)
 			(property
 				(name "Variant")
@@ -2279,9 +2281,9 @@
 			(footprint "Capacitor_SMD:C_0805_2012Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL21A106KAYNNNE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C15850")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -2304,11 +2306,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL21A106KAYNNNE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C15850")
 			)
 			(property
 				(name "Variant")
@@ -2372,9 +2374,9 @@
 			(footprint "Capacitor_SMD:C_0805_2012Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL21A106KAYNNNE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C15850")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -2395,11 +2397,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL21A106KAYNNNE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C15850")
 			)
 			(property
 				(name "Variant")
@@ -2459,7 +2461,7 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0603KRX7R9BB104")
 				(field
 					(name "LCSC") "C14663")
 				(field
@@ -2480,7 +2482,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0603KRX7R9BB104")
 			)
 			(property
 				(name "LCSC")
@@ -2621,9 +2623,9 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL10A225KO8NNNC")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C23630")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -2642,11 +2644,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL10A225KO8NNNC")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C23630")
 			)
 			(property
 				(name "Variant")
@@ -2693,9 +2695,9 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL10A225KO8NNNC")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C23630")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -2714,11 +2716,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL10A225KO8NNNC")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C23630")
 			)
 			(property
 				(name "Variant")
@@ -2765,9 +2767,9 @@
 			(footprint "Capacitor_SMD:C_0805_2012Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL21A106KAYNNNE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C15850")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -2788,11 +2790,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL21A106KAYNNNE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C15850")
 			)
 			(property
 				(name "Variant")
@@ -2843,7 +2845,7 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0603KRX7R9BB104")
 				(field
 					(name "LCSC") "C14663")
 				(field
@@ -2864,7 +2866,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0603KRX7R9BB104")
 			)
 			(property
 				(name "LCSC")
@@ -2915,9 +2917,9 @@
 			(footprint "Capacitor_SMD:C_0805_2012Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL21A106KAYNNNE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C15850")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -2938,11 +2940,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL21A106KAYNNNE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C15850")
 			)
 			(property
 				(name "Variant")
@@ -3002,7 +3004,7 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0603KRX7R9BB104")
 				(field
 					(name "LCSC") "C14663")
 				(field
@@ -3023,7 +3025,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0603KRX7R9BB104")
 			)
 			(property
 				(name "LCSC")
@@ -3083,9 +3085,9 @@
 			(footprint "Capacitor_SMD:C_0805_2012Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL21A106KAYNNNE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C15850")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -3106,11 +3108,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL21A106KAYNNNE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C15850")
 			)
 			(property
 				(name "Variant")
@@ -3173,7 +3175,7 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0603KRX7R9BB104")
 				(field
 					(name "LCSC") "C14663")
 				(field
@@ -3194,7 +3196,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0603KRX7R9BB104")
 			)
 			(property
 				(name "LCSC")
@@ -3257,9 +3259,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL05B104KO5NNNC")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C1525")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -3282,11 +3284,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL05B104KO5NNNC")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C1525")
 			)
 			(property
 				(name "Variant")
@@ -3662,9 +3664,9 @@
 			(footprint "Inductor_SMD:L_1008_2520Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "WPN252012H1R0MT")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C98348")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -3687,11 +3689,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "WPN252012H1R0MT")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C98348")
 			)
 			(property
 				(name "Variant")
@@ -3755,7 +3757,7 @@
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0603WAF1003T5E")
 				(field
 					(name "LCSC") "C25803")
 				(field
@@ -3778,7 +3780,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0603WAF1003T5E")
 			)
 			(property
 				(name "LCSC")
@@ -3842,9 +3844,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF8063TCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C29263")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -3867,11 +3869,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF8063TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C29263")
 			)
 			(property
 				(name "Variant")
@@ -3935,9 +3937,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF1003TCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25741")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -3960,11 +3962,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF1003TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25741")
 			)
 			(property
 				(name "Variant")
@@ -4109,9 +4111,9 @@
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0603WAF1002T5E")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25804")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -4132,11 +4134,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0603WAF1002T5E")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25804")
 			)
 			(property
 				(name "Variant")
@@ -4187,9 +4189,9 @@
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0603WAF1002T5E")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25804")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -4210,11 +4212,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0603WAF1002T5E")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25804")
 			)
 			(property
 				(name "Variant")
@@ -4261,17 +4263,17 @@
 		)
 		(comp
 			(ref "R207")
-			(value "4.99k")
+			(value "5.1k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF5101TCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25905")
 				(field
 					(name "Variant") "Lite only")
 				(field
-					(name "Spec") "0.1%")
+					(name "Spec") "1%, equal pair")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
@@ -4288,11 +4290,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF5101TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25905")
 			)
 			(property
 				(name "Variant")
@@ -4300,7 +4302,7 @@
 			)
 			(property
 				(name "Spec")
-				(value "0.1%")
+				(value "1%, equal pair")
 			)
 			(property
 				(name "Sheetname")
@@ -4348,17 +4350,17 @@
 		)
 		(comp
 			(ref "R208")
-			(value "4.99k")
+			(value "5.1k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF5101TCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25905")
 				(field
 					(name "Variant") "Lite only")
 				(field
-					(name "Spec") "0.1%")
+					(name "Spec") "1%, equal pair")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
@@ -4375,11 +4377,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF5101TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25905")
 			)
 			(property
 				(name "Variant")
@@ -4387,7 +4389,7 @@
 			)
 			(property
 				(name "Spec")
-				(value "0.1%")
+				(value "1%, equal pair")
 			)
 			(property
 				(name "Sheetname")
@@ -4439,9 +4441,9 @@
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0603WAF8201T5E")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25981")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -4462,11 +4464,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0603WAF8201T5E")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25981")
 			)
 			(property
 				(name "Variant")
@@ -4529,7 +4531,7 @@
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0603WAF5101T5E")
 				(field
 					(name "LCSC") "C23186")
 				(field
@@ -4552,7 +4554,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0603WAF5101T5E")
 			)
 			(property
 				(name "LCSC")
@@ -4619,9 +4621,9 @@
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0603WAF0000T5E")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C21189")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -4640,11 +4642,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0603WAF0000T5E")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C21189")
 			)
 			(property
 				(name "Variant")
@@ -4700,9 +4702,9 @@
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0603WAF0000T5E")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C21189")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -4721,11 +4723,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0603WAF0000T5E")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C21189")
 			)
 			(property
 				(name "Variant")
@@ -4784,9 +4786,9 @@
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0603WAF0000T5E")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C21189")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -4805,11 +4807,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0603WAF0000T5E")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C21189")
 			)
 			(property
 				(name "Variant")
@@ -4865,9 +4867,9 @@
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0603WAF0000T5E")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C21189")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -4886,11 +4888,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0603WAF0000T5E")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C21189")
 			)
 			(property
 				(name "Variant")
@@ -5167,7 +5169,7 @@
 				(field
 					(name "MPN") "TPS61023DRLR")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C919459")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -5192,7 +5194,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C919459")
 			)
 			(property
 				(name "Variant")
@@ -5258,7 +5260,7 @@
 				(field
 					(name "MPN") "TPS7A2050PDBVR")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C2864504")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -5283,7 +5285,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C2864504")
 			)
 			(property
 				(name "Variant")
@@ -5346,7 +5348,7 @@
 				(field
 					(name "MPN") "TPS7A2025PDBVR")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "GS")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -5371,7 +5373,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "GS")
 			)
 			(property
 				(name "Variant")
@@ -5423,9 +5425,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL05B104KO5NNNC")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C1525")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -5448,11 +5450,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL05B104KO5NNNC")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C1525")
 			)
 			(property
 				(name "Variant")
@@ -5507,7 +5509,7 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0603KRX7R9BB104")
 				(field
 					(name "LCSC") "C14663")
 				(field
@@ -5528,7 +5530,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0603KRX7R9BB104")
 			)
 			(property
 				(name "LCSC")
@@ -5579,7 +5581,7 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0603KRX7R9BB104")
 				(field
 					(name "LCSC") "C14663")
 				(field
@@ -5600,7 +5602,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0603KRX7R9BB104")
 			)
 			(property
 				(name "LCSC")
@@ -5651,7 +5653,7 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0603KRX7R9BB104")
 				(field
 					(name "LCSC") "C14663")
 				(field
@@ -5672,7 +5674,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0603KRX7R9BB104")
 			)
 			(property
 				(name "LCSC")
@@ -5723,9 +5725,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL05B104KO5NNNC")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C1525")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -5748,11 +5750,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL05B104KO5NNNC")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C1525")
 			)
 			(property
 				(name "Variant")
@@ -5807,9 +5809,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL05B104KO5NNNC")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C1525")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -5832,11 +5834,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL05B104KO5NNNC")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C1525")
 			)
 			(property
 				(name "Variant")
@@ -5893,7 +5895,7 @@
 				(field
 					(name "MPN") "SMS7621-005LF")
 				(field
-					(name "LCSC") "C74287")
+					(name "LCSC") "GS")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -5920,7 +5922,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C74287")
+				(value "GS")
 			)
 			(property
 				(name "Variant")
@@ -5970,9 +5972,9 @@
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "RS-03K1500FT")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C146823")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -5995,11 +5997,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "RS-03K1500FT")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C146823")
 			)
 			(property
 				(name "Variant")
@@ -6054,9 +6056,9 @@
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "FRC0603F37R4TS")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C2933212")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -6079,11 +6081,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "FRC0603F37R4TS")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C2933212")
 			)
 			(property
 				(name "Variant")
@@ -6219,9 +6221,9 @@
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "RS-03K1500FT")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C146823")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -6244,11 +6246,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "RS-03K1500FT")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C146823")
 			)
 			(property
 				(name "Variant")
@@ -6303,9 +6305,9 @@
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0603WAF1002T5E")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25804")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -6328,11 +6330,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0603WAF1002T5E")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25804")
 			)
 			(property
 				(name "Variant")
@@ -6387,9 +6389,9 @@
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0603WAF1002T5E")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25804")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -6410,11 +6412,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0603WAF1002T5E")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25804")
 			)
 			(property
 				(name "Variant")
@@ -6465,9 +6467,9 @@
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0603WAF1002T5E")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25804")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -6488,11 +6490,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0603WAF1002T5E")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25804")
 			)
 			(property
 				(name "Variant")
@@ -6717,9 +6719,9 @@
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0603WAF0000T5E")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C21189")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -6740,11 +6742,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0603WAF0000T5E")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C21189")
 			)
 			(property
 				(name "Variant")
@@ -7212,9 +7214,9 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "GRM1885C1H162JA01D")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C437532")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -7237,11 +7239,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "GRM1885C1H162JA01D")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C437532")
 			)
 			(property
 				(name "Variant")
@@ -7292,13 +7294,13 @@
 		)
 		(comp
 			(ref "C402")
-			(value "3nF")
+			(value "3.3nF")
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "TCC0603COG332J500CT")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C20416441")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -7321,11 +7323,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "TCC0603COG332J500CT")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C20416441")
 			)
 			(property
 				(name "Variant")
@@ -7376,13 +7378,13 @@
 		)
 		(comp
 			(ref "C403")
-			(value "3nF")
+			(value "3.3nF")
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "TCC0603COG332J500CT")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C20416441")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -7405,11 +7407,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "TCC0603COG332J500CT")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C20416441")
 			)
 			(property
 				(name "Variant")
@@ -7464,9 +7466,9 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "GRM1885C1H162JA01D")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C437532")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -7489,11 +7491,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "GRM1885C1H162JA01D")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C437532")
 			)
 			(property
 				(name "Variant")
@@ -7548,9 +7550,9 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0603JRNPO9BN821")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C107057")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -7573,11 +7575,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0603JRNPO9BN821")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C107057")
 			)
 			(property
 				(name "Variant")
@@ -7628,13 +7630,13 @@
 		)
 		(comp
 			(ref "C412")
-			(value "1.5nF")
+			(value "1.8nF")
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "GRM1885C1H182JA01D")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C97878")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -7657,11 +7659,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "GRM1885C1H182JA01D")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C97878")
 			)
 			(property
 				(name "Variant")
@@ -7712,13 +7714,13 @@
 		)
 		(comp
 			(ref "C413")
-			(value "1.5nF")
+			(value "1.8nF")
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "GRM1885C1H182JA01D")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C97878")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -7741,11 +7743,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "GRM1885C1H182JA01D")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C97878")
 			)
 			(property
 				(name "Variant")
@@ -7800,9 +7802,9 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0603JRNPO9BN821")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C107057")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -7825,11 +7827,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0603JRNPO9BN821")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C107057")
 			)
 			(property
 				(name "Variant")
@@ -7884,9 +7886,9 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL10C271JB8NNNC")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C1657")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -7909,11 +7911,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL10C271JB8NNNC")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C1657")
 			)
 			(property
 				(name "Variant")
@@ -7968,9 +7970,9 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0603JRNPO9BN471")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C106211")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -7993,11 +7995,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0603JRNPO9BN471")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C106211")
 			)
 			(property
 				(name "Variant")
@@ -8052,9 +8054,9 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0603JRNPO9BN471")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C106211")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -8077,11 +8079,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0603JRNPO9BN471")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C106211")
 			)
 			(property
 				(name "Variant")
@@ -8136,9 +8138,9 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL10C271JB8NNNC")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C1657")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -8161,11 +8163,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL10C271JB8NNNC")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C1657")
 			)
 			(property
 				(name "Variant")
@@ -8216,13 +8218,13 @@
 		)
 		(comp
 			(ref "C425")
-			(value "75pF")
+			(value "100pF")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402CG101J500NT")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C1546")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -8245,11 +8247,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402CG101J500NT")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C1546")
 			)
 			(property
 				(name "Variant")
@@ -8304,9 +8306,9 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0603JRNPO9BN121")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C107035")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -8329,11 +8331,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0603JRNPO9BN121")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C107035")
 			)
 			(property
 				(name "Variant")
@@ -8388,9 +8390,9 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0603JRNPO9BN301")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C519401")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -8413,11 +8415,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0603JRNPO9BN301")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C519401")
 			)
 			(property
 				(name "Variant")
@@ -8472,9 +8474,9 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0603JRNPO9BN301")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C519401")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -8497,11 +8499,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0603JRNPO9BN301")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C519401")
 			)
 			(property
 				(name "Variant")
@@ -8556,9 +8558,9 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0603JRNPO9BN121")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C107035")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -8581,11 +8583,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0603JRNPO9BN121")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C107035")
 			)
 			(property
 				(name "Variant")
@@ -8640,9 +8642,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0402JRNPO9BN680")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C107009")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -8665,11 +8667,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0402JRNPO9BN680")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C107009")
 			)
 			(property
 				(name "Variant")
@@ -8724,9 +8726,9 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0603JRNPO9BN201")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C113796")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -8749,11 +8751,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0603JRNPO9BN201")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C113796")
 			)
 			(property
 				(name "Variant")
@@ -8808,9 +8810,9 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0603JRNPO9BN201")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C113796")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -8833,11 +8835,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0603JRNPO9BN201")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C113796")
 			)
 			(property
 				(name "Variant")
@@ -8892,9 +8894,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0402JRNPO9BN680")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C107009")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -8917,11 +8919,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0402JRNPO9BN680")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C107009")
 			)
 			(property
 				(name "Variant")
@@ -8976,9 +8978,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0402JRNPO9BN160")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C77590")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -9001,11 +9003,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0402JRNPO9BN160")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C77590")
 			)
 			(property
 				(name "Variant")
@@ -9060,9 +9062,9 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0603JRNPO9BN111")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C327208")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -9085,11 +9087,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0603JRNPO9BN111")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C327208")
 			)
 			(property
 				(name "Variant")
@@ -9144,9 +9146,9 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0603JRNPO9BN111")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C327208")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -9169,11 +9171,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0603JRNPO9BN111")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C327208")
 			)
 			(property
 				(name "Variant")
@@ -9228,9 +9230,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0402JRNPO9BN160")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C77590")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -9253,11 +9255,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0402JRNPO9BN160")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C77590")
 			)
 			(property
 				(name "Variant")
@@ -9308,13 +9310,13 @@
 		)
 		(comp
 			(ref "L401")
-			(value "5.1uH")
+			(value "4.7uH")
 			(footprint "Inductor_SMD:L_1008_2520Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "AHW2520C-4R7JTF")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C7427077")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -9337,11 +9339,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "AHW2520C-4R7JTF")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C7427077")
 			)
 			(property
 				(name "Variant")
@@ -9392,13 +9394,13 @@
 		)
 		(comp
 			(ref "L402")
-			(value "5.6uH")
+			(value "4.7uH")
 			(footprint "Inductor_SMD:L_1008_2520Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "AHW2520C-4R7JTF")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C7427077")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -9421,11 +9423,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "AHW2520C-4R7JTF")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C7427077")
 			)
 			(property
 				(name "Variant")
@@ -9476,13 +9478,13 @@
 		)
 		(comp
 			(ref "L403")
-			(value "5.1uH")
+			(value "4.7uH")
 			(footprint "Inductor_SMD:L_1008_2520Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "AHW2520C-4R7JTF")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C7427077")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -9505,11 +9507,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "AHW2520C-4R7JTF")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C7427077")
 			)
 			(property
 				(name "Variant")
@@ -9560,13 +9562,13 @@
 		)
 		(comp
 			(ref "L411")
-			(value "2.4uH")
+			(value "2.2uH")
 			(footprint "Inductor_SMD:L_1008_2520Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "AHW2520C-2R2JTF")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C6808065")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -9589,11 +9591,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "AHW2520C-2R2JTF")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C6808065")
 			)
 			(property
 				(name "Variant")
@@ -9644,13 +9646,13 @@
 		)
 		(comp
 			(ref "L412")
-			(value "2.7uH")
+			(value "2.2uH")
 			(footprint "Inductor_SMD:L_1008_2520Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "AHW2520C-2R2JTF")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C6808065")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -9673,11 +9675,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "AHW2520C-2R2JTF")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C6808065")
 			)
 			(property
 				(name "Variant")
@@ -9728,13 +9730,13 @@
 		)
 		(comp
 			(ref "L413")
-			(value "2.4uH")
+			(value "2.2uH")
 			(footprint "Inductor_SMD:L_1008_2520Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "AHW2520C-2R2JTF")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C6808065")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -9757,11 +9759,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "AHW2520C-2R2JTF")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C6808065")
 			)
 			(property
 				(name "Variant")
@@ -9816,9 +9818,9 @@
 			(footprint "Inductor_SMD:L_1008_2520Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "AHW2520C-1R2JTF")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C6364739")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -9841,11 +9843,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "AHW2520C-1R2JTF")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C6364739")
 			)
 			(property
 				(name "Variant")
@@ -9896,13 +9898,13 @@
 		)
 		(comp
 			(ref "L422")
-			(value "1.1uH")
+			(value "1uH")
 			(footprint "Inductor_SMD:L_1008_2520Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "AHW2520C-1R0JTF")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C6364738")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -9925,11 +9927,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "AHW2520C-1R0JTF")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C6364738")
 			)
 			(property
 				(name "Variant")
@@ -9984,9 +9986,9 @@
 			(footprint "Inductor_SMD:L_1008_2520Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "AHW2520C-1R2JTF")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C6364739")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -10009,11 +10011,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "AHW2520C-1R2JTF")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C6364739")
 			)
 			(property
 				(name "Variant")
@@ -10068,9 +10070,9 @@
 			(footprint "Inductor_SMD:L_0805_2012Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "FHW0805UCR51JGT")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C433880")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -10093,11 +10095,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "FHW0805UCR51JGT")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C433880")
 			)
 			(property
 				(name "Variant")
@@ -10152,9 +10154,9 @@
 			(footprint "Inductor_SMD:L_0805_2012Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "FHW0805UCR56JGT")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C139264")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -10177,11 +10179,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "FHW0805UCR56JGT")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C139264")
 			)
 			(property
 				(name "Variant")
@@ -10236,9 +10238,9 @@
 			(footprint "Inductor_SMD:L_0805_2012Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "FHW0805UCR51JGT")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C433880")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -10261,11 +10263,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "FHW0805UCR51JGT")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C433880")
 			)
 			(property
 				(name "Variant")
@@ -10320,9 +10322,9 @@
 			(footprint "Inductor_SMD:L_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "LQW18ANR36G80D")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C2044012")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -10345,11 +10347,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "LQW18ANR36G80D")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C2044012")
 			)
 			(property
 				(name "Variant")
@@ -10404,9 +10406,9 @@
 			(footprint "Inductor_SMD:L_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "LQW18ANR39G00D")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C98095")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -10429,11 +10431,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "LQW18ANR39G00D")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C98095")
 			)
 			(property
 				(name "Variant")
@@ -10488,9 +10490,9 @@
 			(footprint "Inductor_SMD:L_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "LQW18ANR36G80D")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C2044012")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -10513,11 +10515,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "LQW18ANR36G80D")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C2044012")
 			)
 			(property
 				(name "Variant")
@@ -10572,9 +10574,9 @@
 			(footprint "Inductor_SMD:L_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "LQW18ANR18G00D")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C98091")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -10597,11 +10599,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "LQW18ANR18G00D")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C98091")
 			)
 			(property
 				(name "Variant")
@@ -10656,9 +10658,9 @@
 			(footprint "Inductor_SMD:L_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "LQW18ANR20G80D")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C6584846")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -10681,11 +10683,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "LQW18ANR20G80D")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C6584846")
 			)
 			(property
 				(name "Variant")
@@ -10740,9 +10742,9 @@
 			(footprint "Inductor_SMD:L_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "LQW18ANR18G00D")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C98091")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -10765,11 +10767,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "LQW18ANR18G00D")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C98091")
 			)
 			(property
 				(name "Variant")
@@ -10824,7 +10826,7 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0603KRX7R9BB104")
 				(field
 					(name "LCSC") "C14663")
 				(field
@@ -10845,7 +10847,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0603KRX7R9BB104")
 			)
 			(property
 				(name "LCSC")
@@ -10896,9 +10898,9 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "GRM1885C1H152JA01D")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C162204")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -10921,11 +10923,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "GRM1885C1H152JA01D")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C162204")
 			)
 			(property
 				(name "Variant")
@@ -10951,6 +10953,10 @@
 				(variant
 					(name "Lite-Wide")
 					(fields
+						(field
+							(name "LCSC") "C107054")
+						(field
+							(name "MPN") "CC0603JRNPO9BN561")
 						(field
 							(name "Value") "560pF")
 					)
@@ -10989,9 +10995,9 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "GRM1885C1H152JA01D")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C162204")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -11014,11 +11020,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "GRM1885C1H152JA01D")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C162204")
 			)
 			(property
 				(name "Variant")
@@ -11044,6 +11050,10 @@
 				(variant
 					(name "Lite-Wide")
 					(fields
+						(field
+							(name "LCSC") "C107054")
+						(field
+							(name "MPN") "CC0603JRNPO9BN561")
 						(field
 							(name "Value") "560pF")
 					)
@@ -11082,9 +11092,9 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "GRM1885C1H152JA01D")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C162204")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -11107,11 +11117,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "GRM1885C1H152JA01D")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C162204")
 			)
 			(property
 				(name "Variant")
@@ -11137,6 +11147,10 @@
 				(variant
 					(name "Lite-Wide")
 					(fields
+						(field
+							(name "LCSC") "C107054")
+						(field
+							(name "MPN") "CC0603JRNPO9BN561")
 						(field
 							(name "Value") "560pF")
 					)
@@ -11175,9 +11189,9 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "GRM1885C1H152JA01D")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C162204")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -11200,11 +11214,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "GRM1885C1H152JA01D")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C162204")
 			)
 			(property
 				(name "Variant")
@@ -11230,6 +11244,10 @@
 				(variant
 					(name "Lite-Wide")
 					(fields
+						(field
+							(name "LCSC") "C107054")
+						(field
+							(name "MPN") "CC0603JRNPO9BN561")
 						(field
 							(name "Value") "560pF")
 					)
@@ -11268,9 +11286,9 @@
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0603WAF0000T5E")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C21189")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -11291,11 +11309,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0603WAF0000T5E")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C21189")
 			)
 			(property
 				(name "Variant")
@@ -11346,9 +11364,9 @@
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0603WAF1002T5E")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25804")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -11371,11 +11389,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0603WAF1002T5E")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25804")
 			)
 			(property
 				(name "Variant")
@@ -11902,9 +11920,9 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL10A225KO8NNNC")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C23630")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -11927,11 +11945,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL10A225KO8NNNC")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C23630")
 			)
 			(property
 				(name "Variant")
@@ -11986,9 +12004,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0402JRNPO9BN181")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C106999")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -12011,11 +12029,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0402JRNPO9BN181")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C106999")
 			)
 			(property
 				(name "Variant")
@@ -12041,6 +12059,10 @@
 				(variant
 					(name "Lite-Wide")
 					(fields
+						(field
+							(name "LCSC") "C325462")
+						(field
+							(name "MPN") "CC0402JRNPO9BN201")
 						(field
 							(name "Value") "200pF")
 					)
@@ -12079,9 +12101,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0402CRNPO9BN7R5")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C505479")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -12104,11 +12126,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0402CRNPO9BN7R5")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C505479")
 			)
 			(property
 				(name "Variant")
@@ -12134,6 +12156,10 @@
 				(variant
 					(name "Lite-Wide")
 					(fields
+						(field
+							(name "LCSC") "C114394")
+						(field
+							(name "MPN") "CC0402JRNPO9BN360")
 						(field
 							(name "Value") "36pF")
 					)
@@ -12172,9 +12198,9 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL10A225KO8NNNC")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C23630")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -12197,11 +12223,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL10A225KO8NNNC")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C23630")
 			)
 			(property
 				(name "Variant")
@@ -12256,9 +12282,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0402JRNPO9BN181")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C106999")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -12281,11 +12307,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0402JRNPO9BN181")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C106999")
 			)
 			(property
 				(name "Variant")
@@ -12311,6 +12337,10 @@
 				(variant
 					(name "Lite-Wide")
 					(fields
+						(field
+							(name "LCSC") "C325462")
+						(field
+							(name "MPN") "CC0402JRNPO9BN201")
 						(field
 							(name "Value") "200pF")
 					)
@@ -12349,9 +12379,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0402CRNPO9BN7R5")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C505479")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -12374,11 +12404,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0402CRNPO9BN7R5")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C505479")
 			)
 			(property
 				(name "Variant")
@@ -12404,6 +12434,10 @@
 				(variant
 					(name "Lite-Wide")
 					(fields
+						(field
+							(name "LCSC") "C114394")
+						(field
+							(name "MPN") "CC0402JRNPO9BN360")
 						(field
 							(name "Value") "36pF")
 					)
@@ -12442,9 +12476,9 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL10A225KO8NNNC")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C23630")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -12467,11 +12501,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL10A225KO8NNNC")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C23630")
 			)
 			(property
 				(name "Variant")
@@ -12526,9 +12560,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0402JRNPO9BN181")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C106999")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -12551,11 +12585,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0402JRNPO9BN181")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C106999")
 			)
 			(property
 				(name "Variant")
@@ -12581,6 +12615,10 @@
 				(variant
 					(name "Lite-Wide")
 					(fields
+						(field
+							(name "LCSC") "C325462")
+						(field
+							(name "MPN") "CC0402JRNPO9BN201")
 						(field
 							(name "Value") "200pF")
 					)
@@ -12619,9 +12657,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0402CRNPO9BN7R5")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C505479")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -12644,11 +12682,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0402CRNPO9BN7R5")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C505479")
 			)
 			(property
 				(name "Variant")
@@ -12674,6 +12712,10 @@
 				(variant
 					(name "Lite-Wide")
 					(fields
+						(field
+							(name "LCSC") "C114394")
+						(field
+							(name "MPN") "CC0402JRNPO9BN360")
 						(field
 							(name "Value") "36pF")
 					)
@@ -12712,9 +12754,9 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL10A225KO8NNNC")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C23630")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -12737,11 +12779,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL10A225KO8NNNC")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C23630")
 			)
 			(property
 				(name "Variant")
@@ -12796,9 +12838,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0402JRNPO9BN181")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C106999")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -12821,11 +12863,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0402JRNPO9BN181")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C106999")
 			)
 			(property
 				(name "Variant")
@@ -12851,6 +12893,10 @@
 				(variant
 					(name "Lite-Wide")
 					(fields
+						(field
+							(name "LCSC") "C325462")
+						(field
+							(name "MPN") "CC0402JRNPO9BN201")
 						(field
 							(name "Value") "200pF")
 					)
@@ -12889,9 +12935,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0402CRNPO9BN7R5")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C505479")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -12914,11 +12960,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0402CRNPO9BN7R5")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C505479")
 			)
 			(property
 				(name "Variant")
@@ -12944,6 +12990,10 @@
 				(variant
 					(name "Lite-Wide")
 					(fields
+						(field
+							(name "LCSC") "C114394")
+						(field
+							(name "MPN") "CC0402JRNPO9BN360")
 						(field
 							(name "Value") "36pF")
 					)
@@ -12982,7 +13032,7 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0603KRX7R9BB104")
 				(field
 					(name "LCSC") "C14663")
 				(field
@@ -13003,7 +13053,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0603KRX7R9BB104")
 			)
 			(property
 				(name "LCSC")
@@ -13054,7 +13104,7 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL10A105KB8NNNC")
 				(field
 					(name "LCSC") "C15849")
 				(field
@@ -13075,7 +13125,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL10A105KB8NNNC")
 			)
 			(property
 				(name "LCSC")
@@ -13126,7 +13176,7 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0603KRX7R9BB104")
 				(field
 					(name "LCSC") "C14663")
 				(field
@@ -13147,7 +13197,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0603KRX7R9BB104")
 			)
 			(property
 				(name "LCSC")
@@ -13198,7 +13248,7 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL10A105KB8NNNC")
 				(field
 					(name "LCSC") "C15849")
 				(field
@@ -13219,7 +13269,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL10A105KB8NNNC")
 			)
 			(property
 				(name "LCSC")
@@ -13270,9 +13320,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF2201TCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25879")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -13295,11 +13345,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF2201TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25879")
 			)
 			(property
 				(name "Variant")
@@ -13354,9 +13404,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF1001TCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C11702")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -13379,11 +13429,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF1001TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C11702")
 			)
 			(property
 				(name "Variant")
@@ -13438,9 +13488,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF2202TCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25768")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -13463,11 +13513,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF2202TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25768")
 			)
 			(property
 				(name "Variant")
@@ -13493,6 +13543,10 @@
 				(variant
 					(name "Lite-Wide")
 					(fields
+						(field
+							(name "LCSC") "C48533713")
+						(field
+							(name "MPN") "FRC0402F8871TS")
 						(field
 							(name "Value") "8.87k")
 					)
@@ -13531,9 +13585,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF2201TCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25879")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -13556,11 +13610,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF2201TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25879")
 			)
 			(property
 				(name "Variant")
@@ -13615,9 +13669,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF1001TCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C11702")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -13640,11 +13694,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF1001TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C11702")
 			)
 			(property
 				(name "Variant")
@@ -13699,9 +13753,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF2202TCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25768")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -13724,11 +13778,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF2202TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25768")
 			)
 			(property
 				(name "Variant")
@@ -13754,6 +13808,10 @@
 				(variant
 					(name "Lite-Wide")
 					(fields
+						(field
+							(name "LCSC") "C48533713")
+						(field
+							(name "MPN") "FRC0402F8871TS")
 						(field
 							(name "Value") "8.87k")
 					)
@@ -13792,9 +13850,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF2201TCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25879")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -13817,11 +13875,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF2201TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25879")
 			)
 			(property
 				(name "Variant")
@@ -13876,9 +13934,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF1001TCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C11702")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -13901,11 +13959,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF1001TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C11702")
 			)
 			(property
 				(name "Variant")
@@ -13960,9 +14018,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF2202TCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25768")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -13985,11 +14043,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF2202TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25768")
 			)
 			(property
 				(name "Variant")
@@ -14015,6 +14073,10 @@
 				(variant
 					(name "Lite-Wide")
 					(fields
+						(field
+							(name "LCSC") "C48533713")
+						(field
+							(name "MPN") "FRC0402F8871TS")
 						(field
 							(name "Value") "8.87k")
 					)
@@ -14053,9 +14115,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF2201TCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25879")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -14078,11 +14140,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF2201TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25879")
 			)
 			(property
 				(name "Variant")
@@ -14137,9 +14199,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF1001TCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C11702")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -14162,11 +14224,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF1001TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C11702")
 			)
 			(property
 				(name "Variant")
@@ -14221,9 +14283,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF2202TCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25768")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -14246,11 +14308,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF2202TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25768")
 			)
 			(property
 				(name "Variant")
@@ -14276,6 +14338,10 @@
 				(variant
 					(name "Lite-Wide")
 					(fields
+						(field
+							(name "LCSC") "C48533713")
+						(field
+							(name "MPN") "FRC0402F8871TS")
 						(field
 							(name "Value") "8.87k")
 					)
@@ -14802,9 +14868,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402CG101J500NT")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C1546")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -14827,11 +14893,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402CG101J500NT")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C1546")
 			)
 			(property
 				(name "Variant")
@@ -14895,9 +14961,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402CG101J500NT")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C1546")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -14920,11 +14986,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402CG101J500NT")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C1546")
 			)
 			(property
 				(name "Variant")
@@ -14988,9 +15054,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402CG101J500NT")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C1546")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -15013,11 +15079,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402CG101J500NT")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C1546")
 			)
 			(property
 				(name "Variant")
@@ -15081,9 +15147,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402CG101J500NT")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C1546")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -15106,11 +15172,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402CG101J500NT")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C1546")
 			)
 			(property
 				(name "Variant")
@@ -15174,9 +15240,9 @@
 			(footprint "Capacitor_SMD:C_1206_3216Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "GRM3195C1H153JA01D")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C440199")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -15199,11 +15265,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "GRM3195C1H153JA01D")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C440199")
 			)
 			(property
 				(name "Variant")
@@ -15267,9 +15333,9 @@
 			(footprint "Capacitor_SMD:C_1206_3216Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "GRM3195C1H153JA01D")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C440199")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -15292,11 +15358,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "GRM3195C1H153JA01D")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C440199")
 			)
 			(property
 				(name "Variant")
@@ -15360,9 +15426,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL05B104KO5NNNC")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C1525")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -15383,11 +15449,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL05B104KO5NNNC")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C1525")
 			)
 			(property
 				(name "Variant")
@@ -15447,9 +15513,9 @@
 			(footprint "Capacitor_SMD:C_0805_2012Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL21A106KAYNNNE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C15850")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -15472,11 +15538,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL21A106KAYNNNE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C15850")
 			)
 			(property
 				(name "Variant")
@@ -15540,9 +15606,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL05B104KO5NNNC")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C1525")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -15563,11 +15629,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL05B104KO5NNNC")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C1525")
 			)
 			(property
 				(name "Variant")
@@ -15627,9 +15693,9 @@
 			(footprint "Capacitor_Tantalum_SMD:CP_EIA-3528-21_Kemet-B")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "T520B107M010ATE070")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C600583")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -15652,11 +15718,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "T520B107M010ATE070")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C600583")
 			)
 			(property
 				(name "Variant")
@@ -15720,9 +15786,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL05B104KO5NNNC")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C1525")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -15743,11 +15809,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL05B104KO5NNNC")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C1525")
 			)
 			(property
 				(name "Variant")
@@ -15807,9 +15873,9 @@
 			(footprint "Capacitor_SMD:C_0805_2012Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL21A106KAYNNNE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C15850")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -15832,11 +15898,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL21A106KAYNNNE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C15850")
 			)
 			(property
 				(name "Variant")
@@ -15900,9 +15966,9 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL10A475KO8NNNC")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C19666")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -15923,11 +15989,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL10A475KO8NNNC")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C19666")
 			)
 			(property
 				(name "Variant")
@@ -15987,9 +16053,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL05B104KO5NNNC")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C1525")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -16010,11 +16076,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL05B104KO5NNNC")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C1525")
 			)
 			(property
 				(name "Variant")
@@ -16074,7 +16140,7 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0603KRX7R9BB104")
 				(field
 					(name "LCSC") "C14663")
 				(field
@@ -16095,7 +16161,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0603KRX7R9BB104")
 			)
 			(property
 				(name "LCSC")
@@ -16155,9 +16221,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF100JTCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25077")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -16178,11 +16244,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF100JTCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25077")
 			)
 			(property
 				(name "Variant")
@@ -16242,9 +16308,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF100JTCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25077")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -16265,11 +16331,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF100JTCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25077")
 			)
 			(property
 				(name "Variant")
@@ -16329,9 +16395,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF100JTCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25077")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -16352,11 +16418,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF100JTCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25077")
 			)
 			(property
 				(name "Variant")
@@ -16416,9 +16482,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF100JTCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25077")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -16439,11 +16505,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF100JTCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25077")
 			)
 			(property
 				(name "Variant")
@@ -16503,9 +16569,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF1002TCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25744")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -16526,11 +16592,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF1002TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25744")
 			)
 			(property
 				(name "Variant")
@@ -16590,9 +16656,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF1002TCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25744")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -16613,11 +16679,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF1002TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25744")
 			)
 			(property
 				(name "Variant")
@@ -16677,9 +16743,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF1002TCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25744")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -16700,11 +16766,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF1002TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25744")
 			)
 			(property
 				(name "Variant")
@@ -16764,9 +16830,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF1002TCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25744")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -16787,11 +16853,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF1002TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25744")
 			)
 			(property
 				(name "Variant")
@@ -16851,9 +16917,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF1002TCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25744")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -16874,11 +16940,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF1002TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25744")
 			)
 			(property
 				(name "Variant")
@@ -16938,9 +17004,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF1002TCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25744")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -16961,11 +17027,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF1002TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25744")
 			)
 			(property
 				(name "Variant")
@@ -17025,9 +17091,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF1002TCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25744")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -17048,11 +17114,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF1002TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25744")
 			)
 			(property
 				(name "Variant")
@@ -17112,9 +17178,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF1002TCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25744")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -17135,11 +17201,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF1002TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25744")
 			)
 			(property
 				(name "Variant")
@@ -17199,9 +17265,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF1002TCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25744")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -17222,11 +17288,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF1002TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25744")
 			)
 			(property
 				(name "Variant")
@@ -17286,9 +17352,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF1002TCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25744")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -17309,11 +17375,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF1002TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25744")
 			)
 			(property
 				(name "Variant")
@@ -17373,9 +17439,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF1002TCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25744")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -17396,11 +17462,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF1002TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25744")
 			)
 			(property
 				(name "Variant")
@@ -17460,9 +17526,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF1002TCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25744")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -17483,11 +17549,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF1002TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25744")
 			)
 			(property
 				(name "Variant")
@@ -17547,9 +17613,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF1002TCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25744")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -17570,11 +17636,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF1002TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25744")
 			)
 			(property
 				(name "Variant")
@@ -17634,9 +17700,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF1002TCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25744")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -17657,11 +17723,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF1002TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25744")
 			)
 			(property
 				(name "Variant")
@@ -17721,7 +17787,7 @@
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0603WAF1003T5E")
 				(field
 					(name "LCSC") "C25803")
 				(field
@@ -17744,7 +17810,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0603WAF1003T5E")
 			)
 			(property
 				(name "LCSC")
@@ -17808,9 +17874,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF200JTCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25089")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -17833,11 +17899,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF200JTCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25089")
 			)
 			(property
 				(name "Variant")
@@ -17901,9 +17967,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF330JTCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25105")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -17924,11 +17990,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF330JTCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25105")
 			)
 			(property
 				(name "Variant")
@@ -17988,9 +18054,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF330JTCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25105")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -18011,11 +18077,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF330JTCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25105")
 			)
 			(property
 				(name "Variant")
@@ -18075,9 +18141,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF330JTCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25105")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -18098,11 +18164,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF330JTCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25105")
 			)
 			(property
 				(name "Variant")
@@ -18162,9 +18228,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF330JTCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25105")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -18185,11 +18251,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF330JTCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25105")
 			)
 			(property
 				(name "Variant")
@@ -19261,9 +19327,9 @@
 			(footprint "Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "OT2EL4C4JI-111OLP-24.576M")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C5203547")
 				(field
 					(name "Variant") "Lite only")
 				(field
@@ -19284,11 +19350,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "OT2EL4C4JI-111OLP-24.576M")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C5203547")
 			)
 			(property
 				(name "Variant")
@@ -19346,9 +19412,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "TCC0402COG361J500AT")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C18164612")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -19369,11 +19435,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "TCC0402COG361J500AT")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C18164612")
 			)
 			(property
 				(name "Variant")
@@ -19436,9 +19502,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0402JRNPO9BN181")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C106999")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -19459,11 +19525,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0402JRNPO9BN181")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C106999")
 			)
 			(property
 				(name "Variant")
@@ -19526,9 +19592,9 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "GRM1885C1H112JA01D")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C710889")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -19549,11 +19615,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "GRM1885C1H112JA01D")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C710889")
 			)
 			(property
 				(name "Variant")
@@ -19616,9 +19682,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0402JRNPO9BN750")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C107010")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -19639,11 +19705,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0402JRNPO9BN750")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C107010")
 			)
 			(property
 				(name "Variant")
@@ -19706,9 +19772,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "TCC0402COG361J500AT")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C18164612")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -19729,11 +19795,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "TCC0402COG361J500AT")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C18164612")
 			)
 			(property
 				(name "Variant")
@@ -19796,9 +19862,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0402JRNPO9BN181")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C106999")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -19819,11 +19885,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0402JRNPO9BN181")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C106999")
 			)
 			(property
 				(name "Variant")
@@ -19886,9 +19952,9 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "GRM1885C1H112JA01D")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C710889")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -19909,11 +19975,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "GRM1885C1H112JA01D")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C710889")
 			)
 			(property
 				(name "Variant")
@@ -19976,9 +20042,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0402JRNPO9BN750")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C107010")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -19999,11 +20065,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0402JRNPO9BN750")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C107010")
 			)
 			(property
 				(name "Variant")
@@ -20066,9 +20132,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "TCC0402COG361J500AT")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C18164612")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -20089,11 +20155,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "TCC0402COG361J500AT")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C18164612")
 			)
 			(property
 				(name "Variant")
@@ -20156,9 +20222,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0402JRNPO9BN181")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C106999")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -20179,11 +20245,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0402JRNPO9BN181")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C106999")
 			)
 			(property
 				(name "Variant")
@@ -20246,9 +20312,9 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "GRM1885C1H112JA01D")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C710889")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -20269,11 +20335,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "GRM1885C1H112JA01D")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C710889")
 			)
 			(property
 				(name "Variant")
@@ -20336,9 +20402,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0402JRNPO9BN750")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C107010")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -20359,11 +20425,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0402JRNPO9BN750")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C107010")
 			)
 			(property
 				(name "Variant")
@@ -20426,9 +20492,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "TCC0402COG361J500AT")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C18164612")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -20449,11 +20515,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "TCC0402COG361J500AT")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C18164612")
 			)
 			(property
 				(name "Variant")
@@ -20516,9 +20582,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0402JRNPO9BN181")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C106999")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -20539,11 +20605,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0402JRNPO9BN181")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C106999")
 			)
 			(property
 				(name "Variant")
@@ -20606,9 +20672,9 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "GRM1885C1H112JA01D")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C710889")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -20629,11 +20695,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "GRM1885C1H112JA01D")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C710889")
 			)
 			(property
 				(name "Variant")
@@ -20696,9 +20762,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0402JRNPO9BN750")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C107010")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -20719,11 +20785,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0402JRNPO9BN750")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C107010")
 			)
 			(property
 				(name "Variant")
@@ -20786,7 +20852,7 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0603KRX7R9BB104")
 				(field
 					(name "LCSC") "C14663")
 				(field
@@ -20807,7 +20873,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0603KRX7R9BB104")
 			)
 			(property
 				(name "LCSC")
@@ -20870,7 +20936,7 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL10A105KB8NNNC")
 				(field
 					(name "LCSC") "C15849")
 				(field
@@ -20891,7 +20957,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL10A105KB8NNNC")
 			)
 			(property
 				(name "LCSC")
@@ -20954,7 +21020,7 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0603KRX7R9BB104")
 				(field
 					(name "LCSC") "C14663")
 				(field
@@ -20975,7 +21041,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0603KRX7R9BB104")
 			)
 			(property
 				(name "LCSC")
@@ -21038,7 +21104,7 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL10A105KB8NNNC")
 				(field
 					(name "LCSC") "C15849")
 				(field
@@ -21059,7 +21125,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL10A105KB8NNNC")
 			)
 			(property
 				(name "LCSC")
@@ -21122,7 +21188,7 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0603KRX7R9BB104")
 				(field
 					(name "LCSC") "C14663")
 				(field
@@ -21143,7 +21209,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0603KRX7R9BB104")
 			)
 			(property
 				(name "LCSC")
@@ -21206,7 +21272,7 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL10A105KB8NNNC")
 				(field
 					(name "LCSC") "C15849")
 				(field
@@ -21227,7 +21293,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL10A105KB8NNNC")
 			)
 			(property
 				(name "LCSC")
@@ -21290,7 +21356,7 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0603KRX7R9BB104")
 				(field
 					(name "LCSC") "C14663")
 				(field
@@ -21311,7 +21377,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0603KRX7R9BB104")
 			)
 			(property
 				(name "LCSC")
@@ -21374,7 +21440,7 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL10A105KB8NNNC")
 				(field
 					(name "LCSC") "C15849")
 				(field
@@ -21395,7 +21461,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL10A105KB8NNNC")
 			)
 			(property
 				(name "LCSC")
@@ -21458,9 +21524,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "FRC0402F1051TS")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C49196926")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -21481,11 +21547,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "FRC0402F1051TS")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C49196926")
 			)
 			(property
 				(name "Variant")
@@ -21548,9 +21614,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "FRC0402F1051TS")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C49196926")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -21571,11 +21637,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "FRC0402F1051TS")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C49196926")
 			)
 			(property
 				(name "Variant")
@@ -21638,9 +21704,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "FRC0402F9090TS")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C2998156")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -21661,11 +21727,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "FRC0402F9090TS")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C2998156")
 			)
 			(property
 				(name "Variant")
@@ -21728,9 +21794,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "FRC0402F9090TS")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C2998156")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -21751,11 +21817,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "FRC0402F9090TS")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C2998156")
 			)
 			(property
 				(name "Variant")
@@ -21818,9 +21884,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "FRC0402F1051TS")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C49196926")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -21841,11 +21907,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "FRC0402F1051TS")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C49196926")
 			)
 			(property
 				(name "Variant")
@@ -21908,9 +21974,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "FRC0402F1051TS")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C49196926")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -21931,11 +21997,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "FRC0402F1051TS")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C49196926")
 			)
 			(property
 				(name "Variant")
@@ -21998,9 +22064,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "FRC0402F9090TS")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C2998156")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -22021,11 +22087,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "FRC0402F9090TS")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C2998156")
 			)
 			(property
 				(name "Variant")
@@ -22088,9 +22154,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "FRC0402F9090TS")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C2998156")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -22111,11 +22177,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "FRC0402F9090TS")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C2998156")
 			)
 			(property
 				(name "Variant")
@@ -22178,9 +22244,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "FRC0402F1051TS")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C49196926")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -22201,11 +22267,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "FRC0402F1051TS")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C49196926")
 			)
 			(property
 				(name "Variant")
@@ -22268,9 +22334,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "FRC0402F1051TS")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C49196926")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -22291,11 +22357,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "FRC0402F1051TS")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C49196926")
 			)
 			(property
 				(name "Variant")
@@ -22358,9 +22424,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "FRC0402F9090TS")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C2998156")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -22381,11 +22447,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "FRC0402F9090TS")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C2998156")
 			)
 			(property
 				(name "Variant")
@@ -22448,9 +22514,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "FRC0402F9090TS")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C2998156")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -22471,11 +22537,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "FRC0402F9090TS")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C2998156")
 			)
 			(property
 				(name "Variant")
@@ -22538,9 +22604,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "FRC0402F1051TS")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C49196926")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -22561,11 +22627,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "FRC0402F1051TS")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C49196926")
 			)
 			(property
 				(name "Variant")
@@ -22628,9 +22694,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "FRC0402F1051TS")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C49196926")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -22651,11 +22717,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "FRC0402F1051TS")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C49196926")
 			)
 			(property
 				(name "Variant")
@@ -22718,9 +22784,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "FRC0402F9090TS")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C2998156")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -22741,11 +22807,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "FRC0402F9090TS")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C2998156")
 			)
 			(property
 				(name "Variant")
@@ -22808,9 +22874,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "FRC0402F9090TS")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C2998156")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -22831,11 +22897,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "FRC0402F9090TS")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C2998156")
 			)
 			(property
 				(name "Variant")
@@ -23346,9 +23412,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0402JRNPO9BN680")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C107009")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -23371,11 +23437,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0402JRNPO9BN680")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C107009")
 			)
 			(property
 				(name "Variant")
@@ -23442,9 +23508,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0402JRNPO9BN680")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C107009")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -23467,11 +23533,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0402JRNPO9BN680")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C107009")
 			)
 			(property
 				(name "Variant")
@@ -23538,9 +23604,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0402JRNPO9BN680")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C107009")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -23563,11 +23629,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0402JRNPO9BN680")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C107009")
 			)
 			(property
 				(name "Variant")
@@ -23634,9 +23700,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0402JRNPO9BN680")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C107009")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -23659,11 +23725,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0402JRNPO9BN680")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C107009")
 			)
 			(property
 				(name "Variant")
@@ -23730,9 +23796,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0402JRNPO9BN331")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C107006")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -23755,11 +23821,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0402JRNPO9BN331")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C107006")
 			)
 			(property
 				(name "Variant")
@@ -23826,9 +23892,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0402JRNPO9BN331")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C107006")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -23851,11 +23917,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0402JRNPO9BN331")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C107006")
 			)
 			(property
 				(name "Variant")
@@ -23922,9 +23988,9 @@
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL05B104KO5NNNC")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C1525")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -23943,11 +24009,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL05B104KO5NNNC")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C1525")
 			)
 			(property
 				(name "Variant")
@@ -24006,7 +24072,7 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL10A105KB8NNNC")
 				(field
 					(name "LCSC") "C15849")
 				(field
@@ -24027,7 +24093,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL10A105KB8NNNC")
 			)
 			(property
 				(name "LCSC")
@@ -24090,7 +24156,7 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL10A105KB8NNNC")
 				(field
 					(name "LCSC") "C15849")
 				(field
@@ -24111,7 +24177,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL10A105KB8NNNC")
 			)
 			(property
 				(name "LCSC")
@@ -24174,7 +24240,7 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL10A105KB8NNNC")
 				(field
 					(name "LCSC") "C15849")
 				(field
@@ -24197,7 +24263,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL10A105KB8NNNC")
 			)
 			(property
 				(name "LCSC")
@@ -24264,7 +24330,7 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0603KRX7R9BB104")
 				(field
 					(name "LCSC") "C14663")
 				(field
@@ -24287,7 +24353,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0603KRX7R9BB104")
 			)
 			(property
 				(name "LCSC")
@@ -24354,7 +24420,7 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL10A105KB8NNNC")
 				(field
 					(name "LCSC") "C15849")
 				(field
@@ -24377,7 +24443,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL10A105KB8NNNC")
 			)
 			(property
 				(name "LCSC")
@@ -24444,9 +24510,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF330JTCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25105")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -24469,11 +24535,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF330JTCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25105")
 			)
 			(property
 				(name "Variant")
@@ -24540,9 +24606,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF330JTCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25105")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -24565,11 +24631,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF330JTCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25105")
 			)
 			(property
 				(name "Variant")
@@ -24636,9 +24702,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF330JTCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25105")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -24661,11 +24727,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF330JTCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25105")
 			)
 			(property
 				(name "Variant")
@@ -24732,9 +24798,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF330JTCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25105")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -24757,11 +24823,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF330JTCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25105")
 			)
 			(property
 				(name "Variant")
@@ -24828,7 +24894,7 @@
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0603WAF1003T5E")
 				(field
 					(name "LCSC") "C25803")
 				(field
@@ -24851,7 +24917,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0603WAF1003T5E")
 			)
 			(property
 				(name "LCSC")
@@ -24906,9 +24972,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF330JTCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25105")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -24927,11 +24993,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF330JTCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25105")
 			)
 			(property
 				(name "Variant")
@@ -24990,9 +25056,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF330JTCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25105")
 				(field
 					(name "Variant") "Lite-Wide only")
 				(field
@@ -25011,11 +25077,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF330JTCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25105")
 			)
 			(property
 				(name "Variant")
@@ -25489,7 +25555,7 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0603KRX7R9BB104")
 				(field
 					(name "LCSC") "C14663")
 				(field
@@ -25512,7 +25578,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0603KRX7R9BB104")
 			)
 			(property
 				(name "LCSC")
@@ -25567,9 +25633,9 @@
 			(footprint "Capacitor_SMD:C_0805_2012Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL21A106KAYNNNE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C15850")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -25592,11 +25658,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL21A106KAYNNNE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C15850")
 			)
 			(property
 				(name "Variant")
@@ -25651,7 +25717,7 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0603KRX7R9BB104")
 				(field
 					(name "LCSC") "C14663")
 				(field
@@ -25674,7 +25740,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0603KRX7R9BB104")
 			)
 			(property
 				(name "LCSC")
@@ -25729,9 +25795,9 @@
 			(footprint "Capacitor_SMD:C_0805_2012Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CL21A106KAYNNNE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C15850")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -25754,11 +25820,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CL21A106KAYNNNE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C15850")
 			)
 			(property
 				(name "Variant")
@@ -25969,7 +26035,7 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0603KRX7R9BB104")
 				(field
 					(name "LCSC") "C14663")
 				(field
@@ -25992,7 +26058,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0603KRX7R9BB104")
 			)
 			(property
 				(name "LCSC")
@@ -26047,7 +26113,7 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0603KRX7R9BB104")
 				(field
 					(name "LCSC") "C14663")
 				(field
@@ -26070,7 +26136,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0603KRX7R9BB104")
 			)
 			(property
 				(name "LCSC")
@@ -26125,7 +26191,7 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0603KRX7R9BB104")
 				(field
 					(name "LCSC") "C14663")
 				(field
@@ -26148,7 +26214,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0603KRX7R9BB104")
 			)
 			(property
 				(name "LCSC")
@@ -26203,7 +26269,7 @@
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "CC0603KRX7R9BB104")
 				(field
 					(name "LCSC") "C14663")
 				(field
@@ -26224,7 +26290,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "CC0603KRX7R9BB104")
 			)
 			(property
 				(name "LCSC")
@@ -26275,9 +26341,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF330JTCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25105")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -26298,11 +26364,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF330JTCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25105")
 			)
 			(property
 				(name "Variant")
@@ -26353,9 +26419,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF330JTCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25105")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -26376,11 +26442,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF330JTCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25105")
 			)
 			(property
 				(name "Variant")
@@ -26431,9 +26497,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF330JTCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25105")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -26454,11 +26520,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF330JTCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25105")
 			)
 			(property
 				(name "Variant")
@@ -26509,9 +26575,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF330JTCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25105")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -26532,11 +26598,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF330JTCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25105")
 			)
 			(property
 				(name "Variant")
@@ -26587,9 +26653,9 @@
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0603WAF1001T5E")
 				(field
-					(name "LCSC") "C22548")
+					(name "LCSC") "C21190")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -26608,11 +26674,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0603WAF1001T5E")
 			)
 			(property
 				(name "LCSC")
-				(value "C22548")
+				(value "C21190")
 			)
 			(property
 				(name "Variant")
@@ -26659,9 +26725,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF3303TCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C25778")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -26684,11 +26750,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF3303TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C25778")
 			)
 			(property
 				(name "Variant")
@@ -26824,9 +26890,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF0000TCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C17168")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -26847,11 +26913,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF0000TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C17168")
 			)
 			(property
 				(name "Variant")
@@ -26902,9 +26968,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF0000TCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C17168")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -26925,11 +26991,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF0000TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C17168")
 			)
 			(property
 				(name "Variant")
@@ -27142,9 +27208,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF1001TCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C11702")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -27165,11 +27231,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF1001TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C11702")
 			)
 			(property
 				(name "Variant")
@@ -27220,9 +27286,9 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "0402WGF1001TCE")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C11702")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -27243,11 +27309,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "0402WGF1001TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C11702")
 			)
 			(property
 				(name "Variant")
@@ -27730,7 +27796,7 @@
 			(footprint "Package_SO:MSOP-10_3x3mm_P0.5mm")
 			(fields
 				(field
-					(name "MPN") "Si5351A-B-GT")
+					(name "MPN") "SI5351A-B-GT")
 				(field
 					(name "LCSC") "C529366")
 				(field
@@ -27753,7 +27819,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "Si5351A-B-GT")
+				(value "SI5351A-B-GT")
 			)
 			(property
 				(name "LCSC")
@@ -27826,7 +27892,7 @@
 				(field
 					(name "MPN") "SN74AUC2G79DCTR")
 				(field
-					(name "LCSC") "C2677827")
+					(name "LCSC") "GS")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -27851,7 +27917,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2677827")
+				(value "GS")
 			)
 			(property
 				(name "Variant")
@@ -28267,9 +28333,9 @@
 			(footprint "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm")
 			(fields
 				(field
-					(name "MPN") "TBD")
+					(name "MPN") "X322525MMB4SI")
 				(field
-					(name "LCSC") "TBD")
+					(name "LCSC") "C70582")
 				(field
 					(name "Variant") "Lite + Lite-Wide")
 				(field
@@ -28290,11 +28356,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "TBD")
+				(value "X322525MMB4SI")
 			)
 			(property
 				(name "LCSC")
-				(value "TBD")
+				(value "C70582")
 			)
 			(property
 				(name "Variant")

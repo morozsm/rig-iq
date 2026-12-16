@@ -23,7 +23,8 @@ K.D = types.SimpleNamespace(BASE_VARIANT='Lite', fitted=lambda part, variant: no
 ROT_FIX = [(r'^SOT-23', -90), (r'^SOT-353', 180), (r'^SOT-363', 180), (r'^TSSOP-', 270), (r'^SSOP-', 270),
            (r'^SOIC-', 270), (r'^VSSOP-', 270), (r'^MSOP-', 270), (r'^QFN-', 270), (r'^VQFN-', 270),
            (r'^CP_EIA-', 180)]
-NO_CPL = {'J1'}                # through-hole: in the BOM, soldered by hand
+NO_CPL = {'J1'}                # through-hole, soldered by hand
+HAND = {'J1'}                  # not in the JLC BOM (listed in fab/hand-parts.txt)
 
 
 def mirror(node):
@@ -273,13 +274,14 @@ def write_bom_cpl(b):
         groups, rows, missing = {}, [], []
         for ref, comp in sorted(b.comps.items()):
             part = comp.part
-            if part is None or not part.bom or not LM.fitted(part, variant):
+            if part is None or not part.bom or not LM.fitted(part, variant) or ref in HAND:
                 continue
             name = part.fp.split(':')[1]
-            value = values.get(ref, part.value)
-            lcsc = part.lcsc if part.lcsc.startswith('C') else ''
+            value, v_lcsc, v_mpn = values.get(ref, (part.value, part.lcsc, part.mpn))
+            lcsc = v_lcsc if v_lcsc.startswith('C') else ''
             if not lcsc:
-                missing.append(f'  {ref}  {value}  ({part.mpn})')
+                missing.append(f'  {ref}  {value}  Global Sourcing, MPN {v_mpn}')
+                value = value if value == v_mpn else f'{value} [{v_mpn}]'
             g = groups.setdefault((name, lcsc or value), {'refs': [], 'values': set(), 'lcsc': lcsc})
             g['refs'].append(ref)
             g['values'].add(value)
@@ -290,9 +292,10 @@ def write_bom_cpl(b):
                          '%g' % (rot % 360)])
         # the shield frame is machine placed (no LCSC number: JLC global sourcing or consignment); the cover is
         # a loose part and is not in these files
-        groups[(FP_NAME, 'SH1')] = {'refs': ['SH1'], 'values': {f'Wurth {CAN.FRAME_MPN} shield frame'}, 'lcsc': ''}
+        groups[(FP_NAME, 'SH1')] = {'refs': ['SH1'], 'values': {f'Wurth {CAN.FRAME_MPN} shield frame [{CAN.FRAME_MPN}]'},
+                                    'lcsc': ''}
         rows.append(['SH1', '%.3fmm' % CAN.CX, '%.3fmm' % (b.H - CAN.CY), 'Top', '0'])
-        missing.append(f'  SH1  shield frame  (Wurth {CAN.FRAME_MPN})')
+        missing.append(f'  SH1  shield frame  Global Sourcing, MPN {CAN.FRAME_MPN}')
         with open(fab / f'{LM.NAME}-{variant}-bom-jlc.csv', 'w', newline='') as f:
             w = csv.writer(f)
             w.writerow(['Comment', 'Designator', 'Footprint', 'LCSC Part #'])
@@ -306,6 +309,7 @@ def write_bom_cpl(b):
         report.append(f'{variant}: {len(rows)} placed parts ({bottom} on the bottom), '
                       f'{len(missing)} without an LCSC number')
         report += missing
+    report += ['', 'hand soldered, not in the JLC BOM or CPL: ' + ', '.join(sorted(HAND))]
     (fab / 'missing-lcsc.txt').write_text('\n'.join(report) + '\n')
     print('\n'.join(x for x in report if not x.startswith(' ')))
 

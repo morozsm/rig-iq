@@ -1750,7 +1750,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C74287"
+		(property "LCSC" "GS"
 			(at 87.63 30.48 0)
 			(effects
 				(font
@@ -1786,7 +1786,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "antiparallel pair node-GND (pins 1+2 tied). CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)"
+		(property "Note" "antiparallel pair node-GND (pins 1+2 tied). JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)"
 			(at 87.63 30.48 0)
 			(effects
 				(font
@@ -1978,7 +1978,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C4468530"
+		(property "LCSC" "GS"
 			(at 125.73 27.94 0)
 			(effects
 				(font
@@ -2014,7 +2014,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "POLARITY: package mark = ANODE on this part (opposite of the footprint cathode bar); check placement rotation. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)"
+		(property "Note" "POLARITY: package mark = ANODE on this part (opposite of the footprint cathode bar); check placement rotation. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)"
 			(at 125.73 27.94 0)
 			(effects
 				(font
@@ -2863,7 +2863,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C74287"
+		(property "LCSC" "GS"
 			(at 72.39 72.39 0)
 			(effects
 				(font
@@ -2899,7 +2899,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "antiparallel pair node-GND (pins 1+2 tied). CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)"
+		(property "Note" "antiparallel pair node-GND (pins 1+2 tied). JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)"
 			(at 72.39 72.39 0)
 			(effects
 				(font
@@ -3091,7 +3091,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C4468530"
+		(property "LCSC" "GS"
 			(at 110.49 69.85 0)
 			(effects
 				(font
@@ -3127,7 +3127,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "POLARITY: package mark = ANODE on this part (opposite of the footprint cathode bar); check placement rotation. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)"
+		(property "Note" "POLARITY: package mark = ANODE on this part (opposite of the footprint cathode bar); check placement rotation. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)"
 			(at 110.49 69.85 0)
 			(effects
 				(font
@@ -6954,7 +6954,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C74287"
+		(property "LCSC" "GS"
 			(at 96.52 203.2 0)
 			(effects
 				(font
@@ -6990,7 +6990,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "antiparallel pair node-GND (pins 1+2 tied). CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)"
+		(property "Note" "antiparallel pair node-GND (pins 1+2 tied). JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)"
 			(at 96.52 203.2 0)
 			(effects
 				(font
@@ -7170,7 +7170,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C4468530"
+		(property "LCSC" "GS"
 			(at 138.43 200.66 0)
 			(effects
 				(font
@@ -7206,7 +7206,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "POLARITY: package mark = ANODE on this part (opposite of the footprint cathode bar); check placement rotation. CONSIGN OR SOURCE GLOBALLY (LCSC out of stock 2026-12-07)"
+		(property "Note" "POLARITY: package mark = ANODE on this part (opposite of the footprint cathode bar); check placement rotation. JLC GLOBAL SOURCING by MPN (no JLC stock 2026-12-16)"
 			(at 138.43 200.66 0)
 			(effects
 				(font

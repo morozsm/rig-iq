@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 
 import lite_sch_lib as L
+from lite_lcsc import LITE_PARTS
 from lite_sch_lib import WIDE, box_symbol, dual_opamp_symbol
 
 NAME = "rig-iq-lite"
@@ -252,15 +253,15 @@ C(sh, "C216", 72, 170, "2.2uF", "0603", {"1": "VCC25", "2": "GND"})
 sh.text(16, 182, "VCC25: divider logic U8, U9 (100 nF at each, sheet lo).")
 
 
-def divider(x, rt, rb, vt, vb, top, mid, ct, cb, spec, variant="both"):
-    R(sh, rt, x, 138, vt, "0603" if vt != "4.99k" else "0402", {"1": top, "2": mid}, spec=spec, variant=variant)
-    R(sh, rb, x, 162, vb, "0603" if vb != "4.99k" else "0402", {"1": mid, "2": "GND"}, spec=spec, variant=variant)
+def divider(x, rt, rb, vt, vb, top, mid, ct, cb, spec, variant="both", pkg="0603"):
+    R(sh, rt, x, 138, vt, pkg, {"1": top, "2": mid}, spec=spec, variant=variant)
+    R(sh, rb, x, 162, vb, pkg, {"1": mid, "2": "GND"}, spec=spec, variant=variant)
     C(sh, ct, x + 14, 150, "10uF", "0805", {"1": mid, "2": "GND"}, variant=variant, spec="X5R")
     C(sh, cb, x + 24, 150, "100nF", "0603", {"1": mid, "2": "GND"}, variant=variant)
 
 
 divider(116, "R205", "R206", "10k", "10k", "3V3_QSD", "VREF_Q", "C217", "C218", "1%")
-divider(170, "R207", "R208", "4.99k", "4.99k", "AVDD_A", "VBIAS", "C219", "C220", "0.1%", "lite")
+divider(170, "R207", "R208", "5.1k", "5.1k", "AVDD_A", "VBIAS", "C219", "C220", "1%, equal pair", "lite", "0402")
 divider(224, "R209", "R210", "8.2k", "5.1k", "3V3_ADC", "VCM_W", "C221", "C222", "1%", "wide")
 sh.text(104, 176, "VREF_Q = 1.65 V (QSD)        VBIAS = 0.50 x AVDD (Lite)      VCM_W = 1.27 V (Lite-Wide)")
 
@@ -372,9 +373,9 @@ sh.text(20, 192, "3 dB pad is DNP; R310 (0R) bypasses the series arm.  To fit th
 # ================================================================== sheet 4: LPF bank
 sh = P.sheet("lpf_bank", "lpf_bank.kicad_sch", "LPF bank: six 7th-order Chebyshev")
 BRANCHES = [
-    ("LPF0", "160 m, fc 2.3 MHz", ["1.6nF", "5.1uH", "3nF", "5.6uH", "3nF", "5.1uH", "1.6nF"]),
-    ("LPF1", "80 m, fc 4.5 MHz", ["820pF", "2.4uH", "1.5nF", "2.7uH", "1.5nF", "2.4uH", "820pF"]),
-    ("LPF2", "60-30 m, fc 10.7 MHz + trap", ["270pF", "1.2uH", "470pF", "1.1uH", "470pF", "1.2uH", "270pF"]),
+    ("LPF0", "160 m, fc 2.3 MHz", ["1.6nF", "4.7uH", "3.3nF", "4.7uH", "3.3nF", "4.7uH", "1.6nF"]),
+    ("LPF1", "80 m, fc 4.5 MHz", ["820pF", "2.2uH", "1.8nF", "2.2uH", "1.8nF", "2.2uH", "820pF"]),
+    ("LPF2", "60-30 m, fc 10.7 MHz + trap", ["270pF", "1.2uH", "470pF", "1uH", "470pF", "1.2uH", "270pF"]),
     ("LPF4", "20-15 m, fc 22.5 MHz", ["120pF", "510nH", "300pF", "560nH", "300pF", "510nH", "120pF"]),
     ("LPF3", "12-10 m, fc 32 MHz", ["68pF", "360nH", "200pF", "390nH", "200pF", "360nH", "68pF"]),
     ("LPF6", "6 m, fc 60 MHz", ["16pF", "180nH", "110pF", "200nH", "110pF", "180nH", "16pF"]),
@@ -410,13 +411,13 @@ for b_i, (name, title, v) in enumerate(BRANCHES):
     sh.wire((prev, y), (x0 + 118, y))
     if name == "LPF2":  # trap across L4
         x = xs + 34 + 17
-        C(sh, f"C{base + 5}", x, y - 8, "75pF", "0402", rot=90, spec="C0G 50 V 2%", specref="LPF2 Ct (added)")
+        C(sh, f"C{base + 5}", x, y - 8, "100pF", "0402", rot=90, spec="C0G 50 V 2%", specref="LPF2 Ct (added)")
         for xx in (x - 3, x + 3):
             sh.wire((xx, y), (xx, y - 8))
             sh.junction(xx, y)
 sh.text(24, 204,
         "End capacitors already absorb the mux capacitance: on-mux 26 pF + the other (disabled) mux 20.5 pF per end.\n"
-        "Rejection at 3 x f (ideal parts, finite Q, 6 ohm Ron): >= 50 dB on all branches (LPF2 uses a trap at 17.5 MHz).\n"
+        "Rejection at 3 x f (ideal parts, finite Q, 6 ohm Ron): >= 50 dB on all branches (LPF2 uses a trap at 15.9 MHz).\n"
         "Unselected branches float (spec 4.6).  Layout: inductors orthogonal, spaced >= 2 body widths, GND vias around.")
 
 # ================================================================== sheet 5: QSD
@@ -748,6 +749,25 @@ notes = [
     (20, 152, "Authority: docs/spec/lite-daughterboard-schematic-spec.md.  Values are preliminary (QSD not yet breadboard-verified).\n"
               "See SCHEMATIC-REPORT.md for deviations, TBD parts and open questions.  No PCB layout yet."),
 ]
+
+# LCSC numbers / MPNs from lite_lcsc.py (reference + value); Lite-Wide value overrides are looked up the same way
+unmatched = []
+for part in P.all_parts():
+    if part.ref.startswith("#") or not part.in_bom:
+        continue
+    hit = LITE_PARTS.get((part.ref, part.value))
+    if hit:
+        part.props["LCSC"], part.props["MPN"] = hit
+    elif part.variant != "option" and part.props.get("LCSC", "TBD") in ("TBD", ""):
+        unmatched.append((part.ref, part.value))
+    if "Value" in part.wide:
+        wide_hit = LITE_PARTS.get((part.ref, part.wide["Value"]))
+        if wide_hit:
+            part.wide["LCSC"], part.wide["MPN"] = wide_hit
+        else:
+            unmatched.append((part.ref, part.wide["Value"] + " (Wide)"))
+assert not unmatched, f"no LCSC entry in lite_lcsc.py: {unmatched}"
+
 OUT.mkdir(parents=True, exist_ok=True)
 root_uuid = P.write(OUT, "rig-iq Lite receiver daughterboard", notes)
 
