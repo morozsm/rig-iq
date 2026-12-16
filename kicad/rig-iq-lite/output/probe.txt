@@ -1,0 +1,207 @@
+PLANES UNDER RF AND LO  (strip = trace width + 0.3 mm each side; L1 lines over L2, L4 lines over L3)
+  net                     L1 mm   L2 missing mm2   L4 mm   L3 missing mm2
+  LITE_RF                   6.2      1.922          0.0      0.000
+  LO4F                     19.8      0.000          0.0      0.000
+  LO_S0                     7.5      1.074          0.0      0.000
+  LO_S1                    14.8      1.076          0.0      0.000
+  LO_Y1                     1.4      0.000          0.0      0.000
+  LO_Y2                     1.4      0.000          0.0      0.000
+  LPF0_IN                  17.5      0.000          0.0      0.000
+  LPF0_OUT                 18.2      0.000          0.0      0.000
+  LPF1_IN                   8.6      0.175          0.0      0.000
+  LPF1_OUT                  8.0      0.228          0.0      0.000
+  LPF2_IN                  15.2      0.000          0.0      0.000
+  LPF2_OUT                 14.5      0.000          0.0      0.000
+  LPF3_IN                  22.0      0.000          0.0      0.000
+  LPF3_OUT                 21.3      0.000          0.0      0.000
+  LPF4_IN                  11.4      0.000          0.0      0.000
+  LPF4_OUT                 12.0      0.000          0.0      0.000
+  LPF6_IN                  27.1      0.943          0.0      0.000
+  LPF6_OUT                 26.5      0.373          0.0      0.000
+  LPF_IN                   48.4      5.698          5.2      1.801
+  LPF_OUT                  40.4      1.810          5.1      1.801
+  Net-(C305-Pad2)           4.6      0.000          0.0      0.000
+  Net-(C306-Pad1)           4.8      0.000          0.0      0.000
+  Net-(C402-Pad1)           4.6      0.000          0.0      0.000
+  Net-(C403-Pad1)           4.6      0.000          0.0      0.000
+  Net-(C412-Pad1)           3.8      0.000          0.0      0.000
+  Net-(C413-Pad1)           3.8      0.000          0.0      0.000
+  Net-(C422-Pad1)           6.4      0.000          0.0      0.000
+  Net-(C423-Pad1)           6.4      0.000          0.0      0.000
+  Net-(C432-Pad1)           3.9      0.000          0.0      0.000
+  Net-(C433-Pad1)           3.9      0.000          0.0      0.000
+  Net-(C442-Pad1)           5.9      0.000          0.0      0.000
+  Net-(C443-Pad1)           5.9      0.000          0.0      0.000
+  Net-(C452-Pad1)           6.4      0.000          0.0      0.000
+  Net-(C453-Pad1)           6.4      0.000          0.0      0.000
+  Net-(D301-K1{slash}A2)   11.4      0.000          0.0      0.000
+  Q1                        4.8      1.053          6.9      1.186
+  Q2                       11.8      1.514          9.2      1.209
+  QSD_IN                   17.5      0.010          0.0      0.000
+  SI_CLK0                   4.6      0.000          0.0      0.000
+  gaps over 0.05 mm2:
+    LITE_RF: 1.02 mm2 in In1.Cu at (7.4, 9.6) GND via, LITE_RF via
+    LITE_RF: 0.90 mm2 in In1.Cu at (4.6, 9.5) GND via, LITE_RF via
+    LO_S0: 0.54 mm2 in In1.Cu at (47.9, 10.9) LO_S0 via
+    LO_S0: 0.54 mm2 in In1.Cu at (42.7, 25.3) GND via, LO_S0 via
+    LO_S1: 0.54 mm2 in In1.Cu at (45.5, 25.5) LO_S1 via, P3 via
+    LO_S1: 0.54 mm2 in In1.Cu at (46.3, 16.2) GND via, LO_S1 via, P3 via
+    LPF1_IN: 0.18 mm2 in In1.Cu at (13.7, 17.5) LPF_IN via
+    LPF1_OUT: 0.23 mm2 in In1.Cu at (14.4, 7.4) LPF_OUT via
+    LPF6_IN: 0.63 mm2 in In1.Cu at (14.9, 22.3) LPF_IN via
+    LPF6_IN: 0.31 mm2 in In1.Cu at (18.0, 22.3) LPF_IN via
+    LPF6_OUT: 0.37 mm2 in In1.Cu at (14.8, 2.7) GND via, LPF_OUT via
+    LPF_IN: 0.90 mm2 in In1.Cu at (14.2, 17.4) GND via, LPF_IN via
+    LPF_IN: 2.21 mm2 in In1.Cu at (14.9, 22.7) LPF_IN via
+    LPF_IN: 1.11 mm2 in In1.Cu at (18.0, 22.7) LPF_IN via
+    LPF_IN: 0.74 mm2 in In1.Cu at (15.5, 25.3) GND via, LPF_IN via
+    LPF_IN: 0.74 mm2 in In1.Cu at (18.0, 25.3) GND via, LPF_IN via
+    LPF_IN: 0.90 mm2 in In2.Cu at (14.2, 22.6) LPF_IN via
+    LPF_IN: 0.90 mm2 in In2.Cu at (14.3, 17.6) GND via, LPF_IN via
+    LPF_OUT: 0.90 mm2 in In1.Cu at (15.0, 2.3) GND via, LPF_OUT via
+    LPF_OUT: 0.90 mm2 in In1.Cu at (14.8, 7.5) LPF_OUT via
+    LPF_OUT: 0.90 mm2 in In2.Cu at (14.9, 2.4) GND via, LPF_OUT via
+    LPF_OUT: 0.90 mm2 in In2.Cu at (14.8, 7.3) LPF_OUT via
+    Q1: 0.52 mm2 in In1.Cu at (34.5, 33.5) GND via, Q1 via
+    Q1: 0.54 mm2 in In1.Cu at (39.9, 32.5) GND via, Q1 via
+    Q1: 0.60 mm2 in In2.Cu at (39.8, 32.5) GND via, Q1 via
+    Q1: 0.58 mm2 in In2.Cu at (34.6, 33.5) GND via, Q1 via
+    Q2: 0.57 mm2 in In1.Cu at (31.2, 31.8) GND via, Q2 via
+    Q2: 0.10 mm2 in In1.Cu at (31.6, 32.7) GND via, Net-(C824-Pad1) via, Q2 via
+    Q2: 0.21 mm2 in In1.Cu at (26.7, 33.7) VBIAS via
+    Q2: 0.10 mm2 in In1.Cu at (29.5, 34.1) GND via, LO_I2 via, VCC25 via
+    Q2: 0.54 mm2 in In1.Cu at (39.9, 30.6) GND via, Q2 via
+    Q2: 0.60 mm2 in In2.Cu at (39.8, 30.6) GND via, Q2 via
+    Q2: 0.60 mm2 in In2.Cu at (31.3, 31.8) GND via, Q2 via
+
+FOREIGN L3 / L4 TRACKS UNDER RF AND LO COPPER (within 0.65 mm edge to edge in plan)
+  declared static DC crossings on L4 (net: number of RF / LO nets it passes under):
+    3V3_QSD: 16, LEG_P0: 2, LEG_P2: 4, LEG_P3: 1, LPF_OEA_N: 2, LPF_OEB_N: 7, LPF_S0: 12, LPF_S1: 7, Net-(C804-Pad1): 2, Net-(C824-Pad1): 1, Net-(U17A-+): 1, Net-(U18A-+): 1, Net-(U19A-+): 1, Net-(U19B-+): 1, VOPA: 3, VREF_Q: 3, W2_P0: 2, W2_P1: 3, W2_P2: 1
+  other (not declared): 14
+    GND on B.Cu under LO4F
+    GND on B.Cu under LO_S0
+    GND on B.Cu under LO_Y1
+    GND on B.Cu under LPF_IN
+    GND on B.Cu under Q2
+    GND on B.Cu under SI_CLK0
+    LO_I2 on B.Cu under Q2
+    Net-(C824-Pad1) on In2.Cu under Q2
+    P0 on In2.Cu under QSD_IN
+    P1 on In2.Cu under QSD_IN
+    U2_UNUSED on In2.Cu under QSD_IN
+    VBIAS on B.Cu under Q2
+    VBIAS on In2.Cu under Q2
+    VCC25 on In2.Cu under Q2
+
+L3 / L4 COPPER INSIDE THE U.FL AND MIXER KEEP-OUT BOXES (tracks and bottom pads other than ground)
+  U.FL   LITE_RF In2.Cu
+  mixer  LO_S0 In2.Cu, LO_S1 In2.Cu, P1 In2.Cu, U2_UNUSED In2.Cu
+
+FOREIGN PADS ON L4 UNDER RF COPPER (bottom-side parts)
+  6 C214.1 under LPF_IN, C855.1 under LPF_IN, C855.2 under LPF_IN, R811.1 under LPF_IN, R821.1 under LPF_IN, R821.2 under LPF_IN
+
+SIGNAL VIAS NEAR RF TRACKS AND PADS (edge to edge < 0.65 mm)
+  3
+    0.44 mm  P0 via at (50.1, 17.0) to QSD_IN
+    0.45 mm  3V3_QSD via at (46.3, 6.8) to LPF_OUT
+    0.60 mm  LPF_S1 via at (10.4, 21.7) to LPF6_IN
+
+RF TO L1 POUR (mm, minimum per net; rule 0.4)
+  smallest 0.400 on Net-(C305-Pad2)
+
+LO AND QUADRATURE LENGTHS (shortest copper path, pad centre to pad centre)
+  LO_S0  R909 -> U2.14     23.04 mm, 2 vias
+  LO_S1  R908 -> U2.2      23.08 mm, 2 vias
+  LO_Y2  U10.7 -> R909     1.43 mm, 0 vias
+  LO_Y1  U10.4 -> R908     1.43 mm, 0 vias
+  Q1     U8.7 -> U10.2     11.55 mm, 2 vias
+  Q2     U8.3 -> U10.5     11.78 mm, 2 vias
+  LO4F   R901 -> U8.1      11.72 mm, 0 vias
+  LO4F   R901 -> U8.5      17.07 mm, 0 vias
+
+I / Q BASEBAND (per leg: mixer pin -> sampling cap -> coupling cap, then op-amp output -> ADC resistor)
+  P0 (I+)  U2->Cs   2.8   Cs->Cc  26.3 (2 vias)   op-amp->ADC R  13.4 mm (2 vias)
+  P3 (I-)  U2->Cs   4.1   Cs->Cc  11.6 (2 vias)   op-amp->ADC R  13.3 mm (2 vias)
+  P2 (Q+)  U2->Cs   3.6   Cs->Cc  37.9 (4 vias)   op-amp->ADC R  11.0 mm (2 vias)
+  P1 (Q-)  U2->Cs   3.0   Cs->Cc  15.8 (2 vias)   op-amp->ADC R  19.3 mm (2 vias)
+
+ADC DIGITAL LINES (source resistor -> J1)
+  ADC_CLK  R728.2 -> J1.9: 39.5 mm, 5 vias
+  ADC_D0   R729.2 -> J1.11: 44.7 mm, 6 vias
+  ADC_D1   R730.2 -> J1.13: 35.8 mm, 2 vias
+  AK_BICK  U5.25 -> R728.1: 3.2 mm, 0 vias
+  AK_SDTO  U5.28 -> R729.1: 2.8 mm, 0 vias
+  AK_LRCK  U5.26 -> R730.1: 2.5 mm, 0 vias
+  AK_MCLK  R727.2 -> U5.16: 6.6 mm, 0 vias
+  ADC_CLK  R728.2 -> U6.16: 8.6 mm, 1 vias
+
+MOUNTING SCREWS (copper other than the ground pour within the screw-head radius 2.5 of the hole centre)
+  H1 (3.5, 2.7): pad SH1.1 GND at 2.4, pad SH1.1 GND at 2.4
+  H2 (55.5, 2.7): pad SH1.1 GND at 2.4, pad SH1.1 GND at 2.4, pad SH1.1 GND at 2.4, pad SH1.1 GND at 2.41
+  H3 (55.5, 44.2): VCOM track 2 at 1.8, LEG_P0 track 2 at 2.38, LEG_P0 track 2 at 2.4, LEG_P0 track 2 at 2.45
+
+J1 pin 1 (9.90, 25.70), pin 2 (7.36, 25.70), pin 23 (9.90, 53.64) (expected (9.9, 25.7), (7.36, 25.7), (9.9, 53.64))
+
+REVIEW M1  mixer supply
+  C501.1 -> U2.16                      1.8 mm, 0 vias
+  C501.1 -> U2.15                      2.4 mm, 0 vias
+  C303.1 -> C501.1                     7.9 mm, 2 vias
+  3V3_QSD: 82.5 mm, 6 vias, narrowest 0.35 mm
+
+REVIEW M2  VREF_Q returns (sampling capacitor pad -> C218)
+  C502.2 -> C218.1                     3.6 mm, 0 vias
+  C503.2 -> C218.1                     2.2 mm, 0 vias
+  C504.2 -> C218.1                     2.2 mm, 0 vias
+  C505.2 -> C218.1                     3.6 mm, 0 vias
+
+REVIEW M3  Lite-Wide
+  W3_P2  U20.1 -> R823.1              11.8 mm, 2 vias
+  W_BN   C833.1 -> TP804               2.0 mm, 0 vias
+  Net-(C804-Pad1) R804.2 -> C804.1    10.8 mm, 0 vias
+  AD_REFIO  U6.11 -> C844              1.5 mm, 0 vias
+  AD_REGCAP U6.3 -> C845               1.4 mm, 0 vias
+  Net-(C801-Pad1)    copper    2.9 mm,  2 vias
+  Net-(C804-Pad1)    copper    8.8 mm,  0 vias
+  Net-(C811-Pad1)    copper    2.2 mm,  0 vias
+  Net-(C814-Pad1)    copper    6.8 mm,  2 vias
+  Net-(C821-Pad1)    copper    5.9 mm,  0 vias
+  Net-(C824-Pad1)    copper    6.3 mm,  2 vias
+  Net-(C831-Pad1)    copper    4.9 mm,  2 vias
+  Net-(C834-Pad1)    copper    6.8 mm,  0 vias
+  W2_P0              copper    4.8 mm,  0 vias
+  W2_P1              copper   14.5 mm,  0 vias
+  W2_P2              copper    6.3 mm,  0 vias
+  W2_P3              copper   15.6 mm,  2 vias
+  W3_P0              copper    9.5 mm,  0 vias
+  W3_P1              copper   11.7 mm,  2 vias
+  W3_P2              copper   10.9 mm,  2 vias
+  W3_P3              copper   10.8 mm,  2 vias
+  W_AN               copper    7.9 mm,  0 vias
+  W_AP               copper    8.1 mm,  2 vias
+  W_BN               copper    7.1 mm,  2 vias
+  W_BP               copper    3.2 mm,  0 vias
+  digital on L3 directly over an ADC input on L4: none
+  digital on the same layer within 1 mm of an ADC input: none
+
+REVIEW N1  decoupling, pin -> capacitor
+  U10.16 -> C909                       1.4 mm, 0 vias
+  U9.5 -> C908                         1.5 mm, 0 vias
+  U5.3 -> C709                         1.2 mm, 0 vias
+  U5.19 -> C714                        2.3 mm, 0 vias
+  U5.19 -> C713                       10.0 mm, 0 vias
+  U7.7 -> C304                         3.2 mm, 0 vias
+  U18.8 -> C853                        2.0 mm, 0 vias
+
+REVIEW N2  LO_S1 against sampling node P3 (same layer)
+  smallest gap 0.17 mm (at the neighbouring U2 pins), 4.3 mm of LO_S1 within 1 mm
+
+REVIEW N3  L2 voids around the AK5552 (merged antipads)
+  below U5    21.8 % void, largest 2.06 mm2 (2.5 x 1.5 mm)
+  left of U5  16.8 % void, largest 1.96 mm2 (2.5 x 2.0 mm)
+  under U6    12.9 % void, largest 2.02 mm2 (1.3 x 2.9 mm)
+
+REVIEW N4  filter inductors without a ground via within 2 mm of the centre
+  0 of 18: none
+
+REVIEW N5  L4 copper other than ground within 3.2 mm of the H3 centre
+  none

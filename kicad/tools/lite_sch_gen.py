@@ -268,6 +268,8 @@ R(sh, "R211", 294, 136, "0R", "0603", {"1": "AVDD_A", "2": "VOPA"}, variant="lit
 R(sh, "R212", 308, 136, "0R", "0603", {"1": "3V3_ADC", "2": "VOPA"}, variant="wide")
 R(sh, "R213", 294, 166, "0R", "0603", {"1": "VBIAS", "2": "VCOM"}, variant="lite")
 R(sh, "R214", 308, 166, "0R", "0603", {"1": "VCM_W", "2": "VCOM"}, variant="wide")
+# review 2 N5: bypass at the junction of the U3 / U4 non-inverting inputs
+C(sh, "C223", 330, 166, "100nF", "0402", {"1": "VCOM", "2": "GND"}, spec="X7R", specref="C_VCOM")
 sh.flag(280, 130, "VOPA")
 sh.text(262, 184, "Variant links: VOPA = op-amp rail, VCOM = MFB + input.\nLite: R211, R213.  Lite-Wide: R212, R214.")
 sh.flag(20, 206, "3V3A")
