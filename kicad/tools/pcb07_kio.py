@@ -210,6 +210,8 @@ def write_board(b):
         tree.append(zone(b.full['3V3D'], 'In2.Cu', pts, 2 + i, f'3V3D L3 {i}', 0.2))
     x0, y0, x1, y1 = L.CPL_POUR_KEEPOUT
     tree.append(keepout(['F.Cu'], [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 'no pour beside the coupled lines'))
+    x0, y0, x1, y1 = L.HF_VOID
+    tree.append(keepout(['In1.Cu'], [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 'L2 void under the HF through line'))
     for ref, nums, inner in L.CUTOUTS:
         comp = b.comps[ref]
         for p in comp.fp.pads:

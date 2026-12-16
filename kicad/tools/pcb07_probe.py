@@ -68,8 +68,9 @@ def main():
                 cut.append(box(*M.bbox(s)).buffer(0.02))
     cut = unary_union(cut)
     for net in sorted(rf):
-        for layer, name, refl in ((M.F, 'L2', 'In1.Cu'), (M.B, 'L3', 'In2.Cu')):
-            part = [(w, a, b) for l, w, a, b in rf[net] if l == layer]
+        for layer, name, refl, wide in ((M.F, 'L2', 'In1.Cu', False), (M.F, 'L3', 'In2.Cu', True),
+                                        (M.B, 'L3', 'In2.Cu', False)):
+            part = [(w, a, b) for l, w, a, b in rf[net] if l == layer and (w >= 1.0) == wide]
             if not part:
                 continue
             strip = unary_union([LineString([a, b]).buffer(w / 2 + 0.3) for w, a, b in part])
@@ -77,8 +78,28 @@ def main():
             miss = strip.difference(fill[(refl, 'GND')]).difference(cut)
             v33 = strip.intersection(fill.get(('In2.Cu', '3V3D'), Polygon())).area
             l3 = strip.difference(fill[('In2.Cu', 'GND')]).difference(fill.get(('In2.Cu', '3V3D'), Polygon()))
-            say('  %-14s %6.1f  %s  %8.3f          %6.3f       %6.3f' % (
-                net, sum(math.dist(a, b) for _, a, b in part), name, miss.area, v33, l3.difference(cut).area))
+            say('  %-14s %6.1f  %s  %8.3f          %6.3f       %6.3f%s' % (
+                net, sum(math.dist(a, b) for _, a, b in part), name, miss.area, v33, l3.difference(cut).area,
+                '   (wide HF line: L2 removed, reference L3; plated-hole antipads at T301 count as void)' if wide else ''))
+
+    # ---- HF corridor (review N2): L2 void, solid L3, nothing foreign on L3 / L4
+    cor = box(*L.HF_VOID)
+    l2g = fill[('In1.Cu', 'GND')].intersection(cor)
+    say('\nHF CORRIDOR  (y %.2f to %.2f, whole width): L2 copper left inside: %.3f mm2 (pads of the through-hole parts and'
+        ' the SMA ground rings count)' % (L.HF_VOID[1], L.HF_VOID[3], l2g.area))
+    wide_lines = [(w, a, b) for net in rf for l, w, a, b in rf[net] if l == M.F and w >= 1.0]
+    core = unary_union([LineString([a, b]).buffer(w / 2 + L.HF_KEEP - 0.02) for w, a, b in wide_lines])
+    for lname, layer in (('L3', 'In2.Cu'), ('L4', 'B.Cu')):
+        foreign = [(other, hit) for (pts, r), l2, other in segs if M.LAYER_NAME[l2] == layer and other != 'GND'
+                   for hit in [LineString(pts).buffer(r).intersection(core)] if not hit.is_empty]
+        fv = [(net, x, y) for x, y, r, _, net in vias if net != 'GND' and Point(x, y).buffer(r).intersects(core)]
+        say('  %s foreign tracks within HF_KEEP %.1f mm of the wide line: %d (%s); signal vias: %d (%s)' % (
+            lname, L.HF_KEEP, len(foreign), ', '.join(sorted({o for o, _ in foreign})) or '-', len(fv),
+            ', '.join(sorted({n for n, _, _ in fv})) or '-'))
+    v33c = fill.get(('In2.Cu', '3V3D'), Polygon()).intersection(core).area
+    say('  L3 3V3D copper in the corridor: %.3f mm2' % v33c)
+    gnd3 = core.difference(fill[('In2.Cu', 'GND')]).area
+    say('  L3 not ground inside the corridor (pad antipads, plated holes): %.2f mm2 of %.1f mm2' % (gnd3, core.area))
 
     # ---- foreign copper in the RF shadow
     say('\nFOREIGN L3 / L4 TRACKS WITHIN %.2f mm OF RF COPPER (edge to edge, in plan)' % L.RF_KEEP)
@@ -87,7 +108,7 @@ def main():
     bad = []
     for net, lines in rf.items():
         for layer, w, a, b in lines:
-            shadow = LineString([a, b]).buffer(w / 2 + L.RF_KEEP - 0.02)
+            shadow = LineString([a, b]).buffer(w / 2 + (L.HF_KEEP if w >= 1.0 else L.RF_KEEP) - 0.02)
             for (pts, r), l2, other in segs:
                 if l2 not in (M.I2, M.B) or other == net or other in GEN.KEEPSET:
                     continue
@@ -121,7 +142,8 @@ def main():
         if net == 'GND' or net in GEN.KEEPSET:
             continue
         for rn, lines in rf.items():
-            d = min(M.seg_pt(x, y, *a, *b) - w / 2 - r for _, w, a, b in lines)
+            d = min(M.seg_pt(x, y, *a, *b) - w / 2 - r - (L.HF_KEEP - L.RF_KEEP if w >= 1.0 else 0.0)
+                    for _, w, a, b in lines)
             if d < L.RF_KEEP - 0.01:
                 near.append('  %s via (%.2f, %.2f): %.2f mm from %s' % (net, x, y, d, rn))
     say('  count: %d' % len(near))
