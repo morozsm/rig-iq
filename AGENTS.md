@@ -83,7 +83,10 @@ to public later is easy; un-publishing is impossible.
   [EST] estimate, [PUB] published elsewhere.
 * Plan decisions are recorded in `docs/rev07-dual-band-plan.md` (L1, L2, ...), with date and who decided.
 * Bench safety: never connect an SDR to an unpowered rig-iq unless the procedure says it is protected.
-* Do not change files outside the scope of your task; do not touch other agents' uncommitted work.
+* **No uncommitted work is ever left behind.** Commit and push your changes before you stop, also when the
+  task is unfinished (use a branch and a commit message starting with "WIP:"). A working tree must be
+  clean at the end of every session (`git status` shows nothing to commit).
+* Do not change files outside the scope of your task.
 
 ## 6. Map of this repository
 
