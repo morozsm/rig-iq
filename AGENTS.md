@@ -1,6 +1,6 @@
 # AGENTS.md: rules for every agent working in this repository
 
-**This repository is PUBLIC** (github.com/morozsm/rig-iq). Everything you commit here, including commit
+**This repository is PUBLIC** (github.com/rigplane/rig-iq). Everything you commit here, including commit
 messages, branch names, PR texts and review comments, is visible to the whole world and stays in the
 git history forever. Read this file completely before your first change.
 
@@ -11,11 +11,11 @@ Owner: Sergey Morozik, KN4KYD (MSMSoft Technologies Consulting Inc.). Hardware i
 
 | Repository | Visibility | Local path (MacBook Pro and Mac Mini) | What it is for |
 |---|---|---|---|
-| `morozsm/rig-iq` (this one) | **public** | `~/Projects/rig-iq` | the open-hardware product: everything an engineer needs to understand, build, test and improve rig-iq |
-| `morozsm/rig-iq-biz` | **private** | `~/Projects/rig-iq-biz` | money, people, contracts and third-party material: everything that must not be published |
-| `morozsm/rig-iq-archive` | private, read-only | (none) | the old history before the split on 2026-12-16. **Never push there, never copy from it into this repo.** |
+| `rigplane/rig-iq` (this one) | **public** | `~/Projects/rig-iq` | the open-hardware product: everything an engineer needs to understand, build, test and improve rig-iq |
+| `rigplane/rig-iq-biz` | **private** | `~/Projects/rig-iq-biz` | money, people, contracts and third-party material: everything that must not be published |
+| `rigplane/rig-iq-archive` | private, read-only | (none) | the old history before the split on 2026-12-16. **Never push there, never copy from it into this repo.** |
 
-Clone the sibling next to this one if it is missing: `gh repo clone morozsm/rig-iq-biz ~/Projects/rig-iq-biz`.
+Clone the sibling next to this one if it is missing: `gh repo clone rigplane/rig-iq-biz ~/Projects/rig-iq-biz`.
 
 ## 2. What goes where (decide before you write a file)
 
