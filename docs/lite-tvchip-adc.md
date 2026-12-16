@@ -39,7 +39,7 @@ Limits of this research (honest list):
 | Alibaba | The cached category page lists only complete dongles/receivers, no loose RTL2832U chips (cached 2026-10-18) | [DIST https://electronics.alibaba.com/product/rtl2832] |
 | Price reality check | Brokers' $17-25 is small-lot "stock-photo" pricing. A volume channel price is presumably a few dollars (the RTL2832 *without* USB, a different part, shows $2.45-2.46 at YIC and IC Components) | [DIST]; "a few dollars at volume" is [EST] |
 | Minimum order / risk | Realtek sells to module/dongle makers via distributors with trays (typ. 2,500 reel-class) [MEM]; for small lots you buy from brokers with no traceability. Counterfeit/relabel risk is real: RTL-SDR Blog reported its last third-party R828D stock "was counterfeit" (2026-08-11) | [PUB]; the rest [EST] |
-| Datasheet | **Not public.** The Realtek document "RTL2832U DVB-T COFDM Demodulator + USB 2.0, Rev 1.4, 2010-11-01, CONFIDENTIAL: Development Partners Only" (53 pages, with register descriptions) is hosted openly on a university homepage (see 2.1). Using it is a gray area; I read it for facts only | [DS], provenance caveat |
+| Datasheet | **Not public.** The Realtek document "RTL2832U DVB-T COFDM Demodulator + USB 2.0, Rev 1.4, 2010-11-01, marked confidential for development partners" (53 pages, with register descriptions) is hosted openly on a university homepage (see 2.1). Using it is a gray area; I read it for facts only | [DS], provenance caveat |
 
 ### 1.2 MSi2500 (and MSi001)
 

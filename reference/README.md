@@ -5,7 +5,9 @@ v2 SDR receiver (`sdr-v2/`). Fetched by `fetch_datasheets.py` on 2026-10-20; `in
 machine-readable list. Parts with an LCSC number come from the LCSC page of that exact part (the
 part JLC places), so the maker matches the BOM. Re-run the script to refresh (`--force` re-downloads).
 
-The PDFs are copyright of their manufacturers and are kept here as engineering reference only.
+The PDFs are copyright of their manufacturers. **They are not in this public repository**: the folder is a
+local cache (git-ignored). Run `python3 reference/fetch_datasheets.py` to download them; archived copies are
+in the private repository rig-iq-biz (`datasheets/`). The links in the table work after the download.
 
 | File | Part (maker) | LCSC | Used for |
 |---|---|---|---|

@@ -219,20 +219,9 @@ Baseline from the brief: PCM1820 path receiver $17, finished Lite about $55; AD7
 
 For comparison: AD7380 finished about $80 (range $70-92) [previous report].
 
-### 5.1 Suggested retail
+### 5.1 Pricing
 
-Previous retail logic: about 1.8-2.35x on $55 = $99-129; at $80 cost it recommended $129-149 (core $139).
-
-| SKU | Cost | Span (claim carefully) | Suggested retail |
-|---|---|---|---|
-| Lite (PCM1820 192k, existing) | about $55 | +/-57.6 kHz flat (+/-~80 kHz soft edge) | $99-109 |
-| **Lite-384 (AK5552)** | **about $60** | **+/-110 kHz clean** (also 192 kHz compat at +/-84 kHz flat) | **$109-119** (about 48-50% gross margin at $119, before fees, shipping and returns [EST]) |
-| Lite-Wide (AD7380) | about $80 | +/-500 kHz (about 40-45 dB edge alias) | $129-149 |
-| Lite-768 (ES9821) | about $62 | +/-230 kHz ragged / +/-110-175 kHz clean | $119-129, only if you accept the supply risk; probably unnecessary as a SKU |
-
-Since the AKM replacement costs only about $5 more, **dropping the PCM1820 SKU and shipping the AK5552 design as the single "Lite" (192/384 kHz selectable)** is simpler: one BOM, one firmware path, $109-119.
-
----
+Moved to the private repository rig-iq-biz (pricing is not published).
 
 ## 6. Recommendation
 

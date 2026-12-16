@@ -15,7 +15,7 @@ Note on freshness: the page-fetch tool served some pages from a cache dated 2026
    - The UAC2 192 kHz decimation mode is feasible at roughly 60% CPU [EST], with no big margin.
    - The real risks are SPI capture timing at 72 MHz, only 32 KB SRAM, and no independent USBHS throughput benchmark. All three are testable cheaply on an eval board.
 4. **Analog:** replace the 10-15 nF sampling caps with about 0.5-1 nF C0G. Replace the MCP6022 (10 MHz GBW) with the **OPA2365AIDR** (50 MHz GBW, 4.5 nV/rtHz, LCSC C130011, in stock). Add a 4th to 6th order active anti-alias filter. Realistic alias rejection is about 40-45 dB, not 70+ dB, at fs = 1.92 MS/s (see 3.4).
-5. **Cost:** finished Lite goes from about $55 to about **$80** at 100 pcs (range $70-92 depending on ADC price). Suggested retail: **$129-149** (core $139). The old $99-129 target no longer holds a sane margin at $80 cost.
+5. **Cost:** finished Lite goes from about $55 to about **$80** at 100 pcs (range $70-92 depending on ADC price). Pricing: see the private rig-iq-biz repository.
 
 ---
 
@@ -208,22 +208,7 @@ Working figure: **finished Lite = about $80 at 100 pcs** (range $70-92). The ADC
 
 ### 4.1 Retail range and market comparison
 
-- Old plan: cost $55, retail $99-129, a 1.8-2.35x multiple.
-- At the same multiple on $80 you would get $144-188, which lands on top of the Airspy HF+ Discovery ($169) and the RX888 MkII ($150-190). That is not credible for a product with a narrower job.
-- **Suggested retail: $129-149 (core price $139)**, giving gross margin of about 38-46% before payment fees, shipping and returns [EST]. If the SGM51633S2 validates (cost about $70), $119-129 is possible.
-- A two-SKU option protects the original price point: keep **"Lite-192" (PCM1820 path, cost about $55, retail $99-129)** and add **"Lite-Wide" (this design, cost about $80, retail $139-149)**. This costs a second firmware/BOM variant.
-
-| Product | Price (from brief) | Comment |
-|---|---|---|
-| MSI.SDR clones | $29-65 | Cheap 12-bit wideband, not comparable on dynamic range, but it sets the floor for "SDR adapter" |
-| RX888 MkII | $150-190 | Direct-sampling HF coverage |
-| Airspy HF+ Discovery | $169 | The closest functional rival for HF panoramas |
-| RSPdx-R2 | $219 | Premium, much wider |
-| **rig-iq Lite-Wide (proposed)** | **$129-149** | Undercuts Airspy and RX888; its pitch is the RF-sense TR switch and RigStation integration, not raw SDR specs |
-
-I did not re-verify the competitor prices; the brief's numbers are used as given. (An rtl-sdr.com article indicates Airspy ran a 20% summer sale in 2026, so street prices may be below list.)
-
----
+Moved to the private repository rig-iq-biz (pricing is not published).
 
 ## 5. Recommendation
 

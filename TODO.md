@@ -85,7 +85,7 @@ Decision 2026-11-05 (revised the same evening):
   - **rig-iq Lite**: Switch + a built-in Tayloe (QSD) receiver (MS5351M LO,
     analog switch, op-amps, 96–192 kHz audio ADC), streamed as USB audio
     (≈±48…96 kHz panorama around the operating frequency, like a radio's
-    built-in scope). Target cost ≈$55, retail ≈$99–129.
+    built-in scope). Target cost ≈$55.
 - No RTL-SDR in the product: no module inside the enclosure and none
   bundled (the earlier v1/v2 plan is dropped).
 - rev 0.6 with bodges stays the test bed and daily panadapter.
