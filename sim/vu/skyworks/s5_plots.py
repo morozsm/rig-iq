@@ -1,4 +1,5 @@
 import json, numpy as np
+from reference import TRIP
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 v = json.load(open("data/s2_vu.json")); c = json.load(open("data/s3_clamp.json")); t = json.load(open("data/s2_hf_temp.json")); tr = json.load(open("data/s2c_temp_RL.json"))
 th = json.load(open("data/s2d_hf_temp.json"))
@@ -10,8 +11,8 @@ for k, r in v["VU"].items():
     if key in ("S1b", "X1"): continue
     P = r["P_grid"]
     ax[0].loglog(P, r["Vout_mV"]["144"], color=col[key], label=k[:34]); ax[0].loglog(P, r["Vout_mV"]["450"], "--", color=col[key])
-ax[0].axhline(64.8, color="m", ls=":"); ax[0].axvline(0.5, color="gray", ls=":"); ax[0].set_xlabel("TX power [W]"); ax[0].set_ylabel("Vout [mV] (RL 100k)")
-ax[0].set_title("VU detector, R_ser 2.2k as drawn (solid 144, dashed 450 MHz)\nmagenta = V_REF 64.8 mV"); ax[0].legend(fontsize=6)
+ax[0].axhline(TRIP*1e3, color="m", ls=":"); ax[0].axvline(0.5, color="gray", ls=":"); ax[0].set_xlabel("TX power [W]"); ax[0].set_ylabel("Vout [mV] (RL 100k)")
+ax[0].set_title("VU detector, R_ser 2.2k as drawn (solid 144, dashed 450 MHz)\nmagenta = RX comparator pin"); ax[0].legend(fontsize=6)
 for k in t["temp"]:
     key = k.split()[0]; T = sorted(int(x) for x in t["temp"][k]["Vout_0.5W_mV"])
     ax[1].plot(T, [t["temp"][k]["Vout_0.5W_mV"][str(x)] for x in T], "o-", color=col[key], label=f"{key} Rser {t['temp'][k]['Rser']:.0f}")
@@ -24,7 +25,7 @@ for a in ax: a.grid(True, which="both", alpha=.3)
 plt.tight_layout(); plt.savefig("plots/s2_detector.png"); plt.close()
 # ---- clamp
 PW = c["powers"]; fig, ax = plt.subplots(1, 3, figsize=(16, 4.8), dpi=100)
-cc = {"HSMS-2860 pair (baseline)": "k", "SMS7630-005LF pair": "tab:red", "SMS7621-005LF pair": "tab:blue", "SMS7621-005LF 2 pairs parallel": "tab:cyan", "SMS7621-005LF 3 pairs parallel": "tab:purple", "BAT15-03W pair": "tab:green", "BAT62 pair": "tab:gray"}
+cc = {"HSMS-2860 pair (baseline)": "k", "SMS7630-005LF pair": "tab:red", "SMS7621-005LF pair": "tab:blue", "SMS7621-005LF 2 pairs parallel": "tab:cyan", "SMS7621-005LF 3 pairs parallel": "tab:purple", "BAT15-03W pair": "tab:green", "BAT15-03W 2 pairs parallel": "tab:orange", "BAT62 pair": "tab:gray"}
 for k, colr in cc.items():
     for a, fm in ((ax[0], "144"), (ax[1], "450")):
         r = c["large"][k + "|None"][fm]; a.plot(PW, [r[str(p)]["P_total_dBm"] for p in PW], color=colr, label=k)

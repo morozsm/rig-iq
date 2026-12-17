@@ -28,10 +28,29 @@ def small_signal(chip, pkg, n=1, relay=None, tag="ac", nopair=False):
     Zin = v * 50 / (1 - 0 * v)        # placeholder not used
     return f, s21
 
-def large(chip, pkg, f, pdbm, n=1, relay=None, tag="lg", ncyc=40, nlast=12, npts=160):
+def input_clamp(chip, pkg, n, relay, stacked):
+    body = net_clamp(chip, pkg, n, relay)
+    if not stacked:
+        return body
+    if n != 1:
+        raise ValueError("Stacked input study uses exactly one string per polarity")
+    pk = PKG[pkg]
+    return (body.replace("Lca0 n ", "Lca0 na ").replace("Lcb0 n ", "Lcb0 nb ")
+            + f"Lsa n sa {pk['L']}\nDsa sa na DCL\nCsa sa na {pk['Cp']}\n"
+            + f"Lsb n sb {pk['L']}\nDsb nb sb DCL\nCsb nb sb {pk['Cp']}\n")
+
+
+def line(pad):
+    if pad:
+        # Lite J2 to D301. C301 approximated as a short into a matched load.
+        return "Rs src j2 50\nR301 j2 0 150\nR302 j2 n 37.4\nR304 n 0 150"
+    return "Rs src n 50"
+
+
+def large(chip, pkg, f, pdbm, n=1, relay=None, tag="lg", ncyc=40, nlast=12, npts=160, pad=False, stacked=False):
     Vt = np.sqrt(2 * 50 * 10 ** (pdbm / 10) * 1e-3); T = 1 / f
-    net = "\n".join([f"* large {tag}", net_clamp(chip, pkg, n, relay),
-                     f"Vs src 0 SIN(0 {2*Vt:.6g} {f:.6g})", "Rs src n 50", "Rl n 0 50",
+    net = "\n".join([f"* large {tag}", input_clamp(chip, pkg, n, relay, stacked),
+                     f"Vs src 0 SIN(0 {2*Vt:.6g} {f:.6g})", line(pad), "Rl n 0 50",
                      ".options reltol=1e-4 abstol=1e-12 vntol=1e-9 gmin=1e-14 itl4=100",
                      f".tran {T/npts:.5g} {ncyc*T:.5g} 0 {T/npts:.5g}",
                      ".control", "set noaskquit", "run",
@@ -45,23 +64,25 @@ def large(chip, pkg, f, pdbm, n=1, relay=None, tag="lg", ncyc=40, nlast=12, npts
     v1 = np.hypot(2 * np.mean(v * np.sin(th)), 2 * np.mean(v * np.cos(th)))
     v3 = np.hypot(2 * np.mean(v * np.sin(3 * th)), 2 * np.mean(v * np.cos(3 * th)))
     ptot = np.mean(v ** 2) / 50
+    # Lca0/Lcb0 already measure just pair 0, including displacement current.
     pclamp_pair = float(np.mean(v * (ia + ib)))
     dbm = lambda p: 10 * np.log10(max(p, 1e-30) * 1e3)
     d = dict(P_in_dBm=pdbm, P_fund_dBm=dbm(v1 ** 2 / 100), P_total_dBm=dbm(ptot), Vpk=float(np.abs(v).max()),
-             H3_dBc=float(20 * np.log10(max(v3, 1e-12) / v1)), Ipk_diode=float(max(np.abs(ia).max(), np.abs(ib).max()) / n),
-             Pdiss_pair_W=pclamp_pair / n, Iavg_diode=float(np.mean(np.maximum(ia, 0)) / n), Idc_check=float(np.mean(ia + ib) / n), IL_dB=float(pdbm - dbm(v1 ** 2 / 100)))
+             H3_dBc=float(20 * np.log10(max(v3, 1e-12) / v1)), Ipk_diode=float(max(np.abs(ia).max(), np.abs(ib).max())),
+             Pdiss_pair_W=pclamp_pair, Pdiss_bank_W=n * pclamp_pair,
+             Iavg_diode=float(np.mean(np.maximum(ia, 0))), Idc_check=float(np.mean(ia + ib)), IL_dB=float(pdbm - dbm(v1 ** 2 / 100)))
     return d
 
-def im3(chip, pkg, f1, ptone_dbm, n=1, df=0.5e6, tag="im", relay=None, npts=64):
+def im3(chip, pkg, f1, ptone_dbm, n=1, df=0.5e6, tag="im", relay=None, npts=64, pad=False, stacked=False):
     """two tones f1, f1+df (each ptone available); returns IM3 dBc (relative to the tone at the load)"""
     Vt = np.sqrt(2 * 50 * 10 ** (ptone_dbm / 10) * 1e-3); f2 = f1 + df; trec = 1 / df * 4 if False else 2.0 / (df / 0.5e6) * 1e-6
     T = 1 / f1; dt = T / npts
     nrec = int(round(trec / dt)); trec = nrec * dt                    # nominal record length
     # choose dt so that trec is exactly an integer number of both periods: pick trec = 2 us for df = 0.5 MHz (f1,f2 in 0.5 MHz grid)
     trec = 2e-6; tset = 8e-9 * 0 + 0.4e-6; dtq = trec / round(trec / dt)
-    net = "\n".join([f"* im3 {tag}", net_clamp(chip, pkg, n, relay),
-                     f"Vs1 s1 0 SIN(0 {2*Vt:.8g} {f1:.10g})", f"Vs2 src s1 SIN(0 {2*Vt:.8g} {f2:.10g})", "Rs src n 50", "Rl n 0 50",
-                     ".options reltol=1e-7 abstol=1e-15 vntol=1e-12 gmin=1e-14 chgtol=1e-17 itl4=200 trtol=3",
+    net = "\n".join([f"* im3 {tag}", input_clamp(chip, pkg, n, relay, stacked),
+                     f"Vs1 s1 0 SIN(0 {2*Vt:.8g} {f1:.10g})", f"Vs2 src s1 SIN(0 {2*Vt:.8g} {f2:.10g})", line(pad), "Rl n 0 50",
+                     ".options reltol=1e-6 abstol=1e-14 vntol=1e-10 method=gear maxord=2 gmin=1e-14 chgtol=1e-17 itl4=200 trtol=3",
                      f".tran {dtq:.8g} {tset+trec:.8g} 0 {dtq/2:.8g}", ".control", "set noaskquit", "run",
                      f"wrdata {WORK}/{tag}.txt v(n)", "quit", ".endc", ".end"])
     run_ngspice(net, tag)

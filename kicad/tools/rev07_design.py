@@ -459,7 +459,7 @@ def comparator(ref, out, inp, inn, spec):
 
 
 ovr = Sheet('override', 'TX detect and override', [
-    ('Threshold 64.8 mV, about 3 mV hysteresis', [
+    ('RX 74.4 mV at pin 3, TP701 71.2 mV', [
         R('R701', '49.9k', '3V3D', 'V_REF', spec='R_REF1'),
         R('R702', '1k', 'V_REF', 'GND', spec='R_REF2', note='bench trim of trip power'),
         C('C701', '100nF', 'V_REF', spec='C_REF'),
