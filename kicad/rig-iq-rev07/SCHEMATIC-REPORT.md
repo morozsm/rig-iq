@@ -176,7 +176,7 @@ Bench:
 
 8. **Detector temperature drift** (simulation, indicative): VU trip 1.1 / 0.6 / 0.5 / 0.9 / 2.4 W at
    -20 / 0 / 27 / 45 / 60 C. Measure at 0 / 25 / 45 C before freezing V_REF (R718 raises it, R719 lowers it).
-9. **Trip level and unit spread:** MCP6561 offset up to +-10 mV against 64.8 mV.
+9. **Trip level and unit spread:** MCP6561 offset up to +-10 mV against 74.38 mV at the RX input [SIM]. See [loaded threshold and detector check](../../sim/vu/skyworks/REV07.md).
 10. **Hold-off:** measure the release time (12-20 ms expected). A `CMP_N` pulse shorter than about 10 us is
     not stretched; hot leakage of D704 shortens the hold.
 11. **Clamp IMD:** BAT15 pairs are worse than HSMS (IM3 about -74 dBc at -20 dBm per tone, simulation),
@@ -202,7 +202,7 @@ coordinator decisions of 2026-12-07. `kicad/rig-iq/` and `mechanical/` are uncha
 | M4 RX ANT | C803 fitted (100 nF, was 10 nF DNP), R803 DNP, R805 100 k on the switch side (rev 0.6 R8). D802 clamp fitted as 4 x BAT15-03W |
 | M5 relay pin map | Confirmed on the Omron drawing (G6K-2F-Y, top view): coil + = 1, - = 8; at rest 3-2 and 6-7 closed. As drawn, no net change. Layout note added on the sheet |
 | M6 HF strip, REV_HF | Compared with the rev 0.6 netlist pin by pin: T1/T2 = T301/T302, R1-R4 = R301-R304, R7 = R305 identical. Removed on purpose: BAV99 D1/D2 (plan P12) and the 1N5711W detector. Nothing to restore. No `REV_HF` net: the reverse port is `TAP_HF` (rev 0.6 `TAP`). REV detector nets renamed `*_REV_HF`, still DNP |
-| Diodes | D602/D604/D606 SMS7630-079LF; D601/D603/D605 SMS7621-005LF with pins 1+2 on the node, 3 to GND; RF3 (D801, D803-D805), RX ANT (D802, D806-D808) and fail-safe (D1001, D1003-D1005) clamps 4 x BAT15-03W each as two antiparallel pairs. R_S 2.2 k, R2 510, V_REF 64.8 mV unchanged. "D801/D802" in the decision is read as: both switch-input clamps |
+| Diodes | D602/D604/D606 SMS7630-079LF; D601/D603/D605 SMS7621-005LF with pins 1+2 on the node, 3 to GND; RF3 (D801, D803-D805), RX ANT (D802, D806-D808) and fail-safe (D1001, D1003-D1005) clamps 4 x BAT15-03W each as two antiparallel pairs. R_S 2.2 k, R2 510, unloaded divider 64.8 mV, TP701 71.16 mV and comparator pin 3 at 74.38 mV in RX [SIM]. "D801/D802" in the decision is read as: both switch-input clamps |
 | V_REF trim | R718 (470 k, +10 %) and R719 (10 k, -9 %), both DNP |
 | m1 PTT margin | R716 1 k (0603), R715 100 k: `PTT_N` 0.23 V at SEND = 0.2 V and 0.73 V at 0.7 V (the review's 0.1 / 0.3 V are low). V_IL is 0.8 V |
 | m2 USB inrush | LDO input caps 2.2 uF (about 4.6 uF direct on VBUS). Q101 soft-start in front of both Lite / LNA 5 V branches. Not changed: USBLC6 capacitance (spec Q13, no verified alternative) and PTC hold current (derates warm; fine on the estimate of about 265 mA) |

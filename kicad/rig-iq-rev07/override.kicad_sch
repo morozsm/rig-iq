@@ -2524,7 +2524,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Threshold 64.8 mV, about 3 mV hysteresis"
+	(text "RX 74.4 mV at pin 3, TP701 71.2 mV"
 		(exclude_from_sim no)
 		(at 16.51 16.51 0)
 		(effects

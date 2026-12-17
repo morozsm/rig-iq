@@ -6,7 +6,7 @@ from models import *
 
 def tap_vpk(P, Cdb): return np.sqrt(2 * 50 * P * 10 ** (Cdb / 10))
 
-def det_net(f, vt, rser, d1, clamp, r2=None, vos=(0.0,), pk=True, lpk=None, cpad=0.0, tag="d", temp=27.0, ncyc=30, nskip=12, npts=40):
+def det_net(f, vt, rser, d1, clamp, r2=None, vos=(0.0,), pk=True, lpk=None, cpad=0.0, tag="d", temp=27.0, ncyc=30, nskip=12, npts=40, stacked=False):
     c1, cc = CHIP[d1[0]], CHIP[clamp[0]] if clamp else None
     p1 = dict(PKG[d1[1]]); T = 1.0 / f
     if not pk: p1['Cp'] = 0.0
@@ -20,10 +20,14 @@ def det_net(f, vt, rser, d1, clamp, r2=None, vos=(0.0,), pk=True, lpk=None, cpad
     if clamp:
         pc = dict(PKG[clamp[1]]); Lc = (pc["L"] if lpk is None else lpk) if pk else 1e-15
         if not pk: pc['Cp'] = 0.0
-        s += [f"Lca n a1 {Lc:.4g}", "Dca a1 g DCL", f"Cca a1 g {pc['Cp']:.4g}",
-              f"Lcb n b1 {Lc:.4g}", "Dcb g b1 DCL", f"Ccb g b1 {pc['Cp']:.4g}", f"Lg g 0 {(LBOARD if pk else 1e-15):.4g}"]
+        if stacked:
+            s += [f"Lca2 n a2 {Lc:.4g}", "Dca2 a2 na DCL", f"Cca2 a2 na {pc['Cp']:.4g}",
+                  f"Lcb2 n b2 {Lc:.4g}", "Dcb2 nb b2 DCL", f"Ccb2 nb b2 {pc['Cp']:.4g}"]
+        src_a, src_b = ("na", "nb") if stacked else ("n", "n")
+        s += [f"Lca {src_a} a1 {Lc:.4g}", "Dca a1 g DCL", f"Cca a1 g {pc['Cp']:.4g}",
+              f"Lcb {src_b} b1 {Lc:.4g}", "Dcb g b1 DCL", f"Ccb g b1 {pc['Cp']:.4g}", f"Lg g 0 {(LBOARD if pk else 1e-15):.4g}"]
     s += [f"Ld n d1 {L1:.4g}", "D1 d1 out DD1", f"Cd d1 out {p1['Cp']:.4g}", "Vo out 0 DC 0"]
-    s += [".control", "set noaskquit", "foreach v " + " ".join(f"{v:.5g}" for v in vos), "  alter Vo dc = $v",
+    s += [".control", "set noaskquit", "foreach v " + " ".join(f"{v:.9g}" for v in vos), "  alter Vo dc = $v",
           f"  tran {T/npts:.5g} {ncyc*T:.5g} 0 {T/npts:.5g}",
           f"  meas tran iavg avg i(Vo) from={nskip*T:.5g} to={ncyc*T:.5g}",
           "  echo RES $&iavg", "end", "quit", ".endc", ".end"]

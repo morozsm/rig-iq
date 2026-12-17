@@ -332,7 +332,7 @@ FWD_VU --R_S_VU 2.2k--+-- N_VU --D_VU1 HSMS-2850 (anode N, cathode OUT_VU)
               antiparallel N -> GND
 ```
 
-HF detector: identical, plus **R2 510 ohm from N_HF to GND** (divider 0.19) so that it trips at the same 0.5 W as the VU one; the HF tap is 9 dB hotter [SIM].
+HF detector: identical, plus **R2 510 ohm from N_HF to GND** (divider 0.19) to target 0.5 W (see updated section 8.4 for actual thresholds); the HF tap is 9 dB hotter [SIM].
 
 Reverse-stress check on the idle detector: its output is the active detector's output only if the nodes are tied (they are not, see A2).
 
@@ -393,7 +393,7 @@ See A2. Per-detector comparators and a digital AND give per-band flags to the MC
 | U_AND | 3-input AND, 3.3 V | SOT-23-6 (1.6 mm) | TI SN74LVC1G11DBV | TBD | EST; powered from `3V3D` |
 | D_OVR | BAT54C common-cathode pair | SOT-23 (1.3 mm) | Nexperia BAT54C,215 | C37704 [DIST(2026-12-07)] | also Diodes BAT54C-7-F C134405 |
 | R_REF1 | 49.9 k 1 % | 0402 | generic | TBD | |
-| R_REF2 | 1.0 k 1 % | 0402 | generic | TBD | `V_REF` = 3.3 x 1/(49.9+1) = 64.8 mV [calc] |
+| R_REF2 | 1.0 k 1 % | 0402 | generic | TBD | `V_REF` = 64.8 mV unloaded only [calc], see 8.4 |
 | C_REF | 100 nF | 0402 | generic | TBD | |
 | R_HYS1, R_HYS2 | 1 M | 0402 | generic | TBD | positive feedback, about 3 mV [calc, below] |
 | R_OV1, R_OV2 | 2.2 k | 0402 | generic | TBD | MCU series resistors on CTL lines |
@@ -416,8 +416,8 @@ Unfitted half (single-strip variants): the unused comparator `OUT_x` net is tied
 
 ### 8.4 Numbers
 
-* V_REF: 64.8 mV [calc], equal to the SIM comparator level 65 mV and to the detector output at 0.5 W (64 mV) [SIM]. Because the reference is at the 0.5 W level, the actual trip power has comparator offset in it: for a +-3 mV total error (EST offset plus ripple) the trip moves about +-0.5 dB [calc, square-law region]. Bench-trim by replacing R_REF2.
-* Hysteresis: R_HYS 1 Mohm from the comparator output (0 / 3.3 V) into the reference node (Thevenin about 0.98 kohm): swing 3.3 V x 0.98k/1M = 3.2 mV [calc].
+* [SIM] The captured circuit uses two MCP6561s. With 3.3 V ideal high outputs, each feedback path adds 1.001 Mohm from 3.3 V to TP701. The unloaded divider is 64.83 mV. TP701 settles at 71.16 mV in RX and R703/R704 raise both comparator pins to 74.38 mV. Both paths remain fitted on single-band builds.
+* [SIM] One output going low drops its local reference immediately by 3.30 mV. With C701 at 100 nF the shared reference relaxes with a 97.84 us time constant. The active pin settles at 67.86 mV. This excludes comparator offset and internal hysteresis. See the [detector check](../../sim/vu/skyworks/REV07.md) before setting R702 or accepting a trip-power target.
 * Why not one shared node: with both D1 cathodes tied, both detector outputs are equal, so per-band ADC data is lost. A real diode OR costs one Vf (200-350 mV at 1 mA, 100+ mV at uA currents) against a 64 mV signal [SIM], so an extra OR diode is not possible; a resistive OR with 10 k each loses 0.7 dB and cross-feeds 17 % into the idle ADC node [calc]. The AND of two comparators costs nothing.
 
 ### 8.5 Override network

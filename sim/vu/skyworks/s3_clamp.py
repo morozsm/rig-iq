@@ -33,7 +33,7 @@ if __name__ == "__main__":
     ex = ProcessPoolExecutor(2); out = {"freqs": FREQS, "powers": PW, "large": {}, "ss": {}, "im3": {}, "relay": {}}
     # ---- large signal, no relay (RF3 clamp case = fail-safe with relay open) and with relay closed (unpowered fail-safe)
     jobs = [(k, fm, p, None) for k in OPT for fm in FREQS for p in PW]
-    jobs += [(k, fm, p, "closed") for k in ("HSMS-2860 pair (baseline)", "SMS7621-005LF pair", "SMS7621-005LF 2 pairs parallel", "SMS7621-005LF 3 pairs parallel", "BAT15-03W pair", "SMS7630-005LF pair") for fm in FREQS for p in (20, 26, 28, 29)]
+    jobs += [(k, fm, p, "closed") for k in ("HSMS-2860 pair (baseline)", "SMS7621-005LF pair", "SMS7621-005LF 2 pairs parallel", "SMS7621-005LF 3 pairs parallel", "BAT15-03W pair", "BAT15-03W 2 pairs parallel", "SMS7630-005LF pair") for fm in FREQS for p in (20, 26, 28, 29)]
     for k, fm, p, relay, r in ex.map(job, jobs, chunksize=4):
         out["large"].setdefault(f"{k}|{relay}", {}).setdefault(str(fm), {})[str(p)] = r
     # ---- small signal IL (RX state): clamp alone, clamp + relay open contact, relay alone
